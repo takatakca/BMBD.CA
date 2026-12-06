@@ -1,14 +1,18 @@
-# BLOCKERS — site bmbd.ca (état 2026-12-05)
+# BLOCKERS — BMBD (état vérifié)
 
-Chaque point est un blocage ou une décision qui appartient à Matt/Pierre. Rien n'a été déployé, acheté ni envoyé.
+Signé Taktak. Seulement du vérifié. Dernière mise à jour : 2026-12-06.
 
-1. **Déploiement Coolify bloqué** — serveur d'hébergement à restaurer (ticket Contabo 16240531435, selon l'issue nº 1). Le site est construit ici seulement (`site/`). Aucune persistance de commandes n'est codée : si elle est requise, PostgreSQL sur Coolify seulement (MongoDB interdit, WordPress interdit).
-2. **Heures NDG en conflit** — `COMPANY-INFORMATION.md` v3 (2026-10-31) : 11:00–23:00 pour BMBD à NDG. La fiche maître Drive (addendum 2026-11-05, règle « clone » de Pierre) : NDG = 16:00–3:00 pour toutes les marques, confirmé par Google Maps. La règle du dépôt dit STOP et demander à Matt. Le site affiche 11:00–23:00 en attendant (`data/site.json`, un seul champ à changer).
-3. **Hochelaga (3583 Sainte-Catherine E)** — l'issue nº 1 l'inclut, mais la fiche Drive la marque « ne pas utiliser » (pause ou fermé, non tranché). Non affiché sur le site (`active:false`). Le code postal diffère aussi : H1W 3E4 (README, issue) vs H1W 2E6 (COMPANY-INFORMATION).
-4. **Liens de commande en ligne** (Uber Eats / DoorDash) — registre-liens-commande.md introuvable depuis cette session. Boutons désactivés (« bientôt »). DoorDash : magasins BMBD inactifs / activations incomplètes selon la fiche.
-5. **Snippet « appel en cours » par marque** — la variante générique takatak.ca (Drive, 2026-10-30) est intégrée sur la page Commander. Le zip des 28 snippets par marque n'a pas pu être lu ici. À substituer si le snippet bmbd.ca diffère.
-6. **Photos** — 29 produits sans image (« À HÉBERGER » dans le flux) ; les liens d'images du flux pointent vers bmbd.ca/images/produits/, non hébergé. Il faut les exports Canva finis (bannière jaune + titre) avant mise en ligne.
-7. **Prix à confirmer au catalogue v3** — le flux contient les prix plateforme (affiche × 1,20) ; prix en succursale = prix ÷ 1,20, vérifié réversible pour 196/198. Deux sont non réversibles et affichés « à confirmer » : `2-fromage-feta` (3,99 $ plateforme) et `bol-choix-du-chef-salade-grecque` (15,39 $ plateforme).
-8. **Règle Bol** — aucun prix affiché pour « Bol Choix du Chef » (règle de Matt, 2026-10-25, écrite pour les posts) ; appliquée aussi au site par prudence. À confirmer.
-9. **Catalogue v3 source** — `Catalogue produits maître v3.md` (Drive, 125 Ko) n'a pas été relu en entier ; le menu vient du flux Merchant Center (198 produits, du même catalogue). Écart possible à vérifier (la fiche Merchant mentionne 198 produits ; Uber SL en montre 173).
-10. **Issue nº 1 fermée sans code** — fermée le 2026-11-29 alors que le dépôt ne contenait que README et COMPANY-INFORMATION. À rouvrir ou à clore avec cette PR.
+## Fait et vérifié (sur cette branche)
+- Base de code de takatakca/pppmtl copiée telle quelle (TanStack Start, Postgres, Clover) ; seules les marques/données changent.
+- `bun run typecheck` : OK. `bunx vitest run` : 285 réussis, 14 ignorés, 0 échec. `vite build` : OK (dernier passage avant ces derniers correctifs ; à relancer en CI).
+- Marque par défaut = BMBD ; adresses NDG 6280 Somerled et Saint-Léonard 5839 Jean-Talon E ; 450-999-4999 ; 11 h–23 h ; Hochelaga retiré ; « breuvage » dans le texte affiché.
+- Anciennes pages statiques déplacées dans `site-legacy/`.
+
+## Bloqué / à décider
+1. **Déploiement Coolify** : bloqué (non déployé).
+2. **Logo BMBD** : aucun fichier logo validé dans le dépôt. Canva contient trois visuels (DAFno_bcYog mascotte cornet, DAGVZ7GkR2U « BMBD 24/7 » avec adresse 6241 boul. Léger — hors périmètre —, DAFj-9u1sjg bannière). Le site affiche un logo texte en attendant ; Matt doit désigner le fichier officiel. Icônes PWA = favicon.png provisoire.
+3. **Autres marques dans `src/config/brands.ts`** : le fichier hérité de pppmtl contient encore les fiches des autres marques du groupe (PPP, Po Poulet, O'Crêpe, etc.). Elles ne sont pas servies par défaut (domaine BMBD) mais n'ont pas été supprimées ; à retirer si Matt le demande (touche beaucoup de tests).
+4. **Menu** : le site a 175 articles (overlay Clover) contre 198 au menu maître v3 ; 3 prix diffèrent (Gâteau Oréo 7,99 vs 8,00 ; 2 bols) ; 34 articles v3 sans correspondance exacte ; 2 prix magasin non réversibles ; 7 articles sans photo réelle (affichés sans image) ; 2 indisponibles.
+5. **Textes de marque** BMBD (à propos, histoire) : le contenu PPP a été retiré, pas inventé ; à fournir par Matt.
+6. **Liens de commande** externes : à confirmer par Matt (aucun envoi externe sans « oui »).
+7. Pages légales : l'exploitant cité (Quadro Holdings) vient de pppmtl ; à confirmer pour BMBD.
