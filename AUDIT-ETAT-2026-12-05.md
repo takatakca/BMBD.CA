@@ -14,7 +14,7 @@ Périmètre : vérification documentaire et publique seulement. Aucun développe
 ## 2. PENDANT — état vérifié
 
 ### Dépôt et travaux existants
-- `main` contient le README et COMPANY-INFORMATION v3; dernier commit connu : 2026-10-31.
+- `main` contient le README, COMPANY-INFORMATION v3 et le présent audit. Dernier commit de données/code avant ce rapport : `1b8a5b31e1553c24ccee56ed25a4d00dce985231` (2026-10-31). Le commit documentaire d'audit a ensuite été ajouté sur `main` : `7122a568eef8f8421a4f6a85fc817803b4015cdd` (2026-12-05); il ne modifie aucun code applicatif.
 - Issue #1 « Build the brand website — brief » : fermée le 2026-11-29, motif `not_planned`.
 - PR #2 « Site statique bmbd.ca : menu v3, commander, alerte fraude (non déployé) » : ouverte, brouillon, non fusionnée; branche `taktak/site-bmbd-ca`, 1 commit `cd5f99181a00e4d9e051808c5bb855bbd2dbb7e8`.
 - La PR contient quatre pages statiques, un menu annoncé de 198 produits, les outils d'import et de génération, `BLOCKERS.md` et `NOTES.md`. Ces éléments existent dans la branche, pas dans main.
