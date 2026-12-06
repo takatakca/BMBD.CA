@@ -10,7 +10,8 @@ const menuRotisserie = ""; // photo réelle de la marque à fournir (voir BLOCKE
 
 import { pppBusiness } from "@/config/business";
 import { externalPresence } from "@/config/external-presence";
-import { generatedCategories, generatedItems } from "@/data/catalog.generated";
+import { generatedCategories } from "@/data/catalog.generated";
+import { v3Catalog } from "@/data/bmbd-v3";
 import { mostOrderedItemIds } from "@/data/collections.generated";
 import { withClover } from "@/data/clover/overlay";
 import type { ModifierChoice, ModifierGroup } from "@/data/catalog-types";
@@ -126,14 +127,29 @@ export const categories: MenuCategory[] = generatedCategories.map((c) => ({ ...c
  * live ordering menu. Facts (names, prices, promos, option groups) are real;
  * customer-facing wording is PPP's own.
  */
+/** Clover enrichment for a v3 article: price stays the v3 price; options, photo and availability come from Clover. */
+function withV3(item: (typeof v3Catalog)[number]) {
+  const c = withClover(item);
+  // Ce qui est affiché = ce qui est facturé : pour un article commandable en ligne, le prix est celui de Clover
+  // (seul écart connu avec le v3 : Gâteau Oréo 7,99 vs 8,00 — à corriger dans Clover avec l'« oui » de Matt).
+  const price = c.cloverItemId && c.isAvailable ? c.price : item.price;
+  return {
+    ...c,
+    price,
+    descriptionFr: item.descriptionFr,
+    descriptionEn: item.descriptionEn,
+    image: c.image || item.image,
+  };
+}
+
 const popularSet = new Set(mostOrderedItemIds);
 
 /**
  * Every site item carries its Clover item's real price, options, photo and availability (`withClover`); the
  * names, categories and placement stay the site's own.
  */
-export const menuItems: MenuItem[] = generatedItems.map((generated) => {
-  const i = withClover(generated);
+export const menuItems: MenuItem[] = v3Catalog.map((generated) => {
+  const i = withV3(generated);
   return {
     ...i,
     badges: [
