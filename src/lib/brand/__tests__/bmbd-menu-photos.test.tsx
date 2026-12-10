@@ -19,8 +19,8 @@ describe("BMBD recipe photos", () => {
       expect(card.nameFr).toBe(title);
       expect(card.price).toBe(large.price / 100);
       expect(card.modifierGroups).toHaveLength(0);
-      if (large.id === "BXFGTD1EFK3XC") {
-        expect(card.image).not.toBe(cloverPhotoUrl(small.id));
+      if (!["CH90NGA9NDR7W", "1K48X4WH0KPB0"].includes(large.id)) {
+        expect(card.image).toBe(`/menu/clover/${large.id}-1200.webp`);
         continue;
       }
       const smallPhoto = master.items.find((i) => i.title === small.name + ' — 7"')?.image;
@@ -39,16 +39,16 @@ describe("BMBD recipe photos", () => {
       }
       expect(card.image).toBe(cloverPhotoUrl(large.id));
     }
-    expect(menuItems.filter((i) => i.image).length).toBeGreaterThanOrEqual(177);
+    expect(menuItems.filter((i) => i.image).length).toBeGreaterThanOrEqual(178);
   });
 
   it("omits absent images without attributing a product to NDG", () => {
     expect(cloverPhotoUrl("unknown")).toBeNull();
     expect(renderToStaticMarkup(<MenuImage src="" alt="Extra" />)).toBe("");
     const html = renderToStaticMarkup(
-      <MenuImage src={cloverPhotoUrl("QFCRG1Q716GVR")} alt="Steak" variant="hero" />,
+      <MenuImage src={cloverPhotoUrl("CH90NGA9NDR7W")} alt="Shawarma" variant="hero" />,
     );
-    expect(html).toContain("81JCAM9M1V9QJ-400.webp 400w");
-    expect(html).toContain("81JCAM9M1V9QJ-1200.webp 1200w");
+    expect(html).toContain("DMXXWSMB26250-400.webp 400w");
+    expect(html).toContain("DMXXWSMB26250-1200.webp 1200w");
   });
 });
