@@ -49,3 +49,14 @@ Commencer par le workflow #31, puis accès et redéploiement Coolify, vérificat
 ## Reprise du 10 décembre — après les PR nº 8 et nº 9
 
 Les deux PR ont été fusionnées après réussite de leur CI. La politique conserve ses trois langues et le partage de l’accueil utilise les métadonnées du logo. Les fichiers de polices sont servis par BMBD dans la révision de la PR nº 10. Le contrôle de la note canonique Drive et de la copie du logo a réussi. Le journal privé du projet contient l’inventaire technique préliminaire. La tâche Coolify est déjà en file selon la relève. Le dernier contrôle HTTPS direct des deux domaines renvoie encore d4425854. Les 19 identifiants Clover et les validations documentaires demeurent ouverts.
+
+
+## Addendum — runbooks et diagnostic technique (10 décembre 2026)
+
+- PR #13 fusionnée au commit 4ba84bd084874e4f72aa75dd24c77fc57cde9bf6; quatre fichiers préparatoires relus et présents dans main : LIVE-VERIFICATION-2026-12-10.md, COOLIFY-RUNBOOK.md, CLOVER-EXECUTION-PACK.md, LOI25-PREASSESSMENT.md.
+- Le runbook a été complété après inspection de src/lib/integration/integrations.functions.ts, src/lib/integration/core/credentials.server.ts, src/lib/integration/providers/clover/config.server.ts et api.server.ts.
+- /admin/integrations est un écran admin read-only protégé par requireAdmin(); il présente uniquement les bits de présence de paramètres et la readiness/capacités des fournisseurs; aucun secret n'est rendu. Cet écran ne vérifie pas à lui seul que les API REST Clover répondent.
+- Source du 503 : fetchLiveInventory retourne null si CLOVER_API_TOKEN/CLOVER_API_KEY ou CLOVER_MERCHANT_ID absent, ou si un des appels REST items, modifier_groups, categories échoue/non-200/timeout 12s. Cette explication est publiée comme commentaire sur PR #12 et #13.
+- PR #12 Clover et PR #13 runbooks: PR #13 est fusionnée; PR #12 reste ouverte et CI run #45 encore queued/in_progress au dernier contrôle.
+- Contrôle public et curl réessayés : domaine public partiellement accessible au lecteur (accueil et menu), mais stale PPP; curl n'a pas résolu les domaines dans ce runtime. Aucune vérification LIVE réussie des endpoints protégés/logo/healthz.
+- Aucune action Coolify, aucune écriture Clover, aucune commande/paiement, aucune modification DNS. Aucun courriel TERMINÉ envoyé.

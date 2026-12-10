@@ -85,3 +85,14 @@ Garde-fous historiques en cas de réaffectation inévitable :
 - Parcours d'ajout panier/checkout jusqu'à la page hébergée pré-paiement; ARRÊTER avant soumission/commande/paiement.
 
 En cas d'écart : conserver le statut NON CERTIFIÉ, enregistrer les logs/IDs/HTTP/SHA dans WORKLOG, ne pas envoyer le courriel de fin.
+
+
+## Diagnostic Clover protégé déjà présent dans l'application
+
+Le code fournit une page interne read-only : /admin/integrations.
+- src/lib/integration/integrations.functions.ts utilise requireAdmin() avant d'afficher les données.
+- Le snapshot montre uniquement les bits de présence (boolean) de chaque variable, les capacités fournies par providerHealth, les correspondances d'emplacements et les événements d'intégration récents. Il ne fournit jamais les valeurs des secrets.
+- src/lib/integration/providers/clover/config.server.ts expose la readiness Clover (marchand, token REST, clé checkout, webhook, environnement, base durable). Ce contrôle de readiness est un contrôle de configuration, pas une vérification réseau des trois endpoints Clover.
+- Vérifier cette page avec une session admin autorisée. Si les bits CLOVER_MERCHANT_ID et CLOVER_API_TOKEN/CLOVER_API_KEY sont faux, corriger les variables côté Coolify sans en copier la valeur dans GitHub, notes, logs ou captures.
+- Si les bits sont vrais mais /api/public/clover-menu retourne encore 503, vérifier la sortie HTTPS du conteneur vers api.clover.com (ou sandbox.dev.clover.com si CLOVER_ENV commence par sandbox/dev/test), les permissions du token REST et les réponses HTTP des trois ressources : items (expand categories,modifierGroups), modifier_groups (expand modifiers), categories. Le code utilise un délai de 12 secondes par requête et retourne null si l'une des lectures ne réussit pas.
+- La fonction interne d'état est read-only et n'effectue ni synchronisation, ni création d'item, ni commande, ni paiement. Ne pas déclencher une commande de test pour diagnostiquer la configuration.
