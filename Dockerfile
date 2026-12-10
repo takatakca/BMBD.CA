@@ -5,8 +5,8 @@
 # du Dockerfile et, dans cette version, une app creee avec un contenu
 # inline ne clone JAMAIS le depot (contexte de build = le seul Dockerfile,
 # 696 o). Le clone se fait donc ici, dans l'image.
-# Le build est invalide a chaque deploiement avec force_rebuild=true
-# (ou quand SOURCE_COMMIT change), donc le clone est toujours frais.
+# Fournir SOURCE_COMMIT pour construire une révision précise. Sans cet
+# argument, reconstruire sans cache pour récupérer le main courant.
 #
 # Pourquoi pas nixpacks (cause prouvee 2026-12-10) :
 # le plan nixpacks genere ENTRYPOINT ["/bin/bash", "-l", "-c"] et Coolify
@@ -26,14 +26,22 @@ RUN npm install -g bun
 
 ARG SOURCE_COMMIT
 WORKDIR /app
-RUN git clone --depth 1 --branch main https://github.com/takatakca/BMBD.CA . \
-  && echo "source commit: $SOURCE_COMMIT"
+RUN set -eu; \
+  ref="${SOURCE_COMMIT:-main}"; \
+  if [ -n "${SOURCE_COMMIT:-}" ]; then printf '%s\n' "$ref" | grep -Eq '^[0-9a-f]{40}$'; fi; \
+  git init -q .; \
+  git remote add origin https://github.com/takatakca/BMBD.CA.git; \
+  git fetch --depth=1 origin "$ref"; \
+  git checkout -q --detach FETCH_HEAD; \
+  actual="$(git rev-parse --verify HEAD)"; \
+  if [ -n "${SOURCE_COMMIT:-}" ]; then test "$actual" = "$SOURCE_COMMIT"; fi; \
+  printf 'BMBD source commit: %s\n' "$actual"
 
 ENV NODE_ENV=production NITRO_PRESET=node-server
 
 RUN bun install --frozen-lockfile
 
-RUN bun run build
+RUN SOURCE_COMMIT="$(git rev-parse --verify HEAD)" bun run build
 
 EXPOSE 3000
 CMD ["node", ".output/server/index.mjs"]

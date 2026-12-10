@@ -33,3 +33,12 @@ La CI de la PR #4 a réussi (run `48658433436`, deux jobs); la CI main précéda
 ## Addendum — CI finale de la fusion
 Correction : le run main #31 `48661079192` est terminé avec succès sur `31fbf9e`. Les jobs build/typecheck/lint/tests et PostgreSQL sont tous verts. Le commit documentaire de base est `1027f332360b2469e5b2a6412984cbde930aba2a`.
 Google Drive est `DISABLED_BY_ADMIN / NOT_AVAILABLE` dans le répertoire; aucun plugin Coolify/Clover pertinent n'a été trouvé. Les étapes LIVE, Clover, documents juridiques et miroir Drive restent dans la queue.
+
+
+## Relève actualisée après les merges #12/#13 — 2026-12-10
+- PR #13 runbooks fusionnée: `4ba84bd084874e4f72aa75dd24c77fc57cde9bf6`; PR #12 mapping Clover fusionnée: `5088670396331d7d490f22afbbef797b4cb135bf`.
+- CI PR #12 run #45 `48665227586` completed/success, deux jobs. CI post-merge main #50 `48667445724` pending au dernier contrôle.
+- 19 items Clover existent déjà; mapping + snapshot + assertions ont été fusionnés. Ne pas créer de nouveaux articles. Cible 195 affichés, 192 commandables, trois promotions en téléphone uniquement et trois bols exclus.
+- Runbooks d'exploitation dans le dépôt: LIVE-VERIFICATION-2026-12-10.md, COOLIFY-RUNBOOK.md, CLOVER-EXECUTION-PACK.md, LOI25-PREASSESSMENT.md. Voir aussi les commentaires PR #12/#13 sur la cause du 503 et /admin/integrations read-only.
+- LIVE toujours non certifié: public bmbd.ca et /menu servent encore les anciens restes PPP et 173 produits; /healthz, www, API Clover, logos et pages privacy/data-deletion non vérifiés. Aucun accès Coolify et aucune réparation DNS/Redis dans cette session.
+- Documents Loi 25 = préparation non signée/non approuvée. Le mail TERMINÉ n'a pas été envoyé.
