@@ -1,10 +1,10 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useRef } from "react";
 import { Minus, Phone, Plus, ShoppingBag, Trash2, X } from "lucide-react";
-import { usePPP, useSelectedLocation } from "@/context/ppp-store";
+import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
 import { cartTotals, selectionLabels } from "@/lib/cart";
-import { marketplaceChannels } from "@/lib/channels";
+import { storefrontActions } from "@/lib/storefront-actions";
 import { track } from "@/lib/analytics";
 import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
 
@@ -17,9 +17,9 @@ export function CartPanel() {
   const { cart, cartOpen, closeCart, setLineQuantity, removeLine, clearCart, mode, lang, t } =
     usePPP();
   const navigate = useNavigate();
-  const location = useSelectedLocation();
+  const location = useSelectedRestaurantLocation();
   const totals = cartTotals(cart);
-  const marketplaces = marketplaceChannels(location, mode).filter((c) => c.href);
+  const { direct, marketplaces } = storefrontActions(location);
   const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   useDialogKeyboard(cartOpen, closeCart, dialogRef, closeButtonRef);
@@ -176,26 +176,36 @@ export function CartPanel() {
 
             <button
               onClick={() => {
-                track("cart_checkout_continued", { mode, lines: cart.length });
                 closeCart();
+                if (!direct) {
+                  void navigate({ to: "/locations/$slug", params: { slug: location.slug } });
+                  return;
+                }
+                track("cart_checkout_continued", { mode, lines: cart.length });
                 void navigate({ to: "/checkout" });
               }}
               className="cta-motion mt-4 w-full bg-primary px-5 py-4 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
               style={{ boxShadow: "var(--shadow-glow)" }}
             >
-              {t("Continue", "Continuer", "Continuar")}
+              {direct ? t("Continue", "Continuer", "Continuar") : location.neighborhood}
             </button>
             <p className="mt-2 text-center text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-              {t(
-                "Review your details next — payment is confirmed with the restaurant.",
-                "Vérifiez vos informations ensuite — le paiement se confirme avec le restaurant.",
-                "Revisa tus datos — el pago se confirma con el restaurante.",
-              )}
+              {direct
+                ? t(
+                    "Review your order and the available ways to pay.",
+                    "Vérifiez votre commande et les modes de paiement offerts.",
+                    "Revisa tu pedido y las formas de pago disponibles.",
+                  )
+                : t(
+                    "Call or open the store page to order. Your cart stays here.",
+                    "Appelez ou ouvrez la fiche de la succursale pour commander. Votre panier reste ici.",
+                    "Llama o abre la página de la sucursal para pedir. Tu carrito se queda aquí.",
+                  )}
             </p>
 
-            {location?.links.phoneOrderNumber && (
+            {location.phone && (
               <a
-                href={`tel:${location.links.phoneOrderNumber}`}
+                href={`tel:${location.phone.e164}`}
                 className="mt-3 flex items-center justify-center gap-2 border border-border px-5 py-3 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
               >
                 <Phone className="h-4 w-4 text-primary" />
@@ -203,16 +213,16 @@ export function CartPanel() {
               </a>
             )}
             {marketplaces.length > 0 && (
-              <div className="mt-3 grid grid-cols-2 gap-2">
+              <div className="mt-3 grid gap-2">
                 {marketplaces.map((c) => (
                   <a
                     key={c.id}
-                    href={c.href ?? undefined}
+                    href={c.href}
                     target="_blank"
                     rel="noreferrer"
                     className="border border-border px-3 py-2.5 text-center text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
                   >
-                    {c.label}
+                    {c.label} · {location.neighborhood}
                   </a>
                 ))}
               </div>
