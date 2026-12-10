@@ -114,23 +114,21 @@ jobs:
           APP_UUID="td7hwku7bjyfq5gb82fotapc"
           RESPONSE="${RUNNER_TEMP}/bmbd-coolify-response.json"
           curl --fail-with-body --silent --show-error --retry 2 --retry-delay 3 --connect-timeout 10 --max-time 60 --request POST --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --output "${RESPONSE}" "https://coolify.takatak.ca/api/v1/deploy?uuid=${APP_UUID}&force=true&cancel_previous=queued"
-          RESPONSE="${RESPONSE}" APP_UUID="${APP_UUID}" python3 - <<'PY'
+          RESPONSE="${RESPONSE}" python3 - <<'PY'
           import json, os
           from pathlib import Path
           data = json.loads(Path(os.environ["RESPONSE"]).read_text())
-          rows = data.get("deployments") if isinstance(data, dict) else None
-          if not isinstance(rows, list) or len(rows) != 1:
-              raise SystemExit("Coolify did not confirm exactly one BMBD deployment.")
-          row = rows[0]
-          if row.get("resource_uuid") != os.environ["APP_UUID"]:
-              raise SystemExit("Coolify confirmed a different resource UUID.")
-          deployment = row.get("deployment_uuid")
+          # Coolify POST /api/v1/deploy returns {message, deployment_uuid}.
+          # It does not return a deployments[] array or a resource_uuid.
+          deployment = data.get("deployment_uuid") if isinstance(data, dict) else None
           if not isinstance(deployment, str) or len(deployment) < 8:
-              raise SystemExit("Coolify did not return a valid deployment UUID.")
+              message = data.get("message", "invalid JSON response") if isinstance(data, dict) else "invalid JSON response"
+              raise SystemExit(f"Coolify did not return a deployment UUID: {message}")
+          message = data.get("message", "Deployment request accepted.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"deployment_uuid={deployment}\n")
-          print("Coolify accepted exactly one BMBD deployment request.")
-          PY
+              out.write(f"deployment_uuid={deployment}\\n")
+          print(f"Coolify accepted the BMBD deployment request: {message}")
+
 
       - name: Observe Coolify deployment when token has read permission
         env:
@@ -207,8 +205,13 @@ jobs:
 
           status, _, home_bytes = get("https://bmbd.ca/", "text/html")
           home = home_bytes.decode("utf-8", "replace")
-          if status != 200 or "PPP Direct" in home or "Bin Molle & Bin Dure" not in home:
-              raise SystemExit("BMBD homepage still contains stale PPP branding or is unavailable.")
+          if (
+              status != 200
+              or "PPP Direct" in home
+              or "Pizza, Chicken & Poutine in NDG" in home
+              or "Bin Molle & Bin Dure" not in home
+          ):
+              raise SystemExit("BMBD homepage still contains stale PPP branding/SEO or is unavailable.")
           if "www.clover.com" not in home:
               raise SystemExit("BMBD homepage does not expose the direct Clover ordering link.")
 
