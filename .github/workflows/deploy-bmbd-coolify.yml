@@ -89,6 +89,8 @@ jobs:
               "is_literal": True,
               "is_multiline": False,
               "is_shown_once": False,
+              "is_runtime": True,
+              "is_buildtime": True,
           }))
           PY
 
