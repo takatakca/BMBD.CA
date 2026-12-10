@@ -40,6 +40,8 @@ jobs:
         run: bun run lint
       - name: Test security, order, brand and integration behavior
         run: bun run test
+      - name: Test Coolify deployment safeguards offline
+        run: python3 scripts/test_bmbd_deploy.py
 
   database-isolation:
     name: PostgreSQL schema and tenant isolation
