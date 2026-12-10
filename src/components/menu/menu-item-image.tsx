@@ -101,9 +101,10 @@ export function MenuItemImage({
   const box = BOX[variant ?? size];
   const responsiveHero =
     (variant ?? size) === "hero" && src?.startsWith("/menu/clover/") && src.endsWith("-1200.webp");
-  const srcSet = responsiveHero
-    ? `${src.replace(/-1200\.webp$/, "-400.webp")} 400w, ${src} 1200w`
-    : undefined;
+  const srcSet =
+    src && responsiveHero
+      ? `${src.replace(/-1200\.webp$/, "-400.webp")} 400w, ${src} 1200w`
+      : undefined;
 
   return (
     <div className={`relative shrink-0 overflow-hidden bg-[oklch(0.16_0_0)] ${box} ${className}`}>
