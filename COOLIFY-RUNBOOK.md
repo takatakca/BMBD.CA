@@ -13,28 +13,15 @@ Port : 3000
 - Main au début de la reprise : c3bf4af5bd8da7462acb2f588cc010aaf43bfdd9.
 - PR #10 (polices locales et texte privacy EN) et PR #11 (images responsive/mobile) sont fusionnées; leurs CI sont réussies : 48662937911 et 48662948904.
 - Main post-fusion #43 / 48664693011 : deux jobs terminés avec succès (build, typecheck, lint, tests et PostgreSQL).
-- PR #12 rapproche les 19 IDs Clover existants. Head a25c9e8d7d0971377539c5efc93bb5c9dc15854d; run #45 / 48665227586 était encore queued au dernier contrôle. N'utilisez pas cette révision avant sa fusion et CI verte.
+- PR #12 rapproche les 19 IDs Clover existants. CI nº 48665227586 réussie sur a25c9e8. Fusion au commit 5088670396331d7d490f22afbbef797b4cb135bf.
 - Dernier SHA de production rapporté : d4425854a90098404fbb2e2410c26c8d35b3dc89. Le commentaire PR #10 rapporte /healthz=d4425854, logo 404, API menu Clover 503, job de reconstruction en file et erreur DNS coolify-redis : https://github.com/takatakca/BMBD.CA/pull/10#issuecomment-7602657891.
 - Le site public sert toujours le H1 PPP et 173 produits; aucun commit récent n'a été certifié en production.
 
-## 2. Défaut de vérification SHA dans le Dockerfile actuel
+## 2. Révision exacte du serveur
 
-Le Dockerfile actuel reçoit ARG SOURCE_COMMIT, clone la branche main et affiche la valeur de SOURCE_COMMIT, sans faire checkout du SHA ni comparer git rev-parse HEAD. Vite privilégie ensuite SOURCE_COMMIT pour compiler l'identifiant exposé par /healthz.
+Le Dockerfile télécharge le SHA complet fourni à la construction, vérifie le commit extrait, puis transmet à Vite le SHA lu dans Git. Si la plateforme ne fournit pas de révision, le build résout une seule fois la branche principale et télécharge ce commit exact. Un identifiant mal formé ou introuvable fait échouer la construction. Pour une publication planifiée, passer explicitement le SHA vert ciblé.
 
-Conséquence : un endpoint peut afficher le SHA fourni même si le clone/build n'est pas garanti à ce commit. Le champ de /healthz n'est pas à lui seul une preuve de code publié.
-
-Avant tout release, pinner le clone sur le SHA exact et faire échouer le build si le HEAD réel diffère. Logique proposée (à implémenter/tester dans le Dockerfile avant déploiement) :
-
-~~~sh
-test -n "$SOURCE_COMMIT"
-git init .
-git remote add origin https://github.com/takatakca/BMBD.CA.git
-git fetch --depth 1 origin "$SOURCE_COMMIT"
-git checkout --detach FETCH_HEAD
-test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
-~~~
-
-Ensuite, transmettre le même SHA complet à la compilation, vérifier les logs de clone/build, et confirmer que /healthz renvoie le même commit. Si la plateforme n'envoie pas SOURCE_COMMIT, le fixer explicitement dans la configuration de build; ne pas certifier null ni une valeur déclarée sans preuve du checkout.
+L’application Coolify utilise une copie **inline** du Dockerfile. Avant de reconstruire BMBD, y synchroniser le contenu du Dockerfile de la révision à déployer. Consigner le commit extrait dans le journal de construction, puis comparer le SHA public des deux domaines et l’empreinte du logo.
 
 L'image actuelle installe curl pour le healthcheck et lance node .output/server/index.mjs en CMD JSON. Ne pas revenir à Nixpacks : les notes historiques documentent l'échec de la commande de démarrage multi-mots.
 

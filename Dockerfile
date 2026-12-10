@@ -26,14 +26,24 @@ RUN npm install -g bun
 
 ARG SOURCE_COMMIT
 WORKDIR /app
-RUN git clone --depth 1 --branch main https://github.com/takatakca/BMBD.CA . \
-  && echo "source commit: $SOURCE_COMMIT"
+RUN set -eu; \
+    git init -q .; \
+    git remote add origin https://github.com/takatakca/BMBD.CA.git; \
+    revision="${SOURCE_COMMIT:-}"; \
+    if [ -z "$revision" ]; then \
+      revision="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"; \
+    fi; \
+    test "${#revision}" -eq 40; \
+    case "$revision" in *[!0-9a-f]*) exit 1 ;; esac; \
+    git fetch --depth=1 origin "$revision"; \
+    git checkout -q --detach FETCH_HEAD; \
+    test "$(git rev-parse HEAD)" = "$revision"
 
 ENV NODE_ENV=production NITRO_PRESET=node-server
 
 RUN bun install --frozen-lockfile
 
-RUN bun run build
+RUN SOURCE_COMMIT="$(git rev-parse --verify HEAD)" bun run build
 
 EXPOSE 3000
 CMD ["node", ".output/server/index.mjs"]
