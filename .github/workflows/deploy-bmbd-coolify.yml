@@ -269,13 +269,45 @@ jobs:
                   return vals
               return value
 
-          for key in ("categories", "items", "modifierGroups"):
+          # The committed snapshot deliberately retains two Clover items that
+          # disappeared from the live merchant feed as unavailable/sold out.
+          # Exclude only these two known retired IDs; all other mismatches fail closed.
+          retired_unavailable = {"6W5G1JHJB5P8P", "XKXMJ1EQ0XT9T"}
+          live_items = live.get("items") or []
+          snapshot_items = committed.get("items") or []
+          live_by_id = {str(item.get("id")): item for item in live_items}
+          snapshot_by_id = {str(item.get("id")): item for item in snapshot_items}
+
+          missing_from_live = set(snapshot_by_id) - set(live_by_id)
+          unexpected_live = set(live_by_id) - set(snapshot_by_id)
+          if missing_from_live != retired_unavailable:
+              raise SystemExit(
+                  "Unexpected Clover items missing from live feed: "
+                  + ", ".join(sorted(missing_from_live))
+              )
+          if unexpected_live:
+              raise SystemExit(
+                  "Unexpected live Clover item IDs absent from snapshot: "
+                  + ", ".join(sorted(unexpected_live))
+              )
+          for item_id in retired_unavailable:
+              retired = snapshot_by_id[item_id]
+              if retired.get("available") is not False:
+                  raise SystemExit(f"Retired Clover item {item_id} is not marked unavailable in snapshot.")
+
+          for key in ("categories", "modifierGroups"):
               if normalise(live.get(key)) != normalise(committed.get(key)):
                   raise SystemExit(f"LIVE Clover inventory differs from committed snapshot in {key}.")
 
-          items = live.get("items") or []
-          if len(items) != 197:
-              raise SystemExit(f"Unexpected LIVE Clover inventory item count: {len(items)}")
-          print(f"LIVE verified: exact SHA {expected}; BMBD pages/assets healthy; Clover inventory matches snapshot.")
+          comparable_snapshot_items = [
+              item for item in snapshot_items if str(item.get("id")) not in retired_unavailable
+          ]
+          if normalise(live_items) != normalise(comparable_snapshot_items):
+              raise SystemExit("LIVE Clover items differ from the snapshot beyond the two known retired items.")
+          if len(live_items) != 195:
+              raise SystemExit(f"Unexpected LIVE Clover inventory item count: {len(live_items)}")
+
+          print(f"LIVE verified: exact SHA {expected}; BMBD pages/assets healthy; 195 live Clover items match the snapshot (2 retired unavailable references excluded).")
           print("Checkout page was fetched only; no order or payment was submitted.")
+
           PY
