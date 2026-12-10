@@ -27,8 +27,22 @@ export function cloverItemForSite(siteItemId: string): CloverItem | undefined {
   return id ? itemsById.get(id) : undefined;
 }
 
+// The v3 master assigns the same photo to both sizes of these recipes.
+// Only share the image. The separate 14" SKU keeps its own price and options.
+// The vegetarian photo includes fries, so it is not used for the 14" listing.
+const sharedRecipePhotos = new Map([
+  ["MA94T8HJVCM40", "X2501K0GG3NEM"], // Pepperoni
+  ["CH90NGA9NDR7W", "DMXXWSMB26250"], // Shawarma
+  ["1K48X4WH0KPB0", "8QY1VZ96HGJKR"], // Shish taouk
+  ["QFCRG1Q716GVR", "81JCAM9M1V9QJ"], // Steak
+  ["55JQW3ETTZRHW", "0Z5KZ937VXPGW"], // Poulet
+  ["XATXFN638RDTT", "YVZKRHA5SZWCP"], // Gyros
+  ["F2P3J8SMZ6B2A", "9CJ0N85E1WPNY"], // Tacos
+]);
+
 export function cloverPhotoUrl(cloverItemId: string, size: 1200 | 400 = 1200): string | null {
-  return photos.has(cloverItemId) ? `/menu/clover/${cloverItemId}-${size}.webp` : null;
+  const photoId = photos.has(cloverItemId) ? cloverItemId : sharedRecipePhotos.get(cloverItemId);
+  return photoId && photos.has(photoId) ? `/menu/clover/${photoId}-${size}.webp` : null;
 }
 
 /** The item's Clover option groups, as the site shows them (see site-groups.ts). */
