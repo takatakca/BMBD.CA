@@ -195,8 +195,10 @@ jobs:
           echo "Deployment status did not finish in the observation window; continuing to public proof."
 
       - name: Prove exact LIVE SHA, BMBD pages, assets and Clover inventory
+        if: ${{ always() }}
         env:
           VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+          DEPLOYMENT_UUID: ${{ steps.queue.outputs.deployment_uuid }}
         shell: bash
         run: |
           set -euo pipefail
@@ -228,7 +230,11 @@ jobs:
                   return res.status, res.geturl(), res.read()
 
           last = None
-          for _ in range(60):
+          # Without a queued deployment, collect one immediate public snapshot instead of
+          # hiding the evidence behind a missing Coolify credential. After a real queue,
+          # keep the normal propagation window for exact-SHA certification.
+          attempts = 60 if os.environ.get("DEPLOYMENT_UUID") else 1
+          for _ in range(attempts):
               try:
                   status, final_url, body = get("https://bmbd.ca/healthz")
                   health = json.loads(body)
