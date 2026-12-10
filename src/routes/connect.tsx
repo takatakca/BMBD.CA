@@ -54,8 +54,9 @@ function ConnectPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            "Order Bin Molle & Bin Dure in Notre-Dame-de-Grâce for pickup or delivery — direct with BMBD, or on Uber Eats, DoorDash and Skip.",
-            "Commandez Bin Molle & Bin Dure à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec BMBD, ou sur Uber Eats, DoorDash et Skip.",
+            "Browse the NDG menu or open the restaurant’s Uber Eats page.",
+            "Consultez le menu de NDG ou accédez à la page Uber Eats du restaurant.",
+            "Consulta el menú de NDG o visita la página del restaurante en Uber Eats.",
           )}
         </p>
 
@@ -121,35 +122,39 @@ function ConnectPage() {
             <h2 className="font-display text-3xl uppercase leading-none">
               {t("Reviews & discovery", "Avis et répertoires")}
             </h2>
-            <p className="mt-2 flex items-center gap-2 text-sm">
-              <Star className="h-4 w-4 fill-accent text-accent" />
-              {googleProfile.rating?.toFixed(1)} ·{" "}
-              {t(
-                `${googleProfile.reviewCount} Google reviews`,
-                `${googleProfile.reviewCount} avis Google`,
-              )}
-              <span className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-                {t("synced", "màj")} {googleProfile.lastSyncedAt}
-              </span>
-            </p>
+            {googleProfile.rating != null && googleProfile.reviewCount != null && (
+              <p className="mt-2 flex items-center gap-2 text-sm">
+                <Star className="h-4 w-4 fill-accent text-accent" />
+                {googleProfile.rating?.toFixed(1)} ·{" "}
+                {t(
+                  `${googleProfile.reviewCount} Google reviews`,
+                  `${googleProfile.reviewCount} avis Google`,
+                )}
+                <span className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                  {t("synced", "màj")} {googleProfile.lastSyncedAt}
+                </span>
+              </p>
+            )}
             <ul className="mt-4 grid gap-2">
               {[
                 { name: "Google", href: externalPresence.discovery.google },
                 { name: "Birdeye", href: externalPresence.discovery.birdeye },
                 { name: "Restoenligne", href: externalPresence.discovery.restoEnLigne },
-              ].map((d) => (
-                <li key={d.name}>
-                  <a
-                    href={d.href ?? undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between border border-border px-4 py-3 text-sm uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
-                  >
-                    {d.name}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                </li>
-              ))}
+              ]
+                .filter((d) => Boolean(d.href))
+                .map((d) => (
+                  <li key={d.name}>
+                    <a
+                      href={d.href ?? undefined}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between border border-border px-4 py-3 text-sm uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
+                    >
+                      {d.name}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </li>
+                ))}
             </ul>
           </div>
 

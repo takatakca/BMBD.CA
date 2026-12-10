@@ -51,8 +51,9 @@ function LocationsPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            `${openLocations.length} open, ${comingSoonLocations.length} coming soon, ${pastLocations.length} part of our story.`,
-            `${openLocations.length} ouverts, ${comingSoonLocations.length} bientôt ouverts, ${pastLocations.length} dans notre histoire.`,
+            "Choose a location for hours, directions and ordering options.",
+            "Choisissez une succursale pour connaître ses heures, obtenir un itinéraire ou commander.",
+            "Elige una sucursal para consultar horarios, indicaciones y opciones de pedido.",
           )}
         </p>
 
