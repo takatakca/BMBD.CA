@@ -19,7 +19,7 @@ Référence applicative vérifiée : `5eb290fccd0bf4fd14b0da0d5c9da484e0045593`
 | Site public | Répond mais non conforme | Lecture publique du 2026-12-10 : H1 /menu « The full PPP menu », alt/labels PPP et footer « PPP Direct » |
 | Commit servi en production | Confirmé sur les deux domaines | `/healthz` a renvoyé 200 au SHA `d4425854` |
 | Coolify | Bloqué | Aucun outil/jeton de déploiement disponible |
-| 19 articles Clover | Bloqué | Aucun connecteur/jeton Clover; aucun ID inventé |
+| 19 articles Clover | Identifiés et raccordés | 19 noms, prix et catégories confirmés dans le flux partagé. 192 articles disponibles dans la révision. Le flux BMBD renvoie encore 503 en production. |
 | Loi 25 / conditions | Bloqué | Délégation, inventaire, EFVP et texte conditions FR/EN validé à obtenir |
 | Notes Google Drive | À jour pour cette reprise | Note canonique et journal BMBD mis à jour dans le dossier client. Le logo y a été copié et vérifié. |
 | Avis de fin | NON ENVOYÉ | Condition : 100 % finalisé et vérifié en production |

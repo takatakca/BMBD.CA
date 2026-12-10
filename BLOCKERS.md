@@ -2,6 +2,10 @@
 
 Signé Taktak. Seulement du vérifié. Dernière mise à jour : 2026-12-10.
 
+## État Clover actualisé — 10 décembre 2026
+
+Les 19 articles nº 4 à 22 existent dans l’inventaire du marchand partagé. Les identifiants réels et les prix vérifiés figurent dans [NOTES.md](NOTES.md). Les instructions de création plus bas sont historiques. Le code associe 192 articles disponibles aux 195 entrées visibles. Les trois promotions restent téléphoniques. Sur le domaine BMBD, le dernier GET de `/api/public/clover-menu` renvoyait HTTP 503 avec le texte « Live Clover menu unavailable ». Vérifier l’accès du service BMBD à Clover et sa version déployée avant de certifier la caisse.
+
 ## Reprise du 10 décembre 2026 — logo et vérification de publication
 
 Le logo officiel est intégré à `main` depuis le commit `31fbf9e` (PR nº 4). L’original de 206 518 octets a la même empreinte SHA-256 sur GitHub et dans les deux dossiers Drive concernés. La copie du dossier client BMBD et le classement du visuel dans son dossier Canva sont vérifiés.
