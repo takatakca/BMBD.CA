@@ -146,8 +146,9 @@ function PhoneOrderPage() {
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 {t(
-                  "Leave your details and ask for a callback. Callbacks are coming soon — calling the restaurant is still the fastest way to order.",
-                  "Laissez vos coordonnées et demandez un rappel. Les rappels arrivent bientôt — appeler le restaurant reste le plus rapide.",
+                  "Send your callback details to the restaurant by email. To place a phone order now, call the location directly.",
+                  "Demandez un rappel par courriel. Pour commander par téléphone maintenant, appelez directement le restaurant.",
+                  "Solicite una llamada por correo. Para pedir por teléfono ahora, llame directamente al restaurante.",
                 )}
               </p>
               <div className="mt-4">

@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
 import { ArrowUpRight, Bell, MapPin, Phone, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
@@ -16,12 +18,18 @@ import {
 export function LocationSheet() {
   const { locationSheetOpen, closeLocationSheet, mode, setMode, t } = usePPP();
   const selected = useSelectedRestaurantLocation();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  useDialogKeyboard(locationSheetOpen, closeLocationSheet, dialogRef, closeButtonRef);
   if (!locationSheetOpen) return null;
 
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center bg-background/80 backdrop-blur-sm sm:items-center">
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
+        aria-modal="true"
         aria-label={t("Choose a location", "Choisir un emplacement")}
         className="max-h-[90dvh] w-full max-w-lg overflow-y-auto surface-panel p-6 rise-in"
       >
@@ -36,6 +44,7 @@ export function LocationSheet() {
             </p>
           </div>
           <button
+            ref={closeButtonRef}
             onClick={closeLocationSheet}
             aria-label={t("Close", "Fermer")}
             className="rounded-lg border border-border p-2 focus-ppp"

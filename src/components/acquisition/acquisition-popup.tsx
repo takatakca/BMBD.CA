@@ -9,7 +9,6 @@ import { GOOGLE_SIGN_IN_ENABLED } from "@/config/auth-flags";
 import { GoogleButton } from "@/components/auth/google-button";
 import { track } from "@/lib/analytics";
 import { useAcquisitionPopup } from "./use-acquisition-popup";
-const popupFood = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -99,15 +98,14 @@ export function AcquisitionPopup() {
       >
         {/* Food panel — real BMBD catalog photography, cropped and vignetted */}
         <div className="relative h-[180px] shrink-0 overflow-hidden sm:h-auto sm:w-[44%]">
-          {popupFood && (
-            <img
-              src={popupFood}
-              alt="Bin Molle & Bin Dure rotisserie plate"
-              className="image-in h-full w-full object-cover object-center"
-              loading="lazy"
-              decoding="async"
-            />
-          )}
+          <img
+            src="/menu/clover/4RZHQEWZ5EZ8W-400.webp"
+            srcSet="/menu/clover/4RZHQEWZ5EZ8W-400.webp 400w, /menu/clover/4RZHQEWZ5EZ8W-1200.webp 1200w"
+            sizes="(min-width: 640px) 27rem, 100vw"
+            alt=""
+            className="image-in h-full w-full object-cover object-center"
+            decoding="async"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent sm:bg-gradient-to-r sm:from-transparent sm:via-background/10 sm:to-background/70" />
           <div className="absolute inset-y-0 right-0 hidden w-px bg-primary/60 sm:block" />
           <div className="absolute inset-x-0 bottom-0 h-px bg-primary/60 sm:hidden" />
