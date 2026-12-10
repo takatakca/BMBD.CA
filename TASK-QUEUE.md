@@ -53,3 +53,13 @@ HEAD de référence : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`
 - [ ] Ajouter le secret GitHub Actions `BMBD_COOLIFY_API_TOKEN` avec token Coolify autorisé sur app BMBD `td7hwku7bjyfq5gb82fotapc`. Run #1 échoue avant tout appel API car les deux secrets supportés (`BMBD_COOLIFY_API_TOKEN`, `COOLIFY_TOKEN`) sont vides/absents. Action à faire par un administrateur autorisé; ne jamais fournir la valeur du secret dans notes ou conversation.
 - [ ] Relancer CD après ajout du secret; vérifier rebuild, health, SHA exact, deux domaines, Clover feed, pages et assets.
 - [ ] Confirmer dans Coolify les variables runtime Clover `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN` ou `CLOVER_API_KEY`, `CLOVER_ENV`; API Clover publique 503 sinon.
+
+
+## Addendum queue — contrôle 10 décembre tardif
+- [x] Vérifier CI main #73 `48670950255`: succès 2/2.
+- [x] Rerun du job CD échoué #3 `48671193864`, attempt 2: SHA check passed, secret check still fails, credentials missing. Aucun appel Coolify.
+- [x] Vérifier public /menu: 17 catégories, 195 produits BMBD, trois offres « Pickup offers by phone » 16,99/40,99/59,99 $ non ajoutables au panier.
+- [ ] Secret owner/admin : ajouter `BMBD_COOLIFY_API_TOKEN` Actions repository secret, limité à la seule app BMBD `td7hwku7bjyfq5gb82fotapc`, puis relancer CD.
+- [ ] Déploiement après ajout du secret : vérifier bmbd.ca + www, /healthz+SHA, feed Clover, assets, privacy/data deletion, root SEO et checkout pré-paiement.
+- [ ] Résoudre le titre HTML root « Pizza, Chicken & Poutine in NDG » et les labels PPP après déploiement; établir si PPP Pizzeria est le lien de groupe voulu.
+- [ ] Google Drive : attendre réactivation admin; actuellement disabled/not available, miroir non actualisable.

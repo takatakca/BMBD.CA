@@ -68,3 +68,10 @@ undefined
 - Action externe requise : administrateur ajoute repository Actions secret `BMBD_COOLIFY_API_TOKEN`, token Coolify à portée minimale sur la seule app `td7hwku7bjyfq5gb82fotapc`, puis relance le workflow. Valeur jamais affichée ou conservée ici.
 - Variables Clover runtime indépendantes à vérifier une fois l'accès rétabli : `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN`/ `CLOVER_API_KEY`, `CLOVER_ENV`.
 - Toujours aucun paiement, commande, écriture Clover, changement DNS, ni email TERMINÉ.
+
+
+## Reprise de contrôle public + CD — 10 décembre 2026
+- CI main #73 `48670950255` sur `1b33468`: completed/success 2 jobs. CD run #3 `48671193864` attempt 2: rerun du job échoué; current-main SHA guard success, credential guard failure : `Missing BMBD_COOLIFY_API_TOKEN or COOLIFY_TOKEN repository secret.` Déploiement non lancé.
+- Site web : home H1 BMBD et adresses correctes, mais HTML title legacy « Pizza, Chicken & Poutine in NDG »; labels PPP dans l'extraction. Footer BMBD Direct. Menu H1 BMBD, 17 catégories/195 produits, offres téléphoniques 3 et téléphone visible sans ajout panier.
+- Healthz deux domaines, feed Clover public, www root, logo PNG, pages privacy/deletion non vérifiables. Curl local DNS impossible. Pas de SHA LIVE.
+- Drive connector status : DISABLED_BY_ADMIN / NOT_AVAILABLE; pas de sync possible.

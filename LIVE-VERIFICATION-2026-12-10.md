@@ -51,3 +51,13 @@ Main contient src/routes/healthz.ts avec service=bmbd et src/routes/menu.tsx ave
 - Deploy workflow run #1 `48670622404`: contrôleur SHA validé; step de vérification des credentials échoué car `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` étaient absents/vides. Aucun appel API Coolify, aucune modification d'application/env, aucun POST de déploiement ou rebuild. Les étapes de vérification LIVE n'ont pas couru.
 - Il faut qu'un administrateur crée le repository Actions secret `BMBD_COOLIFY_API_TOKEN`, token Coolify avec accès limité à l'application BMBD `td7hwku7bjyfq5gb82fotapc`; relancer le workflow après ajout. Ne jamais exposer le secret.
 - Les vérifications publiques de la page/menu restent en échec de conformité (contenu PPP/173 produits); /healthz, API feed, logo et deux domaines non vérifiés. Production NON CERTIFIÉE LIVE.
+
+
+## Contrôle public actualisé — 10 décembre 2026
+- https://bmbd.ca/ : accessible via lecteur web, H1 « Bin Molle & Bin Dure Icy desserts, waffles and slush » et adresses NDG/Saint-Léonard; le titre HTML retourné reste « Bin Molle & Bin Dure | Pizza, Chicken & Poutine in NDG ». Le footer affiche BMBD Direct. La section des autres restaurants liste PPP Pizzeria, ce qui semble un lien de marque du groupe et doit être distingué d'un branding principal résiduel.
+- https://bmbd.ca/menu : accessible, titre « Full menu | Bin Molle & Bin Dure Montréal », H1 « The full BMBD menu », 17 catégories et 195 produits. Les offres de ramassage téléphoniques sont présentes : Large 14 inch pizza 16,99 $, Family meal 40,99 $, Super family meal 59,99 $, appel (450) 999-4999. Elles sont présentées séparément sans CTA « Add »; les articles en ligne affichent leurs boutons Add.
+- www.bmbd.ca/ et www.bmbd.ca/menu non accessibles au lecteur. /healthz sur les deux domaines, /api/public/clover-menu, /brand/bmbd-logo.png, /privacy.html et /data-deletion.html non accessibles au lecteur. Le curl local échoue « Could not resolve host » pour bmbd.ca et www.bmbd.ca.
+- Ces limites empêchent de certifier TLS/alias www, SHA de production, santé API et disponibilité Clover. L'accueil conserve un titre SEO legacy; la production n'est pas 100% vérifiée.
+- Le feed public 195 et la carte menu ne prouvent pas à eux seuls que le feed API Clover fonctionne, puisque cette URL est inaccessible.
+- CD #3 / `48671193864` attempt 2 : SHA guard réussi; secret guard échoué, les deux secrets `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` manquants. Aucune opération Coolify.
+- Google Drive n'a pas pu être actualisé : connecteur Google Drive confirmé DISABLED_BY_ADMIN / NOT_AVAILABLE par Plugin Management. Les notes GitHub sont mises à jour.

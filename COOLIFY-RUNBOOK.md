@@ -102,3 +102,4 @@ Le code fournit une page interne read-only : /admin/integrations.
 Workflow Deploy BMBD to Coolify run `48670622404` pour le SHA main `8e3c31929ba248f1aed53be673cdda7d7a6fc236`: le contrôle SHA a réussi mais le check de credentials a échoué avant toute API Coolify parce que `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` étaient absents/vides. Le POST déploiement, les PATCH et la preuve publique n'ont pas été exécutés.
 Pour reprendre, faire ajouter par l'administrateur un secret GitHub Actions de dépôt `BMBD_COOLIFY_API_TOKEN`, token Coolify limité à l'application `td7hwku7bjyfq5gb82fotapc`. Ne jamais copier le token dans GitHub, notes, issues ou chat. Après son ajout, relancer le workflow sur la tête main courante.
 Le feed Clover nécessite en plus `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN` ou `CLOVER_API_KEY`, et `CLOVER_ENV` dans la configuration runtime de l'app; sans eux ou si les appels REST échouent, le feed reste 503.
+undefined

@@ -49,3 +49,11 @@ Google Drive est `DISABLED_BY_ADMIN / NOT_AVAILABLE` dans le répertoire; aucun 
 - Le CD run #1 / `48670622404` a passé la vérification du SHA mais s'est arrêté avant Coolify: `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` sont absents ou vides. Il n'a envoyé aucun appel de changement ou de déploiement. Tout le reste a été skipped.
 - Reprise requise : administrateur du dépôt ajoute le secret Actions `BMBD_COOLIFY_API_TOKEN` avec token Coolify à portée minimale sur app UUID `td7hwku7bjyfq5gb82fotapc`; ensuite relancer le CD sur le main courant. Ne jamais coller la valeur dans GitHub notes.
 - Même après le CD, il reste à vérifier le feed Clover et ses trois credentials runtime, et les pièces Loi 25 non approuvées. Pas d'email TERMINÉ tant que la production n'est pas certifiée.
+
+
+## Relais — reprise tardive du 10 décembre 2026
+- Dernière CI main #73 `48670950255`: green (qualité + PostgreSQL) au SHA `1b3346809c1d47fd510c5dcf8426c4ec381f2131`.
+- CD #3 run `48671193864` attempt 2 (rerun de job échoué) : SHA check green; credential step failure, secret repository `BMBD_COOLIFY_API_TOKEN` et fallback `COOLIFY_TOKEN` absents/vides. Aucun appel ou write Coolify; aucune nouvelle image publiée.
+- Public : accueil récupéré mais titre SEO « Pizza, Chicken & Poutine in NDG » résiduel; H1 et adresses BMBD, footer BMBD Direct. Menu récupéré BMBD, 17 catégories / 195 produits; trois offres pickup par téléphone 16,99/40,99/59,99 et lien d'appel sans ajout au panier. www, /healthz, API Clover, logo et privacy non accessibles au lecteur.
+- Google Drive demeure désactivé par admin, impossible à synchroniser. Voir NOTES, LIVE-VERIFICATION et COOLIFY-RUNBOOK.
+- Aucun achat/paiement/commande; aucun email TERMINÉ.

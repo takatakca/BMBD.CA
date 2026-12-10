@@ -255,3 +255,12 @@ Le dernier commit documentaire avant ce rectificatif est `1027f332360b2469e5b2a6
 - Blocage requis pour tout déploiement : un administrateur ajoute le secret Actions de dépôt `BMBD_COOLIFY_API_TOKEN` avec un jeton autorisé uniquement sur l'app BMBD `td7hwku7bjyfq5gb82fotapc`, puis relance le workflow sur le SHA main actuel. Ne pas publier ni demander le token en conversation.
 - Variables d'exécution Clover distinctes à vérifier dans Coolify : `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN` ou `CLOVER_API_KEY`, `CLOVER_ENV`. Le feed public retourne 503 si un champ manque ou si l'un des appels REST échoue/timeout.
 - Le contenu public reste stale PPP/173 produits et les endpoints/asset restent non vérifiés. LIVE non certifié; email TERMINÉ non envoyé.
+
+
+## Mise à jour de contrôle public et CD — 10 décembre 2026
+- Public /menu est désormais récupérable avec H1 The full BMBD menu, 17 catégories et 195 produits. « Pickup offers by phone » affiche 3 offres 16,99/40,99/59,99 $ avec téléphone (450) 999-4999, hors boutons d'ajout au panier. Le catalogue 195 est présent dans le HTML public.
+- Accueil bmbd.ca : H1 BMBD, adresses et footer BMBD Direct; cependant le titre HTML reste « Pizza, Chicken & Poutine in NDG » et les labels d'image extraits affichent « PPP ». PPP Pizzeria apparaît dans le bloc du groupe « Same kitchen, more restaurants ». Pas de preuve que le cache de production ou les assets sont rattrapés.
+- www root/menu, /healthz sur bmbd et www, API Clover, logo, /privacy.html et /data-deletion.html non accessibles au lecteur web; curl local DNS échoue. TLS/SHA/health et feed live non certifiés.
+- CD run #3 `48671193864`, attempt 2, après rerun failed job : le SHA check a réussi; credential check a de nouveau échoué explicitement `Missing BMBD_COOLIFY_API_TOKEN or COOLIFY_TOKEN repository secret.` Les étapes de modification Coolify et rebuild étaient skipped. Aucun appel Coolify.
+- Action propriétaire/admin toujours requise : secret Actions repository `BMBD_COOLIFY_API_TOKEN` autorisé à la seule app UUID `td7hwku7bjyfq5gb82fotapc`, puis nouvelle exécution CD.
+- Google Drive Plugin status recontrôlé : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune mise à jour Drive possible de cette session.

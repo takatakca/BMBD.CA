@@ -70,3 +70,13 @@ Google Drive est présent dans le répertoire de plugins mais désactivé par l'
 - Action requise d'un administrateur : ajouter le secret GitHub Actions de dépôt `BMBD_COOLIFY_API_TOKEN`, avec un jeton Coolify autorisé sur la seule app BMBD `td7hwku7bjyfq5gb82fotapc`; ne jamais coller sa valeur dans un commentaire ou un fichier. Puis relancer le workflow sur le SHA main courant.
 - Les variables Clover runtime restent indépendantes : `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN` (ou `CLOVER_API_KEY`) et `CLOVER_ENV`; l'API publique renvoie 503 si un paramètre manque ou si une des trois lectures Clover échoue.
 - L'email final reste NON ENVOYÉ; la production n'est pas certifiée.
+
+
+## Vérification BMBD reprise — 10 décembre 2026, contrôle tardif
+- Main SHA au contrôle : `1b3346809c1d47fd510c5dcf8426c4ec381f2131`; CI main run #73 `48670950255` completed/success, deux jobs.
+- Nouvelle tentative CD #3 `48671193864`, attempt 2, après relance du seul job échoué : SHA check success, échec de credentials avec `Missing BMBD_COOLIFY_API_TOKEN or COOLIFY_TOKEN repository secret.` Aucun PATCH/POST Coolify, aucun rebuild; les étapes de déploiement et de preuve LIVE ont été skipped. Le secret reste indisponible au moment de ce recheck.
+- Lecture publique du jour : /menu renvoie le titre « Full menu | Bin Molle & Bin Dure Montréal », H1 « The full BMBD menu », 17 catégories et **195 produits**. La section « Pickup offers by phone » affiche trois offres (16,99 $, 40,99 $, 59,99 $), appel (450) 999-4999, sans bouton Add sur ces trois offres. Les 14" et extras nouvellement mappés apparaissent dans le menu.
+- Accueil bmbd.ca récupéré : H1 BMBD et deux adresses correctes; le titre HTML reste « Bin Molle & Bin Dure | Pizza, Chicken & Poutine in NDG ». La section « Same kitchen, more restaurants » liste PPP Pizzeria (à distinguer du titre SEO résiduel); le footer affiche maintenant BMBD Direct. Des labels « PPP » restent accolés à des images dans l'extraction web, à revalider après déploiement.
+- www.bmbd.ca/ et www.bmbd.ca/menu sont inaccessibles au lecteur web; /healthz sur les deux domaines, /api/public/clover-menu, logo PNG et pages privacy/data-deletion restent également inaccessibles. Curl local ne résout ni bmbd.ca ni www.bmbd.ca. Donc pas de preuve TLS/health/SHA ni du feed Clover.
+- Google Drive connector recontrôlé par Plugin Management : `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`. Aucun miroir Drive ne peut être écrit/révisé via les outils disponibles. GitHub notes restent la source de continuité accessible.
+- **Verdict : NON CERTIFIÉ LIVE.** Aucun achat, paiement, commande ou transaction. Courriel TERMINÉ non envoyé.

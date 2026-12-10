@@ -48,3 +48,12 @@ Google Drive : connecteur référencé mais `DISABLED_BY_ADMIN`, installation `N
 - Blocage exact : un administrateur doit ajouter `BMBD_COOLIFY_API_TOKEN` dans Settings → Secrets and variables → Actions du dépôt, avec un token Coolify à portée minimale sur app `td7hwku7bjyfq5gb82fotapc`, puis relancer CD. Secret jamais inscrit en clair dans GitHub notes ou conversation.
 - Les variables Clover `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN`/ `CLOVER_API_KEY` et `CLOVER_ENV` doivent séparément être validées dans l'application; feed public actuel signalé 503.
 - Aucun LIVE certifié; email TERMINÉ non envoyé.
+
+
+## Dernier état vérifié — 10 décembre 2026
+- Main SHA `1b3346809c1d47fd510c5dcf8426c4ec381f2131`; CI run #73 `48670950255` completed/success, deux jobs.
+- CD run #3 `48671193864`, rerun attempt 2 : contrôle de SHA réussi; credential check failure car les deux secrets attendus `BMBD_COOLIFY_API_TOKEN`/ `COOLIFY_TOKEN` sont absents/vides. Pas de contact Coolify, pas de rebuild.
+- Accueil : contenu BMBD et adresses correctes, footer BMBD Direct, mais titre HTML legacy Pizza/Chicken/Poutine et labels image PPP résiduels.
+- Menu : 17 catégories, 195 produits, titre BMBD; 3 offres de ramassage par téléphone (16,99 $, 40,99 $, 59,99 $) sans bouton d'ajout. API feed et /healthz non vérifiables.
+- www root/menu, /healthz des deux domaines, feed Clover, logo et privacy/data-deletion non accessibles. LIVE reste non certifié.
+- Drive connector = DISABLED_BY_ADMIN / NOT_AVAILABLE, aucune mise à jour miroir Drive possible.
