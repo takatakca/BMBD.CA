@@ -15,7 +15,9 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 function buildCommit(): string | null {
   if (existsSync(".git")) {
     try {
-      const head = execFileSync("git", ["rev-parse", "--verify", "HEAD"], { encoding: "utf8" }).trim();
+      const head = execFileSync("git", ["rev-parse", "--verify", "HEAD"], {
+        encoding: "utf8",
+      }).trim();
       if (/^[a-f0-9]{40}$/i.test(head)) return head;
     } catch {
       // Continue to the environment fallback below.
