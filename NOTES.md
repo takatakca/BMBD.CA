@@ -19,3 +19,9 @@ La version publique répond, mais sa page menu affiche encore le titre hérité 
 Aucun achat, aucun paiement, aucune commande réelle ni soumission de commande de production. Ne pas réutiliser l'ancien logo « BMBD 24/7 ». Ne pas créer de faux IDs Clover. Ne pas déclarer le projet terminé, envoyer l'avis « TERMINÉ — BMBD » ou annoncer le déploiement tant que le site live ne sert pas un commit connu et que les tâches externes P0/P1 ne sont pas closes.
 
 Signé : Taktak — 2026-12-10.
+
+
+## Addendum CI et accès — 2026-12-10
+Le run main post-fusion `48661079192` (#31), pour le commit applicatif/logo `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`, est terminé avec succès. Les deux jobs sont verts : build Nitro, typecheck, lint, tests applicatifs, migrations et tests PostgreSQL/isolement.
+Le précédent commit documentaire `1027f332360b2469e5b2a6412984cbde930aba2a` a créé les quatre notes de continuité et actualisé NOTES/BLOCKERS. Le présent addendum met à jour le constat CI.
+Google Drive est présent dans le répertoire de plugins mais désactivé par l'administrateur (`DISABLED_BY_ADMIN`, `NOT_AVAILABLE`). Aucun connecteur Clover ni Coolify pertinent n'a été trouvé; aucune connexion ne peut être déclenchée depuis cette session.

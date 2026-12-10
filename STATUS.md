@@ -26,3 +26,8 @@ HEAD main : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`
 
 ## Critère de clôture
 Le dépôt à jour et la CI seule ne suffisent pas. Le déploiement doit servir le HEAD ou un descendant explicitement identifié; les endpoints, logo, menu, commande et adresses doivent être revérifiés en production; Clover et les livrables juridiques doivent être achevés et les notes miroir Drive actualisées. Aucun achat ou paiement ne doit être initié pendant la validation.
+
+
+## Addendum CI / connecteurs — 2026-12-10
+Run #31 `48661079192` sur `31fbf9e` : **completed/success**, deux jobs verts (build, typecheck, lint, tests et PostgreSQL). Le code applicatif/logo est donc CI-vert après fusion.
+Google Drive : connecteur référencé mais `DISABLED_BY_ADMIN`, installation `NOT_AVAILABLE`; aucune note Drive n'a été écrite. Les recherches Coolify et Clover n'ont retourné aucun connecteur correspondant. La tâche P0 de contrôle CI est fermée; redéploiement/verifications LIVE restent ouverts.

@@ -220,3 +220,9 @@ Cette section remplace les anciens états de PR et de logo consignés plus haut.
 4. **Google Drive** : aucun connecteur Drive exposé et aucun onglet Drive dans le navigateur connecté (onglets visibles : cette conversation ChatGPT, ChatGPT, nouvel onglet). Les notes Drive demandées n'ont pas pu être actualisées. Le logo est dans le dépôt, mais son miroir Drive et les notes de continuité Drive restent à faire lorsqu'un accès autorisé sera présent.
 
 Aucun achat, abonnement, paiement, commande de production, modification Clover, modification DNS, déploiement ou email d'achèvement n'a été effectué dans cette reprise. L'avis « TERMINÉ — BMBD » reste NON ENVOYÉ jusqu'à la certification réelle des quatre blocs ci-dessus.
+
+
+## Rectificatif après contrôle du run CI #31 — 2026-12-10
+Le workflow `48661079192` (#31), pour le commit `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`, est maintenant `completed/success`. Les deux jobs sont terminés avec succès : build Nitro + TypeScript + lint + tests, et PostgreSQL (migrations, tenant isolation, atomic payments, worker leases, tests DB Clover/dispatch). Les anciens paragraphes de cet historique qui disaient « queued » ou « en attente » décrivaient un instant antérieur et ne sont plus l'état actuel.
+Google Drive : plugin constaté `DISABLED_BY_ADMIN / NOT_AVAILABLE`; pas d'installation possible. Recherche des plugins Coolify et Clover : aucune intégration pertinente utilisable n'a été retournée.
+Le dernier commit documentaire avant ce rectificatif est `1027f332360b2469e5b2a6412984cbde930aba2a`.

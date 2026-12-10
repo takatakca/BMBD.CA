@@ -39,3 +39,9 @@ Référence GitHub : `takatakca/BMBD.CA` / `main`
 
 ## Prochain point de reprise
 Commencer par le workflow #31, puis accès et redéploiement Coolify, vérification de la version LIVE, Clover, documents Loi 25/conditions et mise à jour miroir Drive. Voir `HANDOFF.md` et `TASK-QUEUE.md`.
+
+
+## Addendum — CI et disponibilité des intégrations
+- Le workflow main #31 `48661079192`, associé au code `31fbf9e`, est terminé `completed/success`; les deux jobs et chaque étape sont verts.
+- Le commit documentaire `1027f332360b2469e5b2a6412984cbde930aba2a` a créé HANDOFF/STATUS/TASK-QUEUE/WORKLOG et actualisé NOTES/BLOCKERS; la consultation GitHub des notes confirme leurs blobs et leur contenu.
+- Plugin Google Drive découvert, mais état `DISABLED_BY_ADMIN`, politique d'installation `NOT_AVAILABLE`. Recherche plugin pour Coolify et Clover : aucun connecteur pertinent exploitable.

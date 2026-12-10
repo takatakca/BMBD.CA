@@ -31,3 +31,8 @@ HEAD de référence : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`
 ## Clôture
 - [ ] Tous les éléments P0/P1 fermés et testés; preuves exactes publiées dans les notes.
 - [ ] Envoyer le mail final à `takatak@muse.ai`, objet « TERMINÉ — BMBD » seulement après certification 100 %.
+
+
+## Addendum de queue — 2026-12-10
+- [x] Workflow main #31 `48661079192` vérifié : terminé avec succès, deux jobs verts (build/typecheck/lint/tests + PostgreSQL).
+- [ ] Les tâches Coolify/LIVE, 19 créations Clover, documents Loi 25/conditions et notes Drive restent ouvertes faute d'accès ou de sources approuvées. Google Drive est confirmé `DISABLED_BY_ADMIN / NOT_AVAILABLE`; recherches Coolify/Clover sans intégration correspondante.

@@ -24,3 +24,8 @@ La CI de la PR #4 a réussi (run `48658433436`, deux jobs); la CI main précéda
 - Connecteur/jeton Clover absent pour 19 créations et leurs IDs.
 - Documents Loi 25 et texte contractuel FR/EN approuvé à récupérer.
 - Accès Google Drive absent pour mise à jour miroir.
+
+
+## Addendum — CI finale de la fusion
+Correction : le run main #31 `48661079192` est terminé avec succès sur `31fbf9e`. Les jobs build/typecheck/lint/tests et PostgreSQL sont tous verts. Le commit documentaire de base est `1027f332360b2469e5b2a6412984cbde930aba2a`.
+Google Drive est `DISABLED_BY_ADMIN / NOT_AVAILABLE` dans le répertoire; aucun plugin Coolify/Clover pertinent n'a été trouvé. Les étapes LIVE, Clover, documents juridiques et miroir Drive restent dans la queue.
