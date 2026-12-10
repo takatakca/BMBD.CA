@@ -385,7 +385,7 @@ function OrderPage() {
         {!term && currentFilter === "all" && popular.length > 0 && (
           <section className="mt-4">
             <h2 className="font-display text-xl uppercase leading-none text-muted-foreground sm:text-2xl">
-              {t("Most ordered at NDG", "Les plus commandés à NDG", "Lo más pedido en NDG")}
+              {t("Popular picks", "Choix populaires", "Opciones populares")}
             </h2>
             <ul className="no-scrollbar mt-2 flex gap-2 overflow-x-auto pb-1">
               {popular.map((item) => (
