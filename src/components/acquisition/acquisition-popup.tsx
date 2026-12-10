@@ -97,7 +97,7 @@ export function AcquisitionPopup() {
         className="panel-in relative flex max-h-[92dvh] w-full flex-col overflow-y-auto border border-border bg-card shadow-[0_40px_120px_-40px_oklch(0_0_0/0.9)] sm:max-h-[88vh] sm:w-[min(62rem,94vw)] sm:flex-row"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        {/* Food panel — real PPP catalog photography, cropped and vignetted */}
+        {/* Food panel — real BMBD catalog photography, cropped and vignetted */}
         <div className="relative h-[180px] shrink-0 overflow-hidden sm:h-auto sm:w-[44%]">
           {popupFood && (
             <img

@@ -1,1789 +1,1789 @@
 {
- "source": "flux-google-merchant-bmbd (catalogue maître v3)",
- "rule": "store = delivery/1.20",
- "count": 198,
- "items": [
-  {
-   "id": "6-mcx-frites-sauce-pepsi-croq-ou-ail",
-   "title": "6 MCX + Frites + Sauce + Pepsi (CROQ. OU AIL)",
-   "description": "6 morceaux de poulet frit croustillant ou ailes de poulet au choix, avec frites, sauce et Pepsi. Combo poulet frit avec frites et breuvage, à emporter.",
-   "category": "Ailes de Poulet ou Croquettes",
-   "price_store": 13.99,
-   "price_delivery": 16.79,
-   "image": "https://bmbd.ca/images/produits/6_MCX_CROQ.jpg"
-  },
-  {
-   "id": "10-mcx-frites-sauce-pepsi-croq-ou-ail",
-   "title": "10 MCX + Frites + Sauce + Pepsi (CROQ. OU AIL)",
-   "description": "10 morceaux de poulet frit croustillant ou ailes de poulet au choix, avec frites, sauce et Pepsi. Combo ailes et poulet frit avec frites et breuvage.",
-   "category": "Ailes de Poulet ou Croquettes",
-   "price_store": 16.99,
-   "price_delivery": 20.39,
-   "image": null
-  },
-  {
-   "id": "15-mcx-frites-2-sauces-pepsi-croq-ou-ail",
-   "title": "15 MCX + Frites + 2 Sauces + Pepsi (CROQ. OU AIL)",
-   "description": "15 morceaux de poulet frit croustillant ou ailes de poulet au choix, avec frites, 2 sauces et Pepsi. Combo poulet frit familial avec frites et breuvage.",
-   "category": "Ailes de Poulet ou Croquettes",
-   "price_store": 23.99,
-   "price_delivery": 28.79,
-   "image": "https://bmbd.ca/images/produits/15_MCX_CROQ.jpg"
-  },
-  {
-   "id": "25-mcx-frites-3-sauces-2-pepsi-croq-ou-ail",
-   "title": "25 MCX + Frites + 3 Sauces + 2 Pepsi (CROQ. OU AIL)",
-   "description": "25 morceaux de poulet frit croustillant ou ailes de poulet au choix, avec frites, 3 sauces et 2 Pepsi. Grand combo poulet frit et ailes avec frites et breuvages.",
-   "category": "Ailes de Poulet ou Croquettes",
-   "price_store": 29.99,
-   "price_delivery": 35.99,
-   "image": "https://bmbd.ca/images/produits/25_MCX_CROQ.jpg"
-  },
-  {
-   "id": "3-mcx-frites-sauce-salade-de-chou-pepsi-p-frits",
-   "title": "3 MCX + frites + sauce + salade de chou + Pepsi (P. FRITS)",
-   "description": "3 morceaux de poulet frit croustillant, avec frites, sauce, salade de choux et Pepsi. Repas poulet frit avec accompagnements et breuvage.",
-   "category": "Poulet frit",
-   "price_store": 14.99,
-   "price_delivery": 17.99,
-   "image": "https://bmbd.ca/images/produits/3_MCX_P_FRITS.jpg"
-  },
-  {
-   "id": "4-mcx-frites-sauce-salade-de-chou-pepsi-p-frits",
-   "title": "4 MCX + frites + sauce + salade de chou + Pepsi (P. FRITS)",
-   "description": "4 morceaux de poulet frit croustillant, avec frites, sauce, salade de choux et Pepsi. Repas poulet frit avec frites, salade de choux et breuvage.",
-   "category": "Poulet frit",
-   "price_store": 17.99,
-   "price_delivery": 21.59,
-   "image": "https://bmbd.ca/images/produits/4_MCX_P_FRITS.jpg"
-  },
-  {
-   "id": "9-mcx-frites-2-sauces-2-salades-de-chou-3-pep-da93",
-   "title": "9 MCX + frites + 2 sauces + 2 salades de chou + 3 Pepsi (P. FRITS)",
-   "description": "9 morceaux de poulet frit croustillant, avec frites, 2 sauces, 2 salades de choux et 3 Pepsi. Combo familial de poulet frit avec breuvages.",
-   "category": "Poulet frit",
-   "price_store": 39.99,
-   "price_delivery": 47.99,
-   "image": "https://bmbd.ca/images/produits/9_MCX_P_FRITS.jpg"
-  },
-  {
-   "id": "15-mcx-2-frites-3-sauces-2-salades-de-chou-4-4846",
-   "title": "15 MCX + 2 frites + 3 sauces + 2 salades de chou + 4 Pepsi (P. FRITS)",
-   "description": "15 morceaux de poulet frit croustillant, avec 2 portions de frites, 3 sauces, 2 salades de choux et 4 Pepsi. Grand combo familial de poulet frit.",
-   "category": "Poulet frit",
-   "price_store": 47.99,
-   "price_delivery": 57.59,
-   "image": null
-  },
-  {
-   "id": "trio-1-2-hamburgers-frite-breuvage",
-   "title": "Trio #1 — 2 hamburgers + frite + breuvage",
-   "description": "Trio hamburger : 2 hamburgers, frites et breuvage. Combo burger avec frites.",
-   "category": "Trios #1 à #18",
-   "price_store": 16.99,
-   "price_delivery": 20.39,
-   "image": null
-  },
-  {
-   "id": "trio-2-cheeseburger-6-ailes-de-poulet-breuvage",
-   "title": "Trio #2 — Cheeseburger + 6 ailes de poulet + breuvage",
-   "description": "Trio cheeseburger et ailes : 1 cheeseburger, 6 ailes de poulet et breuvage. Combo burger et ailes de poulet.",
-   "category": "Trios #1 à #18",
-   "price_store": 16.99,
-   "price_delivery": 20.39,
-   "image": "https://bmbd.ca/images/produits/Trio_2.jpg"
-  },
-  {
-   "id": "trio-3-cheeseburger-double-rondelles-d-oignon-35f8",
-   "title": "Trio #3 — Cheeseburger double + rondelles d'oignon + breuvage",
-   "description": "Trio cheeseburger double : cheeseburger double, rondelles d'oignon et breuvage. Combo burger double avec rondelles d'oignon.",
-   "category": "Trios #1 à #18",
-   "price_store": 16.99,
-   "price_delivery": 20.39,
-   "image": null
-  },
-  {
-   "id": "trio-4-2-burgers-poulet-frite-breuvage",
-   "title": "Trio #4 — 2 burgers poulet + frite + breuvage",
-   "description": "Trio burgers poulet : 2 burgers au poulet, frites et breuvage. Combo burger poulet avec frites.",
-   "category": "Trios #1 à #18",
-   "price_store": 20.99,
-   "price_delivery": 25.19,
-   "image": null
-  },
-  {
-   "id": "trio-5-burger-poulet-6-ailes-de-poulet-breuvage",
-   "title": "Trio #5 — Burger poulet + 6 ailes de poulet + breuvage",
-   "description": "Trio burger poulet et ailes : 1 burger au poulet, 6 ailes de poulet et breuvage. Combo poulet avec burger et ailes.",
-   "category": "Trios #1 à #18",
-   "price_store": 16.99,
-   "price_delivery": 20.39,
-   "image": "https://bmbd.ca/images/produits/Trio_5.jpg"
-  },
-  {
-   "id": "trio-6-burger-double-poulet-mozza-rondelles-d-37e3",
-   "title": "Trio #6 — Burger double poulet mozza + rondelles d'oignon + breuvage",
-   "description": "Trio burger poulet mozza : burger double poulet et mozzarella, rondelles d'oignon et breuvage. Combo burger poulet avec rondelles d'oignon.",
-   "category": "Trios #1 à #18",
-   "price_store": 20.99,
-   "price_delivery": 25.19,
-   "image": "https://bmbd.ca/images/produits/Trio_6.jpg"
-  },
-  {
-   "id": "trio-7-2-hot-dogs-vapeur-frite-breuvage",
-   "title": "Trio #7 — 2 hot-dogs Vapeur + frite + breuvage",
-   "description": "Trio hot-dogs vapeur : 2 hot-dogs vapeur, frites et breuvage. Combo hot-dog de casse-croûte avec frites.",
-   "category": "Trios #1 à #18",
-   "price_store": 9.5,
-   "price_delivery": 11.4,
-   "image": "https://bmbd.ca/images/produits/Trio_7.jpg"
-  },
-  {
-   "id": "trio-8-2-hot-dogs-michigan-frites-breuvage",
-   "title": "Trio #8 — 2 hot-dogs Michigan + frites + breuvage",
-   "description": "Trio hot-dogs Michigan : 2 hot-dogs Michigan, frites et breuvage. Combo hot-dog de casse-croûte avec frites.",
-   "category": "Trios #1 à #18",
-   "price_store": 13.99,
-   "price_delivery": 16.79,
-   "image": "https://bmbd.ca/images/produits/Trio_8.jpg"
-  },
-  {
-   "id": "trio-9-2-hot-dogs-supremes-fromage-bacon-frit-424c",
-   "title": "Trio #9 — 2 hot-dogs suprêmes fromage & bacon + frites + breuvage",
-   "description": "Trio hot-dogs suprêmes : 2 hot-dogs avec fromage et bacon, frites et breuvage. Combo hot-dog suprême avec frites.",
-   "category": "Trios #1 à #18",
-   "price_store": 14.99,
-   "price_delivery": 17.99,
-   "image": "https://bmbd.ca/images/produits/Trio_9.jpg"
-  },
-  {
-   "id": "trio-10-2-pitas-shish-taouk-shawarma-ou-gyros-27a8",
-   "title": "Trio #10 — 2 pitas Shish Taouk, Shawarma ou Gyros + 2 mini poutines + 2 breuvages",
-   "description": "Trio pitas libanais : 2 pitas au choix (shish taouk, shawarma ou gyros), 2 mini poutines et 2 breuvages. Combo pita et poutine pour deux.",
-   "category": "Trios #1 à #18",
-   "price_store": 26.99,
-   "price_delivery": 32.39,
-   "image": "https://bmbd.ca/images/produits/Trio_10.jpg"
-  },
-  {
-   "id": "trio-11-2-assiettes-shish-taouk-shawarma-ou-g-4f81",
-   "title": "Trio #11 — 2 assiettes Shish Taouk, Shawarma ou Gyros + 2 breuvages",
-   "description": "Trio assiettes libanaises : 2 assiettes au choix (shish taouk, shawarma ou gyros) et 2 breuvages. Combo assiette libanaise pour deux.",
-   "category": "Trios #1 à #18",
-   "price_store": 28.99,
-   "price_delivery": 34.79,
-   "image": "https://bmbd.ca/images/produits/Trio_11.jpg"
-  },
-  {
-   "id": "trio-12-2-assiettes-deux-brochettes-poulet-ou-420e",
-   "title": "Trio #12 — 2 assiettes deux brochettes poulet ou porc + 2 breuvages",
-   "description": "Trio brochettes : 2 assiettes de deux brochettes grillées, poulet ou porc, et 2 breuvages. Combo brochettes grillées pour deux.",
-   "category": "Trios #1 à #18",
-   "price_store": 39.99,
-   "price_delivery": 47.99,
-   "image": null
-  },
-  {
-   "id": "trio-13-pizza-ghetti",
-   "title": "Trio #13 — Pizza-Ghetti",
-   "description": "Trio pizza-ghetti : pizza et spaghetti. Combo italien pizza et pâtes.",
-   "category": "Trios #1 à #18",
-   "price_store": 21.99,
-   "price_delivery": 26.39,
-   "image": "https://bmbd.ca/images/produits/Trio_13.jpg"
-  },
-  {
-   "id": "trio-14-pizza-cesar",
-   "title": "Trio #14 — Pizza César",
-   "description": "Trio pizza et salade César : pizza et salade César avec laitue, parmesan et vinaigrette. Combo pizza et salade.",
-   "category": "Trios #1 à #18",
-   "price_store": 21.99,
-   "price_delivery": 26.39,
-   "image": "https://bmbd.ca/images/produits/Trio_14.jpg"
-  },
-  {
-   "id": "trio-15-pizza-lasagne",
-   "title": "Trio #15 — Pizza Lasagne",
-   "description": "Trio pizza et lasagne : pizza et lasagne gratinée au fromage. Combo italien pizza et lasagne.",
-   "category": "Trios #1 à #18",
-   "price_store": 22.99,
-   "price_delivery": 27.59,
-   "image": "https://bmbd.ca/images/produits/Trio_15.jpg"
-  },
-  {
-   "id": "trio-16-lasagne-salade-du-chef-breuvage",
-   "title": "Trio #16 — Lasagne + salade du chef + breuvage",
-   "description": "Trio lasagne : lasagne gratinée, salade du chef et breuvage. Combo lasagne avec salade.",
-   "category": "Trios #1 à #18",
-   "price_store": 22.99,
-   "price_delivery": 27.59,
-   "image": null
-  },
-  {
-   "id": "trio-17-spaghetti-salade-du-chef-breuvage",
-   "title": "Trio #17 — Spaghetti + salade du chef + breuvage",
-   "description": "Trio spaghetti : spaghetti, salade du chef et breuvage. Combo pâtes italiennes avec salade.",
-   "category": "Trios #1 à #18",
-   "price_store": 21.99,
-   "price_delivery": 26.39,
-   "image": null
-  },
-  {
-   "id": "trio-18-deux-salades-proteinees-2-breuvages",
-   "title": "Trio #18 — Deux salades protéinées + 2 breuvages",
-   "description": "Trio salades protéinées : 2 salades avec protéine et 2 breuvages. Combo salade repas pour deux.",
-   "category": "Trios #1 à #18",
-   "price_store": 23.99,
-   "price_delivery": 28.79,
-   "image": "https://bmbd.ca/images/produits/Trio_18.jpg"
-  },
-  {
-   "id": "tacos-trio-familiale",
-   "title": "Tacos Trio Familiale",
-   "description": "Tacos format familial : tacos mexicains pour la famille. Combo tacos en grand format.",
-   "category": "Family Combos",
-   "price_store": 35.99,
-   "price_delivery": 43.19,
-   "image": "https://bmbd.ca/images/produits/tacos-trio-familiale-scene_taco.jpg"
-  },
-  {
-   "id": "4-assiettes-libanais-au-choix",
-   "title": "4 Assiettes Libanais au Choix",
-   "description": "4 assiettes libanaises composées au choix, avec riz et accompagnements. Combo familial de cuisine libanaise pour quatre personnes.",
-   "category": "Family Combos",
-   "price_store": 63.99,
-   "price_delivery": 76.79,
-   "image": "https://bmbd.ca/images/produits/4_Assiettes_Libanais_au_Choix.jpg"
-  },
-  {
-   "id": "4-pita-libanais-trio-au-choix",
-   "title": "4 Pita Libanais Trio au Choix",
-   "description": "4 trios de pitas libanais au choix : shish taouk, shawarma ou gyros. Combo familial de pitas libanais pour quatre personnes.",
-   "category": "Family Combos",
-   "price_store": 45.99,
-   "price_delivery": 55.19,
-   "image": "https://bmbd.ca/images/produits/pita-trio-au-choix_pi-pita.jpg"
-  },
-  {
-   "id": "pizza-napolitaine",
-   "title": "Pizza Napolitaine",
-   "description": "Pizza napolitaine : pâte à pizza, sauce tomate et fromage fondu. Pizza italienne.",
-   "category": "Pizza",
-   "price_store": 10.0,
-   "price_delivery": 12.0,
-   "image": "https://bmbd.ca/images/produits/Pizza_Napolitaine.jpg"
-  },
-  {
-   "id": "pizza-vegetarienne",
-   "title": "Pizza Végétarienne",
-   "description": "Pizza végétarienne : pâte à pizza garnie de légumes et de fromage fondu. Pizza aux légumes.",
-   "category": "Pizza",
-   "price_store": 11.0,
-   "price_delivery": 13.2,
-   "image": "https://bmbd.ca/images/produits/Pizza_Vegetarienne.jpg"
-  },
-  {
-   "id": "pizza-toute-garnie",
-   "title": "Pizza Toute Garnie",
-   "description": "Pizza toute garnie : pepperoni, légumes et fromage fondu sur pâte à pizza. Pizza garnie complète.",
-   "category": "Pizza",
-   "price_store": 11.0,
-   "price_delivery": 13.2,
-   "image": "https://bmbd.ca/images/produits/Pizza_Toute_Garnie.jpg"
-  },
-  {
-   "id": "pizza-pepperonata",
-   "title": "Pizza Pepperonata",
-   "description": "Pizza pepperonata au pepperoni : pâte à pizza, pepperoni et fromage fondu. Pizza au pepperoni.",
-   "category": "Pizza",
-   "price_store": 11.0,
-   "price_delivery": 13.2,
-   "image": "https://bmbd.ca/images/produits/Pizza_Pepperonata.jpg"
-  },
-  {
-   "id": "pizza-poulet",
-   "title": "Pizza Poulet",
-   "description": "Pizza au poulet : morceaux de poulet et fromage fondu sur pâte à pizza. Pizza poulet.",
-   "category": "Pizza",
-   "price_store": 11.5,
-   "price_delivery": 13.8,
-   "image": "https://bmbd.ca/images/produits/Pizza_Poulet.jpg"
-  },
-  {
-   "id": "pizza-bacon",
-   "title": "Pizza Bacon",
-   "description": "Pizza au bacon : bacon et fromage fondu sur pâte à pizza. Pizza bacon et fromage.",
-   "category": "Pizza",
-   "price_store": 11.5,
-   "price_delivery": 13.8,
-   "image": "https://bmbd.ca/images/produits/Pizza_Bacon.jpg"
-  },
-  {
-   "id": "pizza-shawarma",
-   "title": "Pizza Shawarma",
-   "description": "Pizza shawarma : viande shawarma et fromage fondu sur pâte à pizza. Pizza libanaise au shawarma.",
-   "category": "Pizza",
-   "price_store": 11.99,
-   "price_delivery": 14.39,
-   "image": "https://bmbd.ca/images/produits/Pizza_Shawarma.jpg"
-  },
-  {
-   "id": "pizza-shish-taouk",
-   "title": "Pizza Shish Taouk",
-   "description": "Pizza shish taouk : poulet shish taouk mariné et grillé, fromage fondu sur pâte à pizza. Pizza libanaise au poulet.",
-   "category": "Pizza",
-   "price_store": 11.99,
-   "price_delivery": 14.39,
-   "image": "https://bmbd.ca/images/produits/Pizza_Shish_Taouk.jpg"
-  },
-  {
-   "id": "pizza-tacos",
-   "title": "Pizza Tacos",
-   "description": "Pizza tacos : garniture style tacos, épices mexicaines et fromage fondu sur pâte à pizza. Pizza mexicaine.",
-   "category": "Pizza",
-   "price_store": 11.99,
-   "price_delivery": 14.39,
-   "image": "https://bmbd.ca/images/produits/Pizza_Tacos.jpg"
-  },
-  {
-   "id": "pizza-gyros",
-   "title": "Pizza Gyros",
-   "description": "Pizza gyros : viande gyros et fromage fondu sur pâte à pizza. Pizza grecque au gyros.",
-   "category": "Pizza",
-   "price_store": 11.99,
-   "price_delivery": 14.39,
-   "image": "https://bmbd.ca/images/produits/Pizza_Gyros.jpg"
-  },
-  {
-   "id": "pizza-philly-steak",
-   "title": "Pizza Philly Steak",
-   "description": "Pizza Philly steak : steak style Philadelphie et fromage fondu sur pâte à pizza. Pizza au steak.",
-   "category": "Pizza",
-   "price_store": 11.99,
-   "price_delivery": 14.39,
-   "image": "https://bmbd.ca/images/produits/Pizza_Philly_Steak.jpg"
-  },
-  {
-   "id": "pain-magique",
-   "title": "Pain Magique",
-   "description": "Pain magique : pain maison doré au four, spécialité de la maison. Pain en accompagnement.",
-   "category": "Pizza",
-   "price_store": 11.99,
-   "price_delivery": 14.39,
-   "image": "https://bmbd.ca/images/produits/Pain_Magique.jpg"
-  },
-  {
-   "id": "pain-magique-fromage",
-   "title": "Pain Magique Fromage",
-   "description": "Pain magique au fromage : pain maison doré garni de fromage fondu. Pain au fromage en accompagnement.",
-   "category": "Pizza",
-   "price_store": 13.99,
-   "price_delivery": 16.79,
-   "image": "https://bmbd.ca/images/produits/Pain_Magique_Fromage.jpg"
-  },
-  {
-   "id": "2x-pizza-petite-10",
-   "title": "2x Pizza Petite 10\"",
-   "description": "2 pizzas petites 10 pouces au choix des garnitures. Combo de deux pizzas petit format.",
-   "category": "Double 2x Pizza",
-   "price_store": 27.99,
-   "price_delivery": 33.59,
-   "image": "https://bmbd.ca/images/produits/2x_Pizza_Petite_10.jpg"
-  },
-  {
-   "id": "2x-pizza-moyenne-12",
-   "title": "2x Pizza Moyenne 12\"",
-   "description": "2 pizzas moyennes 12 pouces au choix des garnitures. Combo de deux pizzas format moyen.",
-   "category": "Double 2x Pizza",
-   "price_store": 33.99,
-   "price_delivery": 40.79,
-   "image": "https://bmbd.ca/images/produits/2x_Pizza_Moyenne_12.jpg"
-  },
-  {
-   "id": "2x-pizza-large-14",
-   "title": "2x Pizza Large 14\"",
-   "description": "2 pizzas larges 14 pouces au choix des garnitures. Combo de deux pizzas grand format.",
-   "category": "Double 2x Pizza",
-   "price_store": 44.99,
-   "price_delivery": 53.99,
-   "image": "https://bmbd.ca/images/produits/2x_Pizza_Large_14.jpg"
-  },
-  {
-   "id": "combo-a-pizza-petite-10-petite-poutine",
-   "title": "Combo A — Pizza Petite 10\" + petite poutine",
-   "description": "Combo pizza et poutine : pizza petite 10 pouces et petite poutine (frites, fromage en grains, sauce). Combo pizza-poutine.",
-   "category": "Promo Pizza",
-   "price_store": 24.99,
-   "price_delivery": 29.99,
-   "image": "https://bmbd.ca/images/produits/Combo_A.jpg"
-  },
-  {
-   "id": "combo-b-pizza-moyenne-12-moyenne-poutine",
-   "title": "Combo B — Pizza Moyenne 12\" + moyenne poutine",
-   "description": "Combo pizza et poutine : pizza moyenne 12 pouces et poutine moyenne (frites, fromage en grains, sauce).",
-   "category": "Promo Pizza",
-   "price_store": 28.99,
-   "price_delivery": 34.79,
-   "image": "https://bmbd.ca/images/produits/Combo_B.jpg"
-  },
-  {
-   "id": "combo-c-pizza-large-14-grande-poutine",
-   "title": "Combo C — Pizza Large 14\" + grande poutine",
-   "description": "Combo pizza et poutine : pizza large 14 pouces et grande poutine (frites, fromage en grains, sauce).",
-   "category": "Promo Pizza",
-   "price_store": 34.99,
-   "price_delivery": 41.99,
-   "image": "https://bmbd.ca/images/produits/Combo_C.png"
-  },
-  {
-   "id": "combo-1-pizza-bambino-2-pilons-frit-salade-et-00f3",
-   "title": "Combo #1 — Pizza Bambino + 2 Pilons Frit + salade et sauce + frite + Pepsi",
-   "description": "Combo pizza et poulet frit : pizza bambino, 2 pilons de poulet frit, salade, sauce, frites et Pepsi. Combo avec breuvage.",
-   "category": "Promo Pizza",
-   "price_store": 27.25,
-   "price_delivery": 32.7,
-   "image": "https://bmbd.ca/images/produits/Combo_1.jpg"
-  },
-  {
-   "id": "combo-2-pizza-petite-3-pilons-frit-salade-et-8ee1",
-   "title": "Combo #2 — Pizza Petite + 3 Pilons Frit + salade et sauce + frite + 2 Pepsi",
-   "description": "Combo pizza et poulet frit : pizza petite, 3 pilons de poulet frit, salade, sauce, frites et 2 Pepsi. Combo avec breuvages.",
-   "category": "Promo Pizza",
-   "price_store": 29.75,
-   "price_delivery": 35.7,
-   "image": "https://bmbd.ca/images/produits/Combo_2.jpg"
-  },
-  {
-   "id": "combo-3-pizza-moyenne-4-pilons-frit-salade-et-ce1c",
-   "title": "Combo #3 — Pizza Moyenne + 4 Pilons Frit + salade et sauce + frite + 4 canettes de Pepsi",
-   "description": "Combo pizza et poulet frit : pizza moyenne, 4 pilons de poulet frit, salade, sauce, frites et 4 canettes de Pepsi. Combo familial avec breuvages.",
-   "category": "Promo Pizza",
-   "price_store": 35.5,
-   "price_delivery": 42.6,
-   "image": "https://bmbd.ca/images/produits/Combo_3.jpg"
-  },
-  {
-   "id": "combo-4-pizza-large-5-pilons-frit-salade-et-s-a0d7",
-   "title": "Combo #4 — Pizza Large + 5 Pilons Frit + salade et sauce + frite + 4 canettes de Pepsi",
-   "description": "Combo pizza et poulet frit : pizza large, 5 pilons de poulet frit, salade, sauce, frites et 4 canettes de Pepsi. Grand combo avec breuvages.",
-   "category": "Promo Pizza",
-   "price_store": 40.99,
-   "price_delivery": 49.19,
-   "image": "https://bmbd.ca/images/produits/Combo_4.jpg"
-  },
-  {
-   "id": "combo-5-pizza-bambino-10-ailes-ou-12-croquett-767b",
-   "title": "Combo #5 — Pizza Bambino + 10 ailes ou 12 croquettes + 1 Pepsi",
-   "description": "Combo pizza et ailes : pizza bambino, 10 ailes de poulet ou 12 croquettes de poulet, et Pepsi. Combo ailes et croquettes avec breuvage.",
-   "category": "Promo Pizza",
-   "price_store": 27.9,
-   "price_delivery": 33.48,
-   "image": "https://bmbd.ca/images/produits/Combo_5.jpg"
-  },
-  {
-   "id": "combo-6-pizza-petite-12-ailes-ou-15-croquette-7ef0",
-   "title": "Combo #6 — Pizza Petite + 12 ailes ou 15 croquettes + 2 Pepsi",
-   "description": "Combo pizza et ailes : pizza petite, 12 ailes de poulet ou 15 croquettes de poulet, et 2 Pepsi. Combo ailes et croquettes avec breuvages.",
-   "category": "Promo Pizza",
-   "price_store": 30.1,
-   "price_delivery": 36.12,
-   "image": "https://bmbd.ca/images/produits/Combo_6.jpg"
-  },
-  {
-   "id": "combo-7-pizza-moyenne-15-ailes-ou-18-croquett-0732",
-   "title": "Combo #7 — Pizza Moyenne + 15 ailes ou 18 croquettes + 4 canettes de Pepsi",
-   "description": "Combo pizza et ailes : pizza moyenne, 15 ailes de poulet ou 18 croquettes de poulet, et 4 canettes de Pepsi. Combo ailes et croquettes avec breuvages.",
-   "category": "Promo Pizza",
-   "price_store": 37.45,
-   "price_delivery": 44.94,
-   "image": null
-  },
-  {
-   "id": "combo-8-pizza-large-20-ailes-ou-25-croquettes-da1f",
-   "title": "Combo #8 — Pizza Large + 20 ailes ou 25 croquettes + 4 canettes de Pepsi",
-   "description": "Combo pizza et ailes : pizza large, 20 ailes de poulet ou 25 croquettes de poulet, et 4 canettes de Pepsi. Grand combo ailes et croquettes avec breuvages.",
-   "category": "Promo Pizza",
-   "price_store": 42.9,
-   "price_delivery": 51.48,
-   "image": "https://bmbd.ca/images/produits/Combo_8.jpg"
-  },
-  {
-   "id": "combo-9-pizza-bambino-sous-marin-pepsi",
-   "title": "Combo #9 — Pizza Bambino + sous-marin + Pepsi",
-   "description": "Combo pizza et sous-marin : pizza bambino, sous-marin et Pepsi. Combo avec breuvage.",
-   "category": "Promo Pizza",
-   "price_store": 28.1,
-   "price_delivery": 33.72,
-   "image": "https://bmbd.ca/images/produits/Combo_9.jpg"
-  },
-  {
-   "id": "combo-10-pizza-petite-sous-marin-pepsi",
-   "title": "Combo #10 — Pizza Petite + sous-marin + Pepsi",
-   "description": "Combo pizza et sous-marin : pizza petite, sous-marin et Pepsi. Combo avec breuvage.",
-   "category": "Promo Pizza",
-   "price_store": 30.9,
-   "price_delivery": 37.08,
-   "image": "https://bmbd.ca/images/produits/Combo_10.jpg"
-  },
-  {
-   "id": "combo-11-pizza-moyenne-sous-marin-pepsi",
-   "title": "Combo #11 — Pizza Moyenne + sous-marin + Pepsi",
-   "description": "Combo pizza et sous-marin : pizza moyenne, sous-marin et Pepsi. Combo avec breuvage.",
-   "category": "Promo Pizza",
-   "price_store": 36.9,
-   "price_delivery": 44.28,
-   "image": "https://bmbd.ca/images/produits/Combo_11.jpg"
-  },
-  {
-   "id": "combo-12-pizza-large-sous-marin-pepsi",
-   "title": "Combo #12 — Pizza Large + sous-marin + Pepsi",
-   "description": "Combo pizza et sous-marin : pizza large, sous-marin et Pepsi. Combo avec breuvage.",
-   "category": "Promo Pizza",
-   "price_store": 41.45,
-   "price_delivery": 49.74,
-   "image": "https://bmbd.ca/images/produits/Combo_12.jpg"
-  },
-  {
-   "id": "2-pizzas-combo-deluxe-2x-bambino",
-   "title": "2 Pizzas COMBO DELUXE — 2x Bambino",
-   "description": "Combo deluxe : 2 pizzas bambino au choix des garnitures. Combo de deux pizzas petit format.",
-   "category": "Promo Pizza",
-   "price_store": 32.99,
-   "price_delivery": 39.59,
-   "image": "https://bmbd.ca/images/produits/2_Pizzas_COMBO_DELUXE_Bambino.jpg"
-  },
-  {
-   "id": "2-pizzas-combo-deluxe-2x-petite",
-   "title": "2 Pizzas COMBO DELUXE — 2x Petite",
-   "description": "Combo deluxe : 2 pizzas petites au choix des garnitures. Combo de deux pizzas.",
-   "category": "Promo Pizza",
-   "price_store": 36.45,
-   "price_delivery": 43.74,
-   "image": "https://bmbd.ca/images/produits/DELUXE_Petite.jpg"
-  },
-  {
-   "id": "2-pizzas-combo-deluxe-2x-moyenne",
-   "title": "2 Pizzas COMBO DELUXE — 2x Moyenne",
-   "description": "Combo deluxe : 2 pizzas moyennes au choix des garnitures. Combo de deux pizzas format moyen.",
-   "category": "Promo Pizza",
-   "price_store": 40.45,
-   "price_delivery": 48.54,
-   "image": "https://bmbd.ca/images/produits/DELUXE_Moyenne.jpg"
-  },
-  {
-   "id": "2-pizzas-combo-deluxe-2x-large",
-   "title": "2 Pizzas COMBO DELUXE — 2x Large",
-   "description": "Combo deluxe : 2 pizzas larges au choix des garnitures. Combo de deux pizzas grand format.",
-   "category": "Promo Pizza",
-   "price_store": 43.95,
-   "price_delivery": 52.74,
-   "image": "https://bmbd.ca/images/produits/DELUXE_Large.jpg"
-  },
-  {
-   "id": "promo-une-pizza-large-14-emporter-seulement",
-   "title": "Promo — Une pizza large 14\" (emporter seulement)",
-   "description": "Pizza large 14 pouces au choix : fromage, pepperoni ou champignon. Menu promotionnel, pour emporter seulement; le prix de l'affiche est indiqué + taxes.",
-   "category": "Menu promotionnel",
-   "price_store": 16.99,
-   "price_delivery": 20.39,
-   "image": null
-  },
-  {
-   "id": "promo-repas-familial-emporter-seulement",
-   "title": "Promo — Repas familial (emporter seulement)",
-   "description": "Repas familial : pizza large 14 pouces (fromage, pepperoni, toute garnie ou végétarienne), 6 morceaux de poulet frit, 1 frite, 1 salade de chou et 1 sauce au choix. Menu promotionnel, pour emporter seulement; le prix de l'affiche est indiqué + taxes.",
-   "category": "Menu promotionnel",
-   "price_store": 40.99,
-   "price_delivery": 49.19,
-   "image": null
-  },
-  {
-   "id": "promo-super-familial-emporter-seulement",
-   "title": "Promo — Super familial (emporter seulement)",
-   "description": "Super familial : 2 pizzas larges 14 pouces (fromage, pepperoni, toute garnie ou végétarienne), 6 morceaux de poulet frit, 1 frite, 1 salade de chou, 1 sauce au choix et 4 breuvages. Menu promotionnel, pour emporter seulement; le prix de l'affiche est indiqué + taxes.",
-   "category": "Menu promotionnel",
-   "price_store": 59.99,
-   "price_delivery": 71.99,
-   "image": null
-  },
-  {
-   "id": "sous-marin-pepperoni-7",
-   "title": "Sous-marin Pepperoni — 7\"",
-   "description": "Sous-marin pepperoni format 7\" : pepperoni et fromage, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Pepperoni.jpg"
-  },
-  {
-   "id": "sous-marin-pepperoni-14",
-   "title": "Sous-marin Pepperoni — 14\"",
-   "description": "Sous-marin pepperoni format 14\" : pepperoni et fromage, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 16.0,
-   "price_delivery": 19.2,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Pepperoni.jpg"
-  },
-  {
-   "id": "sous-marin-shawarma-7",
-   "title": "Sous-marin Shawarma — 7\"",
-   "description": "Sous-marin shawarma format 7\" : viande shawarma, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 9.5,
-   "price_delivery": 11.4,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Shawarma.jpg"
-  },
-  {
-   "id": "sous-marin-shawarma-14",
-   "title": "Sous-marin Shawarma — 14\"",
-   "description": "Sous-marin shawarma format 14\" : viande shawarma, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 17.5,
-   "price_delivery": 21.0,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Shawarma.jpg"
-  },
-  {
-   "id": "sous-marin-shish-taouk-7",
-   "title": "Sous-marin Shish Taouk — 7\"",
-   "description": "Sous-marin shish taouk format 7\" : poulet shish taouk mariné et grillé, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 9.5,
-   "price_delivery": 11.4,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Shish_Taouk.jpg"
-  },
-  {
-   "id": "sous-marin-shish-taouk-14",
-   "title": "Sous-marin Shish Taouk — 14\"",
-   "description": "Sous-marin shish taouk format 14\" : poulet shish taouk mariné et grillé, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 17.5,
-   "price_delivery": 21.0,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Shish_Taouk.jpg"
-  },
-  {
-   "id": "sous-marin-steak-7",
-   "title": "Sous-marin Steak — 7\"",
-   "description": "Sous-marin steak format 7\" : steak, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 9.35,
-   "price_delivery": 11.22,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Steak.jpg"
-  },
-  {
-   "id": "sous-marin-steak-14",
-   "title": "Sous-marin Steak — 14\"",
-   "description": "Sous-marin steak format 14\" : steak, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 16.75,
-   "price_delivery": 20.1,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Steak.jpg"
-  },
-  {
-   "id": "sous-marin-poulet-7",
-   "title": "Sous-marin Poulet — 7\"",
-   "description": "Sous-marin poulet format 7\" : poulet, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 9.35,
-   "price_delivery": 11.22,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Poulet.jpg"
-  },
-  {
-   "id": "sous-marin-poulet-14",
-   "title": "Sous-marin Poulet — 14\"",
-   "description": "Sous-marin poulet format 14\" : poulet, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 16.75,
-   "price_delivery": 20.1,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Poulet.jpg"
-  },
-  {
-   "id": "sous-marin-gyros-7",
-   "title": "Sous-marin Gyros — 7\"",
-   "description": "Sous-marin gyros format 7\" : viande gyros, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 9.35,
-   "price_delivery": 11.22,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Gyros.jpg"
-  },
-  {
-   "id": "sous-marin-gyros-14",
-   "title": "Sous-marin Gyros — 14\"",
-   "description": "Sous-marin gyros format 14\" : viande gyros, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 16.75,
-   "price_delivery": 20.1,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Gyros.jpg"
-  },
-  {
-   "id": "sous-marin-tacos-7",
-   "title": "Sous-marin Tacos — 7\"",
-   "description": "Sous-marin tacos format 7\" : garniture tacos assaisonnée aux épices mexicaines, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 9.35,
-   "price_delivery": 11.22,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Tacos.jpg"
-  },
-  {
-   "id": "sous-marin-tacos-14",
-   "title": "Sous-marin Tacos — 14\"",
-   "description": "Sous-marin tacos format 14\" : garniture tacos assaisonnée aux épices mexicaines, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 16.75,
-   "price_delivery": 20.1,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Tacos.jpg"
-  },
-  {
-   "id": "sous-marin-vegetarienne-7",
-   "title": "Sous-marin Végétarienne — 7\"",
-   "description": "Sous-marin végétarienne format 7\" : légumes grillés et fromage, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Vegetarienne.jpg"
-  },
-  {
-   "id": "sous-marin-vegetarienne-14",
-   "title": "Sous-marin Végétarienne — 14\"",
-   "description": "Sous-marin végétarienne format 14\" : légumes grillés et fromage, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
-   "category": "Sous-Marins",
-   "price_store": 16.0,
-   "price_delivery": 19.2,
-   "image": "https://bmbd.ca/images/produits/Sous_marin_Vegetarienne.jpg"
-  },
-  {
-   "id": "frites-maison",
-   "title": "Frites Maison",
-   "description": "Frites maison : pommes de terre frites, dorées et croustillantes. Accompagnement de frites.",
-   "category": "FRITES/POUTINES",
-   "price_store": 4.49,
-   "price_delivery": 5.39,
-   "image": "https://bmbd.ca/images/produits/Frites_Maison.jpg"
-  },
-  {
-   "id": "poutine-classique",
-   "title": "Poutine classique",
-   "description": "Poutine classique : frites, fromage en grains et sauce à poutine. Poutine québécoise.",
-   "category": "FRITES/POUTINES",
-   "price_store": 6.99,
-   "price_delivery": 8.39,
-   "image": "https://bmbd.ca/images/produits/Poutine_classique.jpg"
-  },
-  {
-   "id": "poutine-tacos",
-   "title": "Poutine Tacos",
-   "description": "Poutine tacos : frites, fromage en grains, sauce et garniture tacos aux épices mexicaines. Poutine mexicaine.",
-   "category": "FRITES/POUTINES",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Poutine_Tacos.jpg"
-  },
-  {
-   "id": "poutine-toute-garnie",
-   "title": "Poutine Toute Garnie",
-   "description": "Poutine toute garnie : frites, fromage en grains, sauce et garnitures complètes. Poutine garnie.",
-   "category": "FRITES/POUTINES",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Poutine_Toute_Garnie.jpg"
-  },
-  {
-   "id": "poutine-gyros",
-   "title": "Poutine Gyros",
-   "description": "Poutine gyros : frites, fromage en grains, sauce et viande gyros. Poutine grecque.",
-   "category": "FRITES/POUTINES",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Poutine_Gyros.jpg"
-  },
-  {
-   "id": "poutine-italienne",
-   "title": "Poutine Italienne",
-   "description": "Poutine italienne : frites, fromage en grains et sauce italienne. Poutine à la sauce à spaghetti.",
-   "category": "FRITES/POUTINES",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Poutine_Italienne.jpg"
-  },
-  {
-   "id": "poutine-steak",
-   "title": "Poutine Steak",
-   "description": "Poutine au steak : frites, fromage en grains, sauce et morceaux de steak. Poutine au bœuf.",
-   "category": "FRITES/POUTINES",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Poutine_Steak.jpg"
-  },
-  {
-   "id": "poutine-shish-taouk",
-   "title": "Poutine Shish Taouk",
-   "description": "Poutine shish taouk : frites, fromage en grains, sauce et poulet shish taouk mariné et grillé. Poutine libanaise au poulet.",
-   "category": "FRITES/POUTINES",
-   "price_store": 9.25,
-   "price_delivery": 11.1,
-   "image": "https://bmbd.ca/images/produits/Poutine_Shish_Taouk.jpg"
-  },
-  {
-   "id": "poutine-hot-dog",
-   "title": "Poutine Hot-dog",
-   "description": "Poutine hot-dog : frites, fromage en grains, sauce et morceaux de hot-dog. Poutine de casse-croûte.",
-   "category": "FRITES/POUTINES",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Poutine_Hot_dog.jpg"
-  },
-  {
-   "id": "poutine-bacon",
-   "title": "Poutine Bacon",
-   "description": "Poutine au bacon : frites, fromage en grains, sauce et bacon. Poutine bacon et fromage.",
-   "category": "FRITES/POUTINES",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Poutine_Bacon.jpg"
-  },
-  {
-   "id": "frites-sauce",
-   "title": "Frites Sauce",
-   "description": "Frites sauce : pommes de terre frites nappées de sauce. Accompagnement de frites en sauce.",
-   "category": "FRITES/POUTINES",
-   "price_store": 6.74,
-   "price_delivery": 8.09,
-   "image": "https://bmbd.ca/images/produits/Frites_Sauce.jpg"
-  },
-  {
-   "id": "frites-michigan",
-   "title": "Frites Michigan",
-   "description": "Frites Michigan : pommes de terre frites garnies façon Michigan, avec sauce. Accompagnement de frites garnies.",
-   "category": "FRITES/POUTINES",
-   "price_store": 8.99,
-   "price_delivery": 10.79,
-   "image": "https://bmbd.ca/images/produits/Frites_Michigan.jpg"
-  },
-  {
-   "id": "poutine-shawarma",
-   "title": "Poutine Shawarma",
-   "description": "Poutine shawarma : frites, fromage en grains, sauce et viande shawarma. Poutine libanaise.",
-   "category": "FRITES/POUTINES",
-   "price_store": 9.25,
-   "price_delivery": 11.1,
-   "image": "https://bmbd.ca/images/produits/Poutine_Shawarma.jpg"
-  },
-  {
-   "id": "big-matt",
-   "title": "Big Matt",
-   "description": "Big Matt : hamburger avec galette de bœuf et garnitures complètes, dans un pain à burger. Burger de casse-croûte.",
-   "category": "Casse-Croûte",
-   "price_store": 10.0,
-   "price_delivery": 12.0,
-   "image": "https://bmbd.ca/images/produits/Big_Matt.jpg"
-  },
-  {
-   "id": "rondelles-d-oignon",
-   "title": "Rondelles d'oignon",
-   "description": "Rondelles d'oignon : oignons en rondelles, panés et frits. Accompagnement et entrée de casse-croûte.",
-   "category": "Casse-Croûte",
-   "price_store": 5.99,
-   "price_delivery": 7.19,
-   "image": "https://bmbd.ca/images/produits/Rondelles_d_oignon.jpg"
-  },
-  {
-   "id": "hot-dog-toaste",
-   "title": "Hot-dog Toasté",
-   "description": "Hot-dog toasté : saucisse dans un pain à hot-dog toasté. Hot-dog de casse-croûte.",
-   "category": "Casse-Croûte",
-   "price_store": 2.99,
-   "price_delivery": 3.59,
-   "image": "https://bmbd.ca/images/produits/Hot_dog_Toaste.jpg"
-  },
-  {
-   "id": "samoussa-2-mcx",
-   "title": "Samoussa 2(MCX)",
-   "description": "Samoussas (2 morceaux) : pâte frite garnie d'une farce assaisonnée aux épices. Bouchée et entrée.",
-   "category": "Casse-Croûte",
-   "price_store": 4.5,
-   "price_delivery": 5.4,
-   "image": "https://bmbd.ca/images/produits/Samoussa_2_MCX.jpg"
-  },
-  {
-   "id": "empanadas",
-   "title": "Empanadas",
-   "description": "Empanadas : chaussons de pâte dorés avec garniture. Bouchée latino-américaine, en entrée ou en collation.",
-   "category": "Casse-Croûte",
-   "price_store": 4.5,
-   "price_delivery": 5.4,
-   "image": "https://bmbd.ca/images/produits/Empanadas.jpg"
-  },
-  {
-   "id": "vege-burger",
-   "title": "Végé Burger",
-   "description": "Végé burger : galette végétarienne et garnitures dans un pain à burger. Burger végétarien de casse-croûte.",
-   "category": "Casse-Croûte",
-   "price_store": 8.3,
-   "price_delivery": 9.96,
-   "image": "https://bmbd.ca/images/produits/Vege_Burger.jpg"
-  },
-  {
-   "id": "burger-poulet",
-   "title": "Burger Poulet",
-   "description": "Burger au poulet : filet de poulet doré et garnitures dans un pain à burger. Burger poulet de casse-croûte.",
-   "category": "Casse-Croûte",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Burger_Poulet.jpg"
-  },
-  {
-   "id": "burger-poisson",
-   "title": "Burger Poisson",
-   "description": "Burger au poisson : filet de poisson doré et croustillant, garnitures, dans un pain à burger. Burger de poisson de casse-croûte.",
-   "category": "Casse-Croûte",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Burger_Poisson.jpg"
-  },
-  {
-   "id": "philly-burger",
-   "title": "Philly Burger",
-   "description": "Burger Philly : bœuf style Philadelphie, fromage fondu et garnitures dans un pain à burger. Hamburger au steak et fromage.",
-   "category": "Casse-Croûte",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Philly_Burger.jpg"
-  },
-  {
-   "id": "sloppy-joe",
-   "title": "Sloppy Joe",
-   "description": "Sloppy Joe : préparation de bœuf haché en sauce dans un pain à burger. Burger de bœuf haché américain.",
-   "category": "Casse-Croûte",
-   "price_store": 9.0,
-   "price_delivery": 10.8,
-   "image": "https://bmbd.ca/images/produits/Sloppy_Joe.jpg"
-  },
-  {
-   "id": "hot-dog-vapeur",
-   "title": "Hot-dog Vapeur",
-   "description": "Hot-dog vapeur : saucisse dans un pain à hot-dog cuit à la vapeur. Hot-dog de casse-croûte québécois.",
-   "category": "Casse-Croûte",
-   "price_store": 2.29,
-   "price_delivery": 2.75,
-   "image": "https://bmbd.ca/images/produits/Hot_dog_Vapeur.jpg"
-  },
-  {
-   "id": "hot-dog-michigan",
-   "title": "Hot-dog Michigan",
-   "description": "Hot-dog Michigan : saucisse avec sauce à la viande style Michigan dans un pain à hot-dog. Hot-dog de casse-croûte.",
-   "category": "Casse-Croûte",
-   "price_store": 4.79,
-   "price_delivery": 5.75,
-   "image": "https://bmbd.ca/images/produits/Hot_dog_Michigan.jpg"
-  },
-  {
-   "id": "hot-dog-supreme",
-   "title": "Hot-dog Suprême",
-   "description": "Hot-dog suprême : saucisse avec garnitures complètes, fromage et bacon, dans un pain à hot-dog. Hot-dog garni de casse-croûte.",
-   "category": "Casse-Croûte",
-   "price_store": 5.25,
-   "price_delivery": 6.3,
-   "image": "https://bmbd.ca/images/produits/Hot_dog_Supreme.jpg"
-  },
-  {
-   "id": "pate-jamaicain",
-   "title": "Pâté jamaïcain",
-   "description": "Pâté jamaïcain : chausson de pâte dorée avec farce épicée. Bouchée des Caraïbes, en entrée.",
-   "category": "Casse-Croûte",
-   "price_store": 3.5,
-   "price_delivery": 4.2,
-   "image": "https://bmbd.ca/images/produits/Pate_jamaicain.jpg"
-  },
-  {
-   "id": "hamburger",
-   "title": "Hamburger",
-   "description": "Hamburger : galette de bœuf et garnitures dans un pain à burger. Burger de casse-croûte.",
-   "category": "Casse-Croûte",
-   "price_store": 7.0,
-   "price_delivery": 8.4,
-   "image": "https://bmbd.ca/images/produits/Hamburger.jpg"
-  },
-  {
-   "id": "cheeseburger",
-   "title": "Cheeseburger",
-   "description": "Cheeseburger : galette de bœuf avec fromage fondu et garnitures dans un pain à burger. Burger au fromage de casse-croûte.",
-   "category": "Casse-Croûte",
-   "price_store": 8.3,
-   "price_delivery": 9.96,
-   "image": "https://bmbd.ca/images/produits/Cheeseburger.jpg"
-  },
-  {
-   "id": "pita-wrap-shish-taouk",
-   "title": "Pita / Wrap Shish Taouk",
-   "description": "Pita shish taouk : poulet shish taouk mariné et grillé, roulé dans un pain pita avec garnitures. Wrap libanais au poulet.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 7.49,
-   "price_delivery": 8.99,
-   "image": "https://bmbd.ca/images/produits/Pita_Shish_Taouk.jpg"
-  },
-  {
-   "id": "pita-wrap-viande-tacos",
-   "title": "Pita / Wrap Viande Tacos",
-   "description": "Pita viande tacos : viande tacos assaisonnée aux épices mexicaines, roulée dans un pain pita. Wrap tacos.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 9.49,
-   "price_delivery": 11.39,
-   "image": "https://bmbd.ca/images/produits/Pita_Viande_Tacos.jpg"
-  },
-  {
-   "id": "pita-wrap-souvlaki-porc",
-   "title": "Pita / Wrap Souvlaki Porc",
-   "description": "Pita souvlaki de porc : porc souvlaki grillé, roulé dans un pain pita avec garnitures. Wrap grec au porc.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 8.99,
-   "price_delivery": 10.79,
-   "image": "https://bmbd.ca/images/produits/Pita_Souvlaki_Porc.jpg"
-  },
-  {
-   "id": "pita-wrap-shawarma",
-   "title": "Pita / Wrap Shawarma",
-   "description": "Pita shawarma : viande shawarma, roulée dans un pain pita avec garnitures. Wrap libanais au shawarma.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 7.49,
-   "price_delivery": 8.99,
-   "image": "https://bmbd.ca/images/produits/Pita_Shawarma.jpg"
-  },
-  {
-   "id": "pita-wrap-gyros",
-   "title": "Pita / Wrap Gyros",
-   "description": "Pita gyros : viande gyros, roulée dans un pain pita avec garnitures. Wrap grec au gyros.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 8.49,
-   "price_delivery": 10.19,
-   "image": "https://bmbd.ca/images/produits/Pita_Gyros.jpg"
-  },
-  {
-   "id": "pita-wrap-souvlaki-poulet",
-   "title": "Pita / Wrap Souvlaki Poulet",
-   "description": "Pita souvlaki de poulet : poulet souvlaki grillé, roulé dans un pain pita avec garnitures. Wrap grec au poulet.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 8.99,
-   "price_delivery": 10.79,
-   "image": "https://bmbd.ca/images/produits/Pita_Souvlaki_Poulet.jpg"
-  },
-  {
-   "id": "pita-wrap-vegetarien",
-   "title": "Pita / Wrap Végétarien",
-   "description": "Pita végétarien : légumes et garnitures végétariennes, roulés dans un pain pita. Wrap végétarien.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 8.0,
-   "price_delivery": 9.6,
-   "image": "https://bmbd.ca/images/produits/Pita_Vegetarien.jpg"
-  },
-  {
-   "id": "assiette-shawarma",
-   "title": "Assiette Shawarma",
-   "description": "Assiette shawarma : viande shawarma, riz et accompagnements. Assiette libanaise au shawarma.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 14.99,
-   "price_delivery": 17.99,
-   "image": "https://bmbd.ca/images/produits/Assiette_Shawarma.jpg"
-  },
-  {
-   "id": "assiette-shish-taouk",
-   "title": "Assiette Shish Taouk",
-   "description": "Assiette shish taouk : poulet shish taouk mariné et grillé, riz et accompagnements. Assiette libanaise au poulet.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 14.99,
-   "price_delivery": 17.99,
-   "image": "https://bmbd.ca/images/produits/Assiette_Shish_Taouk.jpg"
-  },
-  {
-   "id": "assiette-viande-tacos",
-   "title": "Assiette Viande Tacos",
-   "description": "Assiette viande tacos : viande tacos assaisonnée, riz et accompagnements. Assiette mexicaine.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 16.99,
-   "price_delivery": 20.39,
-   "image": "https://bmbd.ca/images/produits/Assiette_Viande_Tacos.jpg"
-  },
-  {
-   "id": "assiette-gyros",
-   "title": "Assiette Gyros",
-   "description": "Assiette gyros : viande gyros, riz et accompagnements. Assiette grecque au gyros.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 15.99,
-   "price_delivery": 19.19,
-   "image": "https://bmbd.ca/images/produits/Assiette_Gyros.jpg"
-  },
-  {
-   "id": "assiette-souvlaki-porc",
-   "title": "Assiette Souvlaki Porc",
-   "description": "Assiette souvlaki de porc : brochette de porc grillée, riz et accompagnements. Assiette grecque au porc.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 16.99,
-   "price_delivery": 20.39,
-   "image": "https://bmbd.ca/images/produits/Assiette_Souvlaki_Porc.jpg"
-  },
-  {
-   "id": "assiette-souvlaki-poulet",
-   "title": "Assiette Souvlaki Poulet",
-   "description": "Assiette souvlaki de poulet : brochette de poulet grillée, riz et accompagnements. Assiette grecque au poulet.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 16.99,
-   "price_delivery": 20.39,
-   "image": "https://bmbd.ca/images/produits/Assiette_Souvlaki_Poulet.jpg"
-  },
-  {
-   "id": "assiette-vegetarien",
-   "title": "Assiette Végétarien",
-   "description": "Assiette végétarienne : légumes, riz et accompagnements végétariens. Assiette repas sans viande.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 15.5,
-   "price_delivery": 18.6,
-   "image": "https://bmbd.ca/images/produits/Assiette_Vegetarien.jpg"
-  },
-  {
-   "id": "assiette-mixte-shish-taouk-shawarma",
-   "title": "Assiette Mixte — Shish Taouk & Shawarma",
-   "description": "Assiette mixte shish taouk et shawarma : poulet shish taouk mariné et viande shawarma, riz et accompagnements. Assiette libanaise mixte.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 15.99,
-   "price_delivery": 19.19,
-   "image": "https://bmbd.ca/images/produits/Assiette_Mixte.jpg"
-  },
-  {
-   "id": "pita-wrap-mixte-shish-taouk-shawarma",
-   "title": "Pita / Wrap Mixte — Shish Taouk & Shawarma",
-   "description": "Pita mixte shish taouk et shawarma : poulet shish taouk et viande shawarma, roulés dans un pain pita avec garnitures. Wrap libanais mixte.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 8.49,
-   "price_delivery": 10.19,
-   "image": "https://bmbd.ca/images/produits/Pita_Mixte.jpg"
-  },
-  {
-   "id": "brochette-de-poulet",
-   "title": "Brochette de Poulet",
-   "description": "Brochette de poulet grillée, à l'unité. Protéine grillée pour pita, assiette ou duo; servie avec laitue, tomate, oignons, mayonnaise, sauce à l'ail ou sauce tzatziki selon la formule.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 5.0,
-   "price_delivery": 6.0,
-   "image": null
-  },
-  {
-   "id": "brochette-de-porc",
-   "title": "Brochette de Porc",
-   "description": "Brochette de porc grillée, à l'unité. Protéine grillée pour pita, assiette ou duo; servie avec laitue, tomate, oignons, mayonnaise, sauce à l'ail ou sauce tzatziki selon la formule.",
-   "category": "Pita / Wrap / Assiette",
-   "price_store": 5.0,
-   "price_delivery": 6.0,
-   "image": null
-  },
-  {
-   "id": "salade-grecque",
-   "title": "Salade Grecque",
-   "description": "Salade grecque : laitue, tomates, concombre, olives et fromage feta. Salade méditerranéenne.",
-   "category": "Salades",
-   "price_store": 12.49,
-   "price_delivery": 14.99,
-   "image": "https://bmbd.ca/images/produits/Salade_Grecque.jpg"
-  },
-  {
-   "id": "salade-steak",
-   "title": "Salade Steak",
-   "description": "Salade au steak : salade verte avec morceaux de steak grillé. Salade repas protéinée au bœuf.",
-   "category": "Salades",
-   "price_store": 12.0,
-   "price_delivery": 14.4,
-   "image": "https://bmbd.ca/images/produits/Salade_Steak.jpg"
-  },
-  {
-   "id": "salade-shish-taouk",
-   "title": "Salade Shish Taouk",
-   "description": "Salade shish taouk : salade verte avec poulet shish taouk mariné et grillé. Salade repas libanaise au poulet.",
-   "category": "Salades",
-   "price_store": 12.0,
-   "price_delivery": 14.4,
-   "image": "https://bmbd.ca/images/produits/Salade_Shish_Taouk.jpg"
-  },
-  {
-   "id": "salade-shawarma",
-   "title": "Salade Shawarma",
-   "description": "Salade shawarma : poulet shawarma grillé, laitue, tomates, concombre, oignon rouge et sauce à l'ail. Salade repas au poulet, cuisine libanaise et méditerranéenne.",
-   "category": "Salades",
-   "price_store": 12.0,
-   "price_delivery": 14.4,
-   "image": null
-  },
-  {
-   "id": "salade-poulet",
-   "title": "Salade Poulet",
-   "description": "Salade au poulet : salade verte avec poulet grillé. Salade repas au poulet.",
-   "category": "Salades",
-   "price_store": 12.0,
-   "price_delivery": 14.4,
-   "image": "https://bmbd.ca/images/produits/Salade_Poulet.jpg"
-  },
-  {
-   "id": "salade-gyros",
-   "title": "Salade Gyros",
-   "description": "Salade gyros : salade verte avec viande gyros. Salade repas grecque.",
-   "category": "Salades",
-   "price_store": 12.0,
-   "price_delivery": 14.4,
-   "image": "https://bmbd.ca/images/produits/Salade_Gyros.jpg"
-  },
-  {
-   "id": "salade-cesar",
-   "title": "Salade César",
-   "description": "Salade César : laitue, parmesan et vinaigrette crémeuse. Salade d'entrée et accompagnement.",
-   "category": "Salades",
-   "price_store": 10.5,
-   "price_delivery": 12.6,
-   "image": "https://bmbd.ca/images/produits/Salade_Cesar.jpg"
-  },
-  {
-   "id": "salade-maison",
-   "title": "Salade Maison",
-   "description": "Salade maison : salade verte et légumes frais. Salade d'entrée et accompagnement.",
-   "category": "Salades",
-   "price_store": 9.5,
-   "price_delivery": 11.4,
-   "image": "https://bmbd.ca/images/produits/Salade_Maison.jpg"
-  },
-  {
-   "id": "nachos-steak",
-   "title": "Nachos Steak",
-   "description": "Nachos au steak : croustilles de maïs, morceaux de steak, fromage fondu et garnitures. Plateau de nachos mexicains.",
-   "category": "Mexicain",
-   "price_store": 15.99,
-   "price_delivery": 19.19,
-   "image": "https://bmbd.ca/images/produits/Nachos_Steak.jpg"
-  },
-  {
-   "id": "quesadillas-steak",
-   "title": "Quesadillas Steak",
-   "description": "Quesadillas au steak : tortilla grillée avec steak et fromage fondu. Quesadilla mexicaine au bœuf.",
-   "category": "Mexicain",
-   "price_store": 12.99,
-   "price_delivery": 15.59,
-   "image": "https://bmbd.ca/images/produits/Quesadillas_Steak.jpg"
-  },
-  {
-   "id": "tacos-boeuf-viande-hache",
-   "title": "Tacos Boeuf (Viande Hache)",
-   "description": "Tacos au bœuf haché : tortilla garnie de bœuf haché assaisonné. Tacos mexicain au bœuf.",
-   "category": "Mexicain",
-   "price_store": 4.29,
-   "price_delivery": 5.15,
-   "image": "https://bmbd.ca/images/produits/Tacos_Boeuf_Viande_Hache.jpg"
-  },
-  {
-   "id": "quesadillas-buf",
-   "title": "Quesadillas Bœuf",
-   "description": "Quesadillas au bœuf : tortilla grillée avec bœuf et fromage fondu. Quesadilla mexicaine.",
-   "category": "Mexicain",
-   "price_store": 12.49,
-   "price_delivery": 14.99,
-   "image": "https://bmbd.ca/images/produits/Quesadillas_Buf.jpg"
-  },
-  {
-   "id": "quesadillas-poulet",
-   "title": "Quesadillas Poulet",
-   "description": "Quesadillas au poulet : tortilla grillée avec poulet et fromage fondu. Quesadilla mexicaine au poulet.",
-   "category": "Mexicain",
-   "price_store": 12.99,
-   "price_delivery": 15.59,
-   "image": "https://bmbd.ca/images/produits/Quesadillas_Poulet.jpg"
-  },
-  {
-   "id": "nachos-buf",
-   "title": "Nachos Bœuf",
-   "description": "Nachos au bœuf : croustilles de maïs, bœuf assaisonné, fromage fondu et garnitures. Plateau de nachos mexicains.",
-   "category": "Mexicain",
-   "price_store": 14.99,
-   "price_delivery": 17.99,
-   "image": "https://bmbd.ca/images/produits/Nachos_Buf.jpg"
-  },
-  {
-   "id": "nachos-poulet",
-   "title": "Nachos Poulet",
-   "description": "Nachos au poulet : croustilles de maïs, poulet, fromage fondu et garnitures. Plateau de nachos mexicains.",
-   "category": "Mexicain",
-   "price_store": 15.99,
-   "price_delivery": 19.19,
-   "image": "https://bmbd.ca/images/produits/Nachos_Poulet.jpg"
-  },
-  {
-   "id": "tacos-haricots-noir",
-   "title": "Tacos Haricots Noir",
-   "description": "Tacos aux haricots noirs : tortilla garnie de haricots noirs assaisonnés. Tacos végétarien mexicain.",
-   "category": "Mexicain",
-   "price_store": 3.89,
-   "price_delivery": 4.67,
-   "image": "https://bmbd.ca/images/produits/Tacos_Haricots_Noir.jpg"
-  },
-  {
-   "id": "tacos-poulet",
-   "title": "Tacos Poulet",
-   "description": "Tacos au poulet : tortilla garnie de poulet assaisonné. Tacos mexicain au poulet.",
-   "category": "Mexicain",
-   "price_store": 4.79,
-   "price_delivery": 5.75,
-   "image": "https://bmbd.ca/images/produits/Tacos_Poulet.jpg"
-  },
-  {
-   "id": "tacos-steak",
-   "title": "Tacos Steak",
-   "description": "Tacos au steak : tortilla garnie de morceaux de steak assaisonnés. Tacos mexicain au bœuf.",
-   "category": "Mexicain",
-   "price_store": 4.79,
-   "price_delivery": 5.75,
-   "image": "https://bmbd.ca/images/produits/Tacos_Steak.jpg"
-  },
-  {
-   "id": "quesadillas-haricots-noirs",
-   "title": "Quesadillas Haricots Noirs",
-   "description": "Quesadillas aux haricots noirs : tortilla grillée avec haricots noirs et fromage fondu. Quesadilla végétarienne mexicaine.",
-   "category": "Mexicain",
-   "price_store": 11.49,
-   "price_delivery": 13.79,
-   "image": "https://bmbd.ca/images/produits/Quesadillas_Haricots_Noirs.jpg"
-  },
-  {
-   "id": "burritos-haricots-noirs",
-   "title": "Burritos Haricots Noirs",
-   "description": "Burrito aux haricots noirs : tortilla roulée avec haricots noirs et garnitures. Burrito végétarien mexicain.",
-   "category": "Mexicain",
-   "price_store": 8.49,
-   "price_delivery": 10.19,
-   "image": "https://bmbd.ca/images/produits/Burritos_Haricots_Noirs.jpg"
-  },
-  {
-   "id": "burritos-buf",
-   "title": "Burritos Bœuf",
-   "description": "Burrito au bœuf : tortilla roulée avec bœuf assaisonné et garnitures. Burrito mexicain au bœuf.",
-   "category": "Mexicain",
-   "price_store": 9.49,
-   "price_delivery": 11.39,
-   "image": "https://bmbd.ca/images/produits/Burritos_Buf.jpg"
-  },
-  {
-   "id": "burritos-poulet",
-   "title": "Burritos Poulet",
-   "description": "Burrito au poulet : tortilla roulée avec poulet et garnitures. Burrito mexicain au poulet.",
-   "category": "Mexicain",
-   "price_store": 9.99,
-   "price_delivery": 11.99,
-   "image": "https://bmbd.ca/images/produits/Burritos_Poulet.jpg"
-  },
-  {
-   "id": "burritos-steak",
-   "title": "Burritos Steak",
-   "description": "Burrito au steak : tortilla roulée avec morceaux de steak et garnitures. Burrito mexicain au bœuf.",
-   "category": "Mexicain",
-   "price_store": 9.99,
-   "price_delivery": 11.99,
-   "image": "https://bmbd.ca/images/produits/Burritos_Steak.jpg"
-  },
-  {
-   "id": "nachos-haricots-noirs",
-   "title": "Nachos Haricots Noirs",
-   "description": "Nachos aux haricots noirs : croustilles de maïs, haricots noirs, fromage fondu et garnitures. Plateau de nachos végétariens.",
-   "category": "Mexicain",
-   "price_store": 11.49,
-   "price_delivery": 13.79,
-   "image": "https://bmbd.ca/images/produits/Nachos_Haricots_Noirs.jpg"
-  },
-  {
-   "id": "nachos-fromage-en-sauce",
-   "title": "Nachos Fromage en Sauce",
-   "description": "Nachos fromage en sauce : croustilles de maïs nappées de sauce au fromage. Plateau de nachos au fromage.",
-   "category": "Mexicain",
-   "price_store": 9.99,
-   "price_delivery": 11.99,
-   "image": "https://bmbd.ca/images/produits/Nachos_Fromage_en_Sauce.jpg"
-  },
-  {
-   "id": "lasagne",
-   "title": "Lasagne",
-   "description": "Lasagne : feuilles de pâtes en étages, sauce et fromage gratiné au four. Plat de pâtes italien.",
-   "category": "Spaghetti / Lasagne",
-   "price_store": 16.99,
-   "price_delivery": 20.39,
-   "image": "https://bmbd.ca/images/produits/Lasagne.jpg"
-  },
-  {
-   "id": "spaghetti-gratinee",
-   "title": "Spaghetti gratinée",
-   "description": "Spaghetti gratiné : spaghetti avec sauce, gratiné au fromage au four. Plat de pâtes italien gratiné.",
-   "category": "Spaghetti / Lasagne",
-   "price_store": 15.99,
-   "price_delivery": 19.19,
-   "image": "https://bmbd.ca/images/produits/Spaghetti_gratinee.jpg"
-  },
-  {
-   "id": "spaghetti-reguliere",
-   "title": "Spaghetti régulière",
-   "description": "Spaghetti : pâtes spaghetti servies avec sauce. Plat de pâtes italien.",
-   "category": "Spaghetti / Lasagne",
-   "price_store": 11.99,
-   "price_delivery": 14.39,
-   "image": "https://bmbd.ca/images/produits/Spaghetti_reguliere.jpg"
-  },
-  {
-   "id": "gateau-nutella",
-   "title": "Gâteau Nutella",
-   "description": "Gâteau au Nutella : gâteau au chocolat et à la pâte de noisettes Nutella. Dessert et pâtisserie.",
-   "category": "Desserts",
-   "price_store": 7.99,
-   "price_delivery": 9.59,
-   "image": "https://bmbd.ca/images/produits/Gateau_Nutella.jpg"
-  },
-  {
-   "id": "cheesecake-oreo",
-   "title": "Cheesecake Oreo",
-   "description": "Cheesecake Oreo : gâteau au fromage avec biscuits Oreo et croûte de biscuits au chocolat. Dessert.",
-   "category": "Desserts",
-   "price_store": 8.25,
-   "price_delivery": 9.9,
-   "image": "https://bmbd.ca/images/produits/Cheesecake_Oreo.jpg"
-  },
-  {
-   "id": "gateau-skor",
-   "title": "Gâteau Skor",
-   "description": "Gâteau Skor : gâteau au caramel et au chocolat Skor. Dessert et pâtisserie.",
-   "category": "Desserts",
-   "price_store": 7.99,
-   "price_delivery": 9.59,
-   "image": "https://bmbd.ca/images/produits/Gateau_Skor.jpg"
-  },
-  {
-   "id": "gateau-oreo",
-   "title": "Gâteau Oréo",
-   "description": "Gâteau Oréo : gâteau aux biscuits Oréo et à la crème, au chocolat. Dessert et pâtisserie.",
-   "category": "Desserts",
-   "price_store": 7.99,
-   "price_delivery": 9.59,
-   "image": "https://bmbd.ca/images/produits/Gateau_Oreo.jpg"
-  },
-  {
-   "id": "gateau-citron",
-   "title": "Gâteau Citron",
-   "description": "Gâteau au citron : gâteau parfumé au citron. Dessert et pâtisserie.",
-   "category": "Desserts",
-   "price_store": 7.99,
-   "price_delivery": 9.59,
-   "image": "https://bmbd.ca/images/produits/Gateau_Citron.jpg"
-  },
-  {
-   "id": "gateau-carotte",
-   "title": "Gâteau Carotte",
-   "description": "Gâteau aux carottes : gâteau épicé aux carottes. Dessert et pâtisserie.",
-   "category": "Desserts",
-   "price_store": 7.99,
-   "price_delivery": 9.59,
-   "image": "https://bmbd.ca/images/produits/Gateau_Carotte.jpg"
-  },
-  {
-   "id": "gateau-amaretto",
-   "title": "Gâteau Amaretto",
-   "description": "Gâteau à l'amaretto : gâteau parfumé à l'amande et à l'amaretto. Dessert et pâtisserie.",
-   "category": "Desserts",
-   "price_store": 7.99,
-   "price_delivery": 9.59,
-   "image": "https://bmbd.ca/images/produits/Gateau_Amaretto.jpg"
-  },
-  {
-   "id": "gateau-ferrero-rocher",
-   "title": "Gâteau Ferrero Rocher",
-   "description": "Gâteau Ferrero Rocher : gâteau au chocolat et aux noisettes Ferrero Rocher. Dessert et pâtisserie.",
-   "category": "Desserts",
-   "price_store": 7.99,
-   "price_delivery": 9.59,
-   "image": "https://bmbd.ca/images/produits/Gateau_Ferrero_Rocher.jpg"
-  },
-  {
-   "id": "gateau-red-velvet",
-   "title": "Gâteau Red Velvet",
-   "description": "Gâteau red velvet : gâteau au cacao avec glaçage crémeux. Dessert et pâtisserie.",
-   "category": "Desserts",
-   "price_store": 7.99,
-   "price_delivery": 9.59,
-   "image": "https://bmbd.ca/images/produits/Gateau_Red_Velvet.jpg"
-  },
-  {
-   "id": "cheesecake-fraise",
-   "title": "Cheesecake Fraise",
-   "description": "Cheesecake à la fraise : gâteau au fromage avec fraises. Dessert.",
-   "category": "Desserts",
-   "price_store": 8.25,
-   "price_delivery": 9.9,
-   "image": "https://bmbd.ca/images/produits/Cheesecake_Fraise.jpg"
-  },
-  {
-   "id": "cheesecake-amaretto",
-   "title": "Cheesecake Amaretto",
-   "description": "Cheesecake à l'amaretto : gâteau au fromage parfumé à l'amande et à l'amaretto. Dessert.",
-   "category": "Desserts",
-   "price_store": 8.25,
-   "price_delivery": 9.9,
-   "image": "https://bmbd.ca/images/produits/Cheesecake_Amaretto.jpg"
-  },
-  {
-   "id": "cheesecake-pistache",
-   "title": "Cheesecake Pistache",
-   "description": "Cheesecake à la pistache : gâteau au fromage à la pistache. Dessert.",
-   "category": "Desserts",
-   "price_store": 8.25,
-   "price_delivery": 9.9,
-   "image": "https://bmbd.ca/images/produits/Cheesecake_Pistache.jpg"
-  },
-  {
-   "id": "crepe",
-   "title": "Crêpe",
-   "description": "Crêpe : crêpe dorée préparée à la commande. Dessert et déjeuner.",
-   "category": "Desserts",
-   "price_store": 10.0,
-   "price_delivery": 12.0,
-   "image": "https://bmbd.ca/images/produits/Crepe.jpg"
-  },
-  {
-   "id": "gaufre",
-   "title": "Gaufre",
-   "description": "Gaufre : gaufre dorée et croustillante. Dessert et déjeuner.",
-   "category": "Desserts",
-   "price_store": 13.0,
-   "price_delivery": 15.6,
-   "image": "https://bmbd.ca/images/produits/Gaufre.jpg"
-  },
-  {
-   "id": "gateau-entier-au-choix",
-   "title": "Gâteau entier — au choix",
-   "description": "Gâteau entier au choix : Skor, Oreo, citron, carotte, Nutella, Amaretto, Ferrero Rocher ou red velvet. Gâteau complet à emporter, format entier.",
-   "category": "Desserts",
-   "price_store": 58.95,
-   "price_delivery": 70.74,
-   "image": null
-  },
-  {
-   "id": "cheesecake-entier-au-choix",
-   "title": "Cheesecake entier — au choix",
-   "description": "Cheesecake entier au choix : fraise, Oreo, Amaretto ou pistache. Gâteau au fromage complet à emporter, format entier.",
-   "category": "Desserts",
-   "price_store": 60.0,
-   "price_delivery": 72.0,
-   "image": null
-  },
-  {
-   "id": "slush",
-   "title": "Slush",
-   "description": "Slush : breuvage de glace pilée aromatisé aux fruits. Breuvage glacé, servi froid.",
-   "category": "Breuvages",
-   "price_store": 3.42,
-   "price_delivery": 4.1,
-   "image": "https://bmbd.ca/images/produits/Slush.jpg"
-  },
-  {
-   "id": "root-beer",
-   "title": "Root Beer",
-   "description": "Root beer : breuvage à la racinette, servi froid.",
-   "category": "Breuvages",
-   "price_store": 3.0,
-   "price_delivery": 3.6,
-   "image": "https://bmbd.ca/images/produits/Root_Beer.jpg"
-  },
-  {
-   "id": "7up",
-   "title": "7UP",
-   "description": "7UP : breuvage citron-lime, servi froid.",
-   "category": "Breuvages",
-   "price_store": 3.0,
-   "price_delivery": 3.6,
-   "image": "https://bmbd.ca/images/produits/7UP.jpg"
-  },
-  {
-   "id": "orange-crush",
-   "title": "Orange Crush",
-   "description": "Orange Crush : breuvage à l'orange, servi froid.",
-   "category": "Breuvages",
-   "price_store": 3.0,
-   "price_delivery": 3.6,
-   "image": "https://bmbd.ca/images/produits/Orange_Crush.jpg"
-  },
-  {
-   "id": "cream-soda",
-   "title": "Cream Soda",
-   "description": "Cream soda : breuvage à la vanille, servi froid.",
-   "category": "Breuvages",
-   "price_store": 3.0,
-   "price_delivery": 3.6,
-   "image": "https://bmbd.ca/images/produits/Cream_Soda.jpg"
-  },
-  {
-   "id": "ginger-ale",
-   "title": "Ginger Ale",
-   "description": "Ginger ale : breuvage au gingembre, servi froid.",
-   "category": "Breuvages",
-   "price_store": 3.0,
-   "price_delivery": 3.6,
-   "image": "https://bmbd.ca/images/produits/Ginger_Ale.jpg"
-  },
-  {
-   "id": "coca-cola-coke",
-   "title": "Coca-Cola / Coke",
-   "description": "Coca-Cola : breuvage cola, servi froid.",
-   "category": "Breuvages",
-   "price_store": 3.0,
-   "price_delivery": 3.6,
-   "image": "https://bmbd.ca/images/produits/Coca_Cola.jpg"
-  },
-  {
-   "id": "bouteille-d-eau",
-   "title": "Bouteille d'eau",
-   "description": "Bouteille d'eau : eau en bouteille, servie froide.",
-   "category": "Breuvages",
-   "price_store": 3.0,
-   "price_delivery": 3.6,
-   "image": "https://bmbd.ca/images/produits/Bouteille_d_eau.jpg"
-  },
-  {
-   "id": "pepsi",
-   "title": "Pepsi",
-   "description": "Pepsi : breuvage cola, servi froid.",
-   "category": "Breuvages",
-   "price_store": 3.0,
-   "price_delivery": 3.6,
-   "image": null
-  },
-  {
-   "id": "diet-pepsi",
-   "title": "Diet Pepsi",
-   "description": "Diet Pepsi : breuvage cola diète, servi froid.",
-   "category": "Breuvages",
-   "price_store": 3.0,
-   "price_delivery": 3.6,
-   "image": null
-  },
-  {
-   "id": "1-pilon-de-poulet",
-   "title": "(1) PILON DE POULET",
-   "description": "Pilon de poulet (1) : pilon de poulet frit, doré et croustillant. Extra de poulet frit en accompagnement.",
-   "category": "EXTRA",
-   "price_store": 3.5,
-   "price_delivery": 4.2,
-   "image": "https://bmbd.ca/images/produits/1_PILON_DE_POULET.jpg"
-  },
-  {
-   "id": "1-ail-de-poulet",
-   "title": "(1) AIL DE POULET",
-   "description": "Aile de poulet (1) : aile de poulet frite, dorée et croustillante. Extra d'aile de poulet en accompagnement.",
-   "category": "EXTRA",
-   "price_store": 1.5,
-   "price_delivery": 1.8,
-   "image": "https://bmbd.ca/images/produits/1_AIL_DE_POULET.jpg"
-  },
-  {
-   "id": "salade-de-choux",
-   "title": "SALADE DE CHOUX",
-   "description": "Salade de choux : chou râpé avec vinaigrette crémeuse. Accompagnement pour poulet frit.",
-   "category": "EXTRA",
-   "price_store": 1.5,
-   "price_delivery": 1.8,
-   "image": "https://bmbd.ca/images/produits/SALADE_DE_CHOUX.jpg"
-  },
-  {
-   "id": "2-fromage-feta",
-   "title": "(2) FROMAGE FETA",
-   "description": "Fromage feta (2 portions) : fromage feta émietté. Extra de feta pour salades et assiettes.",
-   "category": "EXTRA",
-   "price_store": 2.79,
-   "price_delivery": 3.99,
-   "image": "https://bmbd.ca/images/produits/2_FROMAGE_FETA.jpg"
-  },
-  {
-   "id": "sauce-extra",
-   "title": "Sauce extra",
-   "description": "Sauce extra : portion de sauce supplémentaire, au choix. Extra à l'unité pour poulet frit, ailes et croquettes.",
-   "category": "EXTRA",
-   "price_store": 1.5,
-   "price_delivery": 1.8,
-   "image": null
-  },
-  {
-   "id": "extra-garniture-salades",
-   "title": "Extra garniture — salades",
-   "description": "Extra garniture pour salade : steak, poulet, shawarma, shish taouk ou gyros. Protéine supplémentaire ajoutée à une salade.",
-   "category": "EXTRA",
-   "price_store": 3.5,
-   "price_delivery": 4.2,
-   "image": null
-  },
-  {
-   "id": "extra-sauce-burgers",
-   "title": "Extra sauce — burgers",
-   "description": "Extra sauce pour burger et hot-dog : BBQ, piquante, aigre douce, moutarde miel ou ail et miel. Sauce supplémentaire.",
-   "category": "EXTRA",
-   "price_store": 1.0,
-   "price_delivery": 1.2,
-   "image": null
-  },
-  {
-   "id": "extra-pizza-fromage",
-   "title": "Extra pizza — Fromage",
-   "description": "Extra fromage pour pizza, selon le format de la pizza : 8, 10, 12 ou 14 pouces. Fromage supplémentaire.",
-   "category": "EXTRA",
-   "price_store": 3.99,
-   "price_delivery": 4.79,
-   "image": null
-  },
-  {
-   "id": "extra-pizza-garniture",
-   "title": "Extra pizza — Garniture",
-   "description": "Extra garniture pour pizza, selon le format de la pizza : tomates, poivrons verts, olives vertes, olives noires, poivrons rouges, oignons ou champignons. Garniture supplémentaire.",
-   "category": "EXTRA",
-   "price_store": 2.0,
-   "price_delivery": 2.4,
-   "image": null
-  },
-  {
-   "id": "extra-pizza-viande",
-   "title": "Extra pizza — Viande",
-   "description": "Extra viande pour pizza, selon le format de la pizza : viande tacos, gyros, bacon, philly steak, poulet, pepperoni, shawarma ou shish taouk. Viande supplémentaire.",
-   "category": "EXTRA",
-   "price_store": 3.99,
-   "price_delivery": 4.79,
-   "image": null
-  },
-  {
-   "id": "substitution-petite-poutine",
-   "title": "Substitution — petite poutine",
-   "description": "Substitution pour une petite poutine : remplacement de l'accompagnement d'un repas par une petite poutine. Option de substitution.",
-   "category": "EXTRA",
-   "price_store": 4.0,
-   "price_delivery": 4.8,
-   "image": null
-  },
-  {
-   "id": "bol-choix-du-chef-salade-reguliere",
-   "title": "Bol Choix du Chef — Salade régulière",
-   "description": "Bol Choix du Chef : frites, riz, salade régulière, pain pita avec sauce à salade et viande au choix du chef. Bol repas complet.",
-   "category": "Bol Choix du Chef",
-   "price_store": 8.16,
-   "price_delivery": 9.79,
-   "image": null
-  },
-  {
-   "id": "bol-choix-du-chef-salade-cesar",
-   "title": "Bol Choix du Chef — Salade César",
-   "description": "Bol Choix du Chef César : frites, riz, salade César, pain pita avec sauce à salade et viande au choix du chef. Bol repas complet.",
-   "category": "Bol Choix du Chef",
-   "price_store": 10.49,
-   "price_delivery": 12.59,
-   "image": null
-  },
-  {
-   "id": "bol-choix-du-chef-salade-grecque",
-   "title": "Bol Choix du Chef — Salade grecque",
-   "description": "Bol Choix du Chef grecque : frites, riz, salade grecque, pain pita avec sauce à salade et viande au choix du chef. Bol repas complet.",
-   "category": "Bol Choix du Chef",
-   "price_store": 10.99,
-   "price_delivery": 15.39,
-   "image": null
-  }
- ]
+  "source": "flux-google-merchant-bmbd (catalogue maître v3)",
+  "rule": "store = delivery/1.20",
+  "count": 198,
+  "items": [
+    {
+      "id": "6-mcx-frites-sauce-pepsi-croq-ou-ail",
+      "title": "6 MCX + Frites + Sauce + Pepsi (CROQ. OU AIL)",
+      "description": "6 morceaux de poulet frit croustillant ou ailes de poulet au choix, avec frites, sauce et Pepsi. Combo poulet frit avec frites et breuvage, à emporter.",
+      "category": "Ailes de Poulet ou Croquettes",
+      "price_store": 13.99,
+      "price_delivery": 16.79,
+      "image": "https://bmbd.ca/images/produits/6_MCX_CROQ.jpg"
+    },
+    {
+      "id": "10-mcx-frites-sauce-pepsi-croq-ou-ail",
+      "title": "10 MCX + Frites + Sauce + Pepsi (CROQ. OU AIL)",
+      "description": "10 morceaux de poulet frit croustillant ou ailes de poulet au choix, avec frites, sauce et Pepsi. Combo ailes et poulet frit avec frites et breuvage.",
+      "category": "Ailes de Poulet ou Croquettes",
+      "price_store": 16.99,
+      "price_delivery": 20.39,
+      "image": null
+    },
+    {
+      "id": "15-mcx-frites-2-sauces-pepsi-croq-ou-ail",
+      "title": "15 MCX + Frites + 2 Sauces + Pepsi (CROQ. OU AIL)",
+      "description": "15 morceaux de poulet frit croustillant ou ailes de poulet au choix, avec frites, 2 sauces et Pepsi. Combo poulet frit familial avec frites et breuvage.",
+      "category": "Ailes de Poulet ou Croquettes",
+      "price_store": 23.99,
+      "price_delivery": 28.79,
+      "image": "https://bmbd.ca/images/produits/15_MCX_CROQ.jpg"
+    },
+    {
+      "id": "25-mcx-frites-3-sauces-2-pepsi-croq-ou-ail",
+      "title": "25 MCX + Frites + 3 Sauces + 2 Pepsi (CROQ. OU AIL)",
+      "description": "25 morceaux de poulet frit croustillant ou ailes de poulet au choix, avec frites, 3 sauces et 2 Pepsi. Grand combo poulet frit et ailes avec frites et breuvages.",
+      "category": "Ailes de Poulet ou Croquettes",
+      "price_store": 29.99,
+      "price_delivery": 35.99,
+      "image": "https://bmbd.ca/images/produits/25_MCX_CROQ.jpg"
+    },
+    {
+      "id": "3-mcx-frites-sauce-salade-de-chou-pepsi-p-frits",
+      "title": "3 MCX + frites + sauce + salade de chou + Pepsi (P. FRITS)",
+      "description": "3 morceaux de poulet frit croustillant, avec frites, sauce, salade de choux et Pepsi. Repas poulet frit avec accompagnements et breuvage.",
+      "category": "Poulet frit",
+      "price_store": 14.99,
+      "price_delivery": 17.99,
+      "image": "https://bmbd.ca/images/produits/3_MCX_P_FRITS.jpg"
+    },
+    {
+      "id": "4-mcx-frites-sauce-salade-de-chou-pepsi-p-frits",
+      "title": "4 MCX + frites + sauce + salade de chou + Pepsi (P. FRITS)",
+      "description": "4 morceaux de poulet frit croustillant, avec frites, sauce, salade de choux et Pepsi. Repas poulet frit avec frites, salade de choux et breuvage.",
+      "category": "Poulet frit",
+      "price_store": 17.99,
+      "price_delivery": 21.59,
+      "image": "https://bmbd.ca/images/produits/4_MCX_P_FRITS.jpg"
+    },
+    {
+      "id": "9-mcx-frites-2-sauces-2-salades-de-chou-3-pep-da93",
+      "title": "9 MCX + frites + 2 sauces + 2 salades de chou + 3 Pepsi (P. FRITS)",
+      "description": "9 morceaux de poulet frit croustillant, avec frites, 2 sauces, 2 salades de choux et 3 Pepsi. Combo familial de poulet frit avec breuvages.",
+      "category": "Poulet frit",
+      "price_store": 39.99,
+      "price_delivery": 47.99,
+      "image": "https://bmbd.ca/images/produits/9_MCX_P_FRITS.jpg"
+    },
+    {
+      "id": "15-mcx-2-frites-3-sauces-2-salades-de-chou-4-4846",
+      "title": "15 MCX + 2 frites + 3 sauces + 2 salades de chou + 4 Pepsi (P. FRITS)",
+      "description": "15 morceaux de poulet frit croustillant, avec 2 portions de frites, 3 sauces, 2 salades de choux et 4 Pepsi. Grand combo familial de poulet frit.",
+      "category": "Poulet frit",
+      "price_store": 47.99,
+      "price_delivery": 57.59,
+      "image": null
+    },
+    {
+      "id": "trio-1-2-hamburgers-frite-breuvage",
+      "title": "Trio #1 — 2 hamburgers + frite + breuvage",
+      "description": "Trio hamburger : 2 hamburgers, frites et breuvage. Combo burger avec frites.",
+      "category": "Trios #1 à #18",
+      "price_store": 16.99,
+      "price_delivery": 20.39,
+      "image": null
+    },
+    {
+      "id": "trio-2-cheeseburger-6-ailes-de-poulet-breuvage",
+      "title": "Trio #2 — Cheeseburger + 6 ailes de poulet + breuvage",
+      "description": "Trio cheeseburger et ailes : 1 cheeseburger, 6 ailes de poulet et breuvage. Combo burger et ailes de poulet.",
+      "category": "Trios #1 à #18",
+      "price_store": 16.99,
+      "price_delivery": 20.39,
+      "image": "https://bmbd.ca/images/produits/Trio_2.jpg"
+    },
+    {
+      "id": "trio-3-cheeseburger-double-rondelles-d-oignon-35f8",
+      "title": "Trio #3 — Cheeseburger double + rondelles d'oignon + breuvage",
+      "description": "Trio cheeseburger double : cheeseburger double, rondelles d'oignon et breuvage. Combo burger double avec rondelles d'oignon.",
+      "category": "Trios #1 à #18",
+      "price_store": 16.99,
+      "price_delivery": 20.39,
+      "image": null
+    },
+    {
+      "id": "trio-4-2-burgers-poulet-frite-breuvage",
+      "title": "Trio #4 — 2 burgers poulet + frite + breuvage",
+      "description": "Trio burgers poulet : 2 burgers au poulet, frites et breuvage. Combo burger poulet avec frites.",
+      "category": "Trios #1 à #18",
+      "price_store": 20.99,
+      "price_delivery": 25.19,
+      "image": null
+    },
+    {
+      "id": "trio-5-burger-poulet-6-ailes-de-poulet-breuvage",
+      "title": "Trio #5 — Burger poulet + 6 ailes de poulet + breuvage",
+      "description": "Trio burger poulet et ailes : 1 burger au poulet, 6 ailes de poulet et breuvage. Combo poulet avec burger et ailes.",
+      "category": "Trios #1 à #18",
+      "price_store": 16.99,
+      "price_delivery": 20.39,
+      "image": "https://bmbd.ca/images/produits/Trio_5.jpg"
+    },
+    {
+      "id": "trio-6-burger-double-poulet-mozza-rondelles-d-37e3",
+      "title": "Trio #6 — Burger double poulet mozza + rondelles d'oignon + breuvage",
+      "description": "Trio burger poulet mozza : burger double poulet et mozzarella, rondelles d'oignon et breuvage. Combo burger poulet avec rondelles d'oignon.",
+      "category": "Trios #1 à #18",
+      "price_store": 20.99,
+      "price_delivery": 25.19,
+      "image": "https://bmbd.ca/images/produits/Trio_6.jpg"
+    },
+    {
+      "id": "trio-7-2-hot-dogs-vapeur-frite-breuvage",
+      "title": "Trio #7 — 2 hot-dogs Vapeur + frite + breuvage",
+      "description": "Trio hot-dogs vapeur : 2 hot-dogs vapeur, frites et breuvage. Combo hot-dog de casse-croûte avec frites.",
+      "category": "Trios #1 à #18",
+      "price_store": 9.5,
+      "price_delivery": 11.4,
+      "image": "https://bmbd.ca/images/produits/Trio_7.jpg"
+    },
+    {
+      "id": "trio-8-2-hot-dogs-michigan-frites-breuvage",
+      "title": "Trio #8 — 2 hot-dogs Michigan + frites + breuvage",
+      "description": "Trio hot-dogs Michigan : 2 hot-dogs Michigan, frites et breuvage. Combo hot-dog de casse-croûte avec frites.",
+      "category": "Trios #1 à #18",
+      "price_store": 13.99,
+      "price_delivery": 16.79,
+      "image": "https://bmbd.ca/images/produits/Trio_8.jpg"
+    },
+    {
+      "id": "trio-9-2-hot-dogs-supremes-fromage-bacon-frit-424c",
+      "title": "Trio #9 — 2 hot-dogs suprêmes fromage & bacon + frites + breuvage",
+      "description": "Trio hot-dogs suprêmes : 2 hot-dogs avec fromage et bacon, frites et breuvage. Combo hot-dog suprême avec frites.",
+      "category": "Trios #1 à #18",
+      "price_store": 14.99,
+      "price_delivery": 17.99,
+      "image": "https://bmbd.ca/images/produits/Trio_9.jpg"
+    },
+    {
+      "id": "trio-10-2-pitas-shish-taouk-shawarma-ou-gyros-27a8",
+      "title": "Trio #10 — 2 pitas Shish Taouk, Shawarma ou Gyros + 2 mini poutines + 2 breuvages",
+      "description": "Trio pitas libanais : 2 pitas au choix (shish taouk, shawarma ou gyros), 2 mini poutines et 2 breuvages. Combo pita et poutine pour deux.",
+      "category": "Trios #1 à #18",
+      "price_store": 26.99,
+      "price_delivery": 32.39,
+      "image": "https://bmbd.ca/images/produits/Trio_10.jpg"
+    },
+    {
+      "id": "trio-11-2-assiettes-shish-taouk-shawarma-ou-g-4f81",
+      "title": "Trio #11 — 2 assiettes Shish Taouk, Shawarma ou Gyros + 2 breuvages",
+      "description": "Trio assiettes libanaises : 2 assiettes au choix (shish taouk, shawarma ou gyros) et 2 breuvages. Combo assiette libanaise pour deux.",
+      "category": "Trios #1 à #18",
+      "price_store": 28.99,
+      "price_delivery": 34.79,
+      "image": "https://bmbd.ca/images/produits/Trio_11.jpg"
+    },
+    {
+      "id": "trio-12-2-assiettes-deux-brochettes-poulet-ou-420e",
+      "title": "Trio #12 — 2 assiettes deux brochettes poulet ou porc + 2 breuvages",
+      "description": "Trio brochettes : 2 assiettes de deux brochettes grillées, poulet ou porc, et 2 breuvages. Combo brochettes grillées pour deux.",
+      "category": "Trios #1 à #18",
+      "price_store": 39.99,
+      "price_delivery": 47.99,
+      "image": null
+    },
+    {
+      "id": "trio-13-pizza-ghetti",
+      "title": "Trio #13 — Pizza-Ghetti",
+      "description": "Trio pizza-ghetti : pizza et spaghetti. Combo italien pizza et pâtes.",
+      "category": "Trios #1 à #18",
+      "price_store": 21.99,
+      "price_delivery": 26.39,
+      "image": "https://bmbd.ca/images/produits/Trio_13.jpg"
+    },
+    {
+      "id": "trio-14-pizza-cesar",
+      "title": "Trio #14 — Pizza César",
+      "description": "Trio pizza et salade César : pizza et salade César avec laitue, parmesan et vinaigrette. Combo pizza et salade.",
+      "category": "Trios #1 à #18",
+      "price_store": 21.99,
+      "price_delivery": 26.39,
+      "image": "https://bmbd.ca/images/produits/Trio_14.jpg"
+    },
+    {
+      "id": "trio-15-pizza-lasagne",
+      "title": "Trio #15 — Pizza Lasagne",
+      "description": "Trio pizza et lasagne : pizza et lasagne gratinée au fromage. Combo italien pizza et lasagne.",
+      "category": "Trios #1 à #18",
+      "price_store": 22.99,
+      "price_delivery": 27.59,
+      "image": "https://bmbd.ca/images/produits/Trio_15.jpg"
+    },
+    {
+      "id": "trio-16-lasagne-salade-du-chef-breuvage",
+      "title": "Trio #16 — Lasagne + salade du chef + breuvage",
+      "description": "Trio lasagne : lasagne gratinée, salade du chef et breuvage. Combo lasagne avec salade.",
+      "category": "Trios #1 à #18",
+      "price_store": 22.99,
+      "price_delivery": 27.59,
+      "image": null
+    },
+    {
+      "id": "trio-17-spaghetti-salade-du-chef-breuvage",
+      "title": "Trio #17 — Spaghetti + salade du chef + breuvage",
+      "description": "Trio spaghetti : spaghetti, salade du chef et breuvage. Combo pâtes italiennes avec salade.",
+      "category": "Trios #1 à #18",
+      "price_store": 21.99,
+      "price_delivery": 26.39,
+      "image": null
+    },
+    {
+      "id": "trio-18-deux-salades-proteinees-2-breuvages",
+      "title": "Trio #18 — Deux salades protéinées + 2 breuvages",
+      "description": "Trio salades protéinées : 2 salades avec protéine et 2 breuvages. Combo salade repas pour deux.",
+      "category": "Trios #1 à #18",
+      "price_store": 23.99,
+      "price_delivery": 28.79,
+      "image": "https://bmbd.ca/images/produits/Trio_18.jpg"
+    },
+    {
+      "id": "tacos-trio-familiale",
+      "title": "Tacos Trio Familiale",
+      "description": "Tacos format familial : tacos mexicains pour la famille. Combo tacos en grand format.",
+      "category": "Family Combos",
+      "price_store": 35.99,
+      "price_delivery": 43.19,
+      "image": "https://bmbd.ca/images/produits/tacos-trio-familiale-scene_taco.jpg"
+    },
+    {
+      "id": "4-assiettes-libanais-au-choix",
+      "title": "4 Assiettes Libanais au Choix",
+      "description": "4 assiettes libanaises composées au choix, avec riz et accompagnements. Combo familial de cuisine libanaise pour quatre personnes.",
+      "category": "Family Combos",
+      "price_store": 63.99,
+      "price_delivery": 76.79,
+      "image": "https://bmbd.ca/images/produits/4_Assiettes_Libanais_au_Choix.jpg"
+    },
+    {
+      "id": "4-pita-libanais-trio-au-choix",
+      "title": "4 Pita Libanais Trio au Choix",
+      "description": "4 trios de pitas libanais au choix : shish taouk, shawarma ou gyros. Combo familial de pitas libanais pour quatre personnes.",
+      "category": "Family Combos",
+      "price_store": 45.99,
+      "price_delivery": 55.19,
+      "image": "https://bmbd.ca/images/produits/pita-trio-au-choix_pi-pita.jpg"
+    },
+    {
+      "id": "pizza-napolitaine",
+      "title": "Pizza Napolitaine",
+      "description": "Pizza napolitaine : pâte à pizza, sauce tomate et fromage fondu. Pizza italienne.",
+      "category": "Pizza",
+      "price_store": 10.0,
+      "price_delivery": 12.0,
+      "image": "https://bmbd.ca/images/produits/Pizza_Napolitaine.jpg"
+    },
+    {
+      "id": "pizza-vegetarienne",
+      "title": "Pizza Végétarienne",
+      "description": "Pizza végétarienne : pâte à pizza garnie de légumes et de fromage fondu. Pizza aux légumes.",
+      "category": "Pizza",
+      "price_store": 11.0,
+      "price_delivery": 13.2,
+      "image": "https://bmbd.ca/images/produits/Pizza_Vegetarienne.jpg"
+    },
+    {
+      "id": "pizza-toute-garnie",
+      "title": "Pizza Toute Garnie",
+      "description": "Pizza toute garnie : pepperoni, légumes et fromage fondu sur pâte à pizza. Pizza garnie complète.",
+      "category": "Pizza",
+      "price_store": 11.0,
+      "price_delivery": 13.2,
+      "image": "https://bmbd.ca/images/produits/Pizza_Toute_Garnie.jpg"
+    },
+    {
+      "id": "pizza-pepperonata",
+      "title": "Pizza Pepperonata",
+      "description": "Pizza pepperonata au pepperoni : pâte à pizza, pepperoni et fromage fondu. Pizza au pepperoni.",
+      "category": "Pizza",
+      "price_store": 11.0,
+      "price_delivery": 13.2,
+      "image": "https://bmbd.ca/images/produits/Pizza_Pepperonata.jpg"
+    },
+    {
+      "id": "pizza-poulet",
+      "title": "Pizza Poulet",
+      "description": "Pizza au poulet : morceaux de poulet et fromage fondu sur pâte à pizza. Pizza poulet.",
+      "category": "Pizza",
+      "price_store": 11.5,
+      "price_delivery": 13.8,
+      "image": "https://bmbd.ca/images/produits/Pizza_Poulet.jpg"
+    },
+    {
+      "id": "pizza-bacon",
+      "title": "Pizza Bacon",
+      "description": "Pizza au bacon : bacon et fromage fondu sur pâte à pizza. Pizza bacon et fromage.",
+      "category": "Pizza",
+      "price_store": 11.5,
+      "price_delivery": 13.8,
+      "image": "https://bmbd.ca/images/produits/Pizza_Bacon.jpg"
+    },
+    {
+      "id": "pizza-shawarma",
+      "title": "Pizza Shawarma",
+      "description": "Pizza shawarma : viande shawarma et fromage fondu sur pâte à pizza. Pizza libanaise au shawarma.",
+      "category": "Pizza",
+      "price_store": 11.99,
+      "price_delivery": 14.39,
+      "image": "https://bmbd.ca/images/produits/Pizza_Shawarma.jpg"
+    },
+    {
+      "id": "pizza-shish-taouk",
+      "title": "Pizza Shish Taouk",
+      "description": "Pizza shish taouk : poulet shish taouk mariné et grillé, fromage fondu sur pâte à pizza. Pizza libanaise au poulet.",
+      "category": "Pizza",
+      "price_store": 11.99,
+      "price_delivery": 14.39,
+      "image": "https://bmbd.ca/images/produits/Pizza_Shish_Taouk.jpg"
+    },
+    {
+      "id": "pizza-tacos",
+      "title": "Pizza Tacos",
+      "description": "Pizza tacos : garniture style tacos, épices mexicaines et fromage fondu sur pâte à pizza. Pizza mexicaine.",
+      "category": "Pizza",
+      "price_store": 11.99,
+      "price_delivery": 14.39,
+      "image": "https://bmbd.ca/images/produits/Pizza_Tacos.jpg"
+    },
+    {
+      "id": "pizza-gyros",
+      "title": "Pizza Gyros",
+      "description": "Pizza gyros : viande gyros et fromage fondu sur pâte à pizza. Pizza grecque au gyros.",
+      "category": "Pizza",
+      "price_store": 11.99,
+      "price_delivery": 14.39,
+      "image": "https://bmbd.ca/images/produits/Pizza_Gyros.jpg"
+    },
+    {
+      "id": "pizza-philly-steak",
+      "title": "Pizza Philly Steak",
+      "description": "Pizza Philly steak : steak style Philadelphie et fromage fondu sur pâte à pizza. Pizza au steak.",
+      "category": "Pizza",
+      "price_store": 11.99,
+      "price_delivery": 14.39,
+      "image": "https://bmbd.ca/images/produits/Pizza_Philly_Steak.jpg"
+    },
+    {
+      "id": "pain-magique",
+      "title": "Pain Magique",
+      "description": "Pain magique : pain maison doré au four, spécialité de la maison. Pain en accompagnement.",
+      "category": "Pizza",
+      "price_store": 11.99,
+      "price_delivery": 14.39,
+      "image": "https://bmbd.ca/images/produits/Pain_Magique.jpg"
+    },
+    {
+      "id": "pain-magique-fromage",
+      "title": "Pain Magique Fromage",
+      "description": "Pain magique au fromage : pain maison doré garni de fromage fondu. Pain au fromage en accompagnement.",
+      "category": "Pizza",
+      "price_store": 13.99,
+      "price_delivery": 16.79,
+      "image": "https://bmbd.ca/images/produits/Pain_Magique_Fromage.jpg"
+    },
+    {
+      "id": "2x-pizza-petite-10",
+      "title": "2x Pizza Petite 10\"",
+      "description": "2 pizzas petites 10 pouces au choix des garnitures. Combo de deux pizzas petit format.",
+      "category": "Double 2x Pizza",
+      "price_store": 27.99,
+      "price_delivery": 33.59,
+      "image": "https://bmbd.ca/images/produits/2x_Pizza_Petite_10.jpg"
+    },
+    {
+      "id": "2x-pizza-moyenne-12",
+      "title": "2x Pizza Moyenne 12\"",
+      "description": "2 pizzas moyennes 12 pouces au choix des garnitures. Combo de deux pizzas format moyen.",
+      "category": "Double 2x Pizza",
+      "price_store": 33.99,
+      "price_delivery": 40.79,
+      "image": "https://bmbd.ca/images/produits/2x_Pizza_Moyenne_12.jpg"
+    },
+    {
+      "id": "2x-pizza-large-14",
+      "title": "2x Pizza Large 14\"",
+      "description": "2 pizzas larges 14 pouces au choix des garnitures. Combo de deux pizzas grand format.",
+      "category": "Double 2x Pizza",
+      "price_store": 44.99,
+      "price_delivery": 53.99,
+      "image": "https://bmbd.ca/images/produits/2x_Pizza_Large_14.jpg"
+    },
+    {
+      "id": "combo-a-pizza-petite-10-petite-poutine",
+      "title": "Combo A — Pizza Petite 10\" + petite poutine",
+      "description": "Combo pizza et poutine : pizza petite 10 pouces et petite poutine (frites, fromage en grains, sauce). Combo pizza-poutine.",
+      "category": "Promo Pizza",
+      "price_store": 24.99,
+      "price_delivery": 29.99,
+      "image": "https://bmbd.ca/images/produits/Combo_A.jpg"
+    },
+    {
+      "id": "combo-b-pizza-moyenne-12-moyenne-poutine",
+      "title": "Combo B — Pizza Moyenne 12\" + moyenne poutine",
+      "description": "Combo pizza et poutine : pizza moyenne 12 pouces et poutine moyenne (frites, fromage en grains, sauce).",
+      "category": "Promo Pizza",
+      "price_store": 28.99,
+      "price_delivery": 34.79,
+      "image": "https://bmbd.ca/images/produits/Combo_B.jpg"
+    },
+    {
+      "id": "combo-c-pizza-large-14-grande-poutine",
+      "title": "Combo C — Pizza Large 14\" + grande poutine",
+      "description": "Combo pizza et poutine : pizza large 14 pouces et grande poutine (frites, fromage en grains, sauce).",
+      "category": "Promo Pizza",
+      "price_store": 34.99,
+      "price_delivery": 41.99,
+      "image": "https://bmbd.ca/images/produits/Combo_C.png"
+    },
+    {
+      "id": "combo-1-pizza-bambino-2-pilons-frit-salade-et-00f3",
+      "title": "Combo #1 — Pizza Bambino + 2 Pilons Frit + salade et sauce + frite + Pepsi",
+      "description": "Combo pizza et poulet frit : pizza bambino, 2 pilons de poulet frit, salade, sauce, frites et Pepsi. Combo avec breuvage.",
+      "category": "Promo Pizza",
+      "price_store": 27.25,
+      "price_delivery": 32.7,
+      "image": "https://bmbd.ca/images/produits/Combo_1.jpg"
+    },
+    {
+      "id": "combo-2-pizza-petite-3-pilons-frit-salade-et-8ee1",
+      "title": "Combo #2 — Pizza Petite + 3 Pilons Frit + salade et sauce + frite + 2 Pepsi",
+      "description": "Combo pizza et poulet frit : pizza petite, 3 pilons de poulet frit, salade, sauce, frites et 2 Pepsi. Combo avec breuvages.",
+      "category": "Promo Pizza",
+      "price_store": 29.75,
+      "price_delivery": 35.7,
+      "image": "https://bmbd.ca/images/produits/Combo_2.jpg"
+    },
+    {
+      "id": "combo-3-pizza-moyenne-4-pilons-frit-salade-et-ce1c",
+      "title": "Combo #3 — Pizza Moyenne + 4 Pilons Frit + salade et sauce + frite + 4 canettes de Pepsi",
+      "description": "Combo pizza et poulet frit : pizza moyenne, 4 pilons de poulet frit, salade, sauce, frites et 4 canettes de Pepsi. Combo familial avec breuvages.",
+      "category": "Promo Pizza",
+      "price_store": 35.5,
+      "price_delivery": 42.6,
+      "image": "https://bmbd.ca/images/produits/Combo_3.jpg"
+    },
+    {
+      "id": "combo-4-pizza-large-5-pilons-frit-salade-et-s-a0d7",
+      "title": "Combo #4 — Pizza Large + 5 Pilons Frit + salade et sauce + frite + 4 canettes de Pepsi",
+      "description": "Combo pizza et poulet frit : pizza large, 5 pilons de poulet frit, salade, sauce, frites et 4 canettes de Pepsi. Grand combo avec breuvages.",
+      "category": "Promo Pizza",
+      "price_store": 40.99,
+      "price_delivery": 49.19,
+      "image": "https://bmbd.ca/images/produits/Combo_4.jpg"
+    },
+    {
+      "id": "combo-5-pizza-bambino-10-ailes-ou-12-croquett-767b",
+      "title": "Combo #5 — Pizza Bambino + 10 ailes ou 12 croquettes + 1 Pepsi",
+      "description": "Combo pizza et ailes : pizza bambino, 10 ailes de poulet ou 12 croquettes de poulet, et Pepsi. Combo ailes et croquettes avec breuvage.",
+      "category": "Promo Pizza",
+      "price_store": 27.9,
+      "price_delivery": 33.48,
+      "image": "https://bmbd.ca/images/produits/Combo_5.jpg"
+    },
+    {
+      "id": "combo-6-pizza-petite-12-ailes-ou-15-croquette-7ef0",
+      "title": "Combo #6 — Pizza Petite + 12 ailes ou 15 croquettes + 2 Pepsi",
+      "description": "Combo pizza et ailes : pizza petite, 12 ailes de poulet ou 15 croquettes de poulet, et 2 Pepsi. Combo ailes et croquettes avec breuvages.",
+      "category": "Promo Pizza",
+      "price_store": 30.1,
+      "price_delivery": 36.12,
+      "image": "https://bmbd.ca/images/produits/Combo_6.jpg"
+    },
+    {
+      "id": "combo-7-pizza-moyenne-15-ailes-ou-18-croquett-0732",
+      "title": "Combo #7 — Pizza Moyenne + 15 ailes ou 18 croquettes + 4 canettes de Pepsi",
+      "description": "Combo pizza et ailes : pizza moyenne, 15 ailes de poulet ou 18 croquettes de poulet, et 4 canettes de Pepsi. Combo ailes et croquettes avec breuvages.",
+      "category": "Promo Pizza",
+      "price_store": 37.45,
+      "price_delivery": 44.94,
+      "image": null
+    },
+    {
+      "id": "combo-8-pizza-large-20-ailes-ou-25-croquettes-da1f",
+      "title": "Combo #8 — Pizza Large + 20 ailes ou 25 croquettes + 4 canettes de Pepsi",
+      "description": "Combo pizza et ailes : pizza large, 20 ailes de poulet ou 25 croquettes de poulet, et 4 canettes de Pepsi. Grand combo ailes et croquettes avec breuvages.",
+      "category": "Promo Pizza",
+      "price_store": 42.9,
+      "price_delivery": 51.48,
+      "image": "https://bmbd.ca/images/produits/Combo_8.jpg"
+    },
+    {
+      "id": "combo-9-pizza-bambino-sous-marin-pepsi",
+      "title": "Combo #9 — Pizza Bambino + sous-marin + Pepsi",
+      "description": "Combo pizza et sous-marin : pizza bambino, sous-marin et Pepsi. Combo avec breuvage.",
+      "category": "Promo Pizza",
+      "price_store": 28.1,
+      "price_delivery": 33.72,
+      "image": "https://bmbd.ca/images/produits/Combo_9.jpg"
+    },
+    {
+      "id": "combo-10-pizza-petite-sous-marin-pepsi",
+      "title": "Combo #10 — Pizza Petite + sous-marin + Pepsi",
+      "description": "Combo pizza et sous-marin : pizza petite, sous-marin et Pepsi. Combo avec breuvage.",
+      "category": "Promo Pizza",
+      "price_store": 30.9,
+      "price_delivery": 37.08,
+      "image": "https://bmbd.ca/images/produits/Combo_10.jpg"
+    },
+    {
+      "id": "combo-11-pizza-moyenne-sous-marin-pepsi",
+      "title": "Combo #11 — Pizza Moyenne + sous-marin + Pepsi",
+      "description": "Combo pizza et sous-marin : pizza moyenne, sous-marin et Pepsi. Combo avec breuvage.",
+      "category": "Promo Pizza",
+      "price_store": 36.9,
+      "price_delivery": 44.28,
+      "image": "https://bmbd.ca/images/produits/Combo_11.jpg"
+    },
+    {
+      "id": "combo-12-pizza-large-sous-marin-pepsi",
+      "title": "Combo #12 — Pizza Large + sous-marin + Pepsi",
+      "description": "Combo pizza et sous-marin : pizza large, sous-marin et Pepsi. Combo avec breuvage.",
+      "category": "Promo Pizza",
+      "price_store": 41.45,
+      "price_delivery": 49.74,
+      "image": "https://bmbd.ca/images/produits/Combo_12.jpg"
+    },
+    {
+      "id": "2-pizzas-combo-deluxe-2x-bambino",
+      "title": "2 Pizzas COMBO DELUXE — 2x Bambino",
+      "description": "Combo deluxe : 2 pizzas bambino au choix des garnitures. Combo de deux pizzas petit format.",
+      "category": "Promo Pizza",
+      "price_store": 32.99,
+      "price_delivery": 39.59,
+      "image": "https://bmbd.ca/images/produits/2_Pizzas_COMBO_DELUXE_Bambino.jpg"
+    },
+    {
+      "id": "2-pizzas-combo-deluxe-2x-petite",
+      "title": "2 Pizzas COMBO DELUXE — 2x Petite",
+      "description": "Combo deluxe : 2 pizzas petites au choix des garnitures. Combo de deux pizzas.",
+      "category": "Promo Pizza",
+      "price_store": 36.45,
+      "price_delivery": 43.74,
+      "image": "https://bmbd.ca/images/produits/DELUXE_Petite.jpg"
+    },
+    {
+      "id": "2-pizzas-combo-deluxe-2x-moyenne",
+      "title": "2 Pizzas COMBO DELUXE — 2x Moyenne",
+      "description": "Combo deluxe : 2 pizzas moyennes au choix des garnitures. Combo de deux pizzas format moyen.",
+      "category": "Promo Pizza",
+      "price_store": 40.45,
+      "price_delivery": 48.54,
+      "image": "https://bmbd.ca/images/produits/DELUXE_Moyenne.jpg"
+    },
+    {
+      "id": "2-pizzas-combo-deluxe-2x-large",
+      "title": "2 Pizzas COMBO DELUXE — 2x Large",
+      "description": "Combo deluxe : 2 pizzas larges au choix des garnitures. Combo de deux pizzas grand format.",
+      "category": "Promo Pizza",
+      "price_store": 43.95,
+      "price_delivery": 52.74,
+      "image": "https://bmbd.ca/images/produits/DELUXE_Large.jpg"
+    },
+    {
+      "id": "promo-une-pizza-large-14-emporter-seulement",
+      "title": "Promo — Une pizza large 14\" (emporter seulement)",
+      "description": "Pizza large 14 pouces au choix : fromage, pepperoni ou champignon. Menu promotionnel, pour emporter seulement; le prix de l'affiche est indiqué + taxes.",
+      "category": "Menu promotionnel",
+      "price_store": 16.99,
+      "price_delivery": 20.39,
+      "image": null
+    },
+    {
+      "id": "promo-repas-familial-emporter-seulement",
+      "title": "Promo — Repas familial (emporter seulement)",
+      "description": "Repas familial : pizza large 14 pouces (fromage, pepperoni, toute garnie ou végétarienne), 6 morceaux de poulet frit, 1 frite, 1 salade de chou et 1 sauce au choix. Menu promotionnel, pour emporter seulement; le prix de l'affiche est indiqué + taxes.",
+      "category": "Menu promotionnel",
+      "price_store": 40.99,
+      "price_delivery": 49.19,
+      "image": null
+    },
+    {
+      "id": "promo-super-familial-emporter-seulement",
+      "title": "Promo — Super familial (emporter seulement)",
+      "description": "Super familial : 2 pizzas larges 14 pouces (fromage, pepperoni, toute garnie ou végétarienne), 6 morceaux de poulet frit, 1 frite, 1 salade de chou, 1 sauce au choix et 4 breuvages. Menu promotionnel, pour emporter seulement; le prix de l'affiche est indiqué + taxes.",
+      "category": "Menu promotionnel",
+      "price_store": 59.99,
+      "price_delivery": 71.99,
+      "image": null
+    },
+    {
+      "id": "sous-marin-pepperoni-7",
+      "title": "Sous-marin Pepperoni — 7\"",
+      "description": "Sous-marin pepperoni format 7\" : pepperoni et fromage, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Pepperoni.jpg"
+    },
+    {
+      "id": "sous-marin-pepperoni-14",
+      "title": "Sous-marin Pepperoni — 14\"",
+      "description": "Sous-marin pepperoni format 14\" : pepperoni et fromage, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 16.0,
+      "price_delivery": 19.2,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Pepperoni.jpg"
+    },
+    {
+      "id": "sous-marin-shawarma-7",
+      "title": "Sous-marin Shawarma — 7\"",
+      "description": "Sous-marin shawarma format 7\" : viande shawarma, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 9.5,
+      "price_delivery": 11.4,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Shawarma.jpg"
+    },
+    {
+      "id": "sous-marin-shawarma-14",
+      "title": "Sous-marin Shawarma — 14\"",
+      "description": "Sous-marin shawarma format 14\" : viande shawarma, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 17.5,
+      "price_delivery": 21.0,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Shawarma.jpg"
+    },
+    {
+      "id": "sous-marin-shish-taouk-7",
+      "title": "Sous-marin Shish Taouk — 7\"",
+      "description": "Sous-marin shish taouk format 7\" : poulet shish taouk mariné et grillé, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 9.5,
+      "price_delivery": 11.4,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Shish_Taouk.jpg"
+    },
+    {
+      "id": "sous-marin-shish-taouk-14",
+      "title": "Sous-marin Shish Taouk — 14\"",
+      "description": "Sous-marin shish taouk format 14\" : poulet shish taouk mariné et grillé, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 17.5,
+      "price_delivery": 21.0,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Shish_Taouk.jpg"
+    },
+    {
+      "id": "sous-marin-steak-7",
+      "title": "Sous-marin Steak — 7\"",
+      "description": "Sous-marin steak format 7\" : steak, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 9.35,
+      "price_delivery": 11.22,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Steak.jpg"
+    },
+    {
+      "id": "sous-marin-steak-14",
+      "title": "Sous-marin Steak — 14\"",
+      "description": "Sous-marin steak format 14\" : steak, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 16.75,
+      "price_delivery": 20.1,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Steak.jpg"
+    },
+    {
+      "id": "sous-marin-poulet-7",
+      "title": "Sous-marin Poulet — 7\"",
+      "description": "Sous-marin poulet format 7\" : poulet, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 9.35,
+      "price_delivery": 11.22,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Poulet.jpg"
+    },
+    {
+      "id": "sous-marin-poulet-14",
+      "title": "Sous-marin Poulet — 14\"",
+      "description": "Sous-marin poulet format 14\" : poulet, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 16.75,
+      "price_delivery": 20.1,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Poulet.jpg"
+    },
+    {
+      "id": "sous-marin-gyros-7",
+      "title": "Sous-marin Gyros — 7\"",
+      "description": "Sous-marin gyros format 7\" : viande gyros, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 9.35,
+      "price_delivery": 11.22,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Gyros.jpg"
+    },
+    {
+      "id": "sous-marin-gyros-14",
+      "title": "Sous-marin Gyros — 14\"",
+      "description": "Sous-marin gyros format 14\" : viande gyros, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 16.75,
+      "price_delivery": 20.1,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Gyros.jpg"
+    },
+    {
+      "id": "sous-marin-tacos-7",
+      "title": "Sous-marin Tacos — 7\"",
+      "description": "Sous-marin tacos format 7\" : garniture tacos assaisonnée aux épices mexicaines, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 9.35,
+      "price_delivery": 11.22,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Tacos.jpg"
+    },
+    {
+      "id": "sous-marin-tacos-14",
+      "title": "Sous-marin Tacos — 14\"",
+      "description": "Sous-marin tacos format 14\" : garniture tacos assaisonnée aux épices mexicaines, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 16.75,
+      "price_delivery": 20.1,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Tacos.jpg"
+    },
+    {
+      "id": "sous-marin-vegetarienne-7",
+      "title": "Sous-marin Végétarienne — 7\"",
+      "description": "Sous-marin végétarienne format 7\" : légumes grillés et fromage, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Vegetarienne.jpg"
+    },
+    {
+      "id": "sous-marin-vegetarienne-14",
+      "title": "Sous-marin Végétarienne — 14\"",
+      "description": "Sous-marin végétarienne format 14\" : légumes grillés et fromage, poivrons vert ou rouge, laitue, tomate, oignon et champignon dans un pain à sous-marin. Sandwich sous-marin.",
+      "category": "Sous-Marins",
+      "price_store": 16.0,
+      "price_delivery": 19.2,
+      "image": "https://bmbd.ca/images/produits/Sous_marin_Vegetarienne.jpg"
+    },
+    {
+      "id": "frites-maison",
+      "title": "Frites Maison",
+      "description": "Frites maison : pommes de terre frites, dorées et croustillantes. Accompagnement de frites.",
+      "category": "FRITES/POUTINES",
+      "price_store": 4.49,
+      "price_delivery": 5.39,
+      "image": "https://bmbd.ca/images/produits/Frites_Maison.jpg"
+    },
+    {
+      "id": "poutine-classique",
+      "title": "Poutine classique",
+      "description": "Poutine classique : frites, fromage en grains et sauce à poutine. Poutine québécoise.",
+      "category": "FRITES/POUTINES",
+      "price_store": 6.99,
+      "price_delivery": 8.39,
+      "image": "https://bmbd.ca/images/produits/Poutine_classique.jpg"
+    },
+    {
+      "id": "poutine-tacos",
+      "title": "Poutine Tacos",
+      "description": "Poutine tacos : frites, fromage en grains, sauce et garniture tacos aux épices mexicaines. Poutine mexicaine.",
+      "category": "FRITES/POUTINES",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Poutine_Tacos.jpg"
+    },
+    {
+      "id": "poutine-toute-garnie",
+      "title": "Poutine Toute Garnie",
+      "description": "Poutine toute garnie : frites, fromage en grains, sauce et garnitures complètes. Poutine garnie.",
+      "category": "FRITES/POUTINES",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Poutine_Toute_Garnie.jpg"
+    },
+    {
+      "id": "poutine-gyros",
+      "title": "Poutine Gyros",
+      "description": "Poutine gyros : frites, fromage en grains, sauce et viande gyros. Poutine grecque.",
+      "category": "FRITES/POUTINES",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Poutine_Gyros.jpg"
+    },
+    {
+      "id": "poutine-italienne",
+      "title": "Poutine Italienne",
+      "description": "Poutine italienne : frites, fromage en grains et sauce italienne. Poutine à la sauce à spaghetti.",
+      "category": "FRITES/POUTINES",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Poutine_Italienne.jpg"
+    },
+    {
+      "id": "poutine-steak",
+      "title": "Poutine Steak",
+      "description": "Poutine au steak : frites, fromage en grains, sauce et morceaux de steak. Poutine au bœuf.",
+      "category": "FRITES/POUTINES",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Poutine_Steak.jpg"
+    },
+    {
+      "id": "poutine-shish-taouk",
+      "title": "Poutine Shish Taouk",
+      "description": "Poutine shish taouk : frites, fromage en grains, sauce et poulet shish taouk mariné et grillé. Poutine libanaise au poulet.",
+      "category": "FRITES/POUTINES",
+      "price_store": 9.25,
+      "price_delivery": 11.1,
+      "image": "https://bmbd.ca/images/produits/Poutine_Shish_Taouk.jpg"
+    },
+    {
+      "id": "poutine-hot-dog",
+      "title": "Poutine Hot-dog",
+      "description": "Poutine hot-dog : frites, fromage en grains, sauce et morceaux de hot-dog. Poutine de casse-croûte.",
+      "category": "FRITES/POUTINES",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Poutine_Hot_dog.jpg"
+    },
+    {
+      "id": "poutine-bacon",
+      "title": "Poutine Bacon",
+      "description": "Poutine au bacon : frites, fromage en grains, sauce et bacon. Poutine bacon et fromage.",
+      "category": "FRITES/POUTINES",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Poutine_Bacon.jpg"
+    },
+    {
+      "id": "frites-sauce",
+      "title": "Frites Sauce",
+      "description": "Frites sauce : pommes de terre frites nappées de sauce. Accompagnement de frites en sauce.",
+      "category": "FRITES/POUTINES",
+      "price_store": 6.74,
+      "price_delivery": 8.09,
+      "image": "https://bmbd.ca/images/produits/Frites_Sauce.jpg"
+    },
+    {
+      "id": "frites-michigan",
+      "title": "Frites Michigan",
+      "description": "Frites Michigan : pommes de terre frites garnies façon Michigan, avec sauce. Accompagnement de frites garnies.",
+      "category": "FRITES/POUTINES",
+      "price_store": 8.99,
+      "price_delivery": 10.79,
+      "image": "https://bmbd.ca/images/produits/Frites_Michigan.jpg"
+    },
+    {
+      "id": "poutine-shawarma",
+      "title": "Poutine Shawarma",
+      "description": "Poutine shawarma : frites, fromage en grains, sauce et viande shawarma. Poutine libanaise.",
+      "category": "FRITES/POUTINES",
+      "price_store": 9.25,
+      "price_delivery": 11.1,
+      "image": "https://bmbd.ca/images/produits/Poutine_Shawarma.jpg"
+    },
+    {
+      "id": "big-matt",
+      "title": "Big Matt",
+      "description": "Big Matt : hamburger avec galette de bœuf et garnitures complètes, dans un pain à burger. Burger de casse-croûte.",
+      "category": "Casse-Croûte",
+      "price_store": 10.0,
+      "price_delivery": 12.0,
+      "image": "https://bmbd.ca/images/produits/Big_Matt.jpg"
+    },
+    {
+      "id": "rondelles-d-oignon",
+      "title": "Rondelles d'oignon",
+      "description": "Rondelles d'oignon : oignons en rondelles, panés et frits. Accompagnement et entrée de casse-croûte.",
+      "category": "Casse-Croûte",
+      "price_store": 5.99,
+      "price_delivery": 7.19,
+      "image": "https://bmbd.ca/images/produits/Rondelles_d_oignon.jpg"
+    },
+    {
+      "id": "hot-dog-toaste",
+      "title": "Hot-dog Toasté",
+      "description": "Hot-dog toasté : saucisse dans un pain à hot-dog toasté. Hot-dog de casse-croûte.",
+      "category": "Casse-Croûte",
+      "price_store": 2.99,
+      "price_delivery": 3.59,
+      "image": "https://bmbd.ca/images/produits/Hot_dog_Toaste.jpg"
+    },
+    {
+      "id": "samoussa-2-mcx",
+      "title": "Samoussa 2(MCX)",
+      "description": "Samoussas (2 morceaux) : pâte frite garnie d'une farce assaisonnée aux épices. Bouchée et entrée.",
+      "category": "Casse-Croûte",
+      "price_store": 4.5,
+      "price_delivery": 5.4,
+      "image": "https://bmbd.ca/images/produits/Samoussa_2_MCX.jpg"
+    },
+    {
+      "id": "empanadas",
+      "title": "Empanadas",
+      "description": "Empanadas : chaussons de pâte dorés avec garniture. Bouchée latino-américaine, en entrée ou en collation.",
+      "category": "Casse-Croûte",
+      "price_store": 4.5,
+      "price_delivery": 5.4,
+      "image": "https://bmbd.ca/images/produits/Empanadas.jpg"
+    },
+    {
+      "id": "vege-burger",
+      "title": "Végé Burger",
+      "description": "Végé burger : galette végétarienne et garnitures dans un pain à burger. Burger végétarien de casse-croûte.",
+      "category": "Casse-Croûte",
+      "price_store": 8.3,
+      "price_delivery": 9.96,
+      "image": "https://bmbd.ca/images/produits/Vege_Burger.jpg"
+    },
+    {
+      "id": "burger-poulet",
+      "title": "Burger Poulet",
+      "description": "Burger au poulet : filet de poulet doré et garnitures dans un pain à burger. Burger poulet de casse-croûte.",
+      "category": "Casse-Croûte",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Burger_Poulet.jpg"
+    },
+    {
+      "id": "burger-poisson",
+      "title": "Burger Poisson",
+      "description": "Burger au poisson : filet de poisson doré et croustillant, garnitures, dans un pain à burger. Burger de poisson de casse-croûte.",
+      "category": "Casse-Croûte",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Burger_Poisson.jpg"
+    },
+    {
+      "id": "philly-burger",
+      "title": "Philly Burger",
+      "description": "Burger Philly : bœuf style Philadelphie, fromage fondu et garnitures dans un pain à burger. Hamburger au steak et fromage.",
+      "category": "Casse-Croûte",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Philly_Burger.jpg"
+    },
+    {
+      "id": "sloppy-joe",
+      "title": "Sloppy Joe",
+      "description": "Sloppy Joe : préparation de bœuf haché en sauce dans un pain à burger. Burger de bœuf haché américain.",
+      "category": "Casse-Croûte",
+      "price_store": 9.0,
+      "price_delivery": 10.8,
+      "image": "https://bmbd.ca/images/produits/Sloppy_Joe.jpg"
+    },
+    {
+      "id": "hot-dog-vapeur",
+      "title": "Hot-dog Vapeur",
+      "description": "Hot-dog vapeur : saucisse dans un pain à hot-dog cuit à la vapeur. Hot-dog de casse-croûte québécois.",
+      "category": "Casse-Croûte",
+      "price_store": 2.29,
+      "price_delivery": 2.75,
+      "image": "https://bmbd.ca/images/produits/Hot_dog_Vapeur.jpg"
+    },
+    {
+      "id": "hot-dog-michigan",
+      "title": "Hot-dog Michigan",
+      "description": "Hot-dog Michigan : saucisse avec sauce à la viande style Michigan dans un pain à hot-dog. Hot-dog de casse-croûte.",
+      "category": "Casse-Croûte",
+      "price_store": 4.79,
+      "price_delivery": 5.75,
+      "image": "https://bmbd.ca/images/produits/Hot_dog_Michigan.jpg"
+    },
+    {
+      "id": "hot-dog-supreme",
+      "title": "Hot-dog Suprême",
+      "description": "Hot-dog suprême : saucisse avec garnitures complètes, fromage et bacon, dans un pain à hot-dog. Hot-dog garni de casse-croûte.",
+      "category": "Casse-Croûte",
+      "price_store": 5.25,
+      "price_delivery": 6.3,
+      "image": "https://bmbd.ca/images/produits/Hot_dog_Supreme.jpg"
+    },
+    {
+      "id": "pate-jamaicain",
+      "title": "Pâté jamaïcain",
+      "description": "Pâté jamaïcain : chausson de pâte dorée avec farce épicée. Bouchée des Caraïbes, en entrée.",
+      "category": "Casse-Croûte",
+      "price_store": 3.5,
+      "price_delivery": 4.2,
+      "image": "https://bmbd.ca/images/produits/Pate_jamaicain.jpg"
+    },
+    {
+      "id": "hamburger",
+      "title": "Hamburger",
+      "description": "Hamburger : galette de bœuf et garnitures dans un pain à burger. Burger de casse-croûte.",
+      "category": "Casse-Croûte",
+      "price_store": 7.0,
+      "price_delivery": 8.4,
+      "image": "https://bmbd.ca/images/produits/Hamburger.jpg"
+    },
+    {
+      "id": "cheeseburger",
+      "title": "Cheeseburger",
+      "description": "Cheeseburger : galette de bœuf avec fromage fondu et garnitures dans un pain à burger. Burger au fromage de casse-croûte.",
+      "category": "Casse-Croûte",
+      "price_store": 8.3,
+      "price_delivery": 9.96,
+      "image": "https://bmbd.ca/images/produits/Cheeseburger.jpg"
+    },
+    {
+      "id": "pita-wrap-shish-taouk",
+      "title": "Pita / Wrap Shish Taouk",
+      "description": "Pita shish taouk : poulet shish taouk mariné et grillé, roulé dans un pain pita avec garnitures. Wrap libanais au poulet.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 7.49,
+      "price_delivery": 8.99,
+      "image": "https://bmbd.ca/images/produits/Pita_Shish_Taouk.jpg"
+    },
+    {
+      "id": "pita-wrap-viande-tacos",
+      "title": "Pita / Wrap Viande Tacos",
+      "description": "Pita viande tacos : viande tacos assaisonnée aux épices mexicaines, roulée dans un pain pita. Wrap tacos.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 9.49,
+      "price_delivery": 11.39,
+      "image": "https://bmbd.ca/images/produits/Pita_Viande_Tacos.jpg"
+    },
+    {
+      "id": "pita-wrap-souvlaki-porc",
+      "title": "Pita / Wrap Souvlaki Porc",
+      "description": "Pita souvlaki de porc : porc souvlaki grillé, roulé dans un pain pita avec garnitures. Wrap grec au porc.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 8.99,
+      "price_delivery": 10.79,
+      "image": "https://bmbd.ca/images/produits/Pita_Souvlaki_Porc.jpg"
+    },
+    {
+      "id": "pita-wrap-shawarma",
+      "title": "Pita / Wrap Shawarma",
+      "description": "Pita shawarma : viande shawarma, roulée dans un pain pita avec garnitures. Wrap libanais au shawarma.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 7.49,
+      "price_delivery": 8.99,
+      "image": "https://bmbd.ca/images/produits/Pita_Shawarma.jpg"
+    },
+    {
+      "id": "pita-wrap-gyros",
+      "title": "Pita / Wrap Gyros",
+      "description": "Pita gyros : viande gyros, roulée dans un pain pita avec garnitures. Wrap grec au gyros.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 8.49,
+      "price_delivery": 10.19,
+      "image": "https://bmbd.ca/images/produits/Pita_Gyros.jpg"
+    },
+    {
+      "id": "pita-wrap-souvlaki-poulet",
+      "title": "Pita / Wrap Souvlaki Poulet",
+      "description": "Pita souvlaki de poulet : poulet souvlaki grillé, roulé dans un pain pita avec garnitures. Wrap grec au poulet.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 8.99,
+      "price_delivery": 10.79,
+      "image": "https://bmbd.ca/images/produits/Pita_Souvlaki_Poulet.jpg"
+    },
+    {
+      "id": "pita-wrap-vegetarien",
+      "title": "Pita / Wrap Végétarien",
+      "description": "Pita végétarien : légumes et garnitures végétariennes, roulés dans un pain pita. Wrap végétarien.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 8.0,
+      "price_delivery": 9.6,
+      "image": "https://bmbd.ca/images/produits/Pita_Vegetarien.jpg"
+    },
+    {
+      "id": "assiette-shawarma",
+      "title": "Assiette Shawarma",
+      "description": "Assiette shawarma : viande shawarma, riz et accompagnements. Assiette libanaise au shawarma.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 14.99,
+      "price_delivery": 17.99,
+      "image": "https://bmbd.ca/images/produits/Assiette_Shawarma.jpg"
+    },
+    {
+      "id": "assiette-shish-taouk",
+      "title": "Assiette Shish Taouk",
+      "description": "Assiette shish taouk : poulet shish taouk mariné et grillé, riz et accompagnements. Assiette libanaise au poulet.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 14.99,
+      "price_delivery": 17.99,
+      "image": "https://bmbd.ca/images/produits/Assiette_Shish_Taouk.jpg"
+    },
+    {
+      "id": "assiette-viande-tacos",
+      "title": "Assiette Viande Tacos",
+      "description": "Assiette viande tacos : viande tacos assaisonnée, riz et accompagnements. Assiette mexicaine.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 16.99,
+      "price_delivery": 20.39,
+      "image": "https://bmbd.ca/images/produits/Assiette_Viande_Tacos.jpg"
+    },
+    {
+      "id": "assiette-gyros",
+      "title": "Assiette Gyros",
+      "description": "Assiette gyros : viande gyros, riz et accompagnements. Assiette grecque au gyros.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 15.99,
+      "price_delivery": 19.19,
+      "image": "https://bmbd.ca/images/produits/Assiette_Gyros.jpg"
+    },
+    {
+      "id": "assiette-souvlaki-porc",
+      "title": "Assiette Souvlaki Porc",
+      "description": "Assiette souvlaki de porc : brochette de porc grillée, riz et accompagnements. Assiette grecque au porc.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 16.99,
+      "price_delivery": 20.39,
+      "image": "https://bmbd.ca/images/produits/Assiette_Souvlaki_Porc.jpg"
+    },
+    {
+      "id": "assiette-souvlaki-poulet",
+      "title": "Assiette Souvlaki Poulet",
+      "description": "Assiette souvlaki de poulet : brochette de poulet grillée, riz et accompagnements. Assiette grecque au poulet.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 16.99,
+      "price_delivery": 20.39,
+      "image": "https://bmbd.ca/images/produits/Assiette_Souvlaki_Poulet.jpg"
+    },
+    {
+      "id": "assiette-vegetarien",
+      "title": "Assiette Végétarien",
+      "description": "Assiette végétarienne : légumes, riz et accompagnements végétariens. Assiette repas sans viande.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 15.5,
+      "price_delivery": 18.6,
+      "image": "https://bmbd.ca/images/produits/Assiette_Vegetarien.jpg"
+    },
+    {
+      "id": "assiette-mixte-shish-taouk-shawarma",
+      "title": "Assiette Mixte — Shish Taouk & Shawarma",
+      "description": "Assiette mixte shish taouk et shawarma : poulet shish taouk mariné et viande shawarma, riz et accompagnements. Assiette libanaise mixte.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 15.99,
+      "price_delivery": 19.19,
+      "image": "https://bmbd.ca/images/produits/Assiette_Mixte.jpg"
+    },
+    {
+      "id": "pita-wrap-mixte-shish-taouk-shawarma",
+      "title": "Pita / Wrap Mixte — Shish Taouk & Shawarma",
+      "description": "Pita mixte shish taouk et shawarma : poulet shish taouk et viande shawarma, roulés dans un pain pita avec garnitures. Wrap libanais mixte.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 8.49,
+      "price_delivery": 10.19,
+      "image": "https://bmbd.ca/images/produits/Pita_Mixte.jpg"
+    },
+    {
+      "id": "brochette-de-poulet",
+      "title": "Brochette de Poulet",
+      "description": "Brochette de poulet grillée, à l'unité. Protéine grillée pour pita, assiette ou duo; servie avec laitue, tomate, oignons, mayonnaise, sauce à l'ail ou sauce tzatziki selon la formule.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 5.0,
+      "price_delivery": 6.0,
+      "image": null
+    },
+    {
+      "id": "brochette-de-porc",
+      "title": "Brochette de Porc",
+      "description": "Brochette de porc grillée, à l'unité. Protéine grillée pour pita, assiette ou duo; servie avec laitue, tomate, oignons, mayonnaise, sauce à l'ail ou sauce tzatziki selon la formule.",
+      "category": "Pita / Wrap / Assiette",
+      "price_store": 5.0,
+      "price_delivery": 6.0,
+      "image": null
+    },
+    {
+      "id": "salade-grecque",
+      "title": "Salade Grecque",
+      "description": "Salade grecque : laitue, tomates, concombre, olives et fromage feta. Salade méditerranéenne.",
+      "category": "Salades",
+      "price_store": 12.49,
+      "price_delivery": 14.99,
+      "image": "https://bmbd.ca/images/produits/Salade_Grecque.jpg"
+    },
+    {
+      "id": "salade-steak",
+      "title": "Salade Steak",
+      "description": "Salade au steak : salade verte avec morceaux de steak grillé. Salade repas protéinée au bœuf.",
+      "category": "Salades",
+      "price_store": 12.0,
+      "price_delivery": 14.4,
+      "image": "https://bmbd.ca/images/produits/Salade_Steak.jpg"
+    },
+    {
+      "id": "salade-shish-taouk",
+      "title": "Salade Shish Taouk",
+      "description": "Salade shish taouk : salade verte avec poulet shish taouk mariné et grillé. Salade repas libanaise au poulet.",
+      "category": "Salades",
+      "price_store": 12.0,
+      "price_delivery": 14.4,
+      "image": "https://bmbd.ca/images/produits/Salade_Shish_Taouk.jpg"
+    },
+    {
+      "id": "salade-shawarma",
+      "title": "Salade Shawarma",
+      "description": "Salade shawarma : poulet shawarma grillé, laitue, tomates, concombre, oignon rouge et sauce à l'ail. Salade repas au poulet, cuisine libanaise et méditerranéenne.",
+      "category": "Salades",
+      "price_store": 12.0,
+      "price_delivery": 14.4,
+      "image": null
+    },
+    {
+      "id": "salade-poulet",
+      "title": "Salade Poulet",
+      "description": "Salade au poulet : salade verte avec poulet grillé. Salade repas au poulet.",
+      "category": "Salades",
+      "price_store": 12.0,
+      "price_delivery": 14.4,
+      "image": "https://bmbd.ca/images/produits/Salade_Poulet.jpg"
+    },
+    {
+      "id": "salade-gyros",
+      "title": "Salade Gyros",
+      "description": "Salade gyros : salade verte avec viande gyros. Salade repas grecque.",
+      "category": "Salades",
+      "price_store": 12.0,
+      "price_delivery": 14.4,
+      "image": "https://bmbd.ca/images/produits/Salade_Gyros.jpg"
+    },
+    {
+      "id": "salade-cesar",
+      "title": "Salade César",
+      "description": "Salade César : laitue, parmesan et vinaigrette crémeuse. Salade d'entrée et accompagnement.",
+      "category": "Salades",
+      "price_store": 10.5,
+      "price_delivery": 12.6,
+      "image": "https://bmbd.ca/images/produits/Salade_Cesar.jpg"
+    },
+    {
+      "id": "salade-maison",
+      "title": "Salade Maison",
+      "description": "Salade maison : salade verte et légumes frais. Salade d'entrée et accompagnement.",
+      "category": "Salades",
+      "price_store": 9.5,
+      "price_delivery": 11.4,
+      "image": "https://bmbd.ca/images/produits/Salade_Maison.jpg"
+    },
+    {
+      "id": "nachos-steak",
+      "title": "Nachos Steak",
+      "description": "Nachos au steak : croustilles de maïs, morceaux de steak, fromage fondu et garnitures. Plateau de nachos mexicains.",
+      "category": "Mexicain",
+      "price_store": 15.99,
+      "price_delivery": 19.19,
+      "image": "https://bmbd.ca/images/produits/Nachos_Steak.jpg"
+    },
+    {
+      "id": "quesadillas-steak",
+      "title": "Quesadillas Steak",
+      "description": "Quesadillas au steak : tortilla grillée avec steak et fromage fondu. Quesadilla mexicaine au bœuf.",
+      "category": "Mexicain",
+      "price_store": 12.99,
+      "price_delivery": 15.59,
+      "image": "https://bmbd.ca/images/produits/Quesadillas_Steak.jpg"
+    },
+    {
+      "id": "tacos-boeuf-viande-hache",
+      "title": "Tacos Boeuf (Viande Hache)",
+      "description": "Tacos au bœuf haché : tortilla garnie de bœuf haché assaisonné. Tacos mexicain au bœuf.",
+      "category": "Mexicain",
+      "price_store": 4.29,
+      "price_delivery": 5.15,
+      "image": "https://bmbd.ca/images/produits/Tacos_Boeuf_Viande_Hache.jpg"
+    },
+    {
+      "id": "quesadillas-buf",
+      "title": "Quesadillas Bœuf",
+      "description": "Quesadillas au bœuf : tortilla grillée avec bœuf et fromage fondu. Quesadilla mexicaine.",
+      "category": "Mexicain",
+      "price_store": 12.49,
+      "price_delivery": 14.99,
+      "image": "https://bmbd.ca/images/produits/Quesadillas_Buf.jpg"
+    },
+    {
+      "id": "quesadillas-poulet",
+      "title": "Quesadillas Poulet",
+      "description": "Quesadillas au poulet : tortilla grillée avec poulet et fromage fondu. Quesadilla mexicaine au poulet.",
+      "category": "Mexicain",
+      "price_store": 12.99,
+      "price_delivery": 15.59,
+      "image": "https://bmbd.ca/images/produits/Quesadillas_Poulet.jpg"
+    },
+    {
+      "id": "nachos-buf",
+      "title": "Nachos Bœuf",
+      "description": "Nachos au bœuf : croustilles de maïs, bœuf assaisonné, fromage fondu et garnitures. Plateau de nachos mexicains.",
+      "category": "Mexicain",
+      "price_store": 14.99,
+      "price_delivery": 17.99,
+      "image": "https://bmbd.ca/images/produits/Nachos_Buf.jpg"
+    },
+    {
+      "id": "nachos-poulet",
+      "title": "Nachos Poulet",
+      "description": "Nachos au poulet : croustilles de maïs, poulet, fromage fondu et garnitures. Plateau de nachos mexicains.",
+      "category": "Mexicain",
+      "price_store": 15.99,
+      "price_delivery": 19.19,
+      "image": "https://bmbd.ca/images/produits/Nachos_Poulet.jpg"
+    },
+    {
+      "id": "tacos-haricots-noir",
+      "title": "Tacos Haricots Noir",
+      "description": "Tacos aux haricots noirs : tortilla garnie de haricots noirs assaisonnés. Tacos végétarien mexicain.",
+      "category": "Mexicain",
+      "price_store": 3.89,
+      "price_delivery": 4.67,
+      "image": "https://bmbd.ca/images/produits/Tacos_Haricots_Noir.jpg"
+    },
+    {
+      "id": "tacos-poulet",
+      "title": "Tacos Poulet",
+      "description": "Tacos au poulet : tortilla garnie de poulet assaisonné. Tacos mexicain au poulet.",
+      "category": "Mexicain",
+      "price_store": 4.79,
+      "price_delivery": 5.75,
+      "image": "https://bmbd.ca/images/produits/Tacos_Poulet.jpg"
+    },
+    {
+      "id": "tacos-steak",
+      "title": "Tacos Steak",
+      "description": "Tacos au steak : tortilla garnie de morceaux de steak assaisonnés. Tacos mexicain au bœuf.",
+      "category": "Mexicain",
+      "price_store": 4.79,
+      "price_delivery": 5.75,
+      "image": "https://bmbd.ca/images/produits/Tacos_Steak.jpg"
+    },
+    {
+      "id": "quesadillas-haricots-noirs",
+      "title": "Quesadillas Haricots Noirs",
+      "description": "Quesadillas aux haricots noirs : tortilla grillée avec haricots noirs et fromage fondu. Quesadilla végétarienne mexicaine.",
+      "category": "Mexicain",
+      "price_store": 11.49,
+      "price_delivery": 13.79,
+      "image": "https://bmbd.ca/images/produits/Quesadillas_Haricots_Noirs.jpg"
+    },
+    {
+      "id": "burritos-haricots-noirs",
+      "title": "Burritos Haricots Noirs",
+      "description": "Burrito aux haricots noirs : tortilla roulée avec haricots noirs et garnitures. Burrito végétarien mexicain.",
+      "category": "Mexicain",
+      "price_store": 8.49,
+      "price_delivery": 10.19,
+      "image": "https://bmbd.ca/images/produits/Burritos_Haricots_Noirs.jpg"
+    },
+    {
+      "id": "burritos-buf",
+      "title": "Burritos Bœuf",
+      "description": "Burrito au bœuf : tortilla roulée avec bœuf assaisonné et garnitures. Burrito mexicain au bœuf.",
+      "category": "Mexicain",
+      "price_store": 9.49,
+      "price_delivery": 11.39,
+      "image": "https://bmbd.ca/images/produits/Burritos_Buf.jpg"
+    },
+    {
+      "id": "burritos-poulet",
+      "title": "Burritos Poulet",
+      "description": "Burrito au poulet : tortilla roulée avec poulet et garnitures. Burrito mexicain au poulet.",
+      "category": "Mexicain",
+      "price_store": 9.99,
+      "price_delivery": 11.99,
+      "image": "https://bmbd.ca/images/produits/Burritos_Poulet.jpg"
+    },
+    {
+      "id": "burritos-steak",
+      "title": "Burritos Steak",
+      "description": "Burrito au steak : tortilla roulée avec morceaux de steak et garnitures. Burrito mexicain au bœuf.",
+      "category": "Mexicain",
+      "price_store": 9.99,
+      "price_delivery": 11.99,
+      "image": "https://bmbd.ca/images/produits/Burritos_Steak.jpg"
+    },
+    {
+      "id": "nachos-haricots-noirs",
+      "title": "Nachos Haricots Noirs",
+      "description": "Nachos aux haricots noirs : croustilles de maïs, haricots noirs, fromage fondu et garnitures. Plateau de nachos végétariens.",
+      "category": "Mexicain",
+      "price_store": 11.49,
+      "price_delivery": 13.79,
+      "image": "https://bmbd.ca/images/produits/Nachos_Haricots_Noirs.jpg"
+    },
+    {
+      "id": "nachos-fromage-en-sauce",
+      "title": "Nachos Fromage en Sauce",
+      "description": "Nachos fromage en sauce : croustilles de maïs nappées de sauce au fromage. Plateau de nachos au fromage.",
+      "category": "Mexicain",
+      "price_store": 9.99,
+      "price_delivery": 11.99,
+      "image": "https://bmbd.ca/images/produits/Nachos_Fromage_en_Sauce.jpg"
+    },
+    {
+      "id": "lasagne",
+      "title": "Lasagne",
+      "description": "Lasagne : feuilles de pâtes en étages, sauce et fromage gratiné au four. Plat de pâtes italien.",
+      "category": "Spaghetti / Lasagne",
+      "price_store": 16.99,
+      "price_delivery": 20.39,
+      "image": "https://bmbd.ca/images/produits/Lasagne.jpg"
+    },
+    {
+      "id": "spaghetti-gratinee",
+      "title": "Spaghetti gratinée",
+      "description": "Spaghetti gratiné : spaghetti avec sauce, gratiné au fromage au four. Plat de pâtes italien gratiné.",
+      "category": "Spaghetti / Lasagne",
+      "price_store": 15.99,
+      "price_delivery": 19.19,
+      "image": "https://bmbd.ca/images/produits/Spaghetti_gratinee.jpg"
+    },
+    {
+      "id": "spaghetti-reguliere",
+      "title": "Spaghetti régulière",
+      "description": "Spaghetti : pâtes spaghetti servies avec sauce. Plat de pâtes italien.",
+      "category": "Spaghetti / Lasagne",
+      "price_store": 11.99,
+      "price_delivery": 14.39,
+      "image": "https://bmbd.ca/images/produits/Spaghetti_reguliere.jpg"
+    },
+    {
+      "id": "gateau-nutella",
+      "title": "Gâteau Nutella",
+      "description": "Gâteau au Nutella : gâteau au chocolat et à la pâte de noisettes Nutella. Dessert et pâtisserie.",
+      "category": "Desserts",
+      "price_store": 7.99,
+      "price_delivery": 9.59,
+      "image": "https://bmbd.ca/images/produits/Gateau_Nutella.jpg"
+    },
+    {
+      "id": "cheesecake-oreo",
+      "title": "Cheesecake Oreo",
+      "description": "Cheesecake Oreo : gâteau au fromage avec biscuits Oreo et croûte de biscuits au chocolat. Dessert.",
+      "category": "Desserts",
+      "price_store": 8.25,
+      "price_delivery": 9.9,
+      "image": "https://bmbd.ca/images/produits/Cheesecake_Oreo.jpg"
+    },
+    {
+      "id": "gateau-skor",
+      "title": "Gâteau Skor",
+      "description": "Gâteau Skor : gâteau au caramel et au chocolat Skor. Dessert et pâtisserie.",
+      "category": "Desserts",
+      "price_store": 7.99,
+      "price_delivery": 9.59,
+      "image": "https://bmbd.ca/images/produits/Gateau_Skor.jpg"
+    },
+    {
+      "id": "gateau-oreo",
+      "title": "Gâteau Oréo",
+      "description": "Gâteau Oréo : gâteau aux biscuits Oréo et à la crème, au chocolat. Dessert et pâtisserie.",
+      "category": "Desserts",
+      "price_store": 7.99,
+      "price_delivery": 9.59,
+      "image": "https://bmbd.ca/images/produits/Gateau_Oreo.jpg"
+    },
+    {
+      "id": "gateau-citron",
+      "title": "Gâteau Citron",
+      "description": "Gâteau au citron : gâteau parfumé au citron. Dessert et pâtisserie.",
+      "category": "Desserts",
+      "price_store": 7.99,
+      "price_delivery": 9.59,
+      "image": "https://bmbd.ca/images/produits/Gateau_Citron.jpg"
+    },
+    {
+      "id": "gateau-carotte",
+      "title": "Gâteau Carotte",
+      "description": "Gâteau aux carottes : gâteau épicé aux carottes. Dessert et pâtisserie.",
+      "category": "Desserts",
+      "price_store": 7.99,
+      "price_delivery": 9.59,
+      "image": "https://bmbd.ca/images/produits/Gateau_Carotte.jpg"
+    },
+    {
+      "id": "gateau-amaretto",
+      "title": "Gâteau Amaretto",
+      "description": "Gâteau à l'amaretto : gâteau parfumé à l'amande et à l'amaretto. Dessert et pâtisserie.",
+      "category": "Desserts",
+      "price_store": 7.99,
+      "price_delivery": 9.59,
+      "image": "https://bmbd.ca/images/produits/Gateau_Amaretto.jpg"
+    },
+    {
+      "id": "gateau-ferrero-rocher",
+      "title": "Gâteau Ferrero Rocher",
+      "description": "Gâteau Ferrero Rocher : gâteau au chocolat et aux noisettes Ferrero Rocher. Dessert et pâtisserie.",
+      "category": "Desserts",
+      "price_store": 7.99,
+      "price_delivery": 9.59,
+      "image": "https://bmbd.ca/images/produits/Gateau_Ferrero_Rocher.jpg"
+    },
+    {
+      "id": "gateau-red-velvet",
+      "title": "Gâteau Red Velvet",
+      "description": "Gâteau red velvet : gâteau au cacao avec glaçage crémeux. Dessert et pâtisserie.",
+      "category": "Desserts",
+      "price_store": 7.99,
+      "price_delivery": 9.59,
+      "image": "https://bmbd.ca/images/produits/Gateau_Red_Velvet.jpg"
+    },
+    {
+      "id": "cheesecake-fraise",
+      "title": "Cheesecake Fraise",
+      "description": "Cheesecake à la fraise : gâteau au fromage avec fraises. Dessert.",
+      "category": "Desserts",
+      "price_store": 8.25,
+      "price_delivery": 9.9,
+      "image": "https://bmbd.ca/images/produits/Cheesecake_Fraise.jpg"
+    },
+    {
+      "id": "cheesecake-amaretto",
+      "title": "Cheesecake Amaretto",
+      "description": "Cheesecake à l'amaretto : gâteau au fromage parfumé à l'amande et à l'amaretto. Dessert.",
+      "category": "Desserts",
+      "price_store": 8.25,
+      "price_delivery": 9.9,
+      "image": "https://bmbd.ca/images/produits/Cheesecake_Amaretto.jpg"
+    },
+    {
+      "id": "cheesecake-pistache",
+      "title": "Cheesecake Pistache",
+      "description": "Cheesecake à la pistache : gâteau au fromage à la pistache. Dessert.",
+      "category": "Desserts",
+      "price_store": 8.25,
+      "price_delivery": 9.9,
+      "image": "https://bmbd.ca/images/produits/Cheesecake_Pistache.jpg"
+    },
+    {
+      "id": "crepe",
+      "title": "Crêpe",
+      "description": "Crêpe : crêpe dorée préparée à la commande. Dessert et déjeuner.",
+      "category": "Desserts",
+      "price_store": 10.0,
+      "price_delivery": 12.0,
+      "image": "https://bmbd.ca/images/produits/Crepe.jpg"
+    },
+    {
+      "id": "gaufre",
+      "title": "Gaufre",
+      "description": "Gaufre : gaufre dorée et croustillante. Dessert et déjeuner.",
+      "category": "Desserts",
+      "price_store": 13.0,
+      "price_delivery": 15.6,
+      "image": "https://bmbd.ca/images/produits/Gaufre.jpg"
+    },
+    {
+      "id": "gateau-entier-au-choix",
+      "title": "Gâteau entier — au choix",
+      "description": "Gâteau entier au choix : Skor, Oreo, citron, carotte, Nutella, Amaretto, Ferrero Rocher ou red velvet. Gâteau complet à emporter, format entier.",
+      "category": "Desserts",
+      "price_store": 58.95,
+      "price_delivery": 70.74,
+      "image": null
+    },
+    {
+      "id": "cheesecake-entier-au-choix",
+      "title": "Cheesecake entier — au choix",
+      "description": "Cheesecake entier au choix : fraise, Oreo, Amaretto ou pistache. Gâteau au fromage complet à emporter, format entier.",
+      "category": "Desserts",
+      "price_store": 60.0,
+      "price_delivery": 72.0,
+      "image": null
+    },
+    {
+      "id": "slush",
+      "title": "Slush",
+      "description": "Slush : breuvage de glace pilée aromatisé aux fruits. Breuvage glacé, servi froid.",
+      "category": "Breuvages",
+      "price_store": 3.42,
+      "price_delivery": 4.1,
+      "image": "https://bmbd.ca/images/produits/Slush.jpg"
+    },
+    {
+      "id": "root-beer",
+      "title": "Root Beer",
+      "description": "Root beer : breuvage à la racinette, servi froid.",
+      "category": "Breuvages",
+      "price_store": 3.0,
+      "price_delivery": 3.6,
+      "image": "https://bmbd.ca/images/produits/Root_Beer.jpg"
+    },
+    {
+      "id": "7up",
+      "title": "7UP",
+      "description": "7UP : breuvage citron-lime, servi froid.",
+      "category": "Breuvages",
+      "price_store": 3.0,
+      "price_delivery": 3.6,
+      "image": "https://bmbd.ca/images/produits/7UP.jpg"
+    },
+    {
+      "id": "orange-crush",
+      "title": "Orange Crush",
+      "description": "Orange Crush : breuvage à l'orange, servi froid.",
+      "category": "Breuvages",
+      "price_store": 3.0,
+      "price_delivery": 3.6,
+      "image": "https://bmbd.ca/images/produits/Orange_Crush.jpg"
+    },
+    {
+      "id": "cream-soda",
+      "title": "Cream Soda",
+      "description": "Cream soda : breuvage à la vanille, servi froid.",
+      "category": "Breuvages",
+      "price_store": 3.0,
+      "price_delivery": 3.6,
+      "image": "https://bmbd.ca/images/produits/Cream_Soda.jpg"
+    },
+    {
+      "id": "ginger-ale",
+      "title": "Ginger Ale",
+      "description": "Ginger ale : breuvage au gingembre, servi froid.",
+      "category": "Breuvages",
+      "price_store": 3.0,
+      "price_delivery": 3.6,
+      "image": "https://bmbd.ca/images/produits/Ginger_Ale.jpg"
+    },
+    {
+      "id": "coca-cola-coke",
+      "title": "Coca-Cola / Coke",
+      "description": "Coca-Cola : breuvage cola, servi froid.",
+      "category": "Breuvages",
+      "price_store": 3.0,
+      "price_delivery": 3.6,
+      "image": "https://bmbd.ca/images/produits/Coca_Cola.jpg"
+    },
+    {
+      "id": "bouteille-d-eau",
+      "title": "Bouteille d'eau",
+      "description": "Bouteille d'eau : eau en bouteille, servie froide.",
+      "category": "Breuvages",
+      "price_store": 3.0,
+      "price_delivery": 3.6,
+      "image": "https://bmbd.ca/images/produits/Bouteille_d_eau.jpg"
+    },
+    {
+      "id": "pepsi",
+      "title": "Pepsi",
+      "description": "Pepsi : breuvage cola, servi froid.",
+      "category": "Breuvages",
+      "price_store": 3.0,
+      "price_delivery": 3.6,
+      "image": null
+    },
+    {
+      "id": "diet-pepsi",
+      "title": "Diet Pepsi",
+      "description": "Diet Pepsi : breuvage cola diète, servi froid.",
+      "category": "Breuvages",
+      "price_store": 3.0,
+      "price_delivery": 3.6,
+      "image": null
+    },
+    {
+      "id": "1-pilon-de-poulet",
+      "title": "(1) PILON DE POULET",
+      "description": "Pilon de poulet (1) : pilon de poulet frit, doré et croustillant. Extra de poulet frit en accompagnement.",
+      "category": "EXTRA",
+      "price_store": 3.5,
+      "price_delivery": 4.2,
+      "image": "https://bmbd.ca/images/produits/1_PILON_DE_POULET.jpg"
+    },
+    {
+      "id": "1-ail-de-poulet",
+      "title": "(1) AIL DE POULET",
+      "description": "Aile de poulet (1) : aile de poulet frite, dorée et croustillante. Extra d'aile de poulet en accompagnement.",
+      "category": "EXTRA",
+      "price_store": 1.5,
+      "price_delivery": 1.8,
+      "image": "https://bmbd.ca/images/produits/1_AIL_DE_POULET.jpg"
+    },
+    {
+      "id": "salade-de-choux",
+      "title": "SALADE DE CHOUX",
+      "description": "Salade de choux : chou râpé avec vinaigrette crémeuse. Accompagnement pour poulet frit.",
+      "category": "EXTRA",
+      "price_store": 1.5,
+      "price_delivery": 1.8,
+      "image": "https://bmbd.ca/images/produits/SALADE_DE_CHOUX.jpg"
+    },
+    {
+      "id": "2-fromage-feta",
+      "title": "(2) FROMAGE FETA",
+      "description": "Fromage feta (2 portions) : fromage feta émietté. Extra de feta pour salades et assiettes.",
+      "category": "EXTRA",
+      "price_store": 2.79,
+      "price_delivery": 3.99,
+      "image": "https://bmbd.ca/images/produits/2_FROMAGE_FETA.jpg"
+    },
+    {
+      "id": "sauce-extra",
+      "title": "Sauce extra",
+      "description": "Sauce extra : portion de sauce supplémentaire, au choix. Extra à l'unité pour poulet frit, ailes et croquettes.",
+      "category": "EXTRA",
+      "price_store": 1.5,
+      "price_delivery": 1.8,
+      "image": null
+    },
+    {
+      "id": "extra-garniture-salades",
+      "title": "Extra garniture — salades",
+      "description": "Extra garniture pour salade : steak, poulet, shawarma, shish taouk ou gyros. Protéine supplémentaire ajoutée à une salade.",
+      "category": "EXTRA",
+      "price_store": 3.5,
+      "price_delivery": 4.2,
+      "image": null
+    },
+    {
+      "id": "extra-sauce-burgers",
+      "title": "Extra sauce — burgers",
+      "description": "Extra sauce pour burger et hot-dog : BBQ, piquante, aigre douce, moutarde miel ou ail et miel. Sauce supplémentaire.",
+      "category": "EXTRA",
+      "price_store": 1.0,
+      "price_delivery": 1.2,
+      "image": null
+    },
+    {
+      "id": "extra-pizza-fromage",
+      "title": "Extra pizza — Fromage",
+      "description": "Extra fromage pour pizza, selon le format de la pizza : 8, 10, 12 ou 14 pouces. Fromage supplémentaire.",
+      "category": "EXTRA",
+      "price_store": 3.99,
+      "price_delivery": 4.79,
+      "image": null
+    },
+    {
+      "id": "extra-pizza-garniture",
+      "title": "Extra pizza — Garniture",
+      "description": "Extra garniture pour pizza, selon le format de la pizza : tomates, poivrons verts, olives vertes, olives noires, poivrons rouges, oignons ou champignons. Garniture supplémentaire.",
+      "category": "EXTRA",
+      "price_store": 2.0,
+      "price_delivery": 2.4,
+      "image": null
+    },
+    {
+      "id": "extra-pizza-viande",
+      "title": "Extra pizza — Viande",
+      "description": "Extra viande pour pizza, selon le format de la pizza : viande tacos, gyros, bacon, philly steak, poulet, pepperoni, shawarma ou shish taouk. Viande supplémentaire.",
+      "category": "EXTRA",
+      "price_store": 3.99,
+      "price_delivery": 4.79,
+      "image": null
+    },
+    {
+      "id": "substitution-petite-poutine",
+      "title": "Substitution — petite poutine",
+      "description": "Substitution pour une petite poutine : remplacement de l'accompagnement d'un repas par une petite poutine. Option de substitution.",
+      "category": "EXTRA",
+      "price_store": 4.0,
+      "price_delivery": 4.8,
+      "image": null
+    },
+    {
+      "id": "bol-choix-du-chef-salade-reguliere",
+      "title": "Bol Choix du Chef — Salade régulière",
+      "description": "Bol Choix du Chef : frites, riz, salade régulière, pain pita avec sauce à salade et viande au choix du chef. Bol repas complet.",
+      "category": "Bol Choix du Chef",
+      "price_store": 8.16,
+      "price_delivery": 9.79,
+      "image": null
+    },
+    {
+      "id": "bol-choix-du-chef-salade-cesar",
+      "title": "Bol Choix du Chef — Salade César",
+      "description": "Bol Choix du Chef César : frites, riz, salade César, pain pita avec sauce à salade et viande au choix du chef. Bol repas complet.",
+      "category": "Bol Choix du Chef",
+      "price_store": 10.49,
+      "price_delivery": 12.59,
+      "image": null
+    },
+    {
+      "id": "bol-choix-du-chef-salade-grecque",
+      "title": "Bol Choix du Chef — Salade grecque",
+      "description": "Bol Choix du Chef grecque : frites, riz, salade grecque, pain pita avec sauce à salade et viande au choix du chef. Bol repas complet.",
+      "category": "Bol Choix du Chef",
+      "price_store": 10.99,
+      "price_delivery": 15.39,
+      "image": null
+    }
+  ]
 }

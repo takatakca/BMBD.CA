@@ -59,6 +59,7 @@ export const pppBusiness = {
   /** Dedicated AI ordering line — null until provisioned. */
   aiOrderPhone: null as { display: string; e164: string; href: string } | null,
 
+  email: "bmbd.ca@gmail.com",
   website: "https://bmbd.ca/",
 
   google: {

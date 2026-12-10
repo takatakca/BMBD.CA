@@ -213,7 +213,7 @@ export const locations: Location[] = [
   {
     id: NDG,
     slug: "notre-dame-de-grace",
-    name: `PPP ${pppBusiness.shortLocationName}`,
+    name: `BMBD ${pppBusiness.shortLocationName}`,
     address: pppBusiness.address.line1,
     city: pppBusiness.address.city,
     province: pppBusiness.address.province,
@@ -222,7 +222,7 @@ export const locations: Location[] = [
     hours: null,
     services: ["Pickup", "Delivery", "Live music", "Sports", "Wi-Fi"],
     channels: [
-      { id: "direct", label: "PPP Direct", kind: "direct" },
+      { id: "direct", label: "BMBD Direct", kind: "direct" },
       { id: "ubereats", label: "Uber Eats", kind: "marketplace" },
       { id: "doordash", label: "DoorDash", kind: "marketplace" },
       { id: "skip", label: "SkipTheDishes", kind: "marketplace" },

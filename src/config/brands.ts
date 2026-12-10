@@ -198,7 +198,8 @@ const KITCHENS_FR =
   "dans nos cuisines de Notre-Dame-de-Grâce (NDG) et de Saint-Léonard, à Montréal";
 const KITCHENS_EN = "in our kitchens in Notre-Dame-de-Grâce (NDG) and Saint-Léonard, Montréal";
 
-export const BRANDS: Brand[] = [
+/** Shared catalogue used by the mobile app and historic group links. */
+export const GROUP_BRANDS: Brand[] = [
   {
     // PPP keeps its own home page; these values feed the shared parts (head, logo, schema, links).
     id: "ppp",
@@ -1022,7 +1023,7 @@ export const BRANDS: Brand[] = [
         ],
       },
       {
-        title: { fr: "Breuvages froides", en: "Cold drinks" },
+        title: { fr: "Breuvages froids", en: "Cold drinks" },
         items: [
           "BMVW3SX774K7G",
           "E2D6NW8BY4ZNR",
@@ -1823,6 +1824,9 @@ export const BRANDS: Brand[] = [
     email: null,
   },
 ];
+
+/** Ce site ne sert que BMBD (Bin Molle & Bin Dure). */
+export const BRANDS: Brand[] = GROUP_BRANDS.filter((b) => b.id === "bmbd");
 
 export const DEFAULT_BRAND_ID: BrandId = "bmbd";
 

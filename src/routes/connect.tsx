@@ -6,6 +6,7 @@ import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
+import { marketingPersistenceEnabled } from "@/lib/marketing-consent";
 import { StayInTheLoop } from "@/components/marketing/stay-in-the-loop";
 import { pppSocials } from "@/components/home/follow-ppp";
 import { GoogleGlyph } from "@/components/brand/social-icons";
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/connect")({
       {
         name: "description",
         content:
-          "Order Bin Molle & Bin Dure in NDG direct, or on Uber Eats, DoorDash and Skip. Follow PPP on Instagram, TikTok, Facebook and X, and find us on Google.",
+          "Find the ordering links, contact details and public profiles for Bin Molle & Bin Dure in Montréal.",
       },
       { property: "og:title", content: "Find Bin Molle & Bin Dure Online" },
       {
@@ -48,13 +49,13 @@ function ConnectPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Find PPP", "Trouver PPP")}{" "}
+          {t("Find BMBD", "Trouver BMBD")}{" "}
           <span className="text-flame">{t("online", "en ligne")}</span>
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            "Order Bin Molle & Bin Dure in Notre-Dame-de-Grâce for pickup or delivery — direct with PPP, or on Uber Eats, DoorDash and Skip.",
-            "Commandez Bin Molle & Bin Dure à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec PPP, ou sur Uber Eats, DoorDash et Skip.",
+            "Order Bin Molle & Bin Dure in Notre-Dame-de-Grâce for pickup or delivery — direct with BMBD, or on Uber Eats, DoorDash and Skip.",
+            "Commandez Bin Molle & Bin Dure à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec BMBD, ou sur Uber Eats, DoorDash et Skip.",
           )}
         </p>
 
@@ -67,7 +68,7 @@ function ConnectPage() {
               to="/order"
               className="press-tap cta-glow flex items-center justify-between gap-3 bg-primary p-5 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
             >
-              {t("PPP Direct", "PPP Direct")}
+              {t("BMBD Direct", "BMBD Direct")}
               <ArrowUpRight className="h-5 w-5" />
             </Link>
             {orderingChannels.map((c) => (
@@ -201,9 +202,11 @@ function ConnectPage() {
           </div>
         </section>
 
-        <section className="mt-8">
-          <StayInTheLoop />
-        </section>
+        {marketingPersistenceEnabled && (
+          <section className="mt-8">
+            <StayInTheLoop />
+          </section>
+        )}
       </main>
       <PPPFooter />
       <MobileOrderBar />

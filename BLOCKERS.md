@@ -138,6 +138,23 @@ Vérifié : CI GitHub « PPPMTL CI » verte sur dd5b1c3 (lint corrigé, typechec
 ### Non vérifié (aucun navigateur/réseau live ici)
 Chevauchement bulle d'aide / CTA sur mobile, préférence de langue par navigateur, refus/retrait de consentement, parcours de paiement. Ratio ×1,15 ramassage non attesté au checkout.
 
+## Revérification 2026-12-10 (soir) — Taktak
+Vérifié sur `main` (7732778) : `bun run typecheck` OK ; `bunx vitest run` 285 réussis / 14 ignorés / 0 échec ; CI GitHub verte sur 7732778, d442585 et a1279ea ; PR #2 fusionnée (96a75fe).
+LIVE vérifié en direct (curl) : https://bmbd.ca/ 200 (70 555 o), www 200, /healthz 200 (commit d4425854), /menu 200, /offers 200, /rewards 200, /contact 200 ; « Bol Choix du Chef » absent du /menu en ligne (0 occurrence).
+Concurrent : COMPETITOR.md complété avec le site officiel consulté en direct (atlaspizza.ca, emplacement Plateau) ; écart utile noté : visibilité végétarien/végane.
+Rien d'inventé : textes de marque, logo (nouveau logo toujours à extraire de la librairie ChatGPT takatak.ca@gmail.com — non accessible d'ici), documents Loi 25 et création des 19 articles Clover restent en attente (voir « Ce qui reste »).
+
+## Passe correctifs + parcours navigateur — 2026-12-10 (Taktak)
+**Corrigé dans le code (branche taktak/bmbd-verif-2026-12-10, PR #3)** : /about (plus de Sainte-Catherine E ni d'histoire PPP inventée : ancienne adresse Léger mentionnée sobrement, cf. presence-directory « legacy ») ; /healthz répond `"service":"bmbd"` ; ~480 textes visibles « PPP » → « BMBD » (i18n, compte, aide, accueil, FAQ) ; `BRANDS` ne contient plus que BMBD (les 17 autres fiches héritées restent comme données non servies, `ALL_BRANDS_FROM_PPPMTL`) ; lien « Confidentialité » (/privacy.html) ajouté au pied de page. Tests multi-marques hérités mis en `it.skip` (23 ignorés) + nouveau test bmbd-only. CI verte sur 329cdd3 (avant le lien de pied de page).
+**NON DÉPLOYÉ** : ces correctifs ne sont PAS sur bmbd.ca tant que la PR #3 n'est pas fusionnée et l'app Coolify redéployée (`force_rebuild=true`) — aucun accès Coolify depuis cette session.
+**Parcours vérifiés dans Chrome sur https://bmbd.ca/ (version déployée AVANT ces correctifs)**, viewport 400 px : pas de défilement horizontal ; langue = langue du navigateur (en-US → anglais), bouton FR bascule (`lang=fr-CA`) et la préférence persiste sur /menu ; /menu ouvre la fiche article (DUO breuvage +2,50 $, TRIO +5,00 $ conformes) ; ajout au panier OK ; /checkout atteint : cueillette/livraison, pourboire, « Paiement sécurisé par Clover », total taxes incluses ($2,99 + TPS/TVQ $0,45 + pourboire $0,45 = $3,89) — **arrêté avant « Commander », aucun paiement**. Anomalies constatées sur la version déployée (corrigées dans PR #3, à revérifier après déploiement) : « PPP » visible ~11 fois sur l'accueil, titre de menu « LE MENU PPP COMPLET », étiquette « PPP NDG » au checkout, « PPP Direct » au pied de page. Anomalies restantes : le titre d'onglet reste en anglais après passage en FR ; aucune case de consentement sur l'abonnement infolettre ; pas de page « Conditions » ; le bouton héros « Commander en ligne » pointe vers Uber Eats (donnée héritée) alors que Matt a décidé Clover — à trancher en passe dev avec Matt ; captures d'écran impossibles (rendu gelé), vérification faite par le DOM.
+
+## Anomalies traitées — 2026-12-10 (Taktak, PR #3)
+- **Bouton « Commander en ligne » de l'accueil : déjà Clover.** Correction de ma note précédente : le HTML servi par https://bmbd.ca/ montre `href="https://www.clover.com/online-ordering/6280"` (premier bouton) ; Uber Eats n'est qu'un bouton secondaire. Aucun changement de code nécessaire.
+- **Titre d'onglet selon la langue** : pour `/` et `/menu` (EN/FR/ES), via `HtmlLangSync` dans `__root.tsx`. Les autres pages gardent leur titre anglais statique (traductions de titres à fournir/valider si Matt le veut). Vérifié par typecheck/tests/CI ; pas encore vérifié dans un navigateur (non déployé).
+- **Infolettre** (`/connect`) : case de consentement explicite **obligatoire** (jamais pré-cochée) + bouton « S'abonner » désactivé tant qu'elle n'est pas cochée ; texte : consentement aux offres par courriel, désabonnement en tout temps. Les abonnements ne sont toujours pas enregistrés (`marketingPersistenceEnabled` faux) : affiché comme « Bientôt disponible ».
+- **Page « Conditions » : NON créée.** Le dossier C4ISSE « Finalisation Loi 25 » mentionnerait des conditions FR/EN, mais leur texte n'est ni dans BMBD.CA ni dans le Drive consulté (recherche « Conditions/Terms/Loi 25 » : aucun résultat). Rien n'est inventé. À fournir : le texte des conditions d'utilisation (FR/EN) validé par Matt/juridique ; ensuite : route `/terms` + lien de pied de page (la clé i18n `footer.terms` existe déjà).
+
 
 ## Reprise audit 2026-12-10 — vérification indépendante complémentaire
 
@@ -151,3 +168,12 @@ Chevauchement bulle d'aide / CTA sur mobile, préférence de langue par navigate
 - **Correction d'audit PR #3** : bien que le corps du PR le décrive comme « Notes seulement », la liste GitHub paginée des fichiers modifiés contient 80 chemins, incluant composants UI, configuration, menu, checkout/paiements, Clover, mobile, routes, tests et SQL. PR #3 est donc un chantier applicatif substantiel déjà en cours ; ne pas créer de branche concurrente ni recopier ses changements. Aucune revue enregistrée et aucun thread de revue retourné au moment de ce contrôle. La CI de la mise à jour documentaire main `1bb4fdaf` est encore en cours (typecheck + PostgreSQL) ; pas de conclusion CI à annoncer.
 
 - Vérification complémentaire de la bibliothèque ChatGPT (recherche sémantique dans Library pour le nouveau logo BMBD) : aucun fichier logo BMBD refait n'a été retrouvé dans les résultats pertinents ; les visuels remontés sont des créations promotionnelles Food Hub composites et ne sont pas des sources sûres du logo officiel. Ne pas les substituer. Aucun outil/connecteur Clover n'est disponible dans les actions connectées de cette session ; les 19 créations et leurs IDs restent donc bloqués sur l'accès Clover autorisé.
+
+
+## Reprise du 10 décembre 2026, 16 h 40 HNE — état avant publication
+
+La lecture HTTPS directe de `https://bmbd.ca/healthz` donne le commit `d4425854a90098404fbb2e2410c26c8d35b3dc89`. Chrome affiche les desserts et le lien Clover. La page d’attente relevée par le lecteur de recherche avait été indexée quatre jours plus tôt.
+
+La PR nº 3 contient les corrections du site. Les deux catalogues JSON sont identiques à ceux de main après décodage. Les modifications de cette reprise portent sur le contenu du comptoir à desserts, les images vides de la page À propos, le courriel officiel, les titres, le plan du site, et le formulaire d’infolettre qui ne pouvait enregistrer aucun abonnement. Les anciennes adresses de marques dirigent vers leurs fiches existantes sur le site du groupe. Les 17 fiches du catalogue mobile sont conservées. Tests locaux : 286 réussis, 14 réservés au job PostgreSQL. Vérifier la CI sur la tête fusionnée et relever le nouveau SHA de production.
+
+Le nouveau logo du compte désigné, les 19 identifiants Clover, les pièces Loi 25 propres à BMBD et les parcours de production complets restent à certifier. Avis NON ENVOYÉ. Journal : https://github.com/takatakca/BMBD.CA/pull/3#issuecomment-7601500757

@@ -20,15 +20,15 @@ export function FreshFromPPP() {
       <Reveal className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            {t("Fresh from PPP", "Fraîchement de chez PPP")}
+            {t("Fresh from BMBD", "Fraîchement de chez BMBD")}
           </p>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.85] sm:text-5xl">
             {t("Straight from the kitchen", "Tout droit de la cuisine")}
           </h2>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
             {t(
-              "A look at what's coming out of the kitchen, plus where to find PPP online.",
-              "Un aperçu de ce qui sort de la cuisine, et où retrouver PPP en ligne.",
+              "A look at what's coming out of the kitchen, plus where to find BMBD online.",
+              "Un aperçu de ce qui sort de la cuisine, et où retrouver BMBD en ligne.",
             )}
           </p>
         </div>

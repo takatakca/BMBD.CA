@@ -11,12 +11,12 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/account_/forgot-password")({
   head: () => ({
     meta: [
-      { title: "Reset your PPP password | Bin Molle & Bin Dure NDG" },
+      { title: "Reset your BMBD password | Bin Molle & Bin Dure NDG" },
       {
         name: "description",
-        content: "Request a secure password reset link for your PPP customer account.",
+        content: "Request a secure password reset link for your BMBD customer account.",
       },
-      { property: "og:title", content: "Reset your PPP password" },
+      { property: "og:title", content: "Reset your BMBD password" },
       { property: "og:description", content: "Request a secure password reset link." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -52,8 +52,8 @@ function ForgotPasswordPage() {
       eyebrow={t("Account help", "Aide au compte")}
       title={t("Reset your password", "Réinitialiser le mot de passe")}
       intro={t(
-        "Enter the email on your PPP account and we'll send a secure reset link.",
-        "Entrez le courriel de votre compte PPP et nous enverrons un lien sécurisé.",
+        "Enter the email on your BMBD account and we'll send a secure reset link.",
+        "Entrez le courriel de votre compte BMBD et nous enverrons un lien sécurisé.",
       )}
     >
       {sentTo ? (

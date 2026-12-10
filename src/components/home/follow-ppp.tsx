@@ -32,10 +32,10 @@ export function FollowPPP() {
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              {t("PPP after hours", "PPP après les heures")}
+              {t("BMBD after hours", "BMBD après les heures")}
             </p>
             <h2 className="mt-1 font-display text-5xl uppercase leading-[0.85] sm:text-6xl">
-              {t("Follow PPP", "Suivez PPP")}
+              {t("Follow BMBD", "Suivez BMBD")}
             </h2>
             <p className="mt-2 max-w-md text-sm text-muted-foreground">
               {t(

@@ -15,13 +15,13 @@ import { PPPLogo } from "@/components/brand/ppp-logo";
 export const Route = createFileRoute("/gift-cards")({
   head: () => ({
     meta: [
-      { title: "PPP Gift Cards | Notre-Dame-de-Grâce, Montréal" },
+      { title: "BMBD Gift Cards | Notre-Dame-de-Grâce, Montréal" },
       {
         name: "description",
         content:
           "Preview Bin Molle & Bin Dure NDG gift cards. Online checkout is not yet available; contact the restaurant to confirm current purchase and redemption options.",
       },
-      { property: "og:title", content: "PPP Gift Cards | NDG Montréal" },
+      { property: "og:title", content: "BMBD Gift Cards | NDG Montréal" },
       {
         property: "og:description",
         content: "Bin Molle & Bin Dure gift-card preview and restaurant purchase information.",
@@ -54,7 +54,7 @@ function GiftCards() {
           <div className="mx-auto max-w-[110rem] px-3 py-6 sm:px-6 sm:py-12">
             <p className="flex items-center gap-1.5 font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
               <Gift className="h-3.5 w-3.5" />
-              {t("PPP gift cards", "Cartes-cadeaux PPP")}
+              {t("BMBD gift cards", "Cartes-cadeaux BMBD")}
             </p>
             <h1 className="mt-1 font-display text-4xl uppercase leading-none sm:text-7xl">
               {t("Give the whole kitchen", "Offrez toute la cuisine")}
@@ -155,8 +155,8 @@ function GiftCards() {
               className="mt-3 border border-border bg-background p-3 text-sm text-muted-foreground"
             >
               {t(
-                "Preview only. No payment is collected and no gift card is sent. Please contact PPP to confirm available gift cards.",
-                "Aperçu seulement. Aucun paiement n’est perçu et aucune carte n’est envoyée. Communiquez avec PPP pour confirmer les cartes disponibles.",
+                "Preview only. No payment is collected and no gift card is sent. Please contact BMBD to confirm available gift cards.",
+                "Aperçu seulement. Aucun paiement n’est perçu et aucune carte n’est envoyée. Communiquez avec BMBD pour confirmer les cartes disponibles.",
               )}
             </p>
             <p className="mt-4 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
@@ -234,7 +234,7 @@ function GiftCards() {
               className="mt-5 flex w-full items-center justify-center bg-primary px-4 py-3.5 text-center font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
               style={{ boxShadow: "var(--shadow-glow)" }}
             >
-              {t("Call PPP for availability", "Appeler PPP pour la disponibilité")}
+              {t("Call BMBD for availability", "Appeler BMBD pour la disponibilité")}
             </a>
             <p className="mt-3 text-center text-sm text-muted-foreground">
               {t(

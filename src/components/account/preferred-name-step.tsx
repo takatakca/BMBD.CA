@@ -43,8 +43,8 @@ export function PreferredNameStep() {
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">
         {t(
-          "This is the name on your PPP greetings, receipts and pickup orders.",
-          "C'est le nom utilisé pour vos accueils PPP, vos reçus et vos commandes à emporter.",
+          "This is the name on your BMBD greetings, receipts and pickup orders.",
+          "C'est le nom utilisé pour vos accueils BMBD, vos reçus et vos commandes à emporter.",
         )}
       </p>
 
@@ -57,8 +57,8 @@ export function PreferredNameStep() {
           <p className="mt-1 font-display text-4xl uppercase leading-none">{clean}</p>
           <p className="mt-3 text-[0.75rem] text-muted-foreground">
             {t(
-              "This name is set once. After you confirm it, PPP support has to change it for you.",
-              "Ce nom est défini une seule fois. Après confirmation, le soutien PPP doit le modifier pour vous.",
+              "This name is set once. After you confirm it, BMBD support has to change it for you.",
+              "Ce nom est défini une seule fois. Après confirmation, le soutien BMBD doit le modifier pour vous.",
             )}
           </p>
           <div className="mt-4 grid gap-2 sm:grid-cols-2">

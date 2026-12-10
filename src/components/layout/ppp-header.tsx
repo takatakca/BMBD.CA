@@ -17,7 +17,7 @@ const navItems: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.deals", href: "/offers" },
   { key: "navigation.rewards", href: "/rewards" },
   { key: "navigation.locations", href: "/locations" },
-  { key: "navigation.franchise", href: "#franchise" },
+  { key: "navigation.franchise", href: "/franchise" },
   { key: "navigation.aroundTheWeb", href: "/around-the-web" },
 ];
 
@@ -34,9 +34,9 @@ const mobileLinks: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.deals", href: "/offers" },
   { key: "navigation.rewards", href: "/rewards" },
   { key: "navigation.locations", href: "/locations" },
-  { key: "navigation.careers", href: "#franchise" },
-  { key: "navigation.franchise", href: "#franchise" },
-  { key: "navigation.contact", href: "#locations" },
+  { key: "navigation.careers", href: "/careers" },
+  { key: "navigation.franchise", href: "/franchise" },
+  { key: "navigation.contact", href: "/contact" },
   { key: "navigation.aroundTheWeb", href: "/around-the-web" },
 ];
 
@@ -65,7 +65,7 @@ export function PPPHeader() {
       {/* Utility strip — location + mode always visible, marketplaces secondary */}
       <div className="hidden border-b border-border bg-background lg:block">
         <div className="mx-auto flex h-8 max-w-[110rem] items-center gap-4 px-4 text-[0.65rem] font-bold uppercase tracking-[0.22em] text-muted-foreground sm:px-6">
-          {/* PPP's store picker; a franchise domain shows its own kitchens instead. */}
+          {/* BMBD's store picker; a franchise domain shows its own kitchens instead. */}
           {isPPP ? (
             <button
               onClick={openLocationSheet}
@@ -156,7 +156,7 @@ export function PPPHeader() {
             ))}
           </nav>
 
-          {/* Mobile: location chip lives in the bar so it is never lost (PPP); a franchise shows its name. */}
+          {/* Mobile: location chip lives in the bar so it is never lost (BMBD); a franchise shows its name. */}
           {isPPP ? (
             <button
               onClick={openLocationSheet}

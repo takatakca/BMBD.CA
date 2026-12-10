@@ -161,7 +161,7 @@ function PhoneOrderPage() {
                   to="/order"
                   className="mt-2 inline-block font-display text-sm uppercase leading-none text-primary hover:underline"
                 >
-                  {t("Go to PPP Direct ordering", "Aller à la commande PPP Direct")}
+                  {t("Go to BMBD Direct ordering", "Aller à la commande BMBD Direct")}
                 </Link>
               </div>
             </div>

@@ -19,10 +19,10 @@ export const Route = createFileRoute("/faq")({
         content:
           "Answers about ordering, pickup, delivery, third-party apps, accounts, rewards, gift cards, locations and careers at Bin Molle & Bin Dure.",
       },
-      { property: "og:title", content: "PPP FAQ" },
+      { property: "og:title", content: "BMBD FAQ" },
       {
         property: "og:description",
-        content: "Searchable answers about ordering, delivery, accounts and PPP locations.",
+        content: "Searchable answers about ordering, delivery, accounts and BMBD locations.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

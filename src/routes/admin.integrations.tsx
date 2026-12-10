@@ -11,7 +11,7 @@ import { integrationRoadmap, providerPlans } from "@/config/integration-readines
 export const Route = createFileRoute("/admin/integrations")({
   head: () => ({
     meta: [
-      { title: "PPP / Food Hub integrations | Internal" },
+      { title: "BMBD / Food Hub integrations | Internal" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: "Internal Bin Molle & Bin Dure platform readiness." },
     ],
@@ -137,7 +137,7 @@ function IntegrationsAdmin() {
               <table className="w-full text-left text-sm">
                 <thead className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">
                   <tr>
-                    <th className="py-2 pr-4">PPP location</th>
+                    <th className="py-2 pr-4">BMBD location</th>
                     <th className="py-2 pr-4">Menu</th>
                     <th className="py-2 pr-4">Order engine</th>
                     <th className="py-2">Connected store</th>
@@ -213,7 +213,7 @@ function IntegrationsAdmin() {
                   <h3 className="font-display text-xl uppercase leading-none">{plan.label}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{plan.role}</p>
                   <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-accent">
-                    PPP controls
+                    BMBD controls
                   </p>
                   <p className="text-sm">{plan.ppmOwns}</p>
                   <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-accent">

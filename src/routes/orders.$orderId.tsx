@@ -13,9 +13,9 @@ export const Route = createFileRoute("/orders/$orderId")({
     meta: [
       { title: `Order #${params.orderId} | Bin Molle & Bin Dure` },
       { name: "robots", content: "noindex" },
-      { name: "description", content: "View your PPP order receipt and live status." },
-      { property: "og:title", content: `PPP Order #${params.orderId}` },
-      { property: "og:description", content: "Your PPP order receipt." },
+      { name: "description", content: "View your BMBD order receipt and live status." },
+      { property: "og:title", content: `BMBD Order #${params.orderId}` },
+      { property: "og:description", content: "Your BMBD order receipt." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -66,7 +66,7 @@ export function Hero() {
                 {t("Craving", "Envie de")}
               </span>
               <span className="line-rise block" style={{ animationDelay: "170ms" }}>
-                <span className="text-flame">{t("PPP?", "PPP?")}</span>
+                <span className="text-flame">{t("BMBD?", "BMBD?")}</span>
               </span>
             </h1>
             <p

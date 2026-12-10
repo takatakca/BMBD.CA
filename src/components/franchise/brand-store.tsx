@@ -38,7 +38,6 @@ import { brandMarkSvg } from "@/components/brand/brand-mark";
 import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { ItemSheet } from "@/components/order/item-sheet";
 import { cartTotals } from "@/lib/cart";
-import { menuRepository } from "@/lib/menu-repository";
 import { trackExternalOrder } from "@/lib/analytics";
 import type { MenuItem } from "@/data/menu";
 
@@ -66,7 +65,6 @@ export function BrandMark({ brand, className = "" }: { brand: Brand; className?:
 }
 
 function bannerItem(brand: Brand): MenuItem | null {
-  if (brand.id === "bmbd") return menuRepository.getPopularItems(null, 1)[0] ?? null;
   return itemForClover(brand.heroItems[0] ?? "") ?? brandItems(brand)[0] ?? null;
 }
 

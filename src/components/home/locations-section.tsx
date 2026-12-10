@@ -58,14 +58,14 @@ export function LocationsSection() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/25 to-transparent" />
             <p className="absolute bottom-3 left-4 font-display text-4xl uppercase leading-[0.85] lg:text-6xl">
-              {t("Your PPP", "Votre PPP")}
+              {t("Your BMBD", "Votre BMBD")}
               <span className="block text-flame">{store.neighborhood}</span>
             </p>
           </div>
           {google.embedUrl && (
             <div className="relative hidden border-t border-border lg:block">
               <iframe
-                title={t("Map to PPP NDG", "Carte vers PPP NDG")}
+                title={t("Map to BMBD NDG", "Carte vers BMBD NDG")}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -210,7 +210,7 @@ export function LocationsSection() {
                 {t("Show map", "Voir la carte")}
               </summary>
               <iframe
-                title={t("Map to PPP NDG", "Carte vers PPP NDG")}
+                title={t("Map to BMBD NDG", "Carte vers BMBD NDG")}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

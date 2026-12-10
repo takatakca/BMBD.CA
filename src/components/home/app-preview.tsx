@@ -165,10 +165,10 @@ export function AppPreview() {
       <div className="mx-auto grid max-w-[110rem] items-center gap-6 px-3 py-10 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
         <div>
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            {t("PPP on your phone", "PPP sur votre téléphone")}
+            {t("BMBD on your phone", "BMBD sur votre téléphone")}
           </p>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.85] sm:text-7xl">
-            {t("Your PPP.", "Votre PPP.")}
+            {t("Your BMBD.", "Votre BMBD.")}
             <span className="block text-flame">{t("In your pocket.", "Dans votre poche.")}</span>
           </h2>
           <ul className="mt-5 grid max-w-lg grid-cols-2 gap-1.5">
@@ -186,8 +186,8 @@ export function AppPreview() {
           <p className="mt-3 max-w-md text-sm text-muted-foreground">
             {backendEnabled
               ? t(
-                  "Create an account to keep your PPP experience together — addresses, favourites and offers in one place.",
-                  "Créez un compte pour garder votre expérience PPP au même endroit — adresses, favoris et offres.",
+                  "Create an account to keep your BMBD experience together — addresses, favourites and offers in one place.",
+                  "Créez un compte pour garder votre expérience BMBD au même endroit — adresses, favoris et offres.",
                 )
               : t(
                   "Choose your dishes and options from your phone.",
@@ -205,7 +205,7 @@ export function AppPreview() {
             >
               <Smartphone className="h-4 w-4" />
               {canInstall
-                ? t("Add PPP to your phone", "Ajouter PPP à votre téléphone")
+                ? t("Add BMBD to your phone", "Ajouter BMBD à votre téléphone")
                 : t("Start an order", "Commencer une commande")}
             </button>
             {backendEnabled && (

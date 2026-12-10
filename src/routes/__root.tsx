@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -151,20 +152,20 @@ function pppHead() {
       {
         name: "description",
         content:
-          "Order Bin Molle & Bin Dure (Notre-Dame-de-Grâce) for pickup or delivery. Rotisserie chicken, pizza, poutine, shawarma combos, PPP Rewards and gift cards.",
+          "Order Bin Molle & Bin Dure (Notre-Dame-de-Grâce) for pickup or delivery. Rotisserie chicken, pizza, poutine, shawarma combos, BMBD Rewards and gift cards.",
       },
       { name: "author", content: "Bin Molle & Bin Dure" },
       { property: "og:title", content: "Bin Molle & Bin Dure NDG | Poulet, Pizza & Poutine" },
       {
         property: "og:description",
         content:
-          "Order pickup or delivery from 6280 Av. Somerled, Notre-Dame-de-Grâce, and earn PPP Rewards.",
+          "Order pickup or delivery from 6280 Av. Somerled, Notre-Dame-de-Grâce, and earn BMBD Rewards.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "PPP NDG" },
+      { name: "apple-mobile-web-app-title", content: "BMBD NDG" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
     ],
     links: [
@@ -225,8 +226,28 @@ function RootComponent() {
  * Keeps <html lang> in sync with the active app language. Runs client-side only
  * (after hydration) so SSR output stays deterministic ("en") and hydration-safe.
  */
+const LOCALIZED_TITLES: Record<string, Record<"en" | "fr" | "es", string>> = {
+  "/": {
+    en: "Bin Molle & Bin Dure | Waffles & desserts in Montréal",
+    fr: "Bin Molle & Bin Dure | Gaufres et desserts à Montréal",
+    es: "Bin Molle & Bin Dure | Gofres y postres en Montreal",
+  },
+  "/menu": {
+    en: "Full menu | Bin Molle & Bin Dure Montréal",
+    fr: "Menu complet | Bin Molle & Bin Dure Montréal",
+    es: "Menú completo | Bin Molle & Bin Dure Montreal",
+  },
+};
+
 function HtmlLangSync() {
   const { lang } = usePPP();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  // Le titre d'onglet suit la langue choisie (pages listées ci-dessus ; les autres gardent leur titre).
+  useEffect(() => {
+    const titles = LOCALIZED_TITLES[pathname.replace(/\/+$/, "") || "/"];
+    if (titles) document.title = titles[lang as "en" | "fr" | "es"] ?? titles.en;
+  }, [lang, pathname]);
 
   useEffect(() => {
     document.documentElement.lang = htmlLangFor(lang);

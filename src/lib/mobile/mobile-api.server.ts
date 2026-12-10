@@ -15,7 +15,7 @@
  */
 import { menuRepository } from "@/lib/menu-repository";
 import {
-  BRANDS,
+  GROUP_BRANDS,
   GROUP_PHONE,
   KITCHENS,
   PLATFORM_NAMES,
@@ -208,7 +208,7 @@ export function mobileCatalog(
       address: kitchenAddress(k),
       hours: k.hours,
     })),
-    brands: [...BRANDS]
+    brands: [...GROUP_BRANDS]
       .sort((a, b) =>
         a.id === "bmbd" ? -1 : b.id === "bmbd" ? 1 : a.name.localeCompare(b.name, "fr"),
       )

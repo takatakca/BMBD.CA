@@ -968,4 +968,6 @@
   }
 }
 /* Photos non fournies : aucune image vide affichée (photos réelles seulement). */
-img[src=""]{display:none}
+img[src=""] {
+  display: none;
+}

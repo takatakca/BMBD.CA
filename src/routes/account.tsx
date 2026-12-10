@@ -15,13 +15,13 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "My PPP Account | Bin Molle & Bin Dure NDG" },
+      { title: "My BMBD Account | Bin Molle & Bin Dure NDG" },
       { name: "robots", content: "noindex" },
       {
         name: "description",
-        content: "Your PPP NDG account: recent orders, rewards points, favourites and gift cards.",
+        content: "Your BMBD NDG account: recent orders, rewards points, favourites and gift cards.",
       },
-      { property: "og:title", content: "My PPP Account" },
+      { property: "og:title", content: "My BMBD Account" },
       { property: "og:description", content: "Recent orders, rewards, favourites and gift cards." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/account") },

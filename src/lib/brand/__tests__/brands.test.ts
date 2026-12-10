@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   BRANDS,
+  GROUP_BRANDS,
   KITCHENS,
   brandDishIds,
   isPreviewHost,
@@ -25,7 +26,7 @@ import {
 } from "@/lib/brand/facts";
 import { brandJsonLd } from "@/lib/brand/schema";
 
-const franchise = BRANDS.filter((b) => b.id !== "bmbd" && b.id !== "ppp");
+const franchise = GROUP_BRANDS.filter((b) => b.id !== "bmbd" && b.id !== "ppp");
 
 describe("brand registry", () => {
   it("has one brand per domain and unique ids", () => {
@@ -48,7 +49,7 @@ describe("brand registry", () => {
   it("never links or names Po Poulet NDG (DoorDash 27982486)", () => {
     const text = JSON.stringify(BRANDS);
     expect(text).not.toContain("27982486");
-    const popoulet = BRANDS.find((b) => b.id === "popoulet")!;
+    const popoulet = GROUP_BRANDS.find((b) => b.id === "popoulet")!;
     expect(popoulet.kitchens.map((k) => k.kitchen)).toEqual(["st-leonard"]);
     expect(llmsTxt(popoulet)).not.toContain("Somerled");
     expect(JSON.stringify(brandJsonLd(popoulet))).not.toContain("Somerled");
@@ -67,10 +68,10 @@ describe("brand registry", () => {
   });
 
   it("puts every brand in its kitchens (NDG et Saint-Léonard seulement, directive Matt 2026-12-05)", () => {
-    expect(brandsInKitchen("ndg").length).toBeGreaterThan(10);
-    expect(brandsInKitchen("st-leonard").length).toBeGreaterThan(10);
+    expect(brandsInKitchen("ndg").map((b) => b.id)).toEqual(["bmbd"]);
+    expect(brandsInKitchen("st-leonard").map((b) => b.id)).toEqual(["bmbd"]);
     expect(brandsInKitchen("ndg").some((b) => b.id === "popoulet")).toBe(false);
-    const popoulet = BRANDS.find((b) => b.id === "popoulet")!;
+    const popoulet = GROUP_BRANDS.find((b) => b.id === "popoulet")!;
     expect(listKitchens(popoulet)).toEqual(["st-leonard"]);
     expect(defaultKitchen(popoulet, "ndg")).toBe("st-leonard");
     expect(defaultKitchen(BRANDS.find((b) => b.id === "bmbd")!)).toBe("ndg");
@@ -103,7 +104,7 @@ describe("fast food, late hours, dishes not in Clover yet", () => {
       expect(/livraison/i.test(seo.description), b.id).toBe(hasDelivery(b));
       expect(b.keywords.length, b.id).toBeGreaterThan(5);
     }
-    const popoulet = BRANDS.find((x) => x.id === "popoulet")!;
+    const popoulet = GROUP_BRANDS.find((x) => x.id === "popoulet")!;
     expect(brandSeo(popoulet).description).not.toMatch(/à 3 h|tard/);
     expect(brandSeo(popoulet).description).toMatch(/ouvert tous les jours jusqu’à 23 h/);
   });
@@ -123,7 +124,7 @@ describe("fast food, late hours, dishes not in Clover yet", () => {
 
   it("shows OOEUF's breakfast and Nutrition Shake's drinks with real prices, in llms.txt and schema.org", () => {
     for (const id of ["ooeuf", "nutrishake"]) {
-      const b = BRANDS.find((x) => x.id === id)!;
+      const b = GROUP_BRANDS.find((x) => x.id === id)!;
       const extras = brandExtras(b);
       expect(extras.length, id).toBeGreaterThan(4);
       for (const x of extras)
@@ -135,24 +136,12 @@ describe("fast food, late hours, dishes not in Clover yet", () => {
 });
 
 describe("domain → brand", () => {
-  it("reads the brand from the host", () => {
-    expect(resolveBrandId("pppmtl.com")).toBe("ppp");
-    expect(resolveBrandId("bmbd.ca")).toBe("bmbd");
-    expect(resolveBrandId("www.ooeuf.ca")).toBe("ooeuf");
-    expect(resolveBrandId("dejeuner.ooeuf.ca")).toBe("dejeuner");
-    expect(resolveBrandId("pitalibanais.pppmtl.com")).toBe("pitalibanais");
-    expect(resolveBrandId("preview.pipita.ca")).toBe("pipita");
-    expect(resolveBrandId("POPOULET.CA:443")).toBe("popoulet");
-    expect(resolveBrandId("pouletpoulet.popoulet.ca")).toBe("pouletpoulet");
-    expect(resolveBrandId("placeafrique.bolon.ca")).toBe("placeafrique");
-  });
-
-  it("reads preview hosts (Coolify sslip.io, localhost)", () => {
-    expect(resolveBrandId("ooeuf-ca.31-220-96-134.sslip.io")).toBe("ooeuf");
-    expect(resolveBrandId("mythos-pppmtl-com.31-220-96-134.sslip.io")).toBe("mythos");
-    expect(resolveBrandId("nutrishake.localhost:3000")).toBe("nutrishake");
-    expect(isPreviewHost("ooeuf-ca.31-220-96-134.sslip.io")).toBe(true);
-    expect(isPreviewHost("ooeuf.ca")).toBe(false);
+  it("uses BMBD on its public and preview hosts", () => {
+    expect(resolveBrandId("BMBD.CA:443")).toBe("bmbd");
+    expect(resolveBrandId("www.bmbd.ca")).toBe("bmbd");
+    expect(resolveBrandId("bmbd.localhost:3000")).toBe("bmbd");
+    expect(isPreviewHost("bmbd.localhost:3000")).toBe(true);
+    expect(isPreviewHost("bmbd.ca")).toBe(false);
   });
 
   it("falls back to BMBD for any other host", () => {
@@ -178,7 +167,7 @@ describe("links and facts", () => {
   });
 
   it("gives the same address and phone in the page facts, llms.txt and schema.org", () => {
-    const b = BRANDS.find((x) => x.id === "ooeuf")!;
+    const b = GROUP_BRANDS.find((x) => x.id === "ooeuf")!;
     const about = factualAbout(b, "fr");
     const llms = llmsTxt(b);
     const ld = JSON.stringify(brandJsonLd(b));
@@ -194,8 +183,8 @@ describe("links and facts", () => {
   });
 
   it("puts Clover ordering first for NDG brands and never for Saint-Léonard-only Po Poulet", () => {
-    const pipita = BRANDS.find((b) => b.id === "pipita")!;
-    const popoulet = BRANDS.find((b) => b.id === "popoulet")!;
+    const pipita = GROUP_BRANDS.find((b) => b.id === "pipita")!;
+    const popoulet = GROUP_BRANDS.find((b) => b.id === "popoulet")!;
     const llms = llmsTxt(pipita);
     expect(llms).toContain("https://www.clover.com/online-ordering/6280");
     expect(llms.indexOf("clover.com")).toBeLessThan(llms.indexOf("ubereats.com"));
@@ -203,8 +192,8 @@ describe("links and facts", () => {
     expect(JSON.stringify(brandJsonLd(popoulet))).not.toContain("clover.com");
   });
 
-  it("lists every franchise brand in PPP's llms.txt", () => {
+  it("lists the active storefront in BMBD’s llms.txt", () => {
     const hub = hubLlmsTxt();
-    for (const b of franchise) expect(hub).toContain(`https://${b.domain}/`);
+    for (const b of BRANDS) expect(hub).toContain(`https://${b.domain}/`);
   });
 });

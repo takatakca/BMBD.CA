@@ -59,7 +59,7 @@ function PPPFallback({ loading }: { loading: boolean }) {
           loading ? "animate-pulse" : ""
         }`}
       >
-        PPP
+        BMBD
       </span>
       {!loading && (
         <span className="font-display text-[0.5rem] uppercase tracking-[0.3em] text-muted-foreground">

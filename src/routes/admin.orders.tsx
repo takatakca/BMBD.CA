@@ -11,7 +11,7 @@ import { getAdminOrders, type AdminOrderRow } from "@/lib/orders/orders.function
 export const Route = createFileRoute("/admin/orders")({
   head: () => ({
     meta: [
-      { title: "Orders monitor | PPP internal" },
+      { title: "Orders monitor | BMBD internal" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: "Internal order engine monitor for Bin Molle & Bin Dure." },
       { property: "og:title", content: "Orders monitor" },
@@ -48,7 +48,7 @@ function OrdersAdmin() {
       <header className="border border-border bg-card p-6">
         <div className="flex items-center justify-between gap-4">
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            PPP internal
+            BMBD internal
           </p>
           <button
             type="button"
