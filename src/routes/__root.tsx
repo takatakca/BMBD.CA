@@ -212,8 +212,8 @@ function RootComponent() {
             <HtmlLangSync />
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
-            {/* PPP's own sign-up offer: only on PPP's domain. */}
-            {(brandId ?? "ppp") === "ppp" && <AcquisitionPopup />}
+            {/* BMBD sign-up popup (trilingue, sans montant de rabais : aucun montant canonique trouvé). */}
+            {(brandId ?? "bmbd") === "bmbd" && <AcquisitionPopup />}
           </CustomerSessionProvider>
         </PPPProvider>
       </BrandProvider>

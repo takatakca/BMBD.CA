@@ -232,7 +232,6 @@ export const restaurantLocations: RestaurantLocation[] = [
     storyEn: null,
     storyFr: null,
   },
-
 ];
 
 export const openLocations = restaurantLocations.filter((l) => l.lifecycleStatus === "open");

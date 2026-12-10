@@ -33,7 +33,8 @@ export const Route = createFileRoute("/around-the-web")({
       { property: "og:title", content: "Talking About PPP — Around the Web" },
       {
         property: "og:description",
-        content: "A single directory of Bin Molle & Bin Dure's real online presence, current and historic.",
+        content:
+          "A single directory of Bin Molle & Bin Dure's real online presence, current and historic.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: CANONICAL },

@@ -25,7 +25,8 @@ export const orderingChannels: OrderingChannelConfig[] = [
   {
     id: "uber_eats",
     name: "Uber Eats",
-    orderingUrl: "https://www.ubereats.com/ca-fr/store/bin-molle-%26-bin-dure-ndg/PKSawftMVi2wZgOJh18k6w",
+    orderingUrl:
+      "https://www.ubereats.com/ca-fr/store/bin-molle-%26-bin-dure-ndg/PKSawftMVi2wZgOJh18k6w",
     supportUrl: "https://help.uber.com/ubereats",
     trackingUrl: "https://www.ubereats.com/orders",
     logo: "/brands/uber-eats.svg",
@@ -38,7 +39,8 @@ export const externalPresence = {
   ordering: {
     direct: null as string | null,
     uberEats: orderingChannels[0]!.orderingUrl,
-    uberEatsSaintLeonard: "https://www.ubereats.com/ca-fr/store/bin-molle-%26-bin-dure-hochelaga/dlawVUjRX0ampyoNI2aMCw",
+    uberEatsSaintLeonard:
+      "https://www.ubereats.com/ca-fr/store/bin-molle-%26-bin-dure-hochelaga/dlawVUjRX0ampyoNI2aMCw",
     doorDash: null as string | null,
     skip: null as string | null,
   },
@@ -52,10 +54,12 @@ export const externalPresence = {
     linktree: "https://linktr.ee/bmbd.ca",
   },
   discovery: {
-    google: "https://www.google.com/maps/place/Cremerie+Bin+Molle+Bin+Dure+(Notre+Dame+de+Grace)/@45.4706363,-73.6353467,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9175b1a2bc6a1:0x4f6f3873a6dad8d1!8m2!3d45.4706363!4d-73.6353467!16s%2Fg%2F11zc0p_3vw",
+    google:
+      "https://www.google.com/maps/place/Cremerie+Bin+Molle+Bin+Dure+(Notre+Dame+de+Grace)/@45.4706363,-73.6353467,17z/data=!3m1!4b1!4m6!3m5!1s0x4cc9175b1a2bc6a1:0x4f6f3873a6dad8d1!8m2!3d45.4706363!4d-73.6353467!16s%2Fg%2F11zc0p_3vw",
     birdeye: null as string | null,
     restoEnLigne: null as string | null,
-    yellowPagesNdg: "https://www.yellowpages.ca/bus/Quebec/Montreal/Bin-Molle-Bin-Dure-NDG/104652276.html",
+    yellowPagesNdg:
+      "https://www.yellowpages.ca/bus/Quebec/Montreal/Bin-Molle-Bin-Dure-NDG/104652276.html",
     yellowPagesSaintLeonard:
       "https://www.yellowpages.ca/bus/Quebec/Montreal/Bin-Molle-Bin-Dure-Saint-Leonard/105498759.html",
   },

@@ -13,8 +13,7 @@ import { currentOrigin } from "@/lib/brand/current";
 export const Route = createFileRoute("/marques/")({
   validateSearch: (search: Record<string, unknown>): { cuisine?: KitchenId | undefined } => ({
     cuisine:
-      search["cuisine"] === "st-leonard" ||
-      search["cuisine"] === "ndg"
+      search["cuisine"] === "st-leonard" || search["cuisine"] === "ndg"
         ? search["cuisine"]
         : undefined,
   }),

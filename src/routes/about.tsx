@@ -111,7 +111,9 @@ function AboutPage() {
           <div className="mx-auto grid max-w-[80rem] items-center gap-8 px-3 py-10 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
             <div>
               <Reveal>
-                <Eyebrow>{t("Bin Molle & Bin Dure — our story", "Bin Molle & Bin Dure — notre histoire")}</Eyebrow>
+                <Eyebrow>
+                  {t("Bin Molle & Bin Dure — our story", "Bin Molle & Bin Dure — notre histoire")}
+                </Eyebrow>
               </Reveal>
               <Reveal delay={90}>
                 <h1 className="clip-rise mt-3 font-display text-[2.6rem] uppercase leading-[0.86] sm:text-7xl lg:text-8xl">

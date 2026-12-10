@@ -99,13 +99,15 @@ export function AcquisitionPopup() {
       >
         {/* Food panel — real PPP catalog photography, cropped and vignetted */}
         <div className="relative h-[180px] shrink-0 overflow-hidden sm:h-auto sm:w-[44%]">
-          <img
-            src={popupFood}
-            alt="Bin Molle & Bin Dure rotisserie plate"
-            className="image-in h-full w-full object-cover object-center"
-            loading="lazy"
-            decoding="async"
-          />
+          {popupFood && (
+            <img
+              src={popupFood}
+              alt="Bin Molle & Bin Dure rotisserie plate"
+              className="image-in h-full w-full object-cover object-center"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent sm:bg-gradient-to-r sm:from-transparent sm:via-background/10 sm:to-background/70" />
           <div className="absolute inset-y-0 right-0 hidden w-px bg-primary/60 sm:block" />
           <div className="absolute inset-x-0 bottom-0 h-px bg-primary/60 sm:hidden" />

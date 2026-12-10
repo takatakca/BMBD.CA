@@ -27,7 +27,8 @@ export const Route = createFileRoute("/connect")({
       { property: "og:title", content: "Find Bin Molle & Bin Dure Online" },
       {
         property: "og:description",
-        content: "Every way to order, follow and reach Bin Molle & Bin Dure at 6280 Av. Somerled, NDG.",
+        content:
+          "Every way to order, follow and reach Bin Molle & Bin Dure at 6280 Av. Somerled, NDG.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/connect") },
