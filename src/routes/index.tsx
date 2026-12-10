@@ -28,6 +28,7 @@ import { canonicalUrl } from "@/config/site";
 import { useBrand } from "@/context/brand";
 import { currentBrand, currentOrigin } from "@/lib/brand/current";
 import { brandJsonLd } from "@/lib/brand/schema";
+import { hasLogoArtwork } from "@/components/brand/brand-mark";
 import { itemForClover } from "@/lib/brand/facts";
 import { FranchiseShell } from "@/components/franchise/franchise-shell";
 import { BrandStorePage } from "@/components/franchise/brand-store";
@@ -37,7 +38,8 @@ import type { Brand } from "@/config/brands";
 /** Home of a franchise domain: the brand's store page, its schema.org and its own canonical address. */
 function franchiseHomeHead(brand: Brand) {
   const { title, description } = brandSeo(brand);
-  const image = itemForClover(brand.heroItems[0] ?? "")?.image;
+  // The root head publishes the official artwork together with its dimensions and alt text.
+  const image = hasLogoArtwork(brand) ? undefined : itemForClover(brand.heroItems[0] ?? "")?.image;
   return {
     meta: [
       { title },
