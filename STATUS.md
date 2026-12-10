@@ -1,0 +1,28 @@
+# STATUS — BMBD.CA
+
+Date : 2026-12-10  
+HEAD main : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`  
+État global : **PAS TERMINÉ — déploiement live et éléments externes non certifiés**.
+
+| Domaine | État | Preuve / commentaire |
+|---|---|---|
+| Code principal BMBD | Fusionné | PR #3, merge `2e15114ec81ad061ed48debd31bf270da51ef883` |
+| SEO / marque accueil | Fusionné | PR #5, merge `da53b464f7745d6f33459922ac2897c48b22676b` |
+| Contraste succursales/footer | Fusionné | PR #6, merge `2f4b82bc5a91fe66f7308c464e2f5557f3118692` |
+| Rappel / sélecteur / photo réelle | Fusionné | PR #7, merge `b4985333d7e9b7045a541383bf80ca7512ffd7d2` |
+| Logo officiel + PWA | Fusionné | PR #4, merge `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`; assets inspectés dans GitHub |
+| CI PR logo | Réussie | Run `48658433436`, deux jobs réussis, 289 réussis / 14 ignorés selon le corps de PR |
+| CI main avant merge logo | Réussie | Run `48660658510`, deux jobs réussis sur `b4985333...` |
+| CI main après merge logo | En attente au dernier contrôle | Run `48661079192` (#31), état `queued` |
+| Code healthcheck | Prêt dans main | `src/routes/healthz.ts` renvoie `service: "bmbd"` |
+| Code titre menu | Prêt dans main | `src/routes/menu.tsx` rend « The full BMBD menu » |
+| Site public | Répond mais non conforme | Lecture publique du 2026-12-10 : H1 /menu « The full PPP menu », alt/labels PPP et footer « PPP Direct » |
+| Commit servi en production | Non confirmé | `/healthz` inaccessible au lecteur; curl local sans résolution DNS; ancien SHA `d4425854...` seulement historique |
+| Coolify | Bloqué | Aucun outil/jeton de déploiement disponible |
+| 19 articles Clover | Bloqué | Aucun connecteur/jeton Clover; aucun ID inventé |
+| Loi 25 / conditions | Bloqué | Délégation, inventaire, EFVP et texte conditions FR/EN validé à obtenir |
+| Notes Google Drive | Non mises à jour | Aucun connecteur Drive ni onglet Drive dans le navigateur connecté |
+| Avis de fin | NON ENVOYÉ | Condition : 100 % finalisé et vérifié en production |
+
+## Critère de clôture
+Le dépôt à jour et la CI seule ne suffisent pas. Le déploiement doit servir le HEAD ou un descendant explicitement identifié; les endpoints, logo, menu, commande et adresses doivent être revérifiés en production; Clover et les livrables juridiques doivent être achevés et les notes miroir Drive actualisées. Aucun achat ou paiement ne doit être initié pendant la validation.

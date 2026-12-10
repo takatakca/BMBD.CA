@@ -177,3 +177,46 @@ La lecture HTTPS directe de `https://bmbd.ca/healthz` donne le commit `d4425854a
 La PR nº 3 contient les corrections du site. Les deux catalogues JSON sont identiques à ceux de main après décodage. Les modifications de cette reprise portent sur le contenu du comptoir à desserts, les images vides de la page À propos, le courriel officiel, les titres, le plan du site, et le formulaire d’infolettre qui ne pouvait enregistrer aucun abonnement. Les anciennes adresses de marques dirigent vers leurs fiches existantes sur le site du groupe. Les 17 fiches du catalogue mobile sont conservées. Tests locaux : 286 réussis, 14 réservés au job PostgreSQL. Vérifier la CI sur la tête fusionnée et relever le nouveau SHA de production.
 
 Le nouveau logo du compte désigné, les 19 identifiants Clover, les pièces Loi 25 propres à BMBD et les parcours de production complets restent à certifier. Avis NON ENVOYÉ. Journal : https://github.com/takatakca/BMBD.CA/pull/3#issuecomment-7601500757
+
+
+## Reprise consolidée — 2026-12-10 après fusion du logo (source de vérité actuelle)
+
+Cette section remplace les anciens états de PR et de logo consignés plus haut. Les journaux antérieurs restent conservés comme historique.
+
+### Dépôt et PR
+- Dépôt : `takatakca/BMBD.CA`, branche `main`.
+- HEAD contrôlé : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8` (commit de fusion du logo officiel, parent main `b4985333d7e9b7045a541383bf80ca7512ffd7d2`, parent branche logo `d57c56a1b6cea7209c3781adc9c5010c5aad8b78`). GitHub retourne une signature vérifiée pour ce commit.
+- PR #3 fusionnée : `2e15114ec81ad061ed48debd31bf270da51ef883`.
+- PR #5 fusionnée : `da53b464f7745d6f33459922ac2897c48b22676b`.
+- PR #6 fusionnée : `2f4b82bc5a91fe66f7308c464e2f5557f3118692`.
+- PR #7 fusionnée : `b4985333d7e9b7045a541383bf80ca7512ffd7d2`.
+- PR #4 fusionnée : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`. La branche logo était en retard de six commits; comparaison GitHub : ses 15 fichiers ne chevauchaient aucun des neuf fichiers modifiés depuis sa base. Fusion régulière sans réécrire les branches récentes.
+
+### Logo — désormais dans le code
+- Le fichier `public/brand/bmbd-logo.png` est l'original 1024 px provenant, selon le corps de PR #4, de « Logo de BMBD Crèmerie.png » dans Drive « TAKATAK — Logos et images officiels / Logos » (fichier Drive indiqué : `1Ly58qoNE1N6ub7pZ7nNPQOOvmDrs7diX`). L'image du dépôt a été inspectée visuellement; elle montre le logo rond BMBD « Crémerie », sans l'ancien « BMBD 24/7 ».
+- Déclinaisons livrées : `public/brand/bmbd-logo-badge-256.webp`, `bmbd-logo-badge-512.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `public/favicon.png`, manifeste PWA, Open Graph et catalogue mobile.
+- Le nouveau logo remplace le logo texte dans l'en-tête, le pied de page et la fiche de marque via `src/components/brand/ppp-logo.tsx`, `src/components/franchise/brand-store.tsx`, `src/routes/__root.tsx`.
+- Interdit : ancien fichier Drive « Logo BMBD.png » (BMBD 24/7, adresse historique 6241 boulevard Léger). Ne pas le réintroduire.
+- Limite de preuve : la PR indique la provenance Drive, mais aucune session/connexion Drive n'était disponible pour comparer le fichier Drive lui-même ou y écrire un compte rendu miroir.
+
+### Tests et CI
+- PR #4, SHA branche `d57c56a1b6cea7209c3781adc9c5010c5aad8b78`, workflow run `48658433436` : succès pour « Typecheck, lint, tests and server build » et « PostgreSQL schema and tenant isolation ». Le corps de PR documente `build`, `typecheck`, `lint` et `test` réussis, 289 tests réussis / 14 ignorés.
+- Avant fusion du logo, main `b4985333d7e9b7045a541383bf80ca7512ffd7d2`, workflow run `48660658510` : les deux jobs CI sont terminés avec succès.
+- Après fusion du logo, commit `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`, workflow run `48661079192` (run #31) : état observé `queued`, deux jobs encore en attente. Ne pas qualifier la CI post-fusion de verte avant la fin de ce run.
+
+### Vérification publique et déploiement — NON CERTIFIÉ
+- Lecture publique du 2026-12-10 via le lecteur web :
+  - `https://bmbd.ca/` répond et affiche la vitrine BMBD, les deux adresses et les desserts; des traces visibles de l'ancienne marque restent toutefois servies (alt/labels « PPP », le lien « PPP Direct », la référence « PPP Pizzeria »; le titre de page conserve « Pizza, Chicken & Poutine in NDG »).
+  - `https://bmbd.ca/menu` répond avec « 17 categories · 173 products », mais son H1 public reste « The full PPP menu » et des plats de l'ancien catalogue PPP sont encore visibles.
+  - `https://bmbd.ca/healthz` est inaccessible au lecteur web. `curl` depuis l'environnement d'audit échoue par résolution DNS (`Could not resolve host: bmbd.ca`). `www.bmbd.ca` et les ressources du nouveau logo n'ont pas pu être vérifiés indépendamment par ce lecteur.
+- En revanche, le code de `main` contient `src/routes/healthz.ts` avec `service: "bmbd"` et `src/routes/menu.tsx` avec le titre « The full BMBD menu ». Les observations publiques ne prouvent donc pas que le HEAD `31fbf9e` est déployé.
+- Dernier identifiant d'application connu dans les anciennes notes : Coolify BMBD `td7hwku7bjyfq5gb82fotapc`, domaines `bmbd.ca` et `www.bmbd.ca`, Dockerfile auto-clone. Le commit précédemment observé dans le conteneur était `d4425854a90098404fbb2e2410c26c8d35b3dc89`; c'est une preuve historique, pas le commit de production actuel.
+- Aucun outil/jeton Coolify, hébergement ou DNS n'est exposé dans cette session. Aucun déploiement ni redémarrage n'a donc été tenté. Le contrôle du domaine et du healthcheck après redéploiement reste un blocage externe d'accès.
+
+### Ce qui reste réellement bloqué
+1. **Déploiement et vérification LIVE** : accès Coolify absent; vérifier que l'application et les deux domaines servent le commit `31fbf9e` ou son descendant, `/healthz` 200 et commit exact, l'accueil, le menu et chaque asset logo. Tant que les artefacts publics ne correspondent pas au dépôt, le projet ne peut pas être déclaré LIVE-finalisé.
+2. **Clover — 19 créations** : aucun connecteur/jeton Clover accessible. Garder la feuille exacte et les prix/catégories de la section « Création Clover — 19 articles » ci-dessus. Créer uniquement les articles nº 4–22; ne pas créer les trois promos téléphone ni les trois bols exclus du menu en ligne. Après création, consigner 19 IDs réels, mettre à jour `src/config/clover-item-map.ts`, reconstruire le snapshot, tester le total attendu de 192 commandables et déployer. Aucun ID ne doit être inventé.
+3. **Loi 25 / conditions** : délégation écrite, inventaire des collectes et tiers, EFVP et texte d'utilisation FR/EN validé non présents dans les sources consultables ici. Le responsable de la protection des renseignements personnels indiqué dans les notes est Pierre Lévesque; l'exploitant indiqué pour le site est Matthieu Wallace-Bernard / Quadro Holdings Ltée. Ne pas rédiger des obligations ou conditions contractuelles à partir d'hypothèses.
+4. **Google Drive** : aucun connecteur Drive exposé et aucun onglet Drive dans le navigateur connecté (onglets visibles : cette conversation ChatGPT, ChatGPT, nouvel onglet). Les notes Drive demandées n'ont pas pu être actualisées. Le logo est dans le dépôt, mais son miroir Drive et les notes de continuité Drive restent à faire lorsqu'un accès autorisé sera présent.
+
+Aucun achat, abonnement, paiement, commande de production, modification Clover, modification DNS, déploiement ou email d'achèvement n'a été effectué dans cette reprise. L'avis « TERMINÉ — BMBD » reste NON ENVOYÉ jusqu'à la certification réelle des quatre blocs ci-dessus.

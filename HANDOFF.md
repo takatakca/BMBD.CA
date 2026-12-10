@@ -1,0 +1,26 @@
+# HANDOFF — BMBD.CA
+
+Date de reprise : 2026-12-10  
+Dépôt : https://github.com/takatakca/BMBD.CA  
+Branche : `main`  
+HEAD au passage de relais : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`
+
+## Résultat de cette passe
+PR #4 (logo officiel) fusionnée à la main courante. Les changements de logo sont intégrés sans écraser les six commits des PR #5–#7; les fichiers modifiés depuis la base de la PR #4 ne se chevauchaient pas. Le commit de merge est `31fbf9e`. Le logo officiel et ses variantes sont maintenant dans `public/brand/`, `public/favicon.png` et le manifeste PWA.
+
+La CI de la PR #4 a réussi (run `48658433436`, deux jobs); la CI main précédant la fusion a réussi (run `48660658510`). Le run main après fusion, `48661079192` (#31), était en attente au dernier contrôle.
+
+## Reprise opérateur — ordre recommandé
+1. **Fermer la CI post-fusion** : vérifier le résultat du run `48661079192` pour le commit `31fbf9e`. Corriger et tester tout échec avant un déploiement.
+2. **Déployer depuis le dépôt courant** : obtenir l'accès autorisé à l'application Coolify BMBD `td7hwku7bjyfq5gb82fotapc` (ancien identifiant enregistré). Le Dockerfile actuel clone `main`; les notes antérieures demandent un rebuild forcé pour prendre le HEAD. Confirmer que le clone de build et le conteneur sont au moins au SHA `31fbf9e`. Ne pas modifier ou déplacer les domaines si cela n'est pas nécessaire; en cas de changement d'affectation de domaine, suivre les précautions de `BLOCKERS.md` et vérifier les deux applications concernées.
+3. **Certifier LIVE** : vérifier `https://bmbd.ca/`, `https://www.bmbd.ca/`, `/healthz` (HTTP 200, JSON `service=bmbd`, SHA courant), `/menu` (H1 BMBD, catalogue conforme), les chemins logo `/brand/bmbd-logo-badge-256.webp`, `/brand/bmbd-logo-badge-512.png`, `/brand/icon-192.png`, `/brand/icon-512.png`, `/brand/apple-touch-icon.png`, `/favicon.png` et `/manifest.webmanifest`. Vérifier langues, mobile, adresses, téléphone et lien Clover. Parcours de commande : s'arrêter avant « Commander »; aucun paiement.
+4. **Clover (bloqué sans accès)** : créer uniquement les 19 items listés dans `BLOCKERS.md`, dans le marchand On2GO.CA `YJ4W50YPJQSQ1`; récupérer les vrais IDs; générer snapshot; mettre à jour `src/config/clover-item-map.ts`; vérifier 192 articles commandables, 3 promos téléphone seulement et 3 bols toujours exclus; reconstruire, tester, redéployer.
+5. **Loi 25 / conditions (bloqué par documents sources)** : récupérer la délégation signée, l'inventaire collectes/tiers, l'EFVP et le texte FR/EN validé des conditions. Ne rien fabriquer.
+6. **Drive** : mettre en miroir les notes actuelles et lier le logo officiel au dossier BMBD. Aucun connecteur Drive ni onglet Drive n'était disponible dans cette session.
+7. **Clôture** : seulement après preuves, actualiser toutes les notes GitHub et Drive, vérifier les parcours de production sans paiement, puis envoyer à `takatak@muse.ai` l'objet exact « TERMINÉ — BMBD ». Aucun email de fin n'a été envoyé.
+
+## Bloqueurs connus
+- Accès Coolify / contrôle du routage live absent dans cette session.
+- Connecteur/jeton Clover absent pour 19 créations et leurs IDs.
+- Documents Loi 25 et texte contractuel FR/EN approuvé à récupérer.
+- Accès Google Drive absent pour mise à jour miroir.
