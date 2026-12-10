@@ -103,3 +103,8 @@ Workflow Deploy BMBD to Coolify run `48670622404` pour le SHA main `8e3c31929ba2
 Pour reprendre, faire ajouter par l'administrateur un secret GitHub Actions de dépôt `BMBD_COOLIFY_API_TOKEN`, token Coolify limité à l'application `td7hwku7bjyfq5gb82fotapc`. Ne jamais copier le token dans GitHub, notes, issues ou chat. Après son ajout, relancer le workflow sur la tête main courante.
 Le feed Clover nécessite en plus `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN` ou `CLOVER_API_KEY`, et `CLOVER_ENV` dans la configuration runtime de l'app; sans eux ou si les appels REST échouent, le feed reste 503.
 undefined
+
+## Résultat CD #8 — mise à jour des conditions d'exécution
+- CI main #78 `48673762520` au SHA `07b4a1ed5734292c62ed9177c6bc07f37d6f6e13`: completed/success, deux jobs. Le test Python `scripts/test_bmbd_deploy.py` est maintenant intégré à la CI et a réussi.
+- CD run #8 `48673968053`: SHA check sur main passed; credentials check failed explicitement `Missing BMBD_COOLIFY_API_TOKEN or COOLIFY_TOKEN repository secret.` Aucun PATCH Coolify, aucun POST deploy, aucun rebuild, observation et preuve LIVE ignorées.
+- Après ajout du secret par l'admin (token Coolify minimal pour app UUID `td7hwku7bjyfq5gb82fotapc`), rerun CD. Ne pas stocker la valeur du secret ici.

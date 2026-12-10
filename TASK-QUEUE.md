@@ -63,3 +63,14 @@ HEAD de référence : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`
 - [ ] Déploiement après ajout du secret : vérifier bmbd.ca + www, /healthz+SHA, feed Clover, assets, privacy/data deletion, root SEO et checkout pré-paiement.
 - [ ] Résoudre le titre HTML root « Pizza, Chicken & Poutine in NDG » et les labels PPP après déploiement; établir si PPP Pizzeria est le lien de groupe voulu.
 - [ ] Google Drive : attendre réactivation admin; actuellement disabled/not available, miroir non actualisable.
+
+
+## Queue après PR #21/#22
+- [x] PR #21 fusionnée: Dockerfile base64, SOURCE_COMMIT safe-create, contrôles stricts de contenu.
+- [x] PR #22 fusionnée: test offline Coolify ajouté à CI.
+- [x] Run PR #77 `48673599065` success et main #78 `48673762520` success; step `Test Coolify deployment safeguards offline` success.
+- [x] CD #8 `48673968053`: a passé le SHA guard et s'est arrêté au contrôle du secret manquant; aucun appel Coolify.
+- [ ] Owner/admin ajoute le secret Actions repository `BMBD_COOLIFY_API_TOKEN` (scope minimum app `td7hwku7bjyfq5gb82fotapc`) puis relance CD.
+- [ ] Après déploiement, obtenir les preuves exact-SHA des deux domaines, healthz, Clover feed, home/menu, logo, privacy/deletion, checkout pré-paiement.
+- [ ] Corriger la production/cache: title SEO root encore Pizza/Chicken/Poutine, image alt PPP et footer PPP Direct.
+- [ ] Drive note miroir dès réactivation par admin; Google Drive connector disabled/not available.
