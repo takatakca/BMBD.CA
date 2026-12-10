@@ -17,3 +17,19 @@ Signé Taktak. Seulement du vérifié. Dernière mise à jour : 2026-12-06.
 5. **Textes de marque** BMBD (à propos, histoire) : le contenu PPP a été retiré, pas inventé ; à fournir par Matt.
 6. **Liens de commande** externes : à confirmer par Matt (aucun envoi externe sans « oui »).
 7. Pages légales : l'exploitant cité (Quadro Holdings) vient de pppmtl ; à confirmer pour BMBD.
+
+## Mise à jour 2026-12-10 (Taktak)
+Vérifié : CI GitHub « PPPMTL CI » verte sur dd5b1c3 (lint corrigé, typecheck, 285 tests, build). Popup d'inscription activé pour BMBD, trilingue FR/EN/ES, sans montant de rabais (aucun montant canonique trouvé dans GitHub/Drive). Textes i18n « PPP » → « BMBD ». Aucun traceur tiers (GTM, pixel, etc.) trouvé dans src/ ni public/ (recherche de code, pas un audit réseau).
+
+### Ce que Matt doit fournir ou décider (tout le reste est fait)
+1. Logo officiel BMBD (fichier désigné parmi les visuels Canva ; DAFno_bcYog = candidat non validé).
+2. Textes de marque BMBD pour les pages à propos et histoire.
+3. Clover : créer les 25 articles v3 manquants (écriture externe) et corriger Gâteau Oréo (7,99 → 8,00) — « oui » requis par item. Prix magasin manquants : Fromage feta, Bol salade grecque.
+4. Exploitant légal à confirmer (pages confidentialité / suppression de données).
+5. Loi 25 : responsable Pierre Lévesque (délégation écrite, coordonnées), inventaire des collectes/tiers, EFVP — documents à fournir.
+6. Liens de commande externes (ON2GO, Uber Eats, etc.) à valider.
+7. Déploiement Coolify : non fait, accès requis ; aucune vérification LIVE possible avant.
+8. Remise de rabais d'inscription : montant à fournir (sinon la mécanique reste sans montant).
+
+### Non vérifié (aucun navigateur/réseau live ici)
+Chevauchement bulle d'aide / CTA sur mobile, préférence de langue par navigateur, refus/retrait de consentement, parcours de paiement. Ratio ×1,15 ramassage non attesté au checkout.
