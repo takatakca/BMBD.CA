@@ -32,6 +32,7 @@ describe("MontrealHub app catalog", () => {
       for (const rail of brand.rails) for (const id of rail.itemIds) expect(ids.has(id)).toBe(true);
       if (brand.id !== "bmbd") expect(brand.markSvg).toContain("<svg");
     }
+    expect(catalog.brands[0]?.logo).toBe("https://bmbd.ca/brand/bmbd-logo-badge-512.png");
   });
 
   it("never exposes a credential or a Clover merchant id", () => {

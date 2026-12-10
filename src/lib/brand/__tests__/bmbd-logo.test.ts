@@ -1,0 +1,43 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  BMBD_LOGO_ORIGINAL,
+  BMBD_LOGO_PNG,
+  BMBD_LOGO_SRC,
+  hasLogoArtwork,
+} from "@/components/brand/brand-mark";
+
+const publicFile = (p: string) => resolve(__dirname, "../../../../public", p.replace(/^\//, ""));
+
+describe("Logo officiel BMBD", () => {
+  it("est utilisé pour BMBD seulement", () => {
+    expect(hasLogoArtwork({ id: "bmbd" })).toBe(true);
+    expect(hasLogoArtwork({ id: "ppp" })).toBe(false);
+  });
+
+  it("a tous ses fichiers dans public/", () => {
+    for (const p of [
+      BMBD_LOGO_SRC,
+      BMBD_LOGO_PNG,
+      BMBD_LOGO_ORIGINAL,
+      "/favicon.png",
+      "/brand/apple-touch-icon.png",
+      "/brand/icon-192.png",
+      "/brand/icon-512.png",
+    ]) {
+      expect(existsSync(publicFile(p)), p).toBe(true);
+    }
+  });
+
+  it("le manifeste PWA pointe vers les icônes du logo", () => {
+    const manifest = JSON.parse(readFileSync(publicFile("/manifest.webmanifest"), "utf8")) as {
+      icons: { src: string; sizes: string; purpose: string }[];
+    };
+    for (const icon of manifest.icons)
+      expect(existsSync(publicFile(icon.src)), icon.src).toBe(true);
+    expect(manifest.icons.some((i) => i.purpose === "maskable" && i.sizes === "512x512")).toBe(
+      true,
+    );
+  });
+});

@@ -25,7 +25,7 @@ import {
   type Brand,
 } from "@/config/brands";
 import { itemForClover, kitchenAddress } from "@/lib/brand/facts";
-import { brandMarkSvg } from "@/components/brand/brand-mark";
+import { BMBD_LOGO_PNG, brandMarkSvg, hasLogoArtwork } from "@/components/brand/brand-mark";
 import {
   DELIVERY_FEE_CENTS,
   DELIVERY_FSAS,
@@ -98,9 +98,10 @@ function brandView(brand: Brand, origin: string) {
     domain: brand.domain,
     url: `https://${brand.domain}`,
     icon: brand.icon,
-    // PPP keeps its own artwork; the other brands use their text-logo mark (the same SVG the website shows).
-    logo: null,
-    markSvg: brand.id === "bmbd" ? null : brandMarkSvg(brand),
+    // BMBD has its official logo (served by its own domain); the other brands use their text-logo mark
+    // (the same SVG the website shows).
+    logo: hasLogoArtwork(brand) ? `https://${brand.domain}${BMBD_LOGO_PNG}` : null,
+    markSvg: hasLogoArtwork(brand) ? null : brandMarkSvg(brand),
     colors: {
       primary: brand.primary || "#d61f1f",
       accent: brand.accent || "#ffc93c",
