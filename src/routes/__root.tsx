@@ -228,14 +228,14 @@ function RootComponent() {
  */
 const LOCALIZED_TITLES: Record<string, Record<"en" | "fr" | "es", string>> = {
   "/": {
-    en: "Bin Molle & Bin Dure | Pizza, Chicken & Poutine in NDG",
-    fr: "Bin Molle & Bin Dure | Pizza, poulet et poutine à NDG",
-    es: "Bin Molle & Bin Dure | Pizza, pollo y poutine en NDG",
+    en: "Bin Molle & Bin Dure | Waffles & desserts in Montréal",
+    fr: "Bin Molle & Bin Dure | Gaufres et desserts à Montréal",
+    es: "Bin Molle & Bin Dure | Gofres y postres en Montreal",
   },
   "/menu": {
-    en: "Full Menu — Bin Molle & Bin Dure NDG | Chicken, Pizza, Poutine",
-    fr: "Menu complet — Bin Molle & Bin Dure NDG | Poulet, pizza, poutine",
-    es: "Menú completo — Bin Molle & Bin Dure NDG | Pollo, pizza, poutine",
+    en: "Full menu | Bin Molle & Bin Dure Montréal",
+    fr: "Menu complet | Bin Molle & Bin Dure Montréal",
+    es: "Menú completo | Bin Molle & Bin Dure Montreal",
   },
 };
 

@@ -6,6 +6,7 @@ import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
+import { marketingPersistenceEnabled } from "@/lib/marketing-consent";
 import { StayInTheLoop } from "@/components/marketing/stay-in-the-loop";
 import { pppSocials } from "@/components/home/follow-ppp";
 import { GoogleGlyph } from "@/components/brand/social-icons";
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/connect")({
       {
         name: "description",
         content:
-          "Order Bin Molle & Bin Dure in NDG direct, or on Uber Eats, DoorDash and Skip. Follow BMBD on Instagram, TikTok, Facebook and X, and find us on Google.",
+          "Find the ordering links, contact details and public profiles for Bin Molle & Bin Dure in Montréal.",
       },
       { property: "og:title", content: "Find Bin Molle & Bin Dure Online" },
       {
@@ -201,9 +202,11 @@ function ConnectPage() {
           </div>
         </section>
 
-        <section className="mt-8">
-          <StayInTheLoop />
-        </section>
+        {marketingPersistenceEnabled && (
+          <section className="mt-8">
+            <StayInTheLoop />
+          </section>
+        )}
       </main>
       <PPPFooter />
       <MobileOrderBar />

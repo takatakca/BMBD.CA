@@ -1,7 +1,7 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { FranchiseShell } from "@/components/franchise/franchise-shell";
 import { BrandStorePage } from "@/components/franchise/brand-store";
-import { BRANDS, brandOrigin, getBrand, type Brand } from "@/config/brands";
+import { BRANDS, GROUP_BRANDS, type Brand } from "@/config/brands";
 import { brandJsonLd } from "@/lib/brand/schema";
 import { brandSeo } from "@/lib/brand/facts";
 import { currentOrigin } from "@/lib/brand/current";
@@ -16,10 +16,11 @@ function findBrand(id: string): Brand | undefined {
  */
 export const Route = createFileRoute("/marques/$brandId")({
   beforeLoad: ({ params }) => {
-    if (params.brandId === "ppp") {
-      throw redirect({ href: brandOrigin(getBrand("ppp")) + "/", statusCode: 301 });
-    }
-    if (!findBrand(params.brandId)) throw notFound();
+    if (findBrand(params.brandId)) return;
+    const previous = GROUP_BRANDS.find((brand) => brand.id === params.brandId);
+    if (!previous) throw notFound();
+    const path = previous.id === "ppp" ? "/" : `/marques/${previous.id}`;
+    throw redirect({ href: `https://pppmtl.com${path}`, statusCode: 301 });
   },
   head: ({ params }) => {
     const brand = findBrand(params.brandId);

@@ -1,4 +1,3 @@
-// NOTE (2026-12-10) : ce site ne sert que BMBD ; les tests multi-marques hérités de pppmtl sont ignorés (it.skip).
 import { describe, expect, it } from "vitest";
 import {
   deviceScope,
@@ -25,7 +24,7 @@ describe("MontrealHub app catalog", () => {
     expect(catalog.categories.every((c) => c.count > 0)).toBe(true);
   });
 
-  it.skip("shows every brand, BMBD first, with rails pointing to menu items", () => {
+  it("shows every brand, BMBD first, with rails pointing to menu items", () => {
     expect(catalog.brands[0]?.id).toBe("bmbd");
     expect(catalog.brands.length).toBe(17);
     const ids = new Set(catalog.items.map((i) => i.id));

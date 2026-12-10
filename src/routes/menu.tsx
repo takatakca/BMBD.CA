@@ -20,16 +20,16 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
-      { title: "Full Menu — Bin Molle & Bin Dure NDG | Chicken, Pizza, Poutine" },
+      { title: "Full menu | Bin Molle & Bin Dure Montréal" },
       {
         name: "description",
         content:
-          "Browse every Bin Molle & Bin Dure NDG category in one clean grid: fried chicken, trios, pizza, subs, poutine, pita plates, mexicain, desserts and drinks.",
+          "Explore waffles, crêpes, cheesecakes, slush and the full Bin Molle & Bin Dure menu in Notre-Dame-de-Grâce and Saint-Léonard.",
       },
       { property: "og:title", content: "Full Menu — Bin Molle & Bin Dure NDG" },
       {
         property: "og:description",
-        content: "One grid per category. Every product, every option, ready to order.",
+        content: "Browse desserts, drinks and meals at Bin Molle & Bin Dure in Montréal.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

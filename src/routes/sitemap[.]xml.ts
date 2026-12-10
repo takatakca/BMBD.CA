@@ -20,6 +20,15 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/marques", changefreq: "weekly", priority: "0.7" },
           { path: "/menu", changefreq: "daily", priority: "0.6" },
           { path: "/order", changefreq: "daily", priority: "0.6" },
+          { path: "/about", changefreq: "monthly", priority: "0.6" },
+          { path: "/locations", changefreq: "weekly", priority: "0.8" },
+          ...restaurantLocations
+            .filter((location) => location.lifecycleStatus === "open")
+            .map((location) => ({
+              path: `/locations/${location.slug}`,
+            })),
+          { path: "/contact", changefreq: "monthly", priority: "0.5" },
+          { path: "/privacy.html", changefreq: "monthly" },
           { path: "/gift-cards", changefreq: "monthly", priority: "0.4" },
         ];
         const entries: SitemapEntry[] =
