@@ -25,6 +25,16 @@ export type MenuImageVariant =
   | "compact"
   | "standard";
 
+// The supplied 4:3 artwork has a name banner at the top. Keep it in the frame.
+const bannerPhotos = new Set([
+  "55JQW3ETTZRHW",
+  "BXFGTD1EFK3XC",
+  "F2P3J8SMZ6B2A",
+  "MA94T8HJVCM40",
+  "QFCRG1Q716GVR",
+  "XATXFN638RDTT",
+]);
+
 const BOX: Record<MenuImageVariant, string> = {
   /* 64px — tiny scan-speed thumbs */
   thumbnail: "h-16 w-16",
@@ -99,6 +109,8 @@ export function MenuItemImage({
     setLoadState((previous) => markImageStatus(previous, src, next));
   };
   const box = BOX[variant ?? size];
+  const photoId = src?.match(/^\/menu\/clover\/([A-Z0-9]+)-(?:1200|400)\.webp$/)?.[1];
+  const keepBanner = photoId && bannerPhotos.has(photoId);
   const responsiveHero =
     (variant ?? size) === "hero" && src?.startsWith("/menu/clover/") && src.endsWith("-1200.webp");
   const srcSet =
@@ -123,7 +135,7 @@ export function MenuItemImage({
           decoding="async"
           onLoad={() => markStatus("loaded")}
           onError={() => markStatus("broken")}
-          className={`relative z-10 h-full w-full ${fit === "contain" ? "object-contain p-1.5" : "object-cover"}`}
+          className={`relative z-10 h-full w-full ${keepBanner || fit === "contain" ? "object-contain p-1.5" : "object-cover"}`}
         />
       )}
     </div>
