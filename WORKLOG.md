@@ -45,3 +45,7 @@ Commencer par le workflow #31, puis accès et redéploiement Coolify, vérificat
 - Le workflow main #31 `48661079192`, associé au code `31fbf9e`, est terminé `completed/success`; les deux jobs et chaque étape sont verts.
 - Le commit documentaire `1027f332360b2469e5b2a6412984cbde930aba2a` a créé HANDOFF/STATUS/TASK-QUEUE/WORKLOG et actualisé NOTES/BLOCKERS; la consultation GitHub des notes confirme leurs blobs et leur contenu.
 - Plugin Google Drive découvert, mais état `DISABLED_BY_ADMIN`, politique d'installation `NOT_AVAILABLE`. Recherche plugin pour Coolify et Clover : aucun connecteur pertinent exploitable.
+
+## Reprise du 10 décembre — après les PR nº 8 et nº 9
+
+Les deux PR ont été fusionnées après réussite de leur CI. La politique conserve ses trois langues et le partage de l’accueil utilise les métadonnées du logo. Les fichiers de polices sont servis par BMBD dans la révision de la PR nº 10. Le contrôle de la note canonique Drive et de la copie du logo a réussi. Le journal privé du projet contient l’inventaire technique préliminaire. La tâche Coolify est déjà en file selon la relève. Le dernier contrôle HTTPS direct des deux domaines renvoie encore d4425854. Les 19 identifiants Clover et les validations documentaires demeurent ouverts.

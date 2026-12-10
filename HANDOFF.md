@@ -5,6 +5,10 @@ Dépôt : https://github.com/takatakca/BMBD.CA
 Branche : `main`  
 HEAD au passage de relais : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`
 
+## Relève prioritaire après le rapprochement Clover
+
+Les 19 identifiants sont confirmés et raccordés. Leur liste figure dans [NOTES.md](NOTES.md). Le journal Drive est synchronisé. Les tâches opérationnelles sont de rétablir la file Coolify si nécessaire, de livrer la révision testée et de vérifier `/healthz`, `/api/public/clover-menu`, les 192 produits disponibles et le parcours jusqu’à la caisse sur les deux domaines. Les pièces de confidentialité approuvées restent à fournir. Les indications de création Clover et d’accès Drive ci-dessous décrivent la situation antérieure.
+
 ## Résultat de cette passe
 PR #4 (logo officiel) fusionnée à la main courante. Les changements de logo sont intégrés sans écraser les six commits des PR #5–#7; les fichiers modifiés depuis la base de la PR #4 ne se chevauchaient pas. Le commit de merge est `31fbf9e`. Le logo officiel et ses variantes sont maintenant dans `public/brand/`, `public/favicon.png` et le manifeste PWA.
 

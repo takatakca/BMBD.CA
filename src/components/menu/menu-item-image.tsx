@@ -99,27 +99,33 @@ export function MenuItemImage({
     setLoadState((previous) => markImageStatus(previous, src, next));
   };
   const box = BOX[variant ?? size];
+  const responsiveHero =
+    (variant ?? size) === "hero" && src?.startsWith("/menu/clover/") && src.endsWith("-1200.webp");
+  const srcSet =
+    src && responsiveHero
+      ? `${src.replace(/-1200\.webp$/, "-400.webp")} 400w, ${src} 1200w`
+      : undefined;
 
   return (
     <div className={`relative shrink-0 overflow-hidden bg-[oklch(0.16_0_0)] ${box} ${className}`}>
+      {status !== "loaded" && <PPPFallback loading={status === "loading"} />}
       {src && status !== "broken" && (
         <img
           ref={(el) => {
             if (el?.complete && el.naturalWidth > 0) markStatus("loaded");
           }}
           src={src}
+          srcSet={srcSet}
+          sizes={srcSet ? "100vw" : undefined}
           alt={alt}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           onLoad={() => markStatus("loaded")}
           onError={() => markStatus("broken")}
-          className={`h-full w-full transition-opacity duration-300 ${
-            fit === "contain" ? "object-contain p-1.5" : "object-cover"
-          } ${status === "loaded" ? "opacity-100" : "opacity-0"}`}
+          className={`relative z-10 h-full w-full ${fit === "contain" ? "object-contain p-1.5" : "object-cover"}`}
         />
       )}
-      {status !== "loaded" && <PPPFallback loading={status === "loading"} />}
     </div>
   );
 }
