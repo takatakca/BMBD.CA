@@ -99,7 +99,7 @@ export const v3Catalog: GeneratedItem[] = (() => {
       if (base && used.has(base.id)) base = undefined; // a Clover slot fills one article only
       if (base) used.add(base.id);
       const id = base ? base.id : v.id;
-      const clover = base ? cloverItemForSite(base.id) : undefined;
+      const clover = cloverItemForSite(id);
       return {
         id,
         categoryId: base?.categoryId ?? CATEGORY_BY_V3[v.category] ?? "cat-extras",

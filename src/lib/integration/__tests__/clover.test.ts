@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cloverItemMap } from "@/config/clover-item-map";
 import { generatedItems } from "@/data/catalog.generated";
 import { menuItems } from "@/data/menu";
+import { v3Items } from "@/data/bmbd-v3";
 import { cloverSlotFor, cloverSnapshot } from "@/data/clover/overlay";
 import { cloverPhotoIds } from "@/data/clover/photos.generated";
 import {
@@ -208,14 +209,15 @@ describe("site slot -> Clover item map", () => {
     for (const slot of cloverItemMap) {
       expect(byId.get(slot.clover)?.name, slot.site).toBe(slot.cloverName);
     }
-    expect(cloverItemMap).toHaveLength(generatedItems.length);
+    const validSlots = new Set([...generatedItems, ...menuItems].map((item) => item.id));
+    for (const site of sites) expect(validSlots.has(site), site).toBe(true);
   });
 
   it("gives every site item its real Clover price, options and (when there is one) photo", () => {
     // Menu maître v3 : le prix affiché est celui du v3 ; Clover donne options, photo et disponibilité.
     // Écart Oréo réglé 2026-12-10 (v3 aligné sur 7,99 $, comme Clover) ; les 3 bols Choix du Chef
     // sont exclus du menu en ligne (décision Matt 2026-12-10 : promotions/marketing, pas de commande en ligne).
-    const knownPriceGaps = new Set<string>();
+    const masterPrice = new Map(v3Items.map((item) => [item.title, item.price_store]));
     for (const item of menuItems) {
       const clover = cloverSnapshot.items.find((c) => c.id === cloverSlotFor(item.id));
       if (!clover) {
@@ -224,7 +226,8 @@ describe("site slot -> Clover item map", () => {
         continue;
       }
       expect(item.cloverItemId).toBe(clover.id);
-      if (item.price !== null && item.price !== clover.price / 100) knownPriceGaps.add(item.id);
+      expect(item.price, item.id).toBe(masterPrice.get(item.nameFr));
+      expect(item.price, item.id).toBe(clover.price / 100);
       expect(item.compareAtPrice).toBeNull();
       expect(item.modifierGroups?.length).toBe(siteGroupsFor(cloverSnapshot, clover.id).length);
       if (cloverPhotoIds.includes(clover.id)) {
@@ -233,12 +236,22 @@ describe("site slot -> Clover item map", () => {
     }
     // Menu en ligne : 195 articles (catalogue maître v3 : 198, moins les 3 bols Choix du Chef exclus).
     expect(menuItems).toHaveLength(195);
+    expect(menuItems.filter((item) => item.isAvailable && item.cloverItemId)).toHaveLength(192);
+    expect(
+      menuItems
+        .filter((item) => !item.cloverItemId)
+        .map((item) => item.id)
+        .sort(),
+    ).toEqual([
+      "promo-repas-familial-emporter-seulement",
+      "promo-super-familial-emporter-seulement",
+      "promo-une-pizza-large-14-emporter-seulement",
+    ]);
     // Décision Matt 2026-12-10 : les 3 bols Choix du Chef n'apparaissent pas dans le menu en ligne.
     const menuIds = menuItems.map((i) => i.id);
     expect(menuIds).not.toContain("bol-choix-du-chef-salade-reguliere");
     expect(menuIds).not.toContain("bol-choix-du-chef-salade-cesar");
     expect(menuIds).not.toContain("bol-choix-du-chef-salade-grecque");
-    expect([...knownPriceGaps].length).toBeLessThanOrEqual(5);
     expect(cloverPhotoIds.length).toBeGreaterThanOrEqual(160);
   });
 
@@ -271,8 +284,8 @@ describe("site slot -> Clover item map", () => {
 describe("Clover inventory rules", () => {
   it("never lets a staff-only, in-store or archived category into the snapshot", () => {
     expect(cloverSnapshot.categories.some((c) => INTERNAL_CATEGORY.test(c.name))).toBe(false);
-    // 176 sold in Clover + 2 mapped items Clover stopped selling, kept unavailable.
-    expect(cloverSnapshot.items).toHaveLength(178);
+    // 195 items in the shared Clover feed plus two retired legacy mappings kept unavailable.
+    expect(cloverSnapshot.items).toHaveLength(197);
     expect(cloverSnapshot.categories).toHaveLength(18);
   });
 

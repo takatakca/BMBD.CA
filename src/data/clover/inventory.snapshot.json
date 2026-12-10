@@ -1,6 +1,6 @@
 {
   "source": "clover-api",
-  "generatedAt": "2026-10-29T10:43:18.540Z",
+  "generatedAt": "2026-12-10T22:37:34.628Z",
   "categories": [
     {
       "id": "EMS9K9EFC5GVJ",
@@ -94,6 +94,177 @@
     }
   ],
   "items": [
+    {
+      "id": "0R7QXJAEN3YBE",
+      "name": "Substitution — petite poutine",
+      "price": 400,
+      "description": null,
+      "categoryIds": ["27S80B76DAEWJ"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "RFM3JDQDXNE56",
+      "name": "Extra pizza — Viande",
+      "price": 399,
+      "description": null,
+      "categoryIds": ["27S80B76DAEWJ"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "HPQVSR4FMTAYT",
+      "name": "Extra pizza — Garniture",
+      "price": 200,
+      "description": null,
+      "categoryIds": ["27S80B76DAEWJ"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "QSDKK3V7G0QVM",
+      "name": "Extra pizza — Fromage",
+      "price": 399,
+      "description": null,
+      "categoryIds": ["27S80B76DAEWJ"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "417DVN1P6BRQ0",
+      "name": "Extra sauce — burgers",
+      "price": 100,
+      "description": null,
+      "categoryIds": ["27S80B76DAEWJ"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "NCE8SSAC7AZPM",
+      "name": "Extra garniture — salades",
+      "price": 350,
+      "description": null,
+      "categoryIds": ["27S80B76DAEWJ"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "035CF7FXSVT8M",
+      "name": "Sauce extra",
+      "price": 150,
+      "description": null,
+      "categoryIds": ["27S80B76DAEWJ"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "2AGCM8TRCJ4H2",
+      "name": "Cheesecake entier — au choix",
+      "price": 6000,
+      "description": null,
+      "categoryIds": ["A2V1YG81E2CYY"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "S0FPE1V152D96",
+      "name": "Gâteau entier — au choix",
+      "price": 5895,
+      "description": null,
+      "categoryIds": ["A2V1YG81E2CYY"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "KWV4YK19EB2SP",
+      "name": "Brochette de Porc",
+      "price": 500,
+      "description": null,
+      "categoryIds": ["NM0H0VPA48F0E"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "A2NDPMHHJ1HXG",
+      "name": "Brochette de Poulet",
+      "price": 500,
+      "description": null,
+      "categoryIds": ["NM0H0VPA48F0E"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "BXFGTD1EFK3XC",
+      "name": "Sous-marin Végétarienne — 14\"",
+      "price": 1600,
+      "description": null,
+      "categoryIds": ["CBEYC2BRMFQJG"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "F2P3J8SMZ6B2A",
+      "name": "Sous-marin Tacos — 14\"",
+      "price": 1675,
+      "description": null,
+      "categoryIds": ["CBEYC2BRMFQJG"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "XATXFN638RDTT",
+      "name": "Sous-marin Gyros — 14\"",
+      "price": 1675,
+      "description": null,
+      "categoryIds": ["CBEYC2BRMFQJG"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "55JQW3ETTZRHW",
+      "name": "Sous-marin Poulet — 14\"",
+      "price": 1675,
+      "description": null,
+      "categoryIds": ["CBEYC2BRMFQJG"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "QFCRG1Q716GVR",
+      "name": "Sous-marin Steak — 14\"",
+      "price": 1675,
+      "description": null,
+      "categoryIds": ["CBEYC2BRMFQJG"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "1K48X4WH0KPB0",
+      "name": "Sous-marin Shish Taouk — 14\"",
+      "price": 1750,
+      "description": null,
+      "categoryIds": ["CBEYC2BRMFQJG"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "CH90NGA9NDR7W",
+      "name": "Sous-marin Shawarma — 14\"",
+      "price": 1750,
+      "description": null,
+      "categoryIds": ["CBEYC2BRMFQJG"],
+      "modifierGroupIds": [],
+      "available": true
+    },
+    {
+      "id": "MA94T8HJVCM40",
+      "name": "Sous-marin Pepperoni — 14\"",
+      "price": 1600,
+      "description": null,
+      "categoryIds": ["CBEYC2BRMFQJG"],
+      "modifierGroupIds": [],
+      "available": true
+    },
     {
       "id": "S4ER0SF250TRM",
       "name": "Bol Choix du Chef — Salade grecque",

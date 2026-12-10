@@ -1,5 +1,34 @@
 # BMBD.CA — notes de continuité et reprise
 
+## Rapprochement de l’inventaire Clover du 10 décembre 2026
+
+Le flux public du marchand partagé, généré à 17 h 37 HNE et lu via la source documentée dans `scripts/clover/snapshot.ts`, contient les 19 articles. Nom, prix magasin, catégorie et disponibilité ont été contrôlés pour chacun. Les 176 autres entrées communes, les 18 catégories et les 226 groupes de modificateurs correspondent à l’instantané précédent. Les deux références retirées restent indisponibles.
+
+| Article du catalogue BMBD | Identifiant Clover | Prix magasin |
+|---|---|---:|
+| Sous-marin Pepperoni — 14" | MA94T8HJVCM40 | 16,00 $ |
+| Sous-marin Shawarma — 14" | CH90NGA9NDR7W | 17,50 $ |
+| Sous-marin Shish Taouk — 14" | 1K48X4WH0KPB0 | 17,50 $ |
+| Sous-marin Steak — 14" | QFCRG1Q716GVR | 16,75 $ |
+| Sous-marin Poulet — 14" | 55JQW3ETTZRHW | 16,75 $ |
+| Sous-marin Gyros — 14" | XATXFN638RDTT | 16,75 $ |
+| Sous-marin Tacos — 14" | F2P3J8SMZ6B2A | 16,75 $ |
+| Sous-marin Végétarienne — 14" | BXFGTD1EFK3XC | 16,00 $ |
+| Brochette de Poulet | A2NDPMHHJ1HXG | 5,00 $ |
+| Brochette de Porc | KWV4YK19EB2SP | 5,00 $ |
+| Gâteau entier — au choix | S0FPE1V152D96 | 58,95 $ |
+| Cheesecake entier — au choix | 2AGCM8TRCJ4H2 | 60,00 $ |
+| Sauce extra | 035CF7FXSVT8M | 1,50 $ |
+| Extra garniture — salades | NCE8SSAC7AZPM | 3,50 $ |
+| Extra sauce — burgers | 417DVN1P6BRQ0 | 1,00 $ |
+| Extra pizza — Fromage | QSDKK3V7G0QVM | 3,99 $ |
+| Extra pizza — Garniture | HPQVSR4FMTAYT | 2,00 $ |
+| Extra pizza — Viande | RFM3JDQDXNE56 | 3,99 $ |
+| Substitution — petite poutine | 0R7QXJAEN3YBE | 4,00 $ |
+
+Cette révision associe 192 des 195 articles affichés. Les trois promotions emporter restent téléphoniques et les trois bols restent hors du menu en ligne. Le maître garde ses 198 entrées. Aucun article créé dans le marchand et aucune transaction. La lecture publique sur BMBD répondait HTTP 503 pendant cette vérification. Le fonctionnement de la caisse BMBD dépend du rétablissement de cet accès et du déploiement de la révision.
+
+
 **Dernière consolidation : 2026-12-10.** Source de vérité du code : `takatakca/BMBD.CA`, branche `main`, HEAD `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`.
 
 ## État actuel
