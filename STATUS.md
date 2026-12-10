@@ -31,3 +31,12 @@ Le dépôt à jour et la CI seule ne suffisent pas. Le déploiement doit servir 
 ## Historique de la session précédente — 2026-12-10
 Run #31 `48661079192` sur `31fbf9e` : **completed/success**, deux jobs verts (build, typecheck, lint, tests et PostgreSQL). Le code applicatif/logo est donc CI-vert après fusion.
 Google Drive : connecteur référencé mais `DISABLED_BY_ADMIN`, installation `NOT_AVAILABLE`; aucune note Drive n'a été écrite. Les recherches Coolify et Clover n'ont retourné aucun connecteur correspondant. La tâche P0 de contrôle CI est fermée; redéploiement/verifications LIVE restent ouverts.
+
+
+## État vérifié après PR #12/#13 — 10 décembre 2026
+- Commit main de mapping Clover: `5088670396331d7d490f22afbbef797b4cb135bf`; PR #12 fermée/mergée. Run PR #45 `48665227586`: les deux jobs (qualité et PostgreSQL) ont réussi. Run post-merge main #50 `48667445724`: pending au dernier contrôle.
+- PR #13 runbooks fusionnée au commit `4ba84bd084874e4f72aa75dd24c77fc57cde9bf6`; quatre runbooks ajoutés et relus.
+- Code menu a maintenant mapping des 19 références Clover existantes; aucune création Clover. Cible 195 articles, dont 192 commandables; trois promotions phone-only et trois bols exclus.
+- Contrôle public après merge: home accessible mais conserve titre SEO Pizza/Chicken/Poutine, alt labels PPP, entrée PPP Pizzeria, footer PPP Direct. /menu reste 17 catégories, 173 produits et H1 PPP. /healthz, www, feed Clover, assets logo et privacy/data deletion restent inaccessibles à ce lecteur; curl direct ne résout pas DNS.
+- /api/public/clover-menu 503 est déclenché dans le code si le token/merchant id est absent ou si une requête REST items/modifier groups/categories échoue/timeout. /admin/integrations est protégé admin et read-only; il peut afficher les bits booléens sans secrets.
+- Live deployment inaccessible faute d'accès Coolify; le job Redis pending décrit par commentaire PR #10 reste à diagnostiquer avant un nouveau rebuild. Aucun paiement/commande, aucun email final.

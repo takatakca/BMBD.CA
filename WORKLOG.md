@@ -60,3 +60,4 @@ Les deux PR ont été fusionnées après réussite de leur CI. La politique cons
 - PR #12 Clover et PR #13 runbooks: PR #13 est fusionnée; PR #12 reste ouverte et CI run #45 encore queued/in_progress au dernier contrôle.
 - Contrôle public et curl réessayés : domaine public partiellement accessible au lecteur (accueil et menu), mais stale PPP; curl n'a pas résolu les domaines dans ce runtime. Aucune vérification LIVE réussie des endpoints protégés/logo/healthz.
 - Aucune action Coolify, aucune écriture Clover, aucune commande/paiement, aucune modification DNS. Aucun courriel TERMINÉ envoyé.
+undefined

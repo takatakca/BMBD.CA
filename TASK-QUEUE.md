@@ -36,3 +36,12 @@ HEAD de référence : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`
 ## Addendum de queue — 2026-12-10
 - [x] Workflow main #31 `48661079192` vérifié : terminé avec succès, deux jobs verts (build/typecheck/lint/tests + PostgreSQL).
 - [ ] Les tâches Coolify/LIVE, 19 créations Clover, documents Loi 25/conditions et notes Drive restent ouvertes faute d'accès ou de sources approuvées. Google Drive est confirmé `DISABLED_BY_ADMIN / NOT_AVAILABLE`; recherches Coolify/Clover sans intégration correspondante.
+
+
+## Addendum — état après fusion des PR #12 et #13
+- PR #13 documentaire: merge commit `4ba84bd084874e4f72aa75dd24c77fc57cde9bf6`, quatre runbooks nouveaux.
+- PR #12 application Clover: merge commit `5088670396331d7d490f22afbbef797b4cb135bf`. Le run #45 `48665227586` sur la tête PR a fini avec succès: job qualité (build, typecheck, lint, tests) + job PostgreSQL. Le workflow post-merge main #50 `48667445724` était encore pending.
+- 19 IDs existants intégrés dans le mapping. Aucun article créé. Le test fixe 195 articles visibles, 192 avec Clover disponible, trois promotions téléphoniques sans mapping et trois bols exclus.
+- Nouveaux contrôles publics: accueil toujours avec titre SEO Pizza/Chicken/Poutine, image alt PPP, PPP Pizzeria et PPP Direct; menu 17 catégories/173 produits/H1 PPP. /healthz, www, API, assets du logo et pages de confidentialité non vérifiés. curl retourne DNS resolution error.
+- Diagnostic 503 documenté et publié en commentaire: CLOVER_MERCHANT_ID + CLOVER_API_TOKEN/CLOVER_API_KEY doivent exister et les appels REST items, modifier_groups, categories doivent réussir sous 12s. /admin/integrations, protégé par requireAdmin, affiche seulement des booléens et la readiness, sans secrets.
+- Pas de Coolify, pas de DNS, pas de commande/paiement, email TERMINÉ non envoyé. Le dossier Loi 25 reste non signé/non approuvé.

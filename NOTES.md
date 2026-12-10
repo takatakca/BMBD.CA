@@ -54,3 +54,11 @@ Signé : Taktak — 2026-12-10.
 Le run main post-fusion `48661079192` (#31), pour le commit applicatif/logo `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`, est terminé avec succès. Les deux jobs sont verts : build Nitro, typecheck, lint, tests applicatifs, migrations et tests PostgreSQL/isolement.
 Le précédent commit documentaire `1027f332360b2469e5b2a6412984cbde930aba2a` a créé les quatre notes de continuité et actualisé NOTES/BLOCKERS. Le présent addendum met à jour le constat CI.
 Google Drive est présent dans le répertoire de plugins mais désactivé par l'administrateur (`DISABLED_BY_ADMIN`, `NOT_AVAILABLE`). Aucun connecteur Clover ni Coolify pertinent n'a été trouvé; aucune connexion ne peut être déclenchée depuis cette session.
+
+
+## Reprise continue — après fusion Clover #12, 2026-12-10
+- PR #12 est fusionnée dans main au commit `5088670396331d7d490f22afbbef797b4cb135bf`. Le run PR #45 `48665227586` sur sa tête `a25c9e8d7d0971377539c5efc93bb5c9dc15854d` a terminé avec succès sur les deux jobs (build/typecheck/lint/tests et PostgreSQL). La fusion raccorde les 19 IDs Clover déjà présents; aucune création d'article ni transaction n'a eu lieu.
+- PR #13 runbooks est fusionnée au commit `4ba84bd084874e4f72aa75dd24c77fc57cde9bf6`. Runbooks publiés: LIVE-VERIFICATION-2026-12-10.md, COOLIFY-RUNBOOK.md, CLOVER-EXECUTION-PACK.md, LOI25-PREASSESSMENT.md. WORKLOG/COOLIFY-RUNBOOK ajoutent le diagnostic interne read-only /admin/integrations et les causes codées du 503 Clover.
+- HEAD main applicatif actuel: `5088670396331d7d490f22afbbef797b4cb135bf`. Le workflow post-merge main #50 `48667445724` est encore `pending` au dernier contrôle; ne pas annoncer sa CI verte.
+- Lecture publique réessayée: bmbd.ca répond, mais garde le titre « Pizza, Chicken & Poutine in NDG », des labels PPP, « PPP Pizzeria » et « PPP Direct ». /menu sert H1 « The full PPP menu », 17 catégories et 173 produits. /healthz, www, API Clover, assets logo, privacy et data-deletion n'ont pas été obtenus. curl échoue par résolution DNS dans cet environnement.
+- Aucun accès Coolify, aucune correction de DNS/Redis, aucun déploiement ni test checkout pré-paiement. La production n'est pas certifiée LIVE. Email TERMINÉ non envoyé.
