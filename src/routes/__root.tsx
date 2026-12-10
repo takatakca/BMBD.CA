@@ -18,7 +18,11 @@ import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
 import { htmlLangFor } from "../i18n/types";
 import { BrandProvider } from "../context/brand";
 import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
-import { brandMarkDataUrl } from "../components/brand/brand-mark";
+import {
+  BMBD_LOGO_ORIGINAL,
+  brandMarkDataUrl,
+  hasLogoArtwork,
+} from "../components/brand/brand-mark";
 import { brandSeo } from "../lib/brand/facts";
 import type { Brand, BrandId } from "../config/brands";
 
@@ -106,6 +110,14 @@ function franchiseHead(brand: Brand, preview: boolean) {
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "fr_CA" },
+      ...(hasLogoArtwork(brand)
+        ? [
+            { property: "og:image", content: `https://${brand.domain}${BMBD_LOGO_ORIGINAL}` },
+            { property: "og:image:width", content: "1024" },
+            { property: "og:image:height", content: "1024" },
+            { property: "og:image:alt", content: brand.name },
+          ]
+        : []),
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
@@ -121,7 +133,13 @@ function franchiseHead(brand: Brand, preview: boolean) {
         href: "https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/svg+xml", href: brandMarkDataUrl(brand) },
+      ...(hasLogoArtwork(brand)
+        ? [
+            { rel: "icon", type: "image/png", sizes: "64x64", href: "/favicon.png" },
+            { rel: "apple-touch-icon", sizes: "180x180", href: "/brand/apple-touch-icon.png" },
+            { rel: "manifest", href: "/manifest.webmanifest" },
+          ]
+        : [{ rel: "icon", type: "image/svg+xml", href: brandMarkDataUrl(brand) }]),
     ],
     styles: [{ children: brandCss(brand) }],
   };

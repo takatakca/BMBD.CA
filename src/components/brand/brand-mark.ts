@@ -1,9 +1,23 @@
 import type { Brand, BrandIcon } from "@/config/brands";
 
 /**
+ * Official BMBD logo (« Logo de BMBD Crèmerie.png », Drive « TAKATAK — Logos et images officiels / Logos »,
+ * 2026-12-10). public/brand/bmbd-logo.png is the untouched 1024 px original; the badge files are the same artwork
+ * cropped to its circle.
+ */
+export const BMBD_LOGO_SRC = "/brand/bmbd-logo-badge-256.webp";
+export const BMBD_LOGO_PNG = "/brand/bmbd-logo-badge-512.png";
+export const BMBD_LOGO_ORIGINAL = "/brand/bmbd-logo.png";
+
+/** True when the brand has real logo artwork (only BMBD); the other brands keep their text-logo mark. */
+export function hasLogoArtwork(brand: Pick<Brand, "id">): boolean {
+  return brand.id === "bmbd";
+}
+
+/**
  * Text-logo mark of a franchise brand (no artwork exists yet for these brands): a rounded square in the brand
  * colour with a simple food glyph. One SVG string, used for the header/footer logo and as the favicon.
- * PPP keeps its own artwork (public/brand/ppp-pizzeria-logo.png).
+ * BMBD has its own artwork (BMBD_LOGO_SRC above).
  */
 const GLYPHS: Record<BrandIcon, (accent: string, primary: string) => string> = {
   egg: (a) =>

@@ -1,21 +1,12 @@
 import { useBrand } from "@/context/brand";
-import { brandMarkSvg } from "@/components/brand/brand-mark";
+import { BMBD_LOGO_SRC, brandMarkSvg, hasLogoArtwork } from "@/components/brand/brand-mark";
 
 /**
- * The brand mark of the site being visited. Bin Molle & Bin Dure keeps its artwork (ONE constant below); the franchise
- * brands picked by the domain (src/config/brands.ts) show their text-logo mark (brand-mark.ts).
+ * The brand mark of the site being visited. Bin Molle & Bin Dure shows its official logo (BMBD_LOGO_SRC, see
+ * brand-mark.ts); the other franchise brands picked by the domain (src/config/brands.ts) show their text-logo mark.
  */
-const LOGO_SRC = "";
 
 export type PPPLogoVariant = "header" | "footer" | "appIcon" | "promo" | "account";
-
-const BOX: Record<PPPLogoVariant, string> = {
-  header: "h-9 w-auto sm:h-10",
-  footer: "h-12 w-auto",
-  appIcon: "h-8 w-auto",
-  promo: "h-24 w-auto sm:h-32",
-  account: "h-14 w-auto",
-};
 
 const MARK_BOX: Record<PPPLogoVariant, string> = {
   header: "h-9 w-9 sm:h-10 sm:w-10",
@@ -35,17 +26,18 @@ export function PPPLogo({
   withWordmark?: boolean;
 }) {
   const brand = useBrand();
-  // Aucun fichier de logo BMBD validé : la marque s'affiche avec son logo texte (brand-mark), voir BLOCKERS.md.
-  const isPPP = false as boolean;
+  // Logo officiel BMBD (Drive « TAKATAK — Logos et images officiels / Logos », voir BLOCKERS.md).
   return (
     <span className="flex items-center gap-2">
-      {isPPP ? (
+      {hasLogoArtwork(brand) ? (
         <img
-          src={LOGO_SRC}
-          alt="Bin Molle & Bin Dure"
+          src={BMBD_LOGO_SRC}
+          alt={brand.name}
+          width={256}
+          height={256}
           loading={variant === "header" ? "eager" : "lazy"}
           decoding="async"
-          className={`${BOX[variant]} object-contain ${className}`}
+          className={`${MARK_BOX[variant]} object-contain ${className}`}
         />
       ) : (
         <span

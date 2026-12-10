@@ -34,7 +34,7 @@ import {
   kitchenNames,
   primaryOrderUrl,
 } from "@/lib/brand/facts";
-import { brandMarkSvg } from "@/components/brand/brand-mark";
+import { BMBD_LOGO_SRC, brandMarkSvg, hasLogoArtwork } from "@/components/brand/brand-mark";
 import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { ItemSheet } from "@/components/order/item-sheet";
 import { cartTotals } from "@/lib/cart";
@@ -45,13 +45,17 @@ const CHANNEL_ID = { ubereats: "uber_eats", doordash: "doordash", skip: "skip" }
 
 /** Square brand mark (the logo) of any brand, not only the site's own. */
 export function BrandMark({ brand, className = "" }: { brand: Brand; className?: string }) {
-  if (false as boolean) {
+  if (hasLogoArtwork(brand)) {
     return (
       <img
-        src="/favicon.png"
-        alt="Bin Molle & Bin Dure"
-        className={`bg-black object-contain p-1 ${className}`}
+        src={BMBD_LOGO_SRC}
+        alt={brand.name}
+        width={256}
+        height={256}
+        // The official logo is a round badge: a round frame, whatever corner radius the caller asked for.
+        className={`rounded-full object-contain ${className.replace(/(^|\s)rounded-\S+/g, " ")}`}
         loading="lazy"
+        decoding="async"
       />
     );
   }
