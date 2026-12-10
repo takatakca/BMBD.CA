@@ -270,7 +270,10 @@ function PPPOwnFooter() {
             {location.neighborhood} · Montréal
           </span>
         </div>
-        <p className="mt-4 select-none font-display text-[18vw] uppercase leading-[0.75] text-foreground/8 lg:text-[13vw]">
+        <p
+          aria-hidden="true"
+          className="mt-4 select-none font-display text-[18vw] uppercase leading-[0.75] text-muted-foreground lg:text-[13vw]"
+        >
           Bin Molle & Bin Dure
         </p>
         <div className="mt-4 flex justify-start">
