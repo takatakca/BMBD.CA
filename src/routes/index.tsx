@@ -24,8 +24,6 @@ import { LocationStrip } from "@/components/home/location-strip";
 import { PromoTicker } from "@/components/marketing/promo-ticker";
 import { FranchiseCareers } from "@/components/home/franchise-careers";
 import { OrderSheet } from "@/components/layout/order-sheet";
-import { usePPP } from "@/context/ppp-store";
-import { businessJsonLd, pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
 import { useBrand } from "@/context/brand";
 import { currentBrand, currentOrigin } from "@/lib/brand/current";
@@ -55,36 +53,9 @@ function franchiseHomeHead(brand: Brand) {
 }
 
 export const Route = createFileRoute("/")({
-  head: () => {
-    const brand = currentBrand();
-    return brand.id === "bmbd" ? pppHomeHead() : franchiseHomeHead(brand);
-  },
+  head: () => franchiseHomeHead(currentBrand()),
   component: Index,
 });
-
-function pppHomeHead() {
-  return {
-    meta: [
-      { title: "Bin Molle & Bin Dure | Pizza, Chicken & Poutine in NDG" },
-      {
-        name: "description",
-        content:
-          "Order pickup or delivery from Bin Molle & Bin Dure in Notre-Dame-de-Grâce, 6280 Av. Somerled. Pizza, rotisserie chicken, poutine, shawarma and combo deals.",
-      },
-      { property: "og:title", content: "Bin Molle & Bin Dure NDG | Poulet · Pizza · Poutine" },
-      {
-        property: "og:description",
-        content:
-          "Voice and text food search, pickup or delivery, combos and BMBD Rewards — 6280 Av. Somerled, Notre-Dame-de-Grâce.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: canonicalUrl("/") },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/") }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessJsonLd()) }],
-  };
-}
 
 function Index() {
   const brand = useBrand();
