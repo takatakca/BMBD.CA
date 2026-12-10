@@ -171,6 +171,16 @@ function LocationDetailPage() {
               )}
             </address>
 
+            {loc.slug === "ndg" && orderable && (
+              <p className="mt-3 text-sm">
+                {t(
+                  "For Clover pickup, call to confirm the pickup address and hours before ordering.",
+                  "Pour un ramassage avec Clover, appelez avant de commander pour confirmer l’adresse et l’heure de ramassage.",
+                  "Para recoger un pedido de Clover, llama antes de pedir para confirmar la dirección y el horario.",
+                )}
+              </p>
+            )}
+
             <p className="mt-4 text-sm text-muted-foreground">
               {schedule?.[lang] ??
                 loc.statusNote ??
