@@ -1,0 +1,98 @@
+"""Offline regression tests for the actual BMBD workflow. Run python3 scripts/test_bmbd_deploy.py."""
+import base64
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import textwrap
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = (ROOT / ".github/workflows/deploy-bmbd-coolify.yml").read_text(encoding="utf-8")
+
+
+def step(name):
+    section = WORKFLOW.split("      - name: " + name, 1)[1].split("\n      - name: ", 1)[0]
+    return textwrap.dedent(section.split("        run: |\n", 1)[1])
+
+
+class CoolifySync(unittest.TestCase):
+    def test_exact_source_and_safe_create(self):
+        # Keep all shell responses local. Only the explicit missing-key response permits a POST.
+        mock = r"""
+curl() {
+  local method output
+  while (( $# > 1 )); do
+    case "$1" in
+      --request) method="$2"; shift 2;;
+      --output) output="$2"; shift 2;;
+      *) shift;;
+    esac
+  done
+  printf '%s\n' "$method" >> "$RUNNER_TEMP/methods"
+  if [[ "$1" != */envs ]]; then printf '200'; return; fi
+  if [[ "$method" == POST ]]; then printf '201'; return; fi
+  printf '%s' "$REPLY_BODY" > "$output"
+  printf '%s' "$REPLY_CODE"
+}
+"""
+        script = mock + step("Synchronize BMBD inline Dockerfile")
+        missing = '{"message":"Environment variable not found."}'
+        cases = [
+            (201, "{}", True, False),
+            (404, missing, True, True),
+            (404, '{"message":"Application not found."}', False, False),
+            (404, "malformed", False, False),
+            (403, missing, False, False),
+            (500, missing, False, False),
+        ]
+        sha = "1" * 40
+        for code, body, success, create in cases:
+            with self.subTest(code=code, body=body), tempfile.TemporaryDirectory() as tmp:
+                result = subprocess.run(
+                    ["bash", "-c", script], cwd=ROOT, capture_output=True, text=True,
+                    env={"PATH": os.environ["PATH"], "RUNNER_TEMP": tmp, "BMBD_TOKEN": "offline",
+                         "VERIFIED_SHA": sha, "REPLY_CODE": str(code), "REPLY_BODY": body},
+                )
+                self.assertEqual(result.returncode == 0, success, result.stderr)
+                requests = (Path(tmp) / "methods").read_text().splitlines()
+                self.assertEqual(requests, ["PATCH", "PATCH"] + (["POST"] if create else []))
+                app = json.loads((Path(tmp) / "bmbd-app-patch.json").read_bytes())
+                self.assertEqual(app["git_commit_sha"], sha)
+                self.assertEqual(base64.b64decode(app["dockerfile"], validate=True),
+                                 (ROOT / "Dockerfile").read_bytes())
+                env = json.loads((Path(tmp) / "bmbd-source-env.json").read_bytes())
+                self.assertEqual((env["key"], env["value"]), ("SOURCE_COMMIT", sha))
+
+
+class MenuProof(unittest.TestCase):
+    def test_matched_visible_menu_labels(self):
+        proof = step("Prove exact LIVE SHA")
+        # Execute only the menu predicate, without issuing network requests.
+        predicate = proof[proof.index("menu_labels = "):proof.index("for path in (")]
+        program = compile("import re\n" + predicate, "BMBD menu verifier", "exec")
+        en = "The full BMBD menu"
+        fr = "Le menu BMBD complet"
+        english = "17 categories · 195 products"
+        french = "17 catégories · 195 produits"
+        for title, count, valid in [
+            (fr, french, True), (en, english, True),
+            (fr, english, False), (en, french, False),
+            (fr, "17 catégories · 173 produits", False),
+            (en, "17 categories · 1195 products", False),
+            ("Le menu PPP complet", french, False),
+            ("The full PPP menu", english, False),
+        ]:
+            with self.subTest(title=title, count=count):
+                menu = f'<p class="count">{count}</p><h1 class="title">{title}</h1>'
+                try:
+                    exec(program, {"menu": menu, "status": 200})
+                except SystemExit:
+                    self.assertFalse(valid)
+                else:
+                    self.assertTrue(valid)
+
+
+if __name__ == "__main__":
+    unittest.main()
