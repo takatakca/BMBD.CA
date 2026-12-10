@@ -138,9 +138,9 @@ function CheckoutPage() {
     switch (p) {
       case "delivery_closed":
         return t(
-          "This restaurant delivers through Uber Eats, DoorDash and Skip. Choose pickup to order here.",
-          "Ce restaurant livre par Uber Eats, DoorDash et Skip. Choisissez la cueillette pour commander ici.",
-          "Este restaurante entrega por Uber Eats, DoorDash y Skip. Elige recoger para pedir aquí.",
+          "Website delivery isn't available right now. Choose pickup, call the restaurant, or use a delivery app listed for this location.",
+          "La livraison par le site n'est pas disponible pour le moment. Choisissez la cueillette, appelez la succursale ou utilisez une application de livraison indiquée pour cet emplacement.",
+          "La entrega desde el sitio no está disponible por ahora. Elige recogida, llama al restaurante o usa una aplicación de entrega indicada para esta sucursal.",
         );
       case "address":
         return errorText(orderError("missing_address"));
