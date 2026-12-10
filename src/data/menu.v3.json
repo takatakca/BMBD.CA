@@ -1691,7 +1691,7 @@
    "title": "(2) FROMAGE FETA",
    "description": "Fromage feta (2 portions) : fromage feta émietté. Extra de feta pour salades et assiettes.",
    "category": "EXTRA",
-   "price_store": null,
+   "price_store": 2.79,
    "price_delivery": 3.99,
    "image": "https://bmbd.ca/images/produits/2_FROMAGE_FETA.jpg"
   },
@@ -1781,7 +1781,7 @@
    "title": "Bol Choix du Chef — Salade grecque",
    "description": "Bol Choix du Chef grecque : frites, riz, salade grecque, pain pita avec sauce à salade et viande au choix du chef. Bol repas complet.",
    "category": "Bol Choix du Chef",
-   "price_store": null,
+   "price_store": 10.99,
    "price_delivery": 15.39,
    "image": null
   }
