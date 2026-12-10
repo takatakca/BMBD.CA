@@ -126,7 +126,7 @@ jobs:
               raise SystemExit(f"Coolify did not return a deployment UUID: {message}")
           message = data.get("message", "Deployment request accepted.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"deployment_uuid={deployment}\\n")
+              out.write(f"deployment_uuid={deployment}\n")
           print(f"Coolify accepted the BMBD deployment request: {message}")
 
 
