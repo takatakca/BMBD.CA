@@ -279,7 +279,7 @@ const days = [
 
 /** Only advertise a daily schedule if all seven days have one identical time range. */
 export function dailySchedule(loc: RestaurantLocation) {
-  const range = loc.openingHours?.monday?.[0];
+  const range = loc.openingHours?.["monday"]?.[0];
   if (
     !range ||
     loc.specialHours?.length ||
