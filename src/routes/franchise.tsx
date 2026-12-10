@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { pppBusiness } from "@/config/business";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, MapPin } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
@@ -10,7 +10,6 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { Reveal } from "@/components/motion/reveal";
 import { usePPP } from "@/context/ppp-store";
 import { openLocations, comingSoonLocations, pastLocations } from "@/config/locations";
-const storefront = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/franchise")({
@@ -98,23 +97,12 @@ const pillars = [
 
 function FranchisePage() {
   const { t, lang } = usePPP();
-  const [submitted, setSubmitted] = useState(false);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [city, setCity] = useState("");
-  const [message, setMessage] = useState("");
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
       <PPPHeader />
       <main className="pt-14 lg:pt-24">
         <section className="relative isolate overflow-hidden border-b border-border">
-          <img
-            src={storefront}
-            alt=""
-            loading="eager"
-            className="absolute inset-0 h-full w-full object-cover opacity-25"
-          />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/90 to-background/60" />
           <Reveal className="relative mx-auto max-w-[70rem] px-3 py-14 sm:px-6 sm:py-20">
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
@@ -212,56 +200,19 @@ function FranchisePage() {
               {t("Tell us about your market", "Parlez-nous de votre marché")}
             </h2>
           </Reveal>
-          {submitted ? (
-            <Reveal delay={80} className="mt-6 border border-border bg-card p-6">
-              <p className="font-display text-2xl uppercase">
-                {t("Thanks — we'll be in touch.", "Merci — nous vous contacterons.")}
-              </p>
-            </Reveal>
-          ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSubmitted(true);
-              }}
-              className="mt-6 grid gap-3"
-            >
-              <input
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={t("Full name", "Nom complet")}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <input
-                required
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t("Email", "Courriel")}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <input
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                placeholder={t("City / region of interest", "Ville / région d'intérêt")}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <textarea
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder={t("Tell us about yourself", "Parlez-nous de vous")}
-                rows={4}
-                className="border border-border bg-background px-3 py-3 text-sm focus-ppp"
-              />
-              <button
-                type="submit"
-                className="press-tap mt-1 bg-primary py-3.5 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
-              >
-                {t("Submit inquiry", "Envoyer la demande")}
-              </button>
-            </form>
-          )}
+          <p className="mt-4 text-muted-foreground">
+            {t(
+              "Tell us which neighbourhood you have in mind.",
+              "Précisez le quartier qui vous intéresse.",
+              "Cuéntanos qué barrio te interesa.",
+            )}
+          </p>
+          <a
+            href={`mailto:${pppBusiness.email}?subject=${encodeURIComponent("BMBD — Franchise")}`}
+            className="mt-4 inline-block rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground focus-ppp"
+          >
+            {t("Write to", "Écrire à", "Escribir a")} {pppBusiness.email}
+          </a>
         </section>
       </main>
       <PPPFooter />

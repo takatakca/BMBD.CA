@@ -1,3 +1,4 @@
+import { pppBusiness } from "@/config/business";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
@@ -36,8 +37,6 @@ export const Route = createFileRoute("/contact")({
 
 type Topic = "location" | "general";
 type GeneralTopic = "brand" | "franchise" | "careers" | "press";
-
-const BRAND_EMAIL = "bmbd.ca@gmail.com";
 
 function ContactPage() {
   const { t } = usePPP();
@@ -272,11 +271,11 @@ function ContactPage() {
                 </p>
 
                 <a
-                  href={`mailto:${BRAND_EMAIL}`}
+                  href={`mailto:${pppBusiness.email}`}
                   className="press-tap mt-4 inline-flex items-center gap-2 bg-primary px-4 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
                 >
                   <Mail className="h-4 w-4" />
-                  {BRAND_EMAIL}
+                  {pppBusiness.email}
                 </a>
               </div>
             </div>

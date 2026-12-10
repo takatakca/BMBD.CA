@@ -1,7 +1,7 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { FranchiseShell } from "@/components/franchise/franchise-shell";
 import { BrandStorePage } from "@/components/franchise/brand-store";
-import { BRANDS, GROUP_BRANDS, type Brand } from "@/config/brands";
+import { BRANDS, GROUP_BRANDS, brandOrigin, type Brand } from "@/config/brands";
 import { brandJsonLd } from "@/lib/brand/schema";
 import { brandSeo } from "@/lib/brand/facts";
 import { currentOrigin } from "@/lib/brand/current";
