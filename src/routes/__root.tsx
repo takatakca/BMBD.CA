@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -225,8 +226,28 @@ function RootComponent() {
  * Keeps <html lang> in sync with the active app language. Runs client-side only
  * (after hydration) so SSR output stays deterministic ("en") and hydration-safe.
  */
+const LOCALIZED_TITLES: Record<string, Record<"en" | "fr" | "es", string>> = {
+  "/": {
+    en: "Bin Molle & Bin Dure | Pizza, Chicken & Poutine in NDG",
+    fr: "Bin Molle & Bin Dure | Pizza, poulet et poutine à NDG",
+    es: "Bin Molle & Bin Dure | Pizza, pollo y poutine en NDG",
+  },
+  "/menu": {
+    en: "Full Menu — Bin Molle & Bin Dure NDG | Chicken, Pizza, Poutine",
+    fr: "Menu complet — Bin Molle & Bin Dure NDG | Poulet, pizza, poutine",
+    es: "Menú completo — Bin Molle & Bin Dure NDG | Pollo, pizza, poutine",
+  },
+};
+
 function HtmlLangSync() {
   const { lang } = usePPP();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  // Le titre d'onglet suit la langue choisie (pages listées ci-dessus ; les autres gardent leur titre).
+  useEffect(() => {
+    const titles = LOCALIZED_TITLES[pathname.replace(/\/+$/, "") || "/"];
+    if (titles) document.title = titles[lang as "en" | "fr" | "es"] ?? titles.en;
+  }, [lang, pathname]);
 
   useEffect(() => {
     document.documentElement.lang = htmlLangFor(lang);

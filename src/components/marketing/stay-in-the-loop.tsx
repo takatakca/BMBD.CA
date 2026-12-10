@@ -4,8 +4,8 @@ import { usePPP } from "@/context/ppp-store";
 import { marketingPersistenceEnabled } from "@/lib/marketing-consent";
 
 /**
- * Optional marketing subscription. Consent is never pre-checked and is never
- * required to create a PPP account.
+ * Optional marketing subscription. Consent is never pre-checked, is explicit (checkbox required to subscribe) and is never
+ * required to create an account.
  */
 export function StayInTheLoop({ compact = false }: { compact?: boolean }) {
   const { t } = usePPP();
@@ -43,7 +43,8 @@ export function StayInTheLoop({ compact = false }: { compact?: boolean }) {
         />
         <button
           type="submit"
-          className="inline-flex items-center gap-2 bg-primary px-5 text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
+          disabled={!emailOffers}
+          className="inline-flex disabled:cursor-not-allowed disabled:opacity-50 items-center gap-2 bg-primary px-5 text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
         >
           <Mail className="h-4 w-4" />
           {t("Subscribe", "S'abonner")}
@@ -53,13 +54,14 @@ export function StayInTheLoop({ compact = false }: { compact?: boolean }) {
         <label className="flex items-start gap-2 text-xs text-muted-foreground">
           <input
             type="checkbox"
+            required
             checked={emailOffers}
             onChange={(e) => setEmailOffers(e.target.checked)}
             className="mt-0.5 accent-[var(--primary)]"
           />
           {t(
-            "Email me BMBD offers and new menu drops.",
-            "Recevoir les offres BMBD et les nouveautés par courriel.",
+            "I agree to receive BMBD offers and new menu drops by email. I can unsubscribe at any time. (required to subscribe)",
+            "J'accepte de recevoir les offres BMBD et les nouveautés par courriel. Je peux me désabonner en tout temps. (obligatoire pour s'abonner)",
           )}
         </label>
         <label className="flex items-start gap-2 text-xs text-muted-foreground">
