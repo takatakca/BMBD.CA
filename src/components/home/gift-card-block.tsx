@@ -15,20 +15,21 @@ export function GiftCardBlock() {
       >
         <div>
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            {t("BMBD gift cards", "Cartes-cadeaux BMBD")}
+            {t("BMBD gift cards", "Cartes-cadeaux BMBD", "Tarjetas de regalo BMBD")}
           </p>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
-            {t("Give BMBD.", "Offrez BMBD.")}
+            {t("Give BMBD.", "Offrez BMBD.", "Regala BMBD.")}
           </h2>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
             {t(
-              "Chicken, pizza and poutine on Somerled — the easiest gift in NDG.",
-              "Poulet, pizza et poutine sur Somerled — le cadeau le plus simple dans NDG.",
+              "Ask the restaurant about gift-card availability and how to redeem a card.",
+              "Renseignez-vous auprès du restaurant sur la disponibilité et l’utilisation des cartes-cadeaux.",
+              "Consulta con el restaurante la disponibilidad de las tarjetas de regalo y cómo usarlas.",
             )}
           </p>
           <span className="press-tap mt-4 inline-flex items-center gap-2 bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground">
             <Gift className="h-4 w-4" />
-            {t("Gift cards", "Cartes-cadeaux")}
+            {t("Gift cards", "Cartes-cadeaux", "Tarjetas de regalo")}
           </span>
         </div>
 
@@ -39,7 +40,7 @@ export function GiftCardBlock() {
               <PPPLogo variant="account" className="h-12" />
               <div>
                 <p className="font-display text-2xl uppercase leading-none text-flame">
-                  {t("Gift card", "Carte-cadeau")}
+                  {t("Gift card", "Carte-cadeau", "Tarjeta de regalo")}
                 </p>
                 <p className="text-[0.6rem] uppercase tracking-[0.3em] text-muted-foreground">
                   Bin Molle & Bin Dure · NDG
