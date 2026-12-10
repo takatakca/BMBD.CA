@@ -39,8 +39,9 @@ export function FollowPPP() {
             </h2>
             <p className="mt-2 max-w-md text-sm text-muted-foreground">
               {t(
-                "Drops, late-night specials and everything coming out of the NDG kitchen.",
-                "Nouveautés, spéciaux de fin de soirée et tout ce qui sort de la cuisine NDG.",
+                "Updates, new items and what's happening at the NDG kitchen.",
+                "Nouvelles, nouveaux articles et ce qui se passe à la cuisine NDG.",
+                "Novedades, nuevos artículos y lo que pasa en la cocina de NDG.",
               )}
             </p>
           </div>
