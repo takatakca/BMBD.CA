@@ -114,17 +114,29 @@ jobs:
           APP_UUID="td7hwku7bjyfq5gb82fotapc"
           RESPONSE="${RUNNER_TEMP}/bmbd-coolify-response.json"
           curl --fail-with-body --silent --show-error --retry 2 --retry-delay 3 --connect-timeout 10 --max-time 60 --request POST --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --output "${RESPONSE}" "https://coolify.takatak.ca/api/v1/deploy?uuid=${APP_UUID}&force=true&cancel_previous=queued"
-          RESPONSE="${RESPONSE}" python3 - <<'PY'
+          RESPONSE="${RESPONSE}" APP_UUID="${APP_UUID}" python3 - <<'PY'
           import json, os
           from pathlib import Path
           data = json.loads(Path(os.environ["RESPONSE"]).read_text())
-          # Coolify POST /api/v1/deploy returns {message, deployment_uuid}.
-          # It does not return a deployments[] array or a resource_uuid.
-          deployment = data.get("deployment_uuid") if isinstance(data, dict) else None
+          deployment = None
+          message = "Deployment request accepted."
+          if isinstance(data, dict):
+              rows = data.get("deployments")
+              if isinstance(rows, list):
+                  matches = [
+                      row for row in rows
+                      if isinstance(row, dict) and row.get("resource_uuid") == os.environ["APP_UUID"]
+                  ]
+                  if len(matches) != 1:
+                      raise SystemExit("Coolify did not confirm exactly one deployment for the BMBD resource UUID.")
+                  deployment = matches[0].get("deployment_uuid")
+                  message = matches[0].get("message") or data.get("message") or message
+              else:
+                  # Older/current installations can return a single top-level deployment UUID.
+                  deployment = data.get("deployment_uuid")
+                  message = data.get("message") or message
           if not isinstance(deployment, str) or len(deployment) < 8:
-              message = data.get("message", "invalid JSON response") if isinstance(data, dict) else "invalid JSON response"
-              raise SystemExit(f"Coolify did not return a deployment UUID: {message}")
-          message = data.get("message", "Deployment request accepted.")
+              raise SystemExit(f"Coolify did not return a valid BMBD deployment UUID: {message}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write(f"deployment_uuid={deployment}\n")
           print(f"Coolify accepted the BMBD deployment request: {message}")
