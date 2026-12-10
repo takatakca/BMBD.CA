@@ -8,16 +8,21 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-// Bind the revision to the artifact at build time, including Coolify builds without .git.
+// Bind the revision to the artifact at build time.
+// Prefer the repository HEAD whenever .git is present: the source-less Coolify image clones BMBD.CA
+// during its build, so this proves what was actually built even if a stale SOURCE_COMMIT env remains.
+// Fall back to CI/runtime metadata only for build contexts that genuinely do not contain .git.
 function buildCommit(): string | null {
-  const revision = process.env["SOURCE_COMMIT"] || process.env["GITHUB_SHA"];
-  if (revision && /^[a-f0-9]{40}$/i.test(revision)) return revision;
-  if (!existsSync(".git")) return null;
-  try {
-    return execFileSync("git", ["rev-parse", "--verify", "HEAD"], { encoding: "utf8" }).trim();
-  } catch {
-    return null;
+  if (existsSync(".git")) {
+    try {
+      const head = execFileSync("git", ["rev-parse", "--verify", "HEAD"], { encoding: "utf8" }).trim();
+      if (/^[a-f0-9]{40}$/i.test(head)) return head;
+    } catch {
+      // Continue to the environment fallback below.
+    }
   }
+  const revision = process.env["SOURCE_COMMIT"] || process.env["GITHUB_SHA"];
+  return revision && /^[a-f0-9]{40}$/i.test(revision) ? revision : null;
 }
 
 export default defineConfig({
