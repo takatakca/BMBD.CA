@@ -5,13 +5,36 @@ import { GOOGLE_SIGN_IN_ENABLED } from "@/config/auth-flags";
 import { usePPP } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
 
-/**
- * Anonymous visitor state of /account. Loyalty-first, never guilt-trips the
- * guest path. When accounts are not open yet, sign-in actions are replaced by
- * a plain "coming soon" note instead of buttons that go nowhere.
- */
 export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolean }) {
   const { t } = usePPP();
+
+  if (!accountsAvailable) {
+    return (
+      <section className="border border-border bg-card p-6 sm:p-10">
+        <h1 className="font-display text-5xl uppercase leading-none">
+          {t("My BMBD", "Mon BMBD", "Mi BMBD")}
+        </h1>
+        <p className="mt-3 max-w-xl text-muted-foreground">
+          {t(
+            "Account registration is currently unavailable. You can browse the menu or contact a restaurant without an account.",
+            "L’inscription est actuellement fermée. Vous pouvez consulter le menu ou joindre un restaurant sans compte.",
+            "El registro de cuentas está cerrado por ahora. Puedes consultar el menú o contactar con un restaurante sin una cuenta.",
+          )}
+        </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link
+            to="/menu"
+            className="bg-primary px-5 py-3 font-bold text-primary-foreground focus-ppp"
+          >
+            {t("View the menu", "Voir le menu", "Ver el menú")}
+          </Link>
+          <Link to="/locations" className="border border-border px-5 py-3 font-bold focus-ppp">
+            {t("Find a restaurant", "Trouver un restaurant", "Buscar un restaurante")}
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   const perks = [
     {
@@ -67,31 +90,20 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
           </p>
 
           <div className="mt-5 grid max-w-sm gap-2">
-            {accountsAvailable ? (
-              <>
-                {GOOGLE_SIGN_IN_ENABLED && <GoogleButton />}
-                <Link
-                  to="/account/sign-up"
-                  className="lift-btn press-tap bg-background py-3.5 text-center font-display text-xl uppercase leading-none focus-ppp"
-                >
-                  {t("Create my BMBD account", "Créer mon compte BMBD")}
-                </Link>
-                <Link
-                  to="/account/sign-in"
-                  search={{ returnTo: "/account" }}
-                  className="lift-btn press-tap border border-primary-foreground/40 py-3.5 text-center font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
-                >
-                  {t("Sign in", "Se connecter")}
-                </Link>
-              </>
-            ) : (
-              <p className="border border-primary-foreground/40 px-4 py-3 text-sm text-primary-foreground/90">
-                {t(
-                  "BMBD accounts open soon. Ordering, pickup and delivery all work right now without one.",
-                  "Les comptes BMBD arrivent bientôt. La commande, la cueillette et la livraison fonctionnent déjà sans compte.",
-                )}
-              </p>
-            )}
+            {GOOGLE_SIGN_IN_ENABLED && <GoogleButton />}
+            <Link
+              to="/account/sign-up"
+              className="lift-btn press-tap bg-background py-3.5 text-center font-display text-xl uppercase leading-none focus-ppp"
+            >
+              {t("Create my BMBD account", "Créer mon compte BMBD")}
+            </Link>
+            <Link
+              to="/account/sign-in"
+              search={{ returnTo: "/account" }}
+              className="lift-btn press-tap border border-primary-foreground/40 py-3.5 text-center font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
+            >
+              {t("Sign in", "Se connecter")}
+            </Link>
             <Link
               to="/order"
               className="press-tap py-3 text-center text-sm font-bold uppercase tracking-widest text-primary-foreground underline underline-offset-4 focus-ppp"
@@ -126,8 +138,9 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
         <Gift className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
         <p className="text-sm text-muted-foreground">
           {t(
-            "Gift cards don't need an account either — buy and send one any time.",
-            "Les cartes-cadeaux ne nécessitent pas de compte — achetez-en une quand vous voulez.",
+            "Contact the restaurant for gift-card availability and terms.",
+            "Renseignez-vous auprès du restaurant sur la disponibilité et les conditions des cartes-cadeaux.",
+            "Consulta con el restaurante la disponibilidad y las condiciones de las tarjetas de regalo.",
           )}{" "}
           <Link to="/gift-cards" className="text-accent underline focus-ppp">
             {t("BMBD gift cards", "Cartes-cadeaux BMBD")}
