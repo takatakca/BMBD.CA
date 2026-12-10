@@ -1,16 +1,39 @@
-# BMBD — image Docker explicite.
-# Remplace le plan nixpacks : son ENTRYPOINT bash -l + détection SPA (Caddyfile)
-# faisait redémarrer le conteneur en boucle sans logs (3 déploiements échoués,
-# healthcheck /healthz jamais atteint, restart_count 10+, 2026-12-10).
-# Même procédure que PPPMTL par ailleurs : bun install, bun run build,
-# serveur node .output/server/index.mjs sur le port 3000.
+# BMBD — image Docker (Coolify, build pack "dockerfile").
+#
+# Pourquoi ce Dockerfile clone lui-meme le depot :
+# l'API Coolify (POST /applications/dockerfile) exige le contenu inline
+# du Dockerfile et, dans cette version, une app creee avec un contenu
+# inline ne clone JAMAIS le depot (contexte de build = le seul Dockerfile,
+# 696 o). Le clone se fait donc ici, dans l'image.
+# Le build est invalide a chaque deploiement avec force_rebuild=true
+# (ou quand SOURCE_COMMIT change), donc le clone est toujours frais.
+#
+# Pourquoi pas nixpacks (cause prouvee 2026-12-10) :
+# le plan nixpacks genere ENTRYPOINT ["/bin/bash", "-l", "-c"] et Coolify
+# passe start_command decoupé : le conteneur n'executait que `node` seul
+# (REPL, stdin EOF, sortie immediate, zero log, restart en boucle).
+# Une start_command entre guillemets donne l'erreur inverse :
+# /bin/bash: line 1: node .output/server/index.mjs: No such file or directory
+# (la chaine entiere traitee comme un seul nom de commande).
+# Ici le CMD est une liste JSON : Docker execute node directement, sans shell.
 FROM node:22-bookworm-slim
-WORKDIR /app
-ENV NODE_ENV=production NITRO_PRESET=node-server
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends git ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
 RUN npm install -g bun
-COPY package.json bun.lock ./
+
+ARG SOURCE_COMMIT
+WORKDIR /app
+RUN git clone --depth 1 --branch main https://github.com/takatakca/BMBD.CA . \
+  && echo "source commit: $SOURCE_COMMIT"
+
+ENV NODE_ENV=production NITRO_PRESET=node-server
+
 RUN bun install --frozen-lockfile
-COPY . .
+
 RUN bun run build
+
 EXPOSE 3000
 CMD ["node", ".output/server/index.mjs"]
