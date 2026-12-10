@@ -15,10 +15,10 @@ export function GiftCardBlock() {
       >
         <div>
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            {t("PPP gift cards", "Cartes-cadeaux PPP")}
+            {t("BMBD gift cards", "Cartes-cadeaux BMBD")}
           </p>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
-            {t("Give PPP.", "Offrez PPP.")}
+            {t("Give BMBD.", "Offrez BMBD.")}
           </h2>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
             {t(

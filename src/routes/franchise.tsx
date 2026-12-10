@@ -16,7 +16,7 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/franchise")({
   head: () => ({
     meta: [
-      { title: "Franchise With Bin Molle & Bin Dure | Bring PPP To Your City" },
+      { title: "Franchise With Bin Molle & Bin Dure | Bring BMBD To Your City" },
       {
         name: "description",
         content:
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/franchise")({
       { property: "og:title", content: "Franchise With Bin Molle & Bin Dure" },
       {
         property: "og:description",
-        content: "The brand, the food, the customer experience and the digital system behind PPP.",
+        content: "The brand, the food, the customer experience and the digital system behind BMBD.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -121,7 +121,7 @@ function FranchisePage() {
               {t("Franchise", "Franchise")}
             </p>
             <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] sm:text-8xl">
-              {t("Bring PPP to", "Amenez PPP dans")}
+              {t("Bring BMBD to", "Amenez BMBD dans")}
               <br />
               <span className="text-flame">{t("your city", "votre ville")}</span>
             </h1>

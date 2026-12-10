@@ -19,9 +19,9 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Contact a Bin Molle & Bin Dure location by phone or directions, or reach the PPP team about franchise, careers or a general question.",
+          "Contact a Bin Molle & Bin Dure location by phone or directions, or reach the BMBD team about franchise, careers or a general question.",
       },
-      { property: "og:title", content: "PPP Contact" },
+      { property: "og:title", content: "BMBD Contact" },
       {
         property: "og:description",
         content: "Per-location contact info plus general brand, franchise and careers contact.",
@@ -63,15 +63,15 @@ function ContactPage() {
         <section className="border-b border-border bg-card/40">
           <div className="mx-auto max-w-[110rem] px-3 py-6 sm:px-6 sm:py-12">
             <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              {t("Contact PPP", "Contactez PPP")}
+              {t("Contact BMBD", "Contactez BMBD")}
             </p>
             <h1 className="mt-1 font-display text-4xl uppercase leading-none sm:text-7xl">
               {t("Talk to us", "Parlez-nous")}
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
               {t(
-                "Choose a location for phone, directions and social — or reach the PPP team directly for franchise, careers or a general question.",
-                "Choisissez un emplacement pour le téléphone, l'itinéraire et les réseaux sociaux — ou joignez directement l'équipe PPP pour la franchise, les carrières ou une question générale.",
+                "Choose a location for phone, directions and social — or reach the BMBD team directly for franchise, careers or a general question.",
+                "Choisissez un emplacement pour le téléphone, l'itinéraire et les réseaux sociaux — ou joignez directement l'équipe BMBD pour la franchise, les carrières ou une question générale.",
               )}
             </p>
             <div className="mt-4">
@@ -211,8 +211,8 @@ function ContactPage() {
                 {location.lifecycleStatus === "closed" && (
                   <p className="mt-4 border border-border bg-background p-3 text-xs text-muted-foreground">
                     {t(
-                      "This location is closed. Please contact an open PPP location instead.",
-                      "Cet emplacement est fermé. Veuillez contacter un emplacement PPP ouvert.",
+                      "This location is closed. Please contact an open BMBD location instead.",
+                      "Cet emplacement est fermé. Veuillez contacter un emplacement BMBD ouvert.",
                     )}
                   </p>
                 )}
@@ -252,8 +252,8 @@ function ContactPage() {
                 <p className="mt-2 max-w-md text-sm text-muted-foreground">
                   {generalTopic === "franchise" &&
                     t(
-                      "Interested in owning a PPP kitchen? Send your request and the PPP team will follow up.",
-                      "Intéressé à posséder une cuisine PPP? Envoyez votre demande et l'équipe PPP fera un suivi.",
+                      "Interested in owning a BMBD kitchen? Send your request and the BMBD team will follow up.",
+                      "Intéressé à posséder une cuisine BMBD? Envoyez votre demande et l'équipe BMBD fera un suivi.",
                     )}
                   {generalTopic === "careers" &&
                     t(
@@ -267,8 +267,8 @@ function ContactPage() {
                     )}
                   {generalTopic === "brand" &&
                     t(
-                      "Anything else about PPP as a brand — send it here.",
-                      "Toute autre question sur la marque PPP — envoyez-la ici.",
+                      "Anything else about BMBD as a brand — send it here.",
+                      "Toute autre question sur la marque BMBD — envoyez-la ici.",
                     )}
                 </p>
 
@@ -281,8 +281,8 @@ function ContactPage() {
                 </a>
                 <p className="mt-2 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
                   {t(
-                    "Temporary inbox on file for PPP — a dedicated PPP email will replace it once confirmed.",
-                    "Boîte courriel temporaire au dossier pour PPP — un courriel dédié PPP la remplacera une fois confirmé.",
+                    "Temporary inbox on file for BMBD — a dedicated BMBD email will replace it once confirmed.",
+                    "Boîte courriel temporaire au dossier pour BMBD — un courriel dédié BMBD la remplacera une fois confirmé.",
                   )}
                 </p>
               </div>

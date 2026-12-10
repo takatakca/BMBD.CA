@@ -135,7 +135,7 @@ export const cloverOrderAdapter: OrderAdapter = {
   getOrder: async () => ({
     ok: false,
     code: "invalid_request",
-    message: "Read orders from the PPP order service.",
+    message: "Read orders from the BMBD order service.",
   }),
   listOrders: async () => ({ ok: true, data: [] }),
   cancelOrder: async () => ({

@@ -179,7 +179,7 @@ function PPPOwnFooter() {
                     to="/order"
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
                   >
-                    {t("PPP Direct", "PPP Direct")}
+                    {t("BMBD Direct", "BMBD Direct")}
                   </Link>
                 </li>
                 {locationChannels.length > 0 ? (
@@ -201,7 +201,7 @@ function PPPOwnFooter() {
                   })
                 ) : (
                   <li className="text-sm text-muted-foreground">
-                    {t("PPP Direct only", "PPP Direct seulement", "Solo PPP Direct")}
+                    {t("BMBD Direct only", "BMBD Direct seulement", "Solo BMBD Direct")}
                   </li>
                 )}
               </ul>

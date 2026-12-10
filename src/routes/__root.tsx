@@ -151,20 +151,20 @@ function pppHead() {
       {
         name: "description",
         content:
-          "Order Bin Molle & Bin Dure (Notre-Dame-de-Grâce) for pickup or delivery. Rotisserie chicken, pizza, poutine, shawarma combos, PPP Rewards and gift cards.",
+          "Order Bin Molle & Bin Dure (Notre-Dame-de-Grâce) for pickup or delivery. Rotisserie chicken, pizza, poutine, shawarma combos, BMBD Rewards and gift cards.",
       },
       { name: "author", content: "Bin Molle & Bin Dure" },
       { property: "og:title", content: "Bin Molle & Bin Dure NDG | Poulet, Pizza & Poutine" },
       {
         property: "og:description",
         content:
-          "Order pickup or delivery from 6280 Av. Somerled, Notre-Dame-de-Grâce, and earn PPP Rewards.",
+          "Order pickup or delivery from 6280 Av. Somerled, Notre-Dame-de-Grâce, and earn BMBD Rewards.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "PPP NDG" },
+      { name: "apple-mobile-web-app-title", content: "BMBD NDG" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
     ],
     links: [

@@ -28,7 +28,7 @@ import { externalPresence } from "@/config/external-presence";
 const TITLE_EN = "Our Story | Bin Molle & Bin Dure";
 const TITLE_FR = "Notre histoire | Bin Molle & Bin Dure";
 const DESC_EN =
-  "Bin Molle & Bin Dure started as one kitchen in Montréal-Nord and now serves Montréal from NDG and Sainte-Catherine E, with more neighbourhoods on the way.";
+  "Bin Molle & Bin Dure serves Montréal from Notre-Dame-de-Grâce and Saint-Léonard: pizza, chicken, subs, poutine and desserts, open 11 a.m. to 11 p.m.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -125,8 +125,8 @@ function AboutPage() {
               <Reveal delay={180}>
                 <p className="mt-4 max-w-md text-sm text-muted-foreground sm:text-base">
                   {t(
-                    "One kitchen started it. PPP kept growing — pizza, chicken, poutine and subs made for the neighbourhood, now cooked in more than one part of the city.",
-                    "Une seule cuisine a tout lancé. PPP a continué de grandir — pizza, poulet, poutine et sous-marins faits pour le quartier, maintenant cuisinés dans plus d'un coin de la ville.",
+                    "One kitchen started it. BMBD kept growing — pizza, chicken, poutine and subs made for the neighbourhood, now cooked in more than one part of the city.",
+                    "Une seule cuisine a tout lancé. BMBD a continué de grandir — pizza, poulet, poutine et sous-marins faits pour le quartier, maintenant cuisinés dans plus d'un coin de la ville.",
                   )}
                 </p>
               </Reveal>
@@ -172,7 +172,7 @@ function AboutPage() {
           </div>
         </section>
 
-        {/* 02 — WHERE PPP STARTED */}
+        {/* 02 — WHERE BMBD STARTED */}
         {origin && (
           <section className="mx-auto grid max-w-[80rem] gap-6 px-3 py-12 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-12 lg:py-16">
             <Reveal className="relative">
@@ -192,7 +192,7 @@ function AboutPage() {
               <Eyebrow>
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5" />
-                  {t("Where PPP started", "Là où PPP a commencé")}
+                  {t("Our former address", "Notre ancienne adresse")}
                 </span>
               </Eyebrow>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
@@ -200,8 +200,8 @@ function AboutPage() {
               </h2>
               <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
                 {t(
-                  "PPP started in Montréal-Nord as a neighbourhood food operation built around what people actually order — pizza, chicken, poutine, subs and late-night comfort food. That original address is closed today, but it's still where the name and the menu come from.",
-                  "PPP a commencé à Montréal-Nord comme un commerce de quartier bâti autour de ce que les gens commandent vraiment — pizza, poulet, poutine, sous-marins et bouffe réconfort de fin de soirée. Cette adresse d'origine est fermée aujourd'hui, mais c'est de là que viennent le nom et le menu.",
+                  "Bin Molle & Bin Dure was previously listed at an address on Rue Léger in Montréal-Nord. That address is closed today; we now serve you from NDG and Saint-Léonard.",
+                  "Bin Molle & Bin Dure était auparavant inscrit à une adresse de la rue Léger, à Montréal-Nord. Cette adresse est fermée aujourd'hui; nous vous servons maintenant depuis NDG et Saint-Léonard.",
                 )}
               </p>
               <Link
@@ -216,15 +216,15 @@ function AboutPage() {
           </section>
         )}
 
-        {/* 03 — PPP TODAY */}
+        {/* 03 — BMBD TODAY */}
         <section className="border-y border-border bg-card/40">
           <div className="mx-auto max-w-[80rem] px-3 py-12 sm:px-6 lg:py-16">
             <Reveal>
-              <Eyebrow>{t("PPP today", "PPP aujourd'hui")}</Eyebrow>
+              <Eyebrow>{t("BMBD today", "BMBD aujourd'hui")}</Eyebrow>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
                 {openCount === 2
-                  ? t("Two kitchens. One PPP.", "Deux cuisines. Un seul PPP.")
-                  : t("PPP is growing across Montréal.", "PPP grandit à travers Montréal.")}
+                  ? t("Two kitchens. One BMBD.", "Deux cuisines. Un seul BMBD.")
+                  : t("BMBD is growing across Montréal.", "BMBD grandit à travers Montréal.")}
               </h2>
             </Reveal>
             <div className="mt-8 flex flex-col gap-px bg-border">
@@ -241,7 +241,7 @@ function AboutPage() {
             <Reveal>
               <Eyebrow>{t("The food", "La bouffe")}</Eyebrow>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
-                {t("This is PPP.", "Ça, c'est PPP.")}
+                {t("This is BMBD.", "Ça, c'est BMBD.")}
               </h2>
               <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
                 {t(
@@ -334,8 +334,8 @@ function AboutPage() {
               <Eyebrow>{t("The road ahead", "La suite")}</Eyebrow>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
                 {t(
-                  "PPP isn't staying in one neighbourhood",
-                  "PPP ne reste pas dans un seul quartier",
+                  "BMBD isn't staying in one neighbourhood",
+                  "BMBD ne reste pas dans un seul quartier",
                 )}
               </h2>
             </Reveal>
@@ -379,8 +379,8 @@ function AboutPage() {
             <Eyebrow>{t("Our neighbourhood", "Notre quartier")}</Eyebrow>
             <p className="mt-3 font-display text-2xl uppercase leading-[1.05] sm:text-3xl">
               {t(
-                "PPP started as a neighbourhood restaurant, and that local identity still shapes the brand as it grows.",
-                "PPP a commencé comme un restaurant de quartier, et cette identité locale façonne encore la marque en grandissant.",
+                "BMBD started as a neighbourhood restaurant, and that local identity still shapes the brand as it grows.",
+                "BMBD a commencé comme un restaurant de quartier, et cette identité locale façonne encore la marque en grandissant.",
               )}
             </p>
           </Reveal>
@@ -391,16 +391,16 @@ function AboutPage() {
           <div className="mx-auto max-w-[80rem] px-3 py-10 sm:px-6 lg:py-12">
             <Reveal className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <Eyebrow>{t("Find PPP around the web", "Trouvez PPP sur le web")}</Eyebrow>
+                <Eyebrow>{t("Find BMBD around the web", "Trouvez BMBD sur le web")}</Eyebrow>
                 <h2 className="mt-2 font-display text-3xl uppercase leading-[0.9] sm:text-4xl">
-                  {t("Where PPP already lives", "Où PPP est déjà présent")}
+                  {t("Where BMBD already lives", "Où BMBD est déjà présent")}
                 </h2>
               </div>
               <Link
                 to="/around-the-web"
                 className="cta-motion inline-flex items-center gap-2 border border-border px-4 py-2.5 font-display text-xs uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
               >
-                {t("See PPP around the web", "Voir PPP sur le web")}
+                {t("See BMBD around the web", "Voir BMBD sur le web")}
                 <ArrowUpRight className="cta-arrow h-3.5 w-3.5" />
               </Link>
             </Reveal>
@@ -437,14 +437,14 @@ function AboutPage() {
         <section className="mx-auto grid max-w-[80rem] gap-3 px-3 py-10 sm:grid-cols-2 sm:px-6 lg:py-14">
           <CampaignPanel
             eyebrow={t("Franchise", "Franchise")}
-            title={t("Bring PPP to your city", "Amenez PPP dans votre ville")}
+            title={t("Bring BMBD to your city", "Amenez BMBD dans votre ville")}
             cta={t("Explore franchising", "Explorer la franchise")}
             to="/franchise"
             image={storefront}
           />
           <CampaignPanel
             eyebrow={t("Careers", "Carrières")}
-            title={t("Build the next PPP with us", "Bâtissez le prochain PPP avec nous")}
+            title={t("Build the next BMBD with us", "Bâtissez le prochain BMBD avec nous")}
             cta={t("See open roles", "Voir les postes")}
             to="/careers"
             image={crew}
@@ -456,7 +456,7 @@ function AboutPage() {
         <section className="border-t border-border bg-card/40">
           <div className="mx-auto flex max-w-[80rem] flex-wrap items-center justify-between gap-4 px-3 py-8 sm:px-6">
             <h2 className="font-display text-3xl uppercase leading-none sm:text-4xl">
-              {t("Craving PPP?", "Une envie de PPP ?")}
+              {t("Craving BMBD?", "Une envie de BMBD ?")}
             </h2>
             <div className="flex flex-wrap gap-3">
               <Link

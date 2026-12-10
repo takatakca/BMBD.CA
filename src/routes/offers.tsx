@@ -19,12 +19,12 @@ export const Route = createFileRoute("/offers")({
       {
         name: "description",
         content:
-          "Every current PPP NDG discount in one place — reduced fried chicken combos, pizza promos and more, for pickup or delivery from 6280 Av. Somerled.",
+          "Every current BMBD NDG discount in one place — reduced fried chicken combos, pizza promos and more, for pickup or delivery from 6280 Av. Somerled.",
       },
       { property: "og:title", content: "Offers & Deals | Bin Molle & Bin Dure NDG" },
       {
         property: "og:description",
-        content: "All current PPP Notre-Dame-de-Grâce discounts, straight from the menu.",
+        content: "All current BMBD Notre-Dame-de-Grâce discounts, straight from the menu.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/offers") },

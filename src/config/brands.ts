@@ -198,7 +198,8 @@ const KITCHENS_FR =
   "dans nos cuisines de Notre-Dame-de-Grâce (NDG) et de Saint-Léonard, à Montréal";
 const KITCHENS_EN = "in our kitchens in Notre-Dame-de-Grâce (NDG) and Saint-Léonard, Montréal";
 
-export const BRANDS: Brand[] = [
+/** Fiches héritées de pppmtl (autres marques du groupe) : conservées comme données, jamais servies par ce site. */
+const ALL_BRANDS_FROM_PPPMTL: Brand[] = [
   {
     // PPP keeps its own home page; these values feed the shared parts (head, logo, schema, links).
     id: "ppp",
@@ -1823,6 +1824,9 @@ export const BRANDS: Brand[] = [
     email: null,
   },
 ];
+
+/** Ce site ne sert que BMBD (Bin Molle & Bin Dure). */
+export const BRANDS: Brand[] = ALL_BRANDS_FROM_PPPMTL.filter((b) => b.id === "bmbd");
 
 export const DEFAULT_BRAND_ID: BrandId = "bmbd";
 

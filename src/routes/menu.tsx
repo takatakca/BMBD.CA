@@ -128,7 +128,7 @@ function MenuPage() {
             </p>
             <div className="mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
               <h1 className="min-w-0 font-display text-3xl uppercase leading-none sm:text-6xl">
-                {t("The full PPP menu", "Le menu PPP complet")}
+                {t("The full BMBD menu", "Le menu BMBD complet")}
               </h1>
               <button
                 onClick={() => openSearch()}

@@ -54,12 +54,12 @@ export const Route = createFileRoute("/checkout")({
       {
         name: "description",
         content:
-          "Review your PPP order, choose pickup or delivery and confirm your details before finishing your order with the Notre-Dame-de-Grâce kitchen.",
+          "Review your BMBD order, choose pickup or delivery and confirm your details before finishing your order with the Notre-Dame-de-Grâce kitchen.",
       },
       { property: "og:title", content: "Checkout | Bin Molle & Bin Dure NDG" },
       {
         property: "og:description",
-        content: "Review your PPP order and confirm pickup or delivery details.",
+        content: "Review your BMBD order and confirm pickup or delivery details.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -685,14 +685,14 @@ function CheckoutPage() {
                               <Lock className="mt-px h-3.5 w-3.5 shrink-0" />
                               {m === "card"
                                 ? t(
-                                    "On Clover's secure page, then you come back here. PPP never sees your card.",
-                                    "Sur la page sécurisée de Clover, puis vous revenez ici. PPP ne voit jamais votre carte.",
-                                    "En la página segura de Clover y vuelves aquí. PPP nunca ve tu tarjeta.",
+                                    "On Clover's secure page, then you come back here. BMBD never sees your card.",
+                                    "Sur la page sécurisée de Clover, puis vous revenez ici. BMBD ne voit jamais votre carte.",
+                                    "En la página segura de Clover y vuelves aquí. BMBD nunca ve tu tarjeta.",
                                   )
                                 : t(
-                                    "PPP sends you a money request by email for the exact total. Accept it in your bank app; we start your order when it's paid.",
-                                    "PPP vous envoie une demande de paiement par courriel pour le total exact. Acceptez-la dans votre application bancaire; nous préparons la commande dès le paiement reçu.",
-                                    "PPP te envía una solicitud de pago por correo por el total exacto. Acéptala en tu app bancaria; preparamos tu pedido al recibir el pago.",
+                                    "BMBD sends you a money request by email for the exact total. Accept it in your bank app; we start your order when it's paid.",
+                                    "BMBD vous envoie une demande de paiement par courriel pour le total exact. Acceptez-la dans votre application bancaire; nous préparons la commande dès le paiement reçu.",
+                                    "BMBD te envía una solicitud de pago por correo por el total exacto. Acéptala en tu app bancaria; preparamos tu pedido al recibir el pago.",
                                   )}
                             </span>
                           </span>

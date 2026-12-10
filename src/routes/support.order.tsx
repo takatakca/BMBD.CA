@@ -13,12 +13,12 @@ export const Route = createFileRoute("/support/order")({
       {
         name: "description",
         content:
-          "Look up a PPP order with your phone number and order number, or reach the restaurant directly for immediate help.",
+          "Look up a BMBD order with your phone number and order number, or reach the restaurant directly for immediate help.",
       },
-      { property: "og:title", content: "PPP order help" },
+      { property: "og:title", content: "BMBD order help" },
       {
         property: "og:description",
-        content: "Find your PPP order or reach the restaurant directly.",
+        content: "Find your BMBD order or reach the restaurant directly.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

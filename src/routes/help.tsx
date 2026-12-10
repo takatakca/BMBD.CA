@@ -30,7 +30,7 @@ export const Route = createFileRoute("/help")({
       {
         name: "description",
         content:
-          "Get help with a Bin Molle & Bin Dure order, delivery on Uber Eats, DoorDash or Skip, your PPP account, and questions about the menu, hours and locations.",
+          "Get help with a Bin Molle & Bin Dure order, delivery on Uber Eats, DoorDash or Skip, your BMBD account, and questions about the menu, hours and locations.",
       },
       { property: "og:title", content: "Bin Molle & Bin Dure Help Centre" },
       {
@@ -85,7 +85,7 @@ function HelpPage() {
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <section className="border border-border bg-primary p-6 sm:p-10">
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-            PPP {pppBusiness.shortLocationName}
+            BMBD {pppBusiness.shortLocationName}
           </p>
           <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-primary-foreground sm:text-7xl">
             {tr("help.title")}
@@ -182,7 +182,7 @@ function HelpPage() {
                     to="/account"
                     className="press-tap bg-primary px-6 py-3.5 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
                   >
-                    {t("Open My PPP", "Ouvrir Mon PPP", "Abrir Mi PPP")}
+                    {t("Open My BMBD", "Ouvrir Mon BMBD", "Abrir Mi BMBD")}
                   </Link>
                   <Link
                     to="/account/forgot-password"

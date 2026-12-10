@@ -17,12 +17,12 @@ export const Route = createFileRoute("/locations/")({
       {
         name: "description",
         content:
-          "Every Bin Molle & Bin Dure location: open restaurants in Notre-Dame-de-Grâce and Sainte-Catherine E, stores coming soon, and our original Montréal-Nord kitchen.",
+          "Every Bin Molle & Bin Dure location: open restaurants in Notre-Dame-de-Grâce and Saint-Léonard.",
       },
       { property: "og:title", content: "Bin Molle & Bin Dure Locations" },
       {
         property: "og:description",
-        content: "Find an open PPP, see what's coming soon, and read our location history.",
+        content: "Find an open BMBD, see what's coming soon, and read our location history.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/locations") },

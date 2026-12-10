@@ -63,8 +63,8 @@ export async function announceInteracOrder(order: InternalOrder): Promise<void> 
       ? sendSms(
           alert,
           (viaBmo?.ok
-            ? `PPP — Demande Interac envoyée par BMO : ${order.orderNumber} · ${money(amount)} · ${who}. `
-            : `PPP — Virement Interac à demander${viaBmo ? " (BMO n'a pas pu l'envoyer)" : ""} : ` +
+            ? `BMBD — Demande Interac envoyée par BMO : ${order.orderNumber} · ${money(amount)} · ${who}. `
+            : `BMBD — Virement Interac à demander${viaBmo ? " (BMO n'a pas pu l'envoyer)" : ""} : ` +
               `${order.orderNumber} · ${money(amount)} · ${who}. `) +
             `${order.orderType === "DELIVERY" ? "LIVRAISON. " : ""}Tablette : ${site}/admin/interac`,
         )
