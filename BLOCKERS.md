@@ -137,3 +137,9 @@ Vérifié : CI GitHub « PPPMTL CI » verte sur dd5b1c3 (lint corrigé, typechec
 
 ### Non vérifié (aucun navigateur/réseau live ici)
 Chevauchement bulle d'aide / CTA sur mobile, préférence de langue par navigateur, refus/retrait de consentement, parcours de paiement. Ratio ×1,15 ramassage non attesté au checkout.
+
+## Revérification 2026-12-10 (soir) — Taktak
+Vérifié sur `main` (7732778) : `bun run typecheck` OK ; `bunx vitest run` 285 réussis / 14 ignorés / 0 échec ; CI GitHub verte sur 7732778, d442585 et a1279ea ; PR #2 fusionnée (96a75fe).
+LIVE vérifié en direct (curl) : https://bmbd.ca/ 200 (70 555 o), www 200, /healthz 200 (commit d4425854), /menu 200, /offers 200, /rewards 200, /contact 200 ; « Bol Choix du Chef » absent du /menu en ligne (0 occurrence).
+Concurrent : COMPETITOR.md complété avec le site officiel consulté en direct (atlaspizza.ca, emplacement Plateau) ; écart utile noté : visibilité végétarien/végane.
+Rien d'inventé : textes de marque, logo (nouveau logo toujours à extraire de la librairie ChatGPT takatak.ca@gmail.com — non accessible d'ici), documents Loi 25 et création des 19 articles Clover restent en attente (voir « Ce qui reste »).

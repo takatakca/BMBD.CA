@@ -14,3 +14,13 @@ Commande directe en ligne (Clover), ramassage + livraison, offres, programme /re
 1. Fiches plateformes : s'assurer que BMBD est sur Skip (aucune fiche vérifiée) — décision de Matt (aucun envoi externe sans « oui »).
 2. Avis Google : collecter des avis (cote 3,5 chez Atlas = marge pour faire mieux) — demande à envoyer par Matt.
 3. 25 articles du menu v3 sans créneau Clover : à créer dans Clover pour une commande 100 % en ligne (voir BLOCKERS.md).
+
+## Complément 2026-12-10 — site officiel consulté en direct (atlaspizza.ca)
+Constaté sur https://www.atlaspizza.ca/ (consulté le 2026-12-10) : un seul emplacement affiché (4051 rue St-André, Montréal — Plateau, pas la fiche Somerled NDG vue plus haut ; ne pas confondre), page en anglais seulement, lien « ORDER ONLINE », téléphone 514-524-0524, « rabais spéciaux » en ligne/téléphone et promotions sur Facebook/Instagram, menu végane mis en avant. Non mentionnés sur la page : fidélité/récompenses, livraison, cartes-cadeaux, traiteur. Les heures du vendredi/samedi y sont incohérentes (à ne pas citer).
+
+### Ce que BMBD a déjà de plus (vérifié sur https://bmbd.ca/ et dans le code)
+Site trilingue FR/EN/ES, pages /offers et /rewards en direct (HTTP 200), 2 succursales (NDG, Saint-Léonard), ramassage + livraison, commande directe Clover, 195 articles au menu en ligne, téléphone 450-999-4999.
+
+### Écart utile à combler (sans rien inventer)
+- Menu végétarien/végane visible : Atlas le met en avant en page d'accueil. Le menu BMBD contient des articles végétariens (ex. Sous-marin Végétarienne) mais aucun filtre/étiquette alimentaire n'a été trouvé dans le code ; à ajouter seulement avec la liste d'articles confirmée par Matt (allergènes/ingrédients — ne pas deviner).
+- Visibilité des promotions : Atlas annonce ses rabais sur la page d'accueil ; vérifier que les offres BMBD (/offers) sont liées depuis l'accueil.
