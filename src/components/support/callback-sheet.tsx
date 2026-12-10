@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { usePPP } from "@/context/ppp-store";
 import { restaurantLocations } from "@/config/locations";
-import { trackCallbackRequested } from "@/lib/analytics";
+import { pppBusiness } from "@/config/business";
 
 type Reason = "order_issue" | "phone_order" | "general" | "franchise" | "other";
 
@@ -34,12 +34,16 @@ const emptyForm: FormState = {
   preferredTime: "",
 };
 
-const reasonLabels: Record<Reason, { en: string; fr: string }> = {
-  order_issue: { en: "An order I placed", fr: "Une commande passée" },
-  phone_order: { en: "I want to place a phone order", fr: "Je veux commander par téléphone" },
-  general: { en: "General question", fr: "Question générale" },
-  franchise: { en: "Franchise", fr: "Franchise" },
-  other: { en: "Other", fr: "Autre" },
+const reasonLabels: Record<Reason, { en: string; fr: string; es: string }> = {
+  order_issue: { en: "An order I placed", fr: "Une commande passée", es: "Un pedido realizado" },
+  phone_order: {
+    en: "I want to place a phone order",
+    fr: "Je veux commander par téléphone",
+    es: "Quiero pedir por teléfono",
+  },
+  general: { en: "General question", fr: "Question générale", es: "Consulta general" },
+  franchise: { en: "Franchise", fr: "Franchise", es: "Franquicia" },
+  other: { en: "Other", fr: "Autre", es: "Otro" },
 };
 
 /** Very small local phone sanity check — not a carrier validation. */
@@ -63,7 +67,7 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
     locationSlug: defaultLocationSlug ?? emptyForm.locationSlug,
   }));
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [draftUrl, setDraftUrl] = useState("");
 
   function reset() {
     setForm({
@@ -72,16 +76,20 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
       locationSlug: defaultLocationSlug ?? emptyForm.locationSlug,
     });
     setErrors({});
-    setSubmitted(false);
+    setDraftUrl("");
   }
 
   function validate(): boolean {
     const next: Partial<Record<keyof FormState, string>> = {};
     if (form.name.trim().length < 2) {
-      next.name = t("Enter your name.", "Entrez votre nom.");
+      next.name = t("Enter your name.", "Entrez votre nom.", "Escriba su nombre.");
     }
     if (!isPlausiblePhone(form.phone)) {
-      next.phone = t("Enter a valid phone number.", "Entrez un numéro de téléphone valide.");
+      next.phone = t(
+        "Enter a valid phone number.",
+        "Entrez un numéro de téléphone valide.",
+        "Escriba un número de teléfono válido.",
+      );
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -90,9 +98,23 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!validate()) return;
-    const location = restaurantLocations.find((l) => l.slug === form.locationSlug) ?? null;
-    trackCallbackRequested({ locationId: location?.id ?? null, reason: form.reason });
-    setSubmitted(true);
+    const location = restaurantLocations.find((l) => l.slug === form.locationSlug);
+    const reason = reasonLabels[form.reason];
+    const subject = t(
+      "BMBD callback request",
+      "Demande de rappel BMBD",
+      "Solicitud de llamada de BMBD",
+    );
+    const lines = [
+      form.name.trim(),
+      `${t("Phone", "Téléphone", "Teléfono")}: ${form.phone.trim()}`,
+      location?.displayName,
+      t(reason.en, reason.fr, reason.es),
+      form.preferredTime.trim(),
+    ].filter(Boolean);
+    setDraftUrl(
+      `mailto:${pppBusiness.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`,
+    );
   }
 
   return (
@@ -110,71 +132,92 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
             className="press-tap inline-flex items-center gap-2 border border-border px-4 py-2.5 font-display text-sm uppercase leading-none text-foreground hover:border-primary focus-ppp"
           >
             <PhoneCall className="h-4 w-4 text-primary" />
-            {t("Request a callback", "Demander un rappel")}
+            {t("Request a callback", "Demander un rappel", "Solicitar una llamada")}
           </button>
         )}
       </SheetTrigger>
       <SheetContent side="right" className="flex w-full flex-col overflow-y-auto sm:max-w-md">
         <SheetHeader>
           <SheetTitle className="font-display text-2xl uppercase leading-none">
-            {t("Request a callback", "Demander un rappel")}
+            {t("Request a callback", "Demander un rappel", "Solicitar una llamada")}
           </SheetTitle>
           <SheetDescription>
             {t(
-              "Callback requests aren't sent automatically yet. For anything urgent, please call the location directly.",
-              "Les demandes de rappel ne sont pas encore envoyées automatiquement. Pour toute urgence, veuillez appeler l'établissement directement.",
+              "Prepare an email to the restaurant with your callback details. You can review and send it in your email app.",
+              "Préparez un courriel avec vos coordonnées de rappel. Vous pourrez le relire et l’envoyer dans votre messagerie.",
+              "Prepare un correo con sus datos de contacto. Podrá revisarlo y enviarlo desde su aplicación de correo.",
             )}
           </SheetDescription>
         </SheetHeader>
 
-        {submitted ? (
-          <div className="mt-6 space-y-4">
-            <div className="border border-primary/40 bg-primary/5 p-4 text-sm text-foreground">
-              <p className="font-display text-base uppercase leading-none text-primary">
-                {t("Callback requests coming soon", "Demandes de rappel bientôt disponibles")}
-              </p>
-              <p className="mt-2 text-muted-foreground">
-                {t(
-                  "This request wasn't sent to the restaurant yet — we're still setting up callback requests. For anything urgent, please call the location directly.",
-                  "Cette demande n'a pas encore été envoyée au restaurant — nous mettons en place les demandes de rappel. Pour toute urgence, veuillez appeler l'établissement directement.",
-                )}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={reset}
-              className="press-tap w-full border border-border py-2.5 font-display text-sm uppercase leading-none hover:border-primary focus-ppp"
+        {draftUrl ? (
+          <div className="mt-6 space-y-4 text-sm">
+            <p aria-live="polite">
+              {t(
+                "Your draft is ready for",
+                "Votre brouillon est prêt pour",
+                "Su borrador está listo para",
+              )}{" "}
+              {pppBusiness.email}.
+            </p>
+            <a
+              className="inline-block bg-primary px-5 py-3 font-bold text-primary-foreground focus-ppp"
+              href={draftUrl}
             >
-              {t("Start over", "Recommencer")}
+              {t("Open my email app", "Ouvrir ma messagerie", "Abrir mi correo")}
+            </a>
+            <p>
+              {t("You can also call", "Vous pouvez aussi appeler le", "También puede llamar al")}{" "}
+              <a className="underline focus-ppp" href={pppBusiness.phone.href}>
+                {pppBusiness.phone.display}
+              </a>
+              .
+            </p>
+            <button type="button" className="underline focus-ppp" onClick={() => setDraftUrl("")}>
+              {t("Edit my details", "Modifier mes coordonnées", "Editar mis datos")}
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 flex flex-1 flex-col gap-4">
             <div className="space-y-1.5">
-              <Label htmlFor="cb-name">{t("Name", "Nom")}</Label>
+              <Label htmlFor="cb-name">{t("Name", "Nom", "Nombre")}</Label>
               <Input
                 id="cb-name"
+                autoComplete="name"
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "cb-name-error" : undefined}
                 value={form.name}
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                placeholder={t("Your name", "Votre nom")}
+                placeholder={t("Your name", "Votre nom", "Su nombre")}
               />
-              {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
+              {errors.name && (
+                <p id="cb-name-error" role="alert" className="text-xs text-destructive">
+                  {errors.name}
+                </p>
+              )}
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="cb-phone">{t("Phone", "Téléphone")}</Label>
+              <Label htmlFor="cb-phone">{t("Phone", "Téléphone", "Teléfono")}</Label>
               <Input
                 id="cb-phone"
+                autoComplete="tel"
+                aria-invalid={Boolean(errors.phone)}
+                aria-describedby={errors.phone ? "cb-phone-error" : undefined}
                 type="tel"
                 value={form.phone}
                 onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
                 placeholder="(514) 555-0123"
               />
-              {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
+              {errors.phone && (
+                <p id="cb-phone-error" role="alert" className="text-xs text-destructive">
+                  {errors.phone}
+                </p>
+              )}
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="cb-location">{t("Location", "Emplacement")}</Label>
+              <Label htmlFor="cb-location">{t("Location", "Emplacement", "Sucursal")}</Label>
               <select
                 id="cb-location"
                 value={form.locationSlug}
@@ -190,7 +233,7 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="cb-reason">{t("Reason", "Raison")}</Label>
+              <Label htmlFor="cb-reason">{t("Reason", "Raison", "Motivo")}</Label>
               <select
                 id="cb-reason"
                 value={form.reason}
@@ -199,7 +242,7 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
               >
                 {(Object.keys(reasonLabels) as Reason[]).map((r) => (
                   <option key={r} value={r}>
-                    {t(reasonLabels[r].en, reasonLabels[r].fr)}
+                    {t(reasonLabels[r].en, reasonLabels[r].fr, reasonLabels[r].es)}
                   </option>
                 ))}
               </select>
@@ -207,30 +250,31 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
 
             <div className="space-y-1.5">
               <Label htmlFor="cb-time">
-                {t("Preferred callback time (optional)", "Heure de rappel préférée (optionnel)")}
+                {t(
+                  "Preferred callback time (optional)",
+                  "Heure de rappel préférée (optionnel)",
+                  "Horario preferido (opcional)",
+                )}
               </Label>
               <Textarea
                 id="cb-time"
                 rows={2}
                 value={form.preferredTime}
                 onChange={(e) => setForm((f) => ({ ...f, preferredTime: e.target.value }))}
-                placeholder={t("e.g. today after 5pm", "ex. aujourd'hui après 17h")}
+                placeholder={t(
+                  "e.g. today after 5pm",
+                  "ex. aujourd'hui après 17h",
+                  "p. ej., hoy después de las 17 h",
+                )}
               />
             </div>
-
-            <p className="text-[0.65rem] uppercase tracking-widest text-muted-foreground">
-              {t(
-                "To prevent spam, only one request can be prepared at a time.",
-                "Pour éviter les abus, une seule demande peut être préparée à la fois.",
-              )}
-            </p>
 
             <SheetFooter className="mt-auto">
               <button
                 type="submit"
                 className="press-tap w-full bg-primary py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
               >
-                {t("Prepare request", "Préparer la demande")}
+                {t("Prepare email", "Préparer le courriel", "Preparar el correo")}
               </button>
             </SheetFooter>
           </form>
