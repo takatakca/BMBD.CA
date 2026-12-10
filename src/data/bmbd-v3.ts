@@ -3,6 +3,8 @@
  * Les prix affichés sont les prix en magasin (livraison = ×1,20 côté plateformes, flux Merchant).
  * Chaque article garde son créneau Clover (photo, options, disponibilité, commande en ligne) quand un article
  * du catalogue de base correspond ; sinon il est affiché sans commande en ligne (commande par téléphone).
+ * Menu en ligne : 195 articles — les 3 bols Choix du Chef sont exclus (décision Matt 2026-12-10, voir
+ * ONLINE_MENU_EXCLUDED ci-dessous) ; le catalogue maître v3 reste à 198 articles.
  */
 import v3Json from "./menu.v3.json";
 import { generatedItems } from "@/data/catalog.generated";
@@ -75,28 +77,42 @@ export interface V3Resolved {
   base: GeneratedItem | undefined;
 }
 
+/**
+ * Décision Matt 2026-12-10 : les 3 bols Choix du Chef sont des promotions / du marketing —
+ * ils n'apparaissent PAS dans le menu en ligne et ne sont pas créés dans Clover pour la commande
+ * en ligne (ils existent déjà dans Clover, catégorie « Bol Choix du Chef », mais restent hors ligne).
+ * Ils restent dans le catalogue maître v3 (198 articles) avec leurs prix magasin.
+ */
+const ONLINE_MENU_EXCLUDED = new Set([
+  "bol-choix-du-chef-salade-reguliere",
+  "bol-choix-du-chef-salade-cesar",
+  "bol-choix-du-chef-salade-grecque",
+]);
+
 /** One catalogue item per v3 article, ordered as in the master. */
 export const v3Catalog: GeneratedItem[] = (() => {
   const used = new Set<string>();
-  return v3Items.map((v) => {
-    let base = baseFor(v);
-    if (base && used.has(base.id)) base = undefined; // a Clover slot fills one article only
-    if (base) used.add(base.id);
-    const id = base ? base.id : v.id;
-    const clover = base ? cloverItemForSite(base.id) : undefined;
-    return {
-      id,
-      categoryId: base?.categoryId ?? CATEGORY_BY_V3[v.category] ?? "cat-extras",
-      nameEn: v.title,
-      nameFr: v.title,
-      descriptionEn: v.description,
-      descriptionFr: v.description,
-      aliasesEn: base?.aliasesEn ?? [],
-      aliasesFr: base?.aliasesFr ?? [],
-      price: v.price_store,
-      compareAtPrice: null,
-      image: (clover && cloverPhotoUrl(clover.id)) || "",
-      modifierGroups: clover ? siteModifierGroups(clover.id) : [],
-    } satisfies GeneratedItem;
-  });
+  return v3Items
+    .filter((v) => !ONLINE_MENU_EXCLUDED.has(v.id))
+    .map((v) => {
+      let base = baseFor(v);
+      if (base && used.has(base.id)) base = undefined; // a Clover slot fills one article only
+      if (base) used.add(base.id);
+      const id = base ? base.id : v.id;
+      const clover = base ? cloverItemForSite(base.id) : undefined;
+      return {
+        id,
+        categoryId: base?.categoryId ?? CATEGORY_BY_V3[v.category] ?? "cat-extras",
+        nameEn: v.title,
+        nameFr: v.title,
+        descriptionEn: v.description,
+        descriptionFr: v.description,
+        aliasesEn: base?.aliasesEn ?? [],
+        aliasesFr: base?.aliasesFr ?? [],
+        price: v.price_store,
+        compareAtPrice: null,
+        image: (clover && cloverPhotoUrl(clover.id)) || "",
+        modifierGroups: clover ? siteModifierGroups(clover.id) : [],
+      } satisfies GeneratedItem;
+    });
 })();

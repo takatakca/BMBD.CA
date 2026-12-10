@@ -130,8 +130,9 @@ export const categories: MenuCategory[] = generatedCategories.map((c) => ({ ...c
 /** Clover enrichment for a v3 article: price stays the v3 price; options, photo and availability come from Clover. */
 function withV3(item: (typeof v3Catalog)[number]) {
   const c = withClover(item);
-  // Ce qui est affiché = ce qui est facturé : pour un article commandable en ligne, le prix est celui de Clover
-  // (seul écart connu avec le v3 : Gâteau Oréo 7,99 vs 8,00 — à corriger dans Clover avec l'« oui » de Matt).
+  // Ce qui est affiché = ce qui est facturé : pour un article commandable en ligne, le prix est celui de Clover.
+  // Écart Oréo réglé 2026-12-10 (décision Matt : même prix que les autres gâteaux, 7,99 $) : le v3 portait
+  // 8,00 $ par erreur, Clover avait déjà 7,99 $ — le v3 a été aligné sur 7,99 $, plus aucun écart.
   const price = c.cloverItemId && c.isAvailable ? c.price : item.price;
   return {
     ...c,

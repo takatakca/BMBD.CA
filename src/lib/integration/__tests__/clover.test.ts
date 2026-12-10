@@ -213,7 +213,8 @@ describe("site slot -> Clover item map", () => {
 
   it("gives every site item its real Clover price, options and (when there is one) photo", () => {
     // Menu maître v3 : le prix affiché est celui du v3 ; Clover donne options, photo et disponibilité.
-    // Écarts de prix v3 vs Clover connus et documentés (BLOCKERS.md) : Gâteau Oréo (7,99 vs 8,00) et les bols.
+    // Écart Oréo réglé 2026-12-10 (v3 aligné sur 7,99 $, comme Clover) ; les 3 bols Choix du Chef
+    // sont exclus du menu en ligne (décision Matt 2026-12-10 : promotions/marketing, pas de commande en ligne).
     const knownPriceGaps = new Set<string>();
     for (const item of menuItems) {
       const clover = cloverSnapshot.items.find((c) => c.id === cloverSlotFor(item.id));
@@ -230,7 +231,13 @@ describe("site slot -> Clover item map", () => {
         expect(item.image).toBe(`/menu/clover/${clover.id}-1200.webp`);
       }
     }
-    expect(menuItems).toHaveLength(198);
+    // Menu en ligne : 195 articles (catalogue maître v3 : 198, moins les 3 bols Choix du Chef exclus).
+    expect(menuItems).toHaveLength(195);
+    // Décision Matt 2026-12-10 : les 3 bols Choix du Chef n'apparaissent pas dans le menu en ligne.
+    const menuIds = menuItems.map((i) => i.id);
+    expect(menuIds).not.toContain("bol-choix-du-chef-salade-reguliere");
+    expect(menuIds).not.toContain("bol-choix-du-chef-salade-cesar");
+    expect(menuIds).not.toContain("bol-choix-du-chef-salade-grecque");
     expect([...knownPriceGaps].length).toBeLessThanOrEqual(5);
     expect(cloverPhotoIds.length).toBeGreaterThanOrEqual(160);
   });
