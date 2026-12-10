@@ -27,16 +27,8 @@ export function cloverItemForSite(siteItemId: string): CloverItem | undefined {
   return id ? itemsById.get(id) : undefined;
 }
 
-// The v3 master assigns the same photo to both sizes of these recipes.
-// Only share the image. The separate 14" SKU keeps its own price and options.
-const sharedRecipePhotos = new Map([
-  ["CH90NGA9NDR7W", "DMXXWSMB26250"], // Shawarma
-  ["1K48X4WH0KPB0", "8QY1VZ96HGJKR"], // Shish taouk
-]);
-
 export function cloverPhotoUrl(cloverItemId: string, size: 1200 | 400 = 1200): string | null {
-  const photoId = photos.has(cloverItemId) ? cloverItemId : sharedRecipePhotos.get(cloverItemId);
-  return photoId && photos.has(photoId) ? `/menu/clover/${photoId}-${size}.webp` : null;
+  return photos.has(cloverItemId) ? `/menu/clover/${cloverItemId}-${size}.webp` : null;
 }
 
 /** The item's Clover option groups, as the site shows them (see site-groups.ts). */
