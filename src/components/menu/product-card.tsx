@@ -2,7 +2,7 @@ import { Heart, Plus } from "lucide-react";
 import type { MenuItem } from "@/data/menu";
 import { usePPP } from "@/context/ppp-store";
 import { MenuImage } from "@/components/menu/menu-item-image";
-import { localizedName } from "@/lib/search";
+import { localizedDescription, localizedName } from "@/lib/search";
 
 /**
  * The single product card. In a rail it keeps a fixed width so a category reads
@@ -40,7 +40,7 @@ export function ProductCard({
         onClick={() => onOpen(item)}
         className="press-tap flex h-full w-full flex-col border border-border bg-card text-left transition-[transform,box-shadow,border-color] duration-300 ease-out group-hover:-translate-y-1.5 group-hover:border-primary group-hover:shadow-[0_18px_40px_-18px_hsl(0_0%_0%/0.9)] focus-ppp"
       >
-        <span className="relative block overflow-hidden">
+        <span className="relative block w-full overflow-hidden">
           <span
             aria-hidden
             className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100"
@@ -67,11 +67,16 @@ export function ProductCard({
           )}
         </span>
 
-        <span className="flex min-w-0 flex-1 flex-col p-2.5">
+        <span className={`flex w-full min-w-0 flex-1 flex-col p-2.5 ${item.image ? "" : "pt-12"}`}>
           <span className="line-clamp-2 block min-h-[2.2rem] font-display text-sm uppercase leading-tight sm:text-base">
             {name}
           </span>
-          <span className="mt-1 flex items-baseline gap-1.5">
+          {!item.image && (
+            <span className="mt-1 line-clamp-4 text-sm leading-snug text-muted-foreground">
+              {localizedDescription(item, lang)}
+            </span>
+          )}
+          <span className="mt-auto flex items-baseline gap-1.5 pt-1">
             <span className="font-display text-lg leading-none text-flame">
               {item.price !== null
                 ? `$${item.price.toFixed(2)}`
