@@ -4,7 +4,7 @@ Dernière révision : 2026-12-10
 HEAD de référence : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`
 
 ## P0 — requis pour certifier LIVE
-- [ ] Contrôler le résultat du workflow main #31, run `48661079192`.
+- [x] CI main nº 31, exécution `48661079192` réussie.
 - [ ] Obtenir l'accès autorisé Coolify pour l'app `td7hwku7bjyfq5gb82fotapc`.
 - [ ] Redéployer le HEAD actuel (ou un descendant dont les tests sont verts) avec le Dockerfile prévu; ne pas toucher aux achats/paiements ni aux autres projets.
 - [ ] Contrôler les deux domaines `bmbd.ca` et `www.bmbd.ca`, le routage, `/healthz` 200 et le SHA exact en production.
@@ -26,7 +26,7 @@ HEAD de référence : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`
 
 ## P1 — continuité documentaire
 - [ ] Ouvrir l'accès Google Drive autorisé; mettre à jour le document « BMBD — Notes de finalisation 2026-12-10 (Taktak) » et le dossier BMBD avec les quatre notes GitHub et les preuves post-déploiement.
-- [ ] Vérifier que l'original du logo sur Drive correspond à celui commité, sans remplacer par l'ancien logo « BMBD 24/7 ».
+- [x] Empreinte du logo confirmée entre GitHub et Drive. Copie vérifiée dans le dossier client et visuel classé dans Canva.
 
 ## Clôture
 - [ ] Tous les éléments P0/P1 fermés et testés; preuves exactes publiées dans les notes.

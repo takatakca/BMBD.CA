@@ -2,6 +2,14 @@
 
 Signé Taktak. Seulement du vérifié. Dernière mise à jour : 2026-12-10.
 
+## Reprise du 10 décembre 2026 — logo et vérification de publication
+
+Le logo officiel est intégré à `main` depuis le commit `31fbf9e` (PR nº 4). L’original de 206 518 octets a la même empreinte SHA-256 sur GitHub et dans les deux dossiers Drive concernés. La copie du dossier client BMBD et le classement du visuel dans son dossier Canva sont vérifiés.
+
+Les deux domaines répondaient en HTTPS sur `d4425854` lors du contrôle suivant la fusion. Sur chacun, l’accueil, le menu, la confidentialité et la caisse répondaient 200, et le nouveau fichier `/brand/bmbd-logo.png` répondait 404. Réconcilier le SHA et l’empreinte du fichier après déploiement. La relève Drive signale une reconstruction déjà en file et une erreur de résolution de coolify-redis. Vérifier cette tâche avant de relancer BMBD.
+
+Cette révision sert les polices Anton et Barlow depuis le site et aligne le nom du responsable de la confidentialité en anglais sur celui du texte français. Le journal Drive BMBD consigne les données et les fournisseurs observés dans le code pour la validation interne. Les 19 identifiants Clover restent à confirmer sur le marchand partagé après authentification. La délégation signée, l’évaluation des facteurs relatifs à la vie privée approuvée et les conditions propres au restaurant restent à obtenir. Avis de fin en attente.
+
 ## Fait et vérifié (sur cette branche)
 - Base de code de takatakca/pppmtl copiée telle quelle (TanStack Start, Postgres, Clover) ; seules les marques/données changent.
 - `bun run typecheck` : OK. `bunx vitest run` : 285 réussis, 14 ignorés, 0 échec. `vite build` : OK (dernier passage avant ces derniers correctifs ; à relancer en CI).
