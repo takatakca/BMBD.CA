@@ -19,10 +19,13 @@ export const Route = createFileRoute("/account")({
       { name: "robots", content: "noindex" },
       {
         name: "description",
-        content: "Your BMBD NDG account: recent orders, rewards points, favourites and gift cards.",
+        content: "Access your BMBD account or browse the menu and find a restaurant as a guest.",
       },
       { property: "og:title", content: "My BMBD Account" },
-      { property: "og:description", content: "Recent orders, rewards, favourites and gift cards." },
+      {
+        property: "og:description",
+        content: "Account access, the BMBD menu and restaurant contact details.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/account") },
       { name: "twitter:card", content: "summary" },
