@@ -42,3 +42,10 @@ Google Drive est `DISABLED_BY_ADMIN / NOT_AVAILABLE` dans le répertoire; aucun 
 - Runbooks d'exploitation dans le dépôt: LIVE-VERIFICATION-2026-12-10.md, COOLIFY-RUNBOOK.md, CLOVER-EXECUTION-PACK.md, LOI25-PREASSESSMENT.md. Voir aussi les commentaires PR #12/#13 sur la cause du 503 et /admin/integrations read-only.
 - LIVE toujours non certifié: public bmbd.ca et /menu servent encore les anciens restes PPP et 173 produits; /healthz, www, API Clover, logos et pages privacy/data-deletion non vérifiés. Aucun accès Coolify et aucune réparation DNS/Redis dans cette session.
 - Documents Loi 25 = préparation non signée/non approuvée. Le mail TERMINÉ n'a pas été envoyé.
+
+
+## Addendum de relais — CD automatique tenté
+- Le main CI #71 / `48670409149` pour SHA `8e3c319` est vert sur les deux jobs.
+- Le CD run #1 / `48670622404` a passé la vérification du SHA mais s'est arrêté avant Coolify: `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` sont absents ou vides. Il n'a envoyé aucun appel de changement ou de déploiement. Tout le reste a été skipped.
+- Reprise requise : administrateur du dépôt ajoute le secret Actions `BMBD_COOLIFY_API_TOKEN` avec token Coolify à portée minimale sur app UUID `td7hwku7bjyfq5gb82fotapc`; ensuite relancer le CD sur le main courant. Ne jamais coller la valeur dans GitHub notes.
+- Même après le CD, il reste à vérifier le feed Clover et ses trois credentials runtime, et les pièces Loi 25 non approuvées. Pas d'email TERMINÉ tant que la production n'est pas certifiée.

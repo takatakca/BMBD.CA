@@ -247,3 +247,11 @@ Le dernier commit documentaire avant ce rectificatif est `1027f332360b2469e5b2a6
 - Le site public répond mais ne sert toujours pas le menu/code courant. /menu public reste 17 catégories/173 produits/H1 PPP; accueil garde titre Pizza/Chicken, PPP alt, PPP Pizzeria, PPP Direct. /healthz, www, /api/public/clover-menu, logo et pages privacy non vérifiés; curl DNS échoue.
 - Cause code 503: `fetchLiveInventory()` retourne null si CLOVER_MERCHANT_ID ou CLOVER_API_TOKEN/CLOVER_API_KEY manquant, ou si une des trois lectures REST items/modifier_groups/categories retourne non-200/timeout 12s. Variables à contrôler dans Coolify sans exposer de secrets. Page read-only protégée `/admin/integrations` montre seulement la présence des credentials et readiness, sans values ni écriture.
 - Aucun déploiement Coolify, changement DNS, création Clover, commande ou paiement n'a été effectué. Le dossier Loi 25 est préparatoire et non approuvé; délégation, inventaire confirmé fournisseurs/localisations, EFVP signée et conditions FR/EN validées restent ouverts.
+
+
+## Blocage CD confirmé par exécution — 2026-12-10
+- Main CI #71 / run `48670409149` sur SHA `8e3c31929ba248f1aed53be673cdda7d7a6fc236`: completed/success, deux jobs verts.
+- Workflow Deploy BMBD to Coolify #1 / run `48670622404`: SHA check success, puis échec de `Check Coolify deployment credential`; secrets `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` vides/absents. Aucune étape de synchronisation, aucun PATCH/POST Coolify, aucun rebuild, aucune vérification publique de release. Ce n'est pas un échec de build ou de DNS : le CD n'a pas contacté Coolify.
+- Blocage requis pour tout déploiement : un administrateur ajoute le secret Actions de dépôt `BMBD_COOLIFY_API_TOKEN` avec un jeton autorisé uniquement sur l'app BMBD `td7hwku7bjyfq5gb82fotapc`, puis relance le workflow sur le SHA main actuel. Ne pas publier ni demander le token en conversation.
+- Variables d'exécution Clover distinctes à vérifier dans Coolify : `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN` ou `CLOVER_API_KEY`, `CLOVER_ENV`. Le feed public retourne 503 si un champ manque ou si l'un des appels REST échoue/timeout.
+- Le contenu public reste stale PPP/173 produits et les endpoints/asset restent non vérifiés. LIVE non certifié; email TERMINÉ non envoyé.

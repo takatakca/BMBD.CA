@@ -44,3 +44,10 @@ Main contient src/routes/healthz.ts avec service=bmbd et src/routes/menu.tsx ave
 8. Parcours panier/checkout parcouru jusqu'à l'écran hébergé pré-paiement, puis arrêt avant toute soumission ou paiement.
 
 **Verdict : NON CERTIFIÉ LIVE.** Aucun achat, paiement ou envoi de commande n'a été effectué.
+
+
+## Retentative CD — arrêt avant déploiement (2026-12-10)
+- Main SHA `8e3c31929ba248f1aed53be673cdda7d7a6fc236`, CI run #71 `48670409149`: completed/success.
+- Deploy workflow run #1 `48670622404`: contrôleur SHA validé; step de vérification des credentials échoué car `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` étaient absents/vides. Aucun appel API Coolify, aucune modification d'application/env, aucun POST de déploiement ou rebuild. Les étapes de vérification LIVE n'ont pas couru.
+- Il faut qu'un administrateur crée le repository Actions secret `BMBD_COOLIFY_API_TOKEN`, token Coolify avec accès limité à l'application BMBD `td7hwku7bjyfq5gb82fotapc`; relancer le workflow après ajout. Ne jamais exposer le secret.
+- Les vérifications publiques de la page/menu restent en échec de conformité (contenu PPP/173 produits); /healthz, API feed, logo et deux domaines non vérifiés. Production NON CERTIFIÉE LIVE.
