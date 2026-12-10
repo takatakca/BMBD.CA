@@ -264,3 +264,12 @@ Le dernier commit documentaire avant ce rectificatif est `1027f332360b2469e5b2a6
 - CD run #3 `48671193864`, attempt 2, après rerun failed job : le SHA check a réussi; credential check a de nouveau échoué explicitement `Missing BMBD_COOLIFY_API_TOKEN or COOLIFY_TOKEN repository secret.` Les étapes de modification Coolify et rebuild étaient skipped. Aucun appel Coolify.
 - Action propriétaire/admin toujours requise : secret Actions repository `BMBD_COOLIFY_API_TOKEN` autorisé à la seule app UUID `td7hwku7bjyfq5gb82fotapc`, puis nouvelle exécution CD.
 - Google Drive Plugin status recontrôlé : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune mise à jour Drive possible de cette session.
+
+
+## Mise à jour de blocage après PR #21/#22 — 10 décembre 2026
+- PR #21 fusionnée `83d75c9`: correcte l'API Coolify (Dockerfile base64, variable SOURCE_COMMIT via PATCH; POST seulement lorsque le 404 confirme explicitement que la variable est absente) et renforce la preuve publique.
+- PR #22 fusionnée `07b4a1e`: le test offline des garde-fous de déploiement est exécuté dans la CI; PR #77 run `48673599065` success; main #78 run `48673762520` success et le step offline success.
+- CD #8 `48673968053` sur `07b4a1e`: SHA check success, credentials failure `Missing BMBD_COOLIFY_API_TOKEN or COOLIFY_TOKEN repository secret.` Aucune API Coolify, aucun PATCH/POST, aucune tâche de déploiement. Les preuves LIVE n'ont pas tourné.
+- Owner/admin bloque toujours l'ajout du secret repository Actions `BMBD_COOLIFY_API_TOKEN` (token limité à app UUID `td7hwku7bjyfq5gb82fotapc`). Ne pas utiliser un token plus large et ne pas le poster dans les notes.
+- Site public: menu 17 catégories/195 produits, H1 BMBD et 3 offres téléphone distinctes sans bouton Add. Accueil demeure sur ancien HTML title Pizza/Chicken/Poutine, alt PPP et footer PPP Direct bien que le code main attende le title desserts et BMBD Direct. www, /healthz, feed Clover, logo, privacy/deletion inaccessibles; impossible de prouver le déploiement.
+- Drive toujours désactivé par admin; aucune écriture Drive possible. Pas de reset, achat, paiement ou ordre. Pas de mail TERMINÉ.

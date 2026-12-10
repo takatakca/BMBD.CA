@@ -61,3 +61,12 @@ Main contient src/routes/healthz.ts avec service=bmbd et src/routes/menu.tsx ave
 - Le feed public 195 et la carte menu ne prouvent pas à eux seuls que le feed API Clover fonctionne, puisque cette URL est inaccessible.
 - CD #3 / `48671193864` attempt 2 : SHA guard réussi; secret guard échoué, les deux secrets `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` manquants. Aucune opération Coolify.
 - Google Drive n'a pas pu être actualisé : connecteur Google Drive confirmé DISABLED_BY_ADMIN / NOT_AVAILABLE par Plugin Management. Les notes GitHub sont mises à jour.
+
+
+## Vérification publique actualisée après PR #21/#22 — 10 décembre 2026
+- https://bmbd.ca/ retourne HTTP lisible par le lecteur; H1 Bin Molle & Bin Dure desserts glacés/gaufres/slush, addresses Somerled + Jean-Talon E et téléphone (450) 999-4999; main order link Clover et secondaire Uber Eats. Le title HTML reste `Bin Molle & Bin Dure | Pizza, Chicken & Poutine in NDG`; extraction présente image alt PPP et footer `PPP Direct`. La section « Same kitchen, more restaurants » liste PPP Pizzeria comme enseigne du groupe (ne pas la confondre avec la marque principale).
+- https://bmbd.ca/menu retourne « Full menu | Bin Molle & Bin Dure Montréal », H1 `The full BMBD menu`, `17 categories · 195 products`. Les trois offres téléphoniques sont séparées et sans bouton Add: Large 14" pizza 16,99 $, Family meal 40,99 $, Super family meal 59,99 $, call (450) 999-4999. Les 14" mappés aux ID Clover apparaissent avec Add.
+- www root/menu, /healthz sur les deux domaines, /api/public/clover-menu, logo original, /privacy.html, /data-deletion.html : lecteur public inaccessible dans cette retentative. Le curl local DNS ne résout ni bmbd.ca ni www.bmbd.ca.
+- CD run #8 `48673968053` pour SHA main `07b4a1e`: current-main SHA guard success, credential guard échoue explicitement car `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` sont absents/vides. Étapes de synchronisation/deploy/public proof skipped. Pas de publication.
+- CI main #78 `48673762520`: success 2/2, inclut le nouveau test offline deployment safeguards.
+- LIVE non certifié : pas de health/SHA live, www, Clover feed ni pages/assets complets.

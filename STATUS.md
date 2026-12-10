@@ -57,3 +57,11 @@ Google Drive : connecteur référencé mais `DISABLED_BY_ADMIN`, installation `N
 - Menu : 17 catégories, 195 produits, titre BMBD; 3 offres de ramassage par téléphone (16,99 $, 40,99 $, 59,99 $) sans bouton d'ajout. API feed et /healthz non vérifiables.
 - www root/menu, /healthz des deux domaines, feed Clover, logo et privacy/data-deletion non accessibles. LIVE reste non certifié.
 - Drive connector = DISABLED_BY_ADMIN / NOT_AVAILABLE, aucune mise à jour miroir Drive possible.
+
+
+## État de vérification — après PR #21/#22 — 10 décembre 2026
+- PR #21 `83d75c9` fusionnée; PR #22 `07b4a1e` fusionnée. CI main #78 `48673762520`: completed/success 2 jobs, y compris le test offline Coolify.
+- CD #8 `48673968053` pour le SHA `07b4a1e`: credential step failure explicite `Missing BMBD_COOLIFY_API_TOKEN or COOLIFY_TOKEN repository secret.` Aucun appel Coolify, aucun rebuild; LIVE proof ignorée.
+- Menu public: 17 catégories, 195 produits, 3 offres par téléphone hors Add/panier. Accueil: titre HTML legacy Pizza/Chicken/Poutine et footer PPP Direct; source attend title desserts et BMBD Direct.
+- www, healthz, API Clover, logo, privacy/deletion non accessibles au lecteur; aucun SHA LIVE vérifié. NON CERTIFIÉ LIVE.
+- Google Drive non disponible car disabled by admin.

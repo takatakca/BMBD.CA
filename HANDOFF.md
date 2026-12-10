@@ -57,3 +57,12 @@ Google Drive est `DISABLED_BY_ADMIN / NOT_AVAILABLE` dans le répertoire; aucun 
 - Public : accueil récupéré mais titre SEO « Pizza, Chicken & Poutine in NDG » résiduel; H1 et adresses BMBD, footer BMBD Direct. Menu récupéré BMBD, 17 catégories / 195 produits; trois offres pickup par téléphone 16,99/40,99/59,99 et lien d'appel sans ajout au panier. www, /healthz, API Clover, logo et privacy non accessibles au lecteur.
 - Google Drive demeure désactivé par admin, impossible à synchroniser. Voir NOTES, LIVE-VERIFICATION et COOLIFY-RUNBOOK.
 - Aucun achat/paiement/commande; aucun email TERMINÉ.
+
+
+## Relais actualisé après PR #21/#22 — 10 décembre 2026
+- PR #21 (correctifs Coolify et preuve de live) fusionnée `83d75c9`; PR #22 (test offline à chaque CI) fusionnée `07b4a1e`.
+- CI main #78 `48673762520`: success 2/2; le job qualité a exécuté et réussi le test `python3 scripts/test_bmbd_deploy.py`.
+- CD #8 `48673968053`: SHA guard success, secret guard failure car `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` absents; pas d'appel Coolify ni de déploiement.
+- Public: /menu BMBD 17 catégories/195 produits et les 3 promos téléphone; home H1 et adresses BMBD, mais title SEO legacy « Pizza, Chicken & Poutine in NDG », alt PPP, footer PPP Direct. www, healthz, feed Clover, logo et pages privacy/deletion non vérifiables.
+- Drive connector DISABLED_BY_ADMIN; note miroir non modifiée. Délégation/EFVP Loi 25 préparatoires seulement.
+- Blocage propriétaire/admin: déposer `BMBD_COOLIFY_API_TOKEN` secret limité à l'app Coolify BMBD `td7hwku7bjyfq5gb82fotapc`, puis relancer CD. Ne pas envoyer TERMINÉ avant la preuve en production complète.

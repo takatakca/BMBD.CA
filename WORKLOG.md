@@ -75,3 +75,11 @@ undefined
 - Site web : home H1 BMBD et adresses correctes, mais HTML title legacy « Pizza, Chicken & Poutine in NDG »; labels PPP dans l'extraction. Footer BMBD Direct. Menu H1 BMBD, 17 catégories/195 produits, offres téléphoniques 3 et téléphone visible sans ajout panier.
 - Healthz deux domaines, feed Clover public, www root, logo PNG, pages privacy/deletion non vérifiables. Curl local DNS impossible. Pas de SHA LIVE.
 - Drive connector status : DISABLED_BY_ADMIN / NOT_AVAILABLE; pas de sync possible.
+
+
+## Journal après PR #21/#22
+- PR #21 fusionnée `83d75c9` : patch Dockerfile base64, SOURCE_COMMIT create only on exact missing-variable 404, preuve de contenu enrichie.
+- PR #22 fusionnée `07b4a1e` : l'exécuteur CI appelle `python3 scripts/test_bmbd_deploy.py`. Run PR #77 et main #78 ont fini success; le test hors ligne a été exécuté et réussi sur main #78.
+- CD run #8 `48673968053` pour `07b4a1e`: SHA guard success puis credentials failure `Missing BMBD_COOLIFY_API_TOKEN or COOLIFY_TOKEN repository secret.` Toutes les étapes Coolify et Live proof skipped; aucune opération/déploiement.
+- Public: /menu affiche BMBD, 17 catégories/195 produits et 3 promos téléphoniques distinctes (16,99/40,99/59,99); home H1 et adresses BMBD mais title legacy et footer PPP Direct. www/healthz/feed/logo/privacy inaccessibles au lecteur.
+- Drive connector DISABLED_BY_ADMIN. Notes GitHub actualisées; aucune commande, paiement ou création Clover. Mail TERMINÉ non envoyé.
