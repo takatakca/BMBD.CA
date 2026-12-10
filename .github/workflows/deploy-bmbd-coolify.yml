@@ -1,0 +1,316 @@
+name: Deploy BMBD to Coolify
+
+# Fail-closed delivery for the existing source-less BMBD Coolify application.
+# It runs only after a successful push CI on the current main revision.
+on:
+  workflow_run:
+    workflows: ["PPPMTL CI"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bmbd-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Confirm CI verified the current main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          MAIN_SHA="$(curl --fail --silent --show-error --header "Authorization: Bearer ${GH_TOKEN}" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/branches/main" | python3 -c 'import sys,json; print(json.load(sys.stdin)["commit"]["sha"])')"
+          if [ "${VERIFIED_SHA}" != "${MAIN_SHA}" ]; then
+            echo "::error::Successful CI is for an outdated main commit; refusing BMBD deployment."
+            exit 1
+          fi
+
+      - name: Checkout the verified BMBD source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Check Coolify deployment credential
+        env:
+          BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
+          GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${BMBD_TOKEN}" ] && [ -z "${GENERIC_TOKEN}" ]; then
+            echo "::error::Missing BMBD_COOLIFY_API_TOKEN or COOLIFY_TOKEN repository secret."
+            exit 1
+          fi
+
+      - name: Synchronize BMBD inline Dockerfile and exact source revision
+        env:
+          BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
+          GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN}}"
+          API_ORIGIN="https://coolify.takatak.ca"
+          APP_UUID="td7hwku7bjyfq5gb82fotapc"
+
+          VERIFIED_SHA="${VERIFIED_SHA}" python3 - <<'PY' > "${RUNNER_TEMP}/bmbd-app-patch.json"
+          import json, os
+          from pathlib import Path
+          payload = {
+              "build_pack": "dockerfile",
+              "dockerfile": Path("Dockerfile").read_text(),
+              "dockerfile_location": "/Dockerfile",
+              "git_commit_sha": os.environ["VERIFIED_SHA"],
+              "include_source_commit_in_build": True,
+              "inject_build_args_to_dockerfile": True,
+              "disable_build_cache": True,
+          }
+          print(json.dumps(payload))
+          PY
+
+          curl --fail-with-body --silent --show-error --connect-timeout 10 --max-time 60 --request PATCH --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RUNNER_TEMP}/bmbd-app-patch.json" "https://coolify.takatak.ca/api/v1/applications/${APP_UUID}" > "${RUNNER_TEMP}/bmbd-app-patch-response.json"
+
+          VERIFIED_SHA="${VERIFIED_SHA}" python3 - <<'PY' > "${RUNNER_TEMP}/bmbd-source-env.json"
+          import json, os
+          print(json.dumps({
+              "key": "SOURCE_COMMIT",
+              "value": os.environ["VERIFIED_SHA"],
+              "is_preview": False,
+              "is_literal": True,
+              "is_multiline": False,
+              "is_shown_once": False,
+              "is_runtime": True,
+              "is_buildtime": True,
+          }))
+          PY
+
+          env_code="$(curl --silent --show-error --connect-timeout 10 --max-time 60 --output "${RUNNER_TEMP}/bmbd-env-response.json" --write-out '%{http_code}' --request PATCH --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RUNNER_TEMP}/bmbd-source-env.json" "${API_ORIGIN}/api/v1/applications/${APP_UUID}/envs" || true)"
+          if [ "${env_code}" != "200" ] && [ "${env_code}" != "201" ]; then
+            env_code="$(curl --silent --show-error --connect-timeout 10 --max-time 60 --output "${RUNNER_TEMP}/bmbd-env-response.json" --write-out '%{http_code}' --request POST --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RUNNER_TEMP}/bmbd-source-env.json" "${API_ORIGIN}/api/v1/applications/${APP_UUID}/envs" || true)"
+          fi
+          if [ "${env_code}" != "200" ] && [ "${env_code}" != "201" ]; then
+            echo "::error::Could not pin BMBD SOURCE_COMMIT in Coolify (HTTP ${env_code})."
+            exit 1
+          fi
+          echo "Coolify BMBD configuration synchronized to the CI-verified source revision."
+
+      - name: Queue forced BMBD deployment
+        id: queue
+        env:
+          BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
+          GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN}}"
+          APP_UUID="td7hwku7bjyfq5gb82fotapc"
+          RESPONSE="${RUNNER_TEMP}/bmbd-coolify-response.json"
+          curl --fail-with-body --silent --show-error --connect-timeout 10 --max-time 60 --request POST --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --output "${RESPONSE}" "https://coolify.takatak.ca/api/v1/deploy?uuid=${APP_UUID}&force=true&cancel_previous=queued"
+          RESPONSE="${RESPONSE}" APP_UUID="${APP_UUID}" python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path(os.environ["RESPONSE"]).read_text())
+          deployment = None
+          message = "Deployment request accepted."
+          if isinstance(data, dict):
+              rows = data.get("deployments")
+              if isinstance(rows, list):
+                  matches = [
+                      row for row in rows
+                      if isinstance(row, dict) and row.get("resource_uuid") == os.environ["APP_UUID"]
+                  ]
+                  if len(matches) != 1:
+                      raise SystemExit("Coolify did not confirm exactly one deployment for the BMBD resource UUID.")
+                  deployment = matches[0].get("deployment_uuid")
+                  message = matches[0].get("message") or data.get("message") or message
+              else:
+                  # Older/current installations can return a single top-level deployment UUID.
+                  deployment = data.get("deployment_uuid")
+                  message = data.get("message") or message
+          if not isinstance(deployment, str) or len(deployment) < 8:
+              raise SystemExit(f"Coolify did not return a valid BMBD deployment UUID: {message}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"deployment_uuid={deployment}\n")
+          print(f"Coolify accepted the BMBD deployment request: {message}")
+
+
+      - name: Observe Coolify deployment when token has read permission
+        env:
+          BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
+          GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          DEPLOYMENT_UUID: ${{ steps.queue.outputs.deployment_uuid }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN}}"
+          URL="https://coolify.takatak.ca/api/v1/deployments/${DEPLOYMENT_UUID}"
+          for attempt in $(seq 1 45); do
+            code="$(curl --silent --show-error --output "${RUNNER_TEMP}/bmbd-deployment.json" --write-out '%{http_code}' --connect-timeout 10 --max-time 20 --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" "${URL}" || true)"
+            if [ "${code}" = "200" ]; then
+              status="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("status","unknown"))' "${RUNNER_TEMP}/bmbd-deployment.json")"
+              echo "Coolify deployment status: ${status}"
+              case "${status}" in
+                finished) exit 0 ;;
+                failed|cancelled-by-user) exit 1 ;;
+              esac
+            elif [ "${code}" = "401" ] || [ "${code}" = "403" ]; then
+              echo "Token cannot read deployment details; public exact-SHA proof remains mandatory."
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "Deployment status did not finish in the observation window; continuing to public proof."
+
+      - name: Prove exact LIVE SHA, BMBD pages, assets and Clover inventory
+        env:
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import ssl
+          from html import unescape
+          import time
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+
+          expected = os.environ["VERIFIED_SHA"]
+          headers = {"Accept": "application/json", "Accept-Language": "en-CA", "User-Agent": "BMBD-live-verifier/1.0"}
+
+          def get(url, accept=None, timeout=20):
+              h = dict(headers)
+              if accept:
+                  h["Accept"] = accept
+              req = Request(url, headers=h)
+              with urlopen(req, timeout=timeout, context=ssl.create_default_context()) as res:
+                  return res.status, res.geturl(), res.read()
+
+          last = None
+          for _ in range(60):
+              try:
+                  status, final_url, body = get("https://bmbd.ca/healthz")
+                  health = json.loads(body)
+                  last = health
+                  if status == 200 and health.get("status") == "ok" and health.get("service") == "bmbd" and health.get("commit") == expected:
+                      break
+              except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+                  last = str(exc)
+              time.sleep(8)
+          else:
+              raise SystemExit(f"bmbd.ca never served verified SHA {expected}; last health={last!r}")
+
+          for host in ("bmbd.ca", "www.bmbd.ca"):
+              status, final_url, body = get(f"https://{host}/healthz")
+              health = json.loads(body)
+              if status != 200 or health.get("status") != "ok" or health.get("service") != "bmbd" or health.get("commit") != expected:
+                  raise SystemExit(f"{host} health does not prove exact verified SHA.")
+
+          status, _, home_bytes = get("https://bmbd.ca/", "text/html")
+          home = unescape(home_bytes.decode("utf-8", "replace"))
+          if (
+              status != 200
+              or "PPP Direct" in home
+              or "Pizza, Chicken & Poutine in NDG" in home
+              or "Bin Molle & Bin Dure" not in home
+          ):
+              raise SystemExit("BMBD homepage still contains stale PPP branding/SEO or is unavailable.")
+          if "www.clover.com" not in home:
+              raise SystemExit("BMBD homepage does not expose the direct Clover ordering link.")
+
+          status, _, menu_bytes = get("https://bmbd.ca/menu", "text/html")
+          menu = unescape(menu_bytes.decode("utf-8", "replace"))
+          if status != 200 or "The full BMBD menu" not in menu or "195 products" not in menu:
+              raise SystemExit("BMBD menu is not the expected 195-product revision.")
+          if "The full PPP menu" in menu:
+              raise SystemExit("BMBD menu still exposes the stale PPP title.")
+
+          for path in (
+              "/checkout",
+              "/privacy.html",
+              "/data-deletion.html",
+              "/brand/bmbd-logo.png",
+              "/brand/bmbd-logo-badge-256.webp",
+              "/brand/bmbd-logo-badge-512.png",
+              "/brand/apple-touch-icon.png",
+              "/brand/icon-192.png",
+              "/brand/icon-512.png",
+              "/favicon.png",
+              "/manifest.webmanifest",
+          ):
+              status, final_url, body = get("https://bmbd.ca" + path, "*/*")
+              if status != 200 or not body:
+                  raise SystemExit(f"Required LIVE resource failed: {path}")
+
+          status, _, live_bytes = get("https://bmbd.ca/api/public/clover-menu")
+          if status != 200:
+              raise SystemExit("LIVE Clover menu endpoint is not HTTP 200.")
+          live = json.loads(live_bytes)
+          committed = json.loads(Path("src/data/clover/inventory.snapshot.json").read_text())
+
+          def normalise(value):
+              if isinstance(value, dict):
+                  return {k: normalise(v) for k, v in sorted(value.items()) if k not in {"generatedAt", "source"}}
+              if isinstance(value, list):
+                  vals = [normalise(v) for v in value]
+                  if vals and all(isinstance(v, dict) and "id" in v for v in vals):
+                      return sorted(vals, key=lambda v: str(v["id"]))
+                  if all(isinstance(v, str) for v in vals):
+                      return sorted(vals)
+                  return vals
+              return value
+
+          # The committed snapshot deliberately retains two Clover items that
+          # disappeared from the live merchant feed as unavailable/sold out.
+          # Exclude only these two known retired IDs; all other mismatches fail closed.
+          retired_unavailable = {"6W5G1JHJB5P8P", "XKXMJ1EQ0XT9T"}
+          live_items = live.get("items") or []
+          snapshot_items = committed.get("items") or []
+          live_by_id = {str(item.get("id")): item for item in live_items}
+          snapshot_by_id = {str(item.get("id")): item for item in snapshot_items}
+
+          missing_from_live = set(snapshot_by_id) - set(live_by_id)
+          unexpected_live = set(live_by_id) - set(snapshot_by_id)
+          if missing_from_live != retired_unavailable:
+              raise SystemExit(
+                  "Unexpected Clover items missing from live feed: "
+                  + ", ".join(sorted(missing_from_live))
+              )
+          if unexpected_live:
+              raise SystemExit(
+                  "Unexpected live Clover item IDs absent from snapshot: "
+                  + ", ".join(sorted(unexpected_live))
+              )
+          for item_id in retired_unavailable:
+              retired = snapshot_by_id[item_id]
+              if retired.get("available") is not False:
+                  raise SystemExit(f"Retired Clover item {item_id} is not marked unavailable in snapshot.")
+
+          for key in ("categories", "modifierGroups"):
+              if normalise(live.get(key)) != normalise(committed.get(key)):
+                  raise SystemExit(f"LIVE Clover inventory differs from committed snapshot in {key}.")
+
+          comparable_snapshot_items = [
+              item for item in snapshot_items if str(item.get("id")) not in retired_unavailable
+          ]
+          if normalise(live_items) != normalise(comparable_snapshot_items):
+              raise SystemExit("LIVE Clover items differ from the snapshot beyond the two known retired items.")
+          if len(live_items) != 195:
+              raise SystemExit(f"Unexpected LIVE Clover inventory item count: {len(live_items)}")
+
+          print(f"LIVE verified: exact SHA {expected}; BMBD pages/assets healthy; 195 live Clover items match the snapshot (2 retired unavailable references excluded).")
+          print("Checkout page was fetched only; no order or payment was submitted.")
+
+          PY
