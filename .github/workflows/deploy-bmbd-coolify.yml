@@ -64,11 +64,11 @@ jobs:
           APP_UUID="td7hwku7bjyfq5gb82fotapc"
 
           VERIFIED_SHA="${VERIFIED_SHA}" python3 - <<'PY' > "${RUNNER_TEMP}/bmbd-app-patch.json"
-          import json, os
+          import base64, json, os
           from pathlib import Path
           payload = {
               "build_pack": "dockerfile",
-              "dockerfile": Path("Dockerfile").read_text(),
+              "dockerfile": base64.b64encode(Path("Dockerfile").read_bytes()).decode("ascii"),
               "dockerfile_location": "/Dockerfile",
               "git_commit_sha": os.environ["VERIFIED_SHA"],
               "include_source_commit_in_build": True,
@@ -78,7 +78,11 @@ jobs:
           print(json.dumps(payload))
           PY
 
-          curl --fail-with-body --silent --show-error --connect-timeout 10 --max-time 60 --request PATCH --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RUNNER_TEMP}/bmbd-app-patch.json" "https://coolify.takatak.ca/api/v1/applications/${APP_UUID}" > "${RUNNER_TEMP}/bmbd-app-patch-response.json"
+          app_code="$(curl --silent --show-error --connect-timeout 10 --max-time 60 --output "${RUNNER_TEMP}/bmbd-app-patch-response.json" --write-out '%{http_code}' --request PATCH --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RUNNER_TEMP}/bmbd-app-patch.json" "${API_ORIGIN}/api/v1/applications/${APP_UUID}")"
+          if [[ "${app_code}" != 2?? ]]; then
+            echo "::error::Could not update BMBD Dockerfile in Coolify (HTTP ${app_code})."
+            exit 1
+          fi
 
           VERIFIED_SHA="${VERIFIED_SHA}" python3 - <<'PY' > "${RUNNER_TEMP}/bmbd-source-env.json"
           import json, os
@@ -94,9 +98,28 @@ jobs:
           }))
           PY
 
-          env_code="$(curl --silent --show-error --connect-timeout 10 --max-time 60 --output "${RUNNER_TEMP}/bmbd-env-response.json" --write-out '%{http_code}' --request PATCH --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RUNNER_TEMP}/bmbd-source-env.json" "${API_ORIGIN}/api/v1/applications/${APP_UUID}/envs" || true)"
-          if [ "${env_code}" != "200" ] && [ "${env_code}" != "201" ]; then
-            env_code="$(curl --silent --show-error --connect-timeout 10 --max-time 60 --output "${RUNNER_TEMP}/bmbd-env-response.json" --write-out '%{http_code}' --request POST --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RUNNER_TEMP}/bmbd-source-env.json" "${API_ORIGIN}/api/v1/applications/${APP_UUID}/envs" || true)"
+          update_source_commit() {
+            curl --silent --show-error --connect-timeout 10 --max-time 60 \
+              --output "${RUNNER_TEMP}/bmbd-env-response.json" --write-out '%{http_code}' \
+              --request "$1" --header "Authorization: Bearer ${TOKEN}" \
+              --header "Accept: application/json" --header "Content-Type: application/json" \
+              --data-binary @"${RUNNER_TEMP}/bmbd-source-env.json" "${API_ORIGIN}/api/v1/applications/${APP_UUID}/envs"
+          }
+          env_code="$(update_source_commit PATCH)"
+          # A 404 may also mean the application itself was not found. Never retry
+          # a failed or ambiguous PATCH as a create operation.
+          if [ "${env_code}" = "404" ]; then
+            python3 - "${RUNNER_TEMP}/bmbd-env-response.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          try:
+              response = json.loads(Path(sys.argv[1]).read_bytes())
+          except (OSError, ValueError):
+              response = None
+          if not isinstance(response, dict) or response.get("message") != "Environment variable not found.":
+              raise SystemExit("Coolify 404 did not confirm a missing SOURCE_COMMIT variable.")
+          PY
+            env_code="$(update_source_commit POST)"
           fi
           if [ "${env_code}" != "200" ] && [ "${env_code}" != "201" ]; then
             echo "::error::Could not pin BMBD SOURCE_COMMIT in Coolify (HTTP ${env_code})."
@@ -142,7 +165,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write(f"deployment_uuid={deployment}\n")
           print(f"Coolify accepted the BMBD deployment request: {message}")
-
+          PY
 
       - name: Observe Coolify deployment when token has read permission
         env:
@@ -180,11 +203,13 @@ jobs:
           python3 - <<'PY'
           import json
           import os
+          import re
           import ssl
           from html import unescape
           import time
           from pathlib import Path
           from urllib.error import HTTPError, URLError
+          from urllib.parse import urlsplit
           from urllib.request import Request, urlopen
 
           expected = os.environ["VERIFIED_SHA"]
@@ -196,6 +221,10 @@ jobs:
                   h["Accept"] = accept
               req = Request(url, headers=h)
               with urlopen(req, timeout=timeout, context=ssl.create_default_context()) as res:
+                  final = urlsplit(res.geturl())
+                  if (final.scheme != "https" or final.netloc not in {"bmbd.ca", "www.bmbd.ca"}
+                          or final.path.rstrip("/") != urlsplit(url).path.rstrip("/")):
+                      raise SystemExit(f"Unexpected redirect while verifying {url}")
                   return res.status, res.geturl(), res.read()
 
           last = None
@@ -227,14 +256,24 @@ jobs:
               or "Bin Molle & Bin Dure" not in home
           ):
               raise SystemExit("BMBD homepage still contains stale PPP branding/SEO or is unavailable.")
-          if "www.clover.com" not in home:
+          if not re.search(r'<a\b[^>]*\bhref="https://www\.clover\.com/online-ordering/[^"]+"', home):
               raise SystemExit("BMBD homepage does not expose the direct Clover ordering link.")
 
           status, _, menu_bytes = get("https://bmbd.ca/menu", "text/html")
           menu = unescape(menu_bytes.decode("utf-8", "replace"))
-          if status != 200 or "The full BMBD menu" not in menu or "195 products" not in menu:
+          # SSR can return the French default or an English request. Require
+          # visible heading and product count in the same language.
+          menu_labels = (
+              ("Le menu BMBD complet", "catégories", "produits"),
+              ("The full BMBD menu", "categories", "products"),
+          )
+          if status != 200 or not any(
+              re.search(rf"<h1\b[^>]*>\s*{heading}\s*</h1>", menu)
+              and re.search(rf"<p\b[^>]*>\s*\d+ {categories}\s*·\s*195 {products}\s*</p>", menu)
+              for heading, categories, products in menu_labels
+          ):
               raise SystemExit("BMBD menu is not the expected 195-product revision.")
-          if "The full PPP menu" in menu:
+          if "The full PPP menu" in menu or "Le menu PPP complet" in menu:
               raise SystemExit("BMBD menu still exposes the stale PPP title.")
 
           for path in (
@@ -253,6 +292,12 @@ jobs:
               status, final_url, body = get("https://bmbd.ca" + path, "*/*")
               if status != 200 or not body:
                   raise SystemExit(f"Required LIVE resource failed: {path}")
+              if path == "/checkout":
+                  checkout = unescape(body.decode("utf-8", "replace"))
+                  if not re.search(r"<title[^>]*>[^<]*(?:Checkout|[Cc]aisse|[Cc]ommande|[Pp]aiement)[^<]*Bin Molle & Bin Dure", checkout):
+                      raise SystemExit("Expected BMBD checkout content is missing.")
+              elif body != (Path("public") / path.lstrip("/")).read_bytes():
+                  raise SystemExit(f"Public resource differs from the verified BMBD revision: {path}")
 
           status, _, live_bytes = get("https://bmbd.ca/api/public/clover-menu")
           if status != 200:
