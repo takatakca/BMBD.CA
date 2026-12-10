@@ -158,26 +158,10 @@ function OrderButtons({
       .flatMap((k) => k.links)
       .filter((l) => (seen.has(l.link.platform) ? false : (seen.add(l.link.platform), true)));
   }, [brand, lang]);
-  const showPickupNote = brand.id === "bmbd" && hasNdg && primary.external;
   const btn = compact ? "px-3.5 py-2 text-sm" : "px-5 py-3 text-base";
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {showPickupNote && (
-        <p className="basis-full text-sm leading-relaxed">
-          {t(
-            "Picking up in NDG? Call to confirm the pickup address and hours before ordering on Clover.",
-            "Ramassage à NDG ? Avant de commander sur Clover, appelez pour confirmer l’adresse et l’heure de ramassage.",
-            "¿Recoges en NDG? Llama para confirmar la dirección y el horario antes de pedir en Clover.",
-          )}{" "}
-          <a
-            href={`tel:${phone.e164}`}
-            className="inline-block font-bold underline underline-offset-4 focus-ppp"
-          >
-            {phone.display}
-          </a>
-        </p>
-      )}
       {/* Clover online ordering first: pickup at the NDG kitchen only. */}
       {hasNdg && (
         <a
@@ -187,7 +171,7 @@ function OrderButtons({
           style={{ boxShadow: "var(--shadow-glow)" }}
         >
           <ShoppingBag className="h-4 w-4" />
-          {t("Order online", "Commander en ligne", "Pedir en línea")}
+          {t("Order online", "Commander en ligne")}
         </a>
       )}
       {apps.map(({ link, name, url }) => (
@@ -203,15 +187,13 @@ function OrderButtons({
           <ArrowUpRight className="h-3.5 w-3.5" />
         </a>
       ))}
-      {!showPickupNote && (
-        <a
-          href={`tel:${phone.e164}`}
-          className={`inline-flex items-center gap-1.5 rounded-full border border-border font-semibold text-muted-foreground transition-colors hover:text-foreground focus-ppp ${btn}`}
-        >
-          <Phone className="h-3.5 w-3.5" />
-          {phone.display}
-        </a>
-      )}
+      <a
+        href={`tel:${phone.e164}`}
+        className={`inline-flex items-center gap-1.5 rounded-full border border-border font-semibold text-muted-foreground transition-colors hover:text-foreground focus-ppp ${btn}`}
+      >
+        <Phone className="h-3.5 w-3.5" />
+        {phone.display}
+      </a>
     </div>
   );
 }

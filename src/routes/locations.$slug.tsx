@@ -9,7 +9,6 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import { canOrder, locationBySlug, locationSocial, restaurantLocations } from "@/config/locations";
 import { orderingChannels } from "@/config/external-presence";
-import { formatTime } from "@/config/brands";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/locations/$slug")({
@@ -62,16 +61,6 @@ export const Route = createFileRoute("/locations/$slug")({
 function LocationDetailPage() {
   const loc = Route.useLoaderData();
   const { t, openOrderSheet } = usePPP();
-  const week = Object.values(loc.openingHours ?? {});
-  const first = week[0]?.[0];
-  const daily =
-    first &&
-    week.length === 7 &&
-    week.every(
-      (day) => day.length === 1 && day[0]?.opens === first.opens && day[0]?.closes === first.closes,
-    )
-      ? first
-      : null;
   const social = locationSocial(loc);
   const orderable = canOrder(loc);
   const isClosed = loc.lifecycleStatus === "closed" || loc.lifecycleStatus === "temporarily_closed";
@@ -174,28 +163,22 @@ function LocationDetailPage() {
               )}
             </address>
 
+            {loc.slug === "ndg" && orderable && (
+              <p className="mt-3 text-sm">
+                {t(
+                  "For Clover pickup, call to confirm the pickup address and hours before ordering.",
+                  "Pour un ramassage avec Clover, appelez avant de commander pour confirmer l’adresse et l’heure de ramassage.",
+                  "Para recoger un pedido de Clover, llama antes de pedir para confirmar la dirección y el horario.",
+                )}
+              </p>
+            )}
+
             <p className="mt-4 text-sm text-muted-foreground">
               {loc.statusNote ??
-                (daily && !isClosed && !isComingSoon
-                  ? t(
-                      `Regular hours every day, ${formatTime(daily.opens, "en")} to ${formatTime(daily.closes, "en")}.`,
-                      `Horaire habituel tous les jours de ${formatTime(daily.opens, "fr")} à ${formatTime(daily.closes, "fr")}.`,
-                      `Horario habitual todos los días de ${daily.opens} a ${daily.closes}.`,
-                    )
-                  : t(
-                      "Call to confirm hours.",
-                      "Appelez pour confirmer les heures d’ouverture.",
-                      "Llama para confirmar el horario.",
-                    ))}
-              {loc.slug === "ndg" && orderable && (
-                <span className="mt-1 block">
-                  {t(
-                    "For Clover pickup, call to confirm the pickup address and hours before ordering.",
-                    "Pour un ramassage avec Clover, appelez avant de commander pour confirmer l’adresse et l’heure de ramassage.",
-                    "Para recoger un pedido de Clover, llama antes de pedir para confirmar la dirección y el horario.",
-                  )}
-                </span>
-              )}
+                t(
+                  "Hours not confirmed for this location yet.",
+                  "Heures non confirmées pour cet emplacement.",
+                )}
             </p>
 
             <div className="mt-5 grid gap-2 sm:grid-cols-2">
