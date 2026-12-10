@@ -40,3 +40,11 @@ Google Drive : connecteur référencé mais `DISABLED_BY_ADMIN`, installation `N
 - Contrôle public après merge: home accessible mais conserve titre SEO Pizza/Chicken/Poutine, alt labels PPP, entrée PPP Pizzeria, footer PPP Direct. /menu reste 17 catégories, 173 produits et H1 PPP. /healthz, www, feed Clover, assets logo et privacy/data deletion restent inaccessibles à ce lecteur; curl direct ne résout pas DNS.
 - /api/public/clover-menu 503 est déclenché dans le code si le token/merchant id est absent ou si une requête REST items/modifier groups/categories échoue/timeout. /admin/integrations est protégé admin et read-only; il peut afficher les bits booléens sans secrets.
 - Live deployment inaccessible faute d'accès Coolify; le job Redis pending décrit par commentaire PR #10 reste à diagnostiquer avant un nouveau rebuild. Aucun paiement/commande, aucun email final.
+
+
+## Livraison CD — résultat de run #1
+- Run main #71 / `48670409149` sur SHA `8e3c31929ba248f1aed53be673cdda7d7a6fc236`: completed/success, 2 jobs CI verts.
+- CD run #1 / `48670622404`: SHA check success, puis échec à `Check Coolify deployment credential`; les secrets GitHub `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` sont vides/absents. Les étapes Coolify et la preuve publique sont skipped. Aucun appel Coolify ni déploiement.
+- Blocage exact : un administrateur doit ajouter `BMBD_COOLIFY_API_TOKEN` dans Settings → Secrets and variables → Actions du dépôt, avec un token Coolify à portée minimale sur app `td7hwku7bjyfq5gb82fotapc`, puis relancer CD. Secret jamais inscrit en clair dans GitHub notes ou conversation.
+- Les variables Clover `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN`/ `CLOVER_API_KEY` et `CLOVER_ENV` doivent séparément être validées dans l'application; feed public actuel signalé 503.
+- Aucun LIVE certifié; email TERMINÉ non envoyé.

@@ -61,3 +61,10 @@ Les deux PR ont été fusionnées après réussite de leur CI. La politique cons
 - Contrôle public et curl réessayés : domaine public partiellement accessible au lecteur (accueil et menu), mais stale PPP; curl n'a pas résolu les domaines dans ce runtime. Aucune vérification LIVE réussie des endpoints protégés/logo/healthz.
 - Aucune action Coolify, aucune écriture Clover, aucune commande/paiement, aucune modification DNS. Aucun courriel TERMINÉ envoyé.
 undefined
+
+## Worklog — résultat réel du déploiement automatisé
+- Main #71 / run `48670409149` sur `8e3c31929ba248f1aed53be673cdda7d7a6fc236`: les jobs qualité et PostgreSQL ont terminé success.
+- Workflow CD #1 / run `48670622404`: workflow_run a confirmé le même SHA; l'étape de credentials a échoué avant appel Coolify, car `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` étaient absents/vides. Toutes les étapes de modification Dockerfile inline, SOURCE_COMMIT, POST deploy, observe deployment et public proof ont été skipped. Aucun changement Coolify et aucun déploiement effectués.
+- Action externe requise : administrateur ajoute repository Actions secret `BMBD_COOLIFY_API_TOKEN`, token Coolify à portée minimale sur la seule app `td7hwku7bjyfq5gb82fotapc`, puis relance le workflow. Valeur jamais affichée ou conservée ici.
+- Variables Clover runtime indépendantes à vérifier une fois l'accès rétabli : `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN`/ `CLOVER_API_KEY`, `CLOVER_ENV`.
+- Toujours aucun paiement, commande, écriture Clover, changement DNS, ni email TERMINÉ.

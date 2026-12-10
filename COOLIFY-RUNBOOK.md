@@ -96,3 +96,9 @@ Le code fournit une page interne read-only : /admin/integrations.
 - Vérifier cette page avec une session admin autorisée. Si les bits CLOVER_MERCHANT_ID et CLOVER_API_TOKEN/CLOVER_API_KEY sont faux, corriger les variables côté Coolify sans en copier la valeur dans GitHub, notes, logs ou captures.
 - Si les bits sont vrais mais /api/public/clover-menu retourne encore 503, vérifier la sortie HTTPS du conteneur vers api.clover.com (ou sandbox.dev.clover.com si CLOVER_ENV commence par sandbox/dev/test), les permissions du token REST et les réponses HTTP des trois ressources : items (expand categories,modifierGroups), modifier_groups (expand modifiers), categories. Le code utilise un délai de 12 secondes par requête et retourne null si l'une des lectures ne réussit pas.
 - La fonction interne d'état est read-only et n'effectue ni synchronisation, ni création d'item, ni commande, ni paiement. Ne pas déclencher une commande de test pour diagnostiquer la configuration.
+
+
+## Résultat CD #1 et prérequis secret
+Workflow Deploy BMBD to Coolify run `48670622404` pour le SHA main `8e3c31929ba248f1aed53be673cdda7d7a6fc236`: le contrôle SHA a réussi mais le check de credentials a échoué avant toute API Coolify parce que `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` étaient absents/vides. Le POST déploiement, les PATCH et la preuve publique n'ont pas été exécutés.
+Pour reprendre, faire ajouter par l'administrateur un secret GitHub Actions de dépôt `BMBD_COOLIFY_API_TOKEN`, token Coolify limité à l'application `td7hwku7bjyfq5gb82fotapc`. Ne jamais copier le token dans GitHub, notes, issues ou chat. Après son ajout, relancer le workflow sur la tête main courante.
+Le feed Clover nécessite en plus `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN` ou `CLOVER_API_KEY`, et `CLOVER_ENV` dans la configuration runtime de l'app; sans eux ou si les appels REST échouent, le feed reste 503.

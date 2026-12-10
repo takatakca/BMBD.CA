@@ -45,3 +45,11 @@ HEAD de référence : `31fbf9e35db0e3be0f92167be3f3adf8b5cdded8`
 - Nouveaux contrôles publics: accueil toujours avec titre SEO Pizza/Chicken/Poutine, image alt PPP, PPP Pizzeria et PPP Direct; menu 17 catégories/173 produits/H1 PPP. /healthz, www, API, assets du logo et pages de confidentialité non vérifiés. curl retourne DNS resolution error.
 - Diagnostic 503 documenté et publié en commentaire: CLOVER_MERCHANT_ID + CLOVER_API_TOKEN/CLOVER_API_KEY doivent exister et les appels REST items, modifier_groups, categories doivent réussir sous 12s. /admin/integrations, protégé par requireAdmin, affiche seulement des booléens et la readiness, sans secrets.
 - Pas de Coolify, pas de DNS, pas de commande/paiement, email TERMINÉ non envoyé. Le dossier Loi 25 reste non signé/non approuvé.
+
+
+## Queue — nouveau blocage confirmé
+- [x] CI main #71 / `48670409149`: completed/success, deux jobs verts.
+- [x] Workflow CD #1 / `48670622404` déclenché et vérification SHA réussie.
+- [ ] Ajouter le secret GitHub Actions `BMBD_COOLIFY_API_TOKEN` avec token Coolify autorisé sur app BMBD `td7hwku7bjyfq5gb82fotapc`. Run #1 échoue avant tout appel API car les deux secrets supportés (`BMBD_COOLIFY_API_TOKEN`, `COOLIFY_TOKEN`) sont vides/absents. Action à faire par un administrateur autorisé; ne jamais fournir la valeur du secret dans notes ou conversation.
+- [ ] Relancer CD après ajout du secret; vérifier rebuild, health, SHA exact, deux domaines, Clover feed, pages et assets.
+- [ ] Confirmer dans Coolify les variables runtime Clover `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN` ou `CLOVER_API_KEY`, `CLOVER_ENV`; API Clover publique 503 sinon.

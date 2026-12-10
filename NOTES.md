@@ -62,3 +62,11 @@ Google Drive est présent dans le répertoire de plugins mais désactivé par l'
 - HEAD main applicatif actuel: `5088670396331d7d490f22afbbef797b4cb135bf`. Le workflow post-merge main #50 `48667445724` est encore `pending` au dernier contrôle; ne pas annoncer sa CI verte.
 - Lecture publique réessayée: bmbd.ca répond, mais garde le titre « Pizza, Chicken & Poutine in NDG », des labels PPP, « PPP Pizzeria » et « PPP Direct ». /menu sert H1 « The full PPP menu », 17 catégories et 173 produits. /healthz, www, API Clover, assets logo, privacy et data-deletion n'ont pas été obtenus. curl échoue par résolution DNS dans cet environnement.
 - Aucun accès Coolify, aucune correction de DNS/Redis, aucun déploiement ni test checkout pré-paiement. La production n'est pas certifiée LIVE. Email TERMINÉ non envoyé.
+
+
+## CD automatique — résultat vérifié du 10 décembre 2026
+- CI main #71 / run `48670409149` pour SHA `8e3c31929ba248f1aed53be673cdda7d7a6fc236`: completed/success, les deux jobs qualité et PostgreSQL verts.
+- Workflow `Deploy BMBD to Coolify` #1 / run `48670622404` a été déclenché automatiquement pour le même SHA. La vérification de la tête CI a réussi; `Check Coolify deployment credential` a échoué, car `BMBD_COOLIFY_API_TOKEN` et `COOLIFY_TOKEN` étaient tous deux absents/vides. Les étapes synchronisation Dockerfile, POST de déploiement, observation et preuve LIVE ont été ignorées. **Aucun appel d'API Coolify, aucune mise à jour de configuration et aucun déploiement n'ont eu lieu.**
+- Action requise d'un administrateur : ajouter le secret GitHub Actions de dépôt `BMBD_COOLIFY_API_TOKEN`, avec un jeton Coolify autorisé sur la seule app BMBD `td7hwku7bjyfq5gb82fotapc`; ne jamais coller sa valeur dans un commentaire ou un fichier. Puis relancer le workflow sur le SHA main courant.
+- Les variables Clover runtime restent indépendantes : `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN` (ou `CLOVER_API_KEY`) et `CLOVER_ENV`; l'API publique renvoie 503 si un paramètre manque ou si une des trois lectures Clover échoue.
+- L'email final reste NON ENVOYÉ; la production n'est pas certifiée.
