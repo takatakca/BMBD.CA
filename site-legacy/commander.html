@@ -1,0 +1,78 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commander — BMBD</title><meta name="description" content="BMBD — Crémière Bin Molle Bin Dure"><style>:root{--y:#ffd21f;--k:#1b1b1f;--p:#5a2d82}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif;color:var(--k);background:#fff}
+header{background:var(--y);padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header a{color:var(--k);text-decoration:none;font-weight:700}nav{display:flex;gap:16px;flex-wrap:wrap}main{max-width:980px;margin:0 auto;padding:24px 20px}
+h1{font-size:2rem;margin:.2em 0}h2{margin-top:1.6em}.btn{display:inline-block;background:var(--p);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700}
+.btn[aria-disabled=true]{background:#aaa}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{border:1px solid #e3e3e8;border-radius:14px;padding:14px}.card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+.price{font-weight:800}.muted{color:#666;font-size:.9rem}footer{background:var(--k);color:#ddd;padding:24px 20px;font-size:.9rem}footer a{color:#fff}
+.toc a{margin-right:12px;white-space:nowrap}</style></head><body>
+<header><a href="index.html">BMBD — Crémière Bin Molle Bin Dure</a><nav><a href="index.html">Accueil</a><a href="menu.html">Menu</a><a href="commander.html">Commander</a><a href="mentions-legales.html">Mentions légales</a></nav></header><main><h1>Commander</h1><p>Appelez-nous au <a href="tel:+14509994999">+1 450-999-4999</a> ou commandez en ligne (ramassage ou livraison).</p>
+<p><a class="btn" aria-disabled="true">Uber Eats (bientôt)</a> <a class="btn" aria-disabled="true">DoorDash (bientôt)</a></p>
+<p class="muted">Aucun paiement n'est demandé par téléphone, courriel ou message. Groupe TAKATAK ne vous demandera jamais un mot de passe, un NIP ou un code de sécurité.</p></main>
+<footer><p>Groupe TAKATAK · <a href="tel:+14509994999">+1 450-999-4999</a> · <a href="mailto:bmbd.ca@gmail.com">bmbd.ca@gmail.com</a></p>
+<p>Saint-Léonard : 5839 rue Jean-Talon E, Montréal QC H1S 1M4 · NDG : 6280 av. Somerled, Montréal QC H3X 2B6</p></footer><!-- GROUPE TAKATAK — Alerte fraude « appel en cours » (composant autonome, source Drive 2026-10-30).
+     Pages sensibles seulement (commande, confirmation). Déclenchement manuel : window.TakatakScamWarning.show()
+     Note : le web ne peut pas détecter un appel en cours ; affichage avant les étapes sensibles.
+     ATTENTION : variante générique takatak.ca. Le paquet par marque bmbd.ca (28 snippets, zip Drive) n'a pas pu être
+     lu depuis cette session : à substituer si différent (voir BLOCKERS.md nº 5). -->
+<style>
+.tk-scam-overlay{position:fixed;inset:0;z-index:99999;background:rgba(20,20,25,.55);display:none;align-items:flex-end;justify-content:center;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.tk-scam-overlay.tk-open{display:flex}
+.tk-scam-card{background:#fff;color:#141419;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:28px 24px 32px;box-sizing:border-box;position:relative}
+@media(min-width:640px){.tk-scam-overlay{align-items:center}.tk-scam-card{border-radius:20px}}
+.tk-scam-close-x{position:absolute;top:14px;right:16px;background:none;border:none;font-size:26px;line-height:1;color:#141419;cursor:pointer;padding:6px}
+.tk-scam-brand{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5a2d82;margin:0 0 10px}
+.tk-scam-title{font-size:30px;font-weight:800;line-height:1.15;margin:0 0 14px}
+.tk-scam-text{font-size:16.5px;line-height:1.45;margin:0 0 12px}
+.tk-scam-list{margin:0 0 18px;padding-left:22px}.tk-scam-list li{font-size:16.5px;line-height:1.4;margin-bottom:7px}
+.tk-scam-snooze{display:flex;align-items:center;gap:10px;font-size:15.5px;margin:20px 0 16px;cursor:pointer}
+.tk-scam-snooze input{width:20px;height:20px;accent-color:#5a2d82;cursor:pointer}
+.tk-scam-btn{display:block;width:100%;border:none;cursor:pointer;border-radius:999px;padding:17px 20px;font-size:17px;font-weight:700;box-sizing:border-box;text-align:center}
+.tk-scam-btn-report{background:#4b1d96;color:#fff;margin-bottom:12px}.tk-scam-btn-safe{background:#eeeef1;color:#141419}
+.tk-scam-report-panel{display:none;background:#f6f2fb;border:1px solid #ddd0f2;border-radius:14px;padding:16px;margin-bottom:14px;font-size:15.5px;line-height:1.45}
+.tk-scam-report-panel.tk-open{display:block}.tk-scam-report-panel a{color:#4b1d96;font-weight:700}
+</style>
+<div class="tk-scam-overlay" id="tk-scam-call" role="alertdialog" aria-modal="true" aria-labelledby="tk-scam-title">
+ <div class="tk-scam-card">
+  <button class="tk-scam-close-x" id="tk-scam-x" aria-label="Fermer">&times;</button>
+  <p class="tk-scam-brand">Groupe TAKATAK — Sécurité</p>
+  <h2 class="tk-scam-title" id="tk-scam-title">Attends — tu es en appel</h2>
+  <p class="tk-scam-text">Est-ce que quelqu'un te demande d'agir dans ton compte ?</p>
+  <p class="tk-scam-text">Les fraudeurs appellent souvent en se faisant passer pour :</p>
+  <ul class="tk-scam-list">
+   <li>Groupe TAKATAK ou un membre de notre équipe</li>
+   <li>Un conseiller en placement ou un gestionnaire de patrimoine</li>
+   <li>Ta banque ou ta compagnie de carte de crédit</li>
+   <li>Un organisme gouvernemental (ARC, Service Canada)</li>
+   <li>Le soutien technique ou un service de sécurité</li>
+  </ul>
+  <p class="tk-scam-text">Raccroche immédiatement s'ils te demandent de :</p>
+  <ul class="tk-scam-list">
+   <li>Déplacer de l'argent ou faire un paiement</li>
+   <li>Partager tes mots de passe, NIP ou codes de sécurité</li>
+   <li>Télécharger une application ou partager ton écran</li>
+   <li>Agir vite ou subir des conséquences</li>
+  </ul>
+  <div class="tk-scam-report-panel" id="tk-scam-report-panel">
+   <strong>Signale l'appel :</strong> Centre antifraude du Canada —
+   <a href="tel:+18884958501">1-888-495-8501</a> ou
+   <a href="https://www.antifraudcentre-centreantifraude.ca" target="_blank" rel="noopener">antifraudcentre-centreantifraude.ca</a>.<br>
+   Rappel : Groupe TAKATAK ne te demandera <strong>jamais</strong> ton mot de passe, ton NIP ou un code de sécurité au téléphone.
+  </div>
+  <label class="tk-scam-snooze"><input type="checkbox" id="tk-scam-snooze-check"> Ne plus afficher pendant 30 jours</label>
+  <button class="tk-scam-btn tk-scam-btn-report" id="tk-scam-report">Signaler un appel frauduleux</button>
+  <button class="tk-scam-btn tk-scam-btn-safe" id="tk-scam-safe">Je suis en sécurité, fermer</button>
+ </div>
+</div>
+<script>
+(function(){var KEY="tk_scam_call_snooze_until",o=document.getElementById("tk-scam-call"),sn=document.getElementById("tk-scam-snooze-check");
+function snoozed(){try{var u=parseInt(localStorage.getItem(KEY)||"0",10);return u&&Date.now()<u}catch(e){return false}}
+function show(){o.classList.add("tk-open")}
+function hide(){if(sn&&sn.checked){try{localStorage.setItem(KEY,String(Date.now()+2592e6))}catch(e){}}o.classList.remove("tk-open")}
+document.getElementById("tk-scam-safe").addEventListener("click",hide);
+document.getElementById("tk-scam-x").addEventListener("click",hide);
+document.getElementById("tk-scam-report").addEventListener("click",function(){document.getElementById("tk-scam-report-panel").classList.toggle("tk-open")});
+window.TakatakScamWarning={show:show,hide:hide};if(!snoozed()){show()}})();
+</script>
+</body></html>

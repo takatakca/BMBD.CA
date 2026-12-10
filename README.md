@@ -15,3 +15,7 @@
 | Nom public | Groupe TAKATAK |
 
 > Information légale : Quadro Holdings Ltée, NEQ 1176760537.
+
+## Site
+
+Site statique généré dans `site/` (`python3 tools/build_site.py`). Non déployé : voir [BLOCKERS.md](BLOCKERS.md) et [NOTES.md](NOTES.md).

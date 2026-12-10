@@ -1,0 +1,44 @@
+{
+  "name": "Bin Molle & Bin Dure",
+  "short_name": "BMBD",
+  "description": "Commandez poulet frit, burgers, pizza et desserts chez Bin Molle & Bin Dure, Notre-Dame-de-Grâce et Saint-Léonard.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "lang": "fr-CA",
+  "categories": [
+    "food",
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Order now",
+      "url": "/order"
+    },
+    {
+      "name": "Full menu",
+      "url": "/menu"
+    },
+    {
+      "name": "Deals",
+      "url": "/offers"
+    }
+  ]
+}

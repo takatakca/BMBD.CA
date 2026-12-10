@@ -1,0 +1,18 @@
+{
+  "brand": "BMBD — Crémière Bin Molle Bin Dure",
+  "short": "BMBD",
+  "domain": "bmbd.ca",
+  "email": "bmbd.ca@gmail.com",
+  "phone": "+1 450-999-4999",
+  "phone_href": "tel:+14509994999",
+  "public_name": "Groupe TAKATAK",
+  "legal": "Quadro Holdings Ltée, NEQ 1176760537",
+  "source": "COMPANY-INFORMATION.md v3 (2026-10-31)",
+  "locations": [
+    {"id": "saint-leonard", "name": "Saint-Léonard", "address": "5839 rue Jean-Talon E, Montréal QC H1S 1M4", "hours": "11:00 – 23:00, tous les jours", "active": true},
+    {"id": "ndg", "name": "NDG", "address": "6280 av. Somerled, Montréal QC H3X 2B6", "hours": "11:00 – 23:00, tous les jours", "active": true, "note": "CONFLIT D'HEURES NON TRANCHÉ : voir BLOCKERS.md nº 2"},
+    {"id": "hochelaga", "name": "Hochelaga", "address": "3583 rue Sainte-Catherine E, Montréal QC H1W 3E4", "hours": "11:00 – 23:00, tous les jours", "active": false, "note": "NON AFFICHÉ : fiche Drive = « ne pas utiliser » ; voir BLOCKERS.md nº 3"}
+  ],
+  "order_links": {"uber_eats": null, "doordash": null, "note": "Liens de commande en ligne non fournis : voir BLOCKERS.md nº 4"},
+  "rules": {"delivery_multiplier": 1.20, "hide_prices_categories": ["Bol Choix du Chef"]}
+}
