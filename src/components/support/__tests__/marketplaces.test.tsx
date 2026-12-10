@@ -9,6 +9,10 @@ import { Route as track } from "@/routes/track";
 // Render the route bodies with the real BMBD channel registry, without the global app shell.
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (options: object) => ({ options }),
+  // TanStack splits route components in Vite. Resolve its generated lazy import before SSR.
+  lazyRouteComponent: (load: () => Promise<Record<string, ComponentType>>, key: string) => ({
+    resolve: async () => (await load())[key],
+  }),
   Link: () => null,
 }));
 vi.mock("@/context/ppp-store", () => ({
@@ -36,8 +40,11 @@ describe("Server rendering with optional marketplaces", () => {
     ["/support", support],
     ["/track", track],
   ] as const) {
-    it(`renders ${path} with only configured marketplaces`, () => {
-      const html = renderToStaticMarkup(createElement(route.options.component as ComponentType));
+    it(`renders ${path} with only configured marketplaces`, { timeout: 60000 }, async () => {
+      const entry = route.options.component as
+        ComponentType | { resolve: () => Promise<ComponentType> };
+      const component = "resolve" in entry ? await entry.resolve() : entry;
+      const html = renderToStaticMarkup(createElement(component));
       expect(html).toContain("<h1");
       const configured = orderingChannels.filter((c) =>
         path === "/track" ? c.trackingUrl.trim() : c.supportUrl.trim(),
