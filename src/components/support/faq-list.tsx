@@ -87,6 +87,15 @@ export function FaqList() {
               {open && (
                 <p className="px-4 pb-4 text-sm text-muted-foreground">
                   {lang === "fr" ? f.answerFr : f.answerEn}
+                  {f.ctaHref && (
+                    <a
+                      href={f.ctaHref}
+                      rel={f.ctaExternal ? "noreferrer" : undefined}
+                      className="mt-2 block text-foreground underline focus-ppp"
+                    >
+                      {lang === "fr" ? f.ctaFr : f.ctaEn}
+                    </a>
+                  )}
                 </p>
               )}
             </div>

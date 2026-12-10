@@ -54,12 +54,7 @@ export const faqCategories: { id: FaqCategory; labelEn: string; labelFr: string 
   { id: "privacy", labelEn: "Privacy", labelFr: "Confidentialité" },
 ];
 
-const uberEats = orderingChannels.find((c) => c.id === "uber_eats")!;
-const doorDash = orderingChannels.find((c) => c.id === "doordash")!;
-const skip = orderingChannels.find((c) => c.id === "skip")!;
-
-const comingSoonNamesEn = comingSoonLocations.map((l) => l.neighborhood).join(", ") || "—";
-const comingSoonNamesFr = comingSoonNamesEn;
+const deliveryApps = orderingChannels.map((c) => c.name).join(", ");
 
 export const faqEntries: FaqEntry[] = [
   // Ordering
@@ -68,10 +63,8 @@ export const faqEntries: FaqEntry[] = [
     category: "ordering",
     questionEn: "How do I order from BMBD?",
     questionFr: "Comment commander chez BMBD?",
-    answerEn:
-      "Order directly on this site for pickup or delivery from a BMBD kitchen, or order through Uber Eats, DoorDash or SkipTheDishes where available. You can also call or walk in to order in person.",
-    answerFr:
-      "Commandez directement sur ce site pour la cueillette ou la livraison depuis une cuisine BMBD, ou commandez via Uber Eats, DoorDash ou SkipTheDishes là où c'est offert. Vous pouvez aussi appeler ou vous présenter sur place.",
+    answerEn: `Choose your location on the order page and select an available ordering option. You can also call the restaurant.`,
+    answerFr: `Choisissez votre succursale sur la page de commande et sélectionnez une option disponible. Vous pouvez aussi appeler le restaurant.`,
     tags: ["order", "how to order", "start order"],
   },
   {
@@ -79,10 +72,8 @@ export const faqEntries: FaqEntry[] = [
     category: "ordering",
     questionEn: "Can I order as a guest?",
     questionFr: "Puis-je commander comme invité?",
-    answerEn:
-      "Yes. You can order without an account. Creating a free account lets you save favourites, reorder faster and keep track of any rewards.",
-    answerFr:
-      "Oui. Vous pouvez commander sans compte. Créer un compte gratuit permet d'enregistrer vos favoris, de recommander plus vite et de suivre vos récompenses.",
+    answerEn: `Yes. You can order without creating a BMBD account.`,
+    answerFr: `Oui. Vous pouvez commander sans créer de compte BMBD.`,
     tags: ["guest", "account required"],
   },
   {
@@ -101,55 +92,33 @@ export const faqEntries: FaqEntry[] = [
     category: "delivery",
     questionEn: "Which delivery apps can I use?",
     questionFr: "Quelles applications de livraison puis-je utiliser?",
-    answerEn:
-      "BMBD is listed on Uber Eats, DoorDash and SkipTheDishes where a store has an active listing. Availability varies by location — check the order page for the location you want.",
-    answerFr:
-      "BMBD est présent sur Uber Eats, DoorDash et SkipTheDishes lorsqu'un restaurant y est inscrit. La disponibilité varie selon l'emplacement — vérifiez la page de commande pour l'emplacement voulu.",
-    tags: ["uber eats", "doordash", "skip", "delivery app", "third party"],
+    answerEn: `Choose your location on the order page to check availability.${deliveryApps ? " Listed apps include " + deliveryApps + "." : ""}`,
+    answerFr: `Choisissez votre succursale sur la page de commande pour voir les options disponibles.${deliveryApps ? " Vous trouverez sur ce site les liens vers " + deliveryApps + "." : ""}`,
+    tags: [deliveryApps.toLowerCase(), "delivery app", "third party"],
   },
-  {
-    id: "third-party-uber",
-    category: "delivery",
-    questionEn: "How do I get help with an Uber Eats order?",
-    questionFr: "Comment obtenir de l'aide pour une commande Uber Eats?",
-    answerEn:
-      "If you placed your order on Uber Eats, Uber Eats owns that order — including refunds, courier issues and order status. Open Uber Eats support from your Uber Eats order history for the fastest help.",
-    answerFr:
-      "Si votre commande a été passée sur Uber Eats, c'est Uber Eats qui gère cette commande — remboursements, problèmes de livreur et statut inclus. Ouvrez le support Uber Eats depuis l'historique de vos commandes pour une aide rapide.",
-    tags: ["uber eats support", "uber refund", "where is my order", "uber"],
-  },
-  {
-    id: "third-party-doordash",
-    category: "delivery",
-    questionEn: "How do I get help with a DoorDash order?",
-    questionFr: "Comment obtenir de l'aide pour une commande DoorDash?",
-    answerEn:
-      "Orders placed on DoorDash are handled by DoorDash, including refunds and delivery issues. Open DoorDash support from your DoorDash order history.",
-    answerFr:
-      "Les commandes passées sur DoorDash sont gérées par DoorDash, y compris les remboursements et les problèmes de livraison. Ouvrez le support DoorDash depuis votre historique de commandes.",
-    tags: ["doordash support", "doordash refund", "where is my order", "doordash"],
-  },
-  {
-    id: "third-party-skip",
-    category: "delivery",
-    questionEn: "How do I get help with a Skip order?",
-    questionFr: "Comment obtenir de l'aide pour une commande Skip?",
-    answerEn:
-      "Orders placed on SkipTheDishes are handled by Skip, including refunds and delivery issues. Open Skip support from your Skip order history.",
-    answerFr:
-      "Les commandes passées sur SkipTheDishes sont gérées par Skip, y compris les remboursements et les problèmes de livraison. Ouvrez le support Skip depuis votre historique de commandes.",
-    tags: ["skip support", "skip refund", "where is my order", "skipthedishes"],
-  },
+  ...orderingChannels
+    .filter((c) => c.supportUrl.trim())
+    .map(({ id, name, supportUrl }): FaqEntry => ({
+      id: `third-party-${id}`,
+      category: "delivery",
+      questionEn: `How do I get help with a ${name} order?`,
+      questionFr: `Comment obtenir de l’aide pour une commande ${name}?`,
+      answerEn: `Open the order in ${name} and choose Help for refunds, delivery issues or order status.`,
+      answerFr: `Ouvrez votre commande dans ${name} et choisissez Aide pour le suivi, les remboursements ou les problèmes de livraison.`,
+      tags: [name.toLowerCase(), "support", "refund", "aide"],
+      ctaEn: `Open ${name} support`,
+      ctaFr: `Aide ${name}`,
+      ctaHref: supportUrl,
+      ctaExternal: true,
+    })),
   {
     id: "direct-order-support",
     category: "ordering",
     questionEn: "Who do I contact about a BMBD Direct order?",
     questionFr: "Qui contacter pour une commande BMBD Direct?",
-    answerEn:
-      "For an order placed directly on this site, contact the restaurant location you ordered from by phone. Use the support form on the Support page to send the details as well.",
-    answerFr:
-      "Pour une commande passée directement sur ce site, contactez par téléphone l'emplacement où vous avez commandé. Vous pouvez aussi envoyer les détails via le formulaire de la page Support.",
-    tags: ["ppp direct", "direct order", "my order"],
+    answerEn: `Call the restaurant with the order number from your receipt. You can also request a callback by email from the support page.`,
+    answerFr: `Appelez le restaurant avec le numéro de commande de votre reçu. Vous pouvez aussi demander un rappel par courriel depuis la page d’aide.`,
+    tags: ["bmbd direct", "direct order", "my order"],
   },
   {
     id: "pickup-how",
@@ -168,9 +137,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "Do you deliver?",
     questionFr: "Livrez-vous?",
     answerEn:
-      "Delivery is available through the third-party apps listed on each location's order page (Uber Eats, DoorDash, SkipTheDishes) where a listing exists. Availability and delivery radius are set by each app.",
+      "Delivery is available through the third-party apps listed on each location's order page where a listing exists. Availability and delivery radius are set by each app.",
     answerFr:
-      "La livraison est offerte via les applications tierces listées sur la page de commande de chaque emplacement (Uber Eats, DoorDash, SkipTheDishes) lorsqu'une fiche existe. La disponibilité et le rayon de livraison sont déterminés par chaque application.",
+      "La livraison est offerte via les applications tierces listées sur la page de commande de chaque emplacement lorsqu'une fiche existe. La disponibilité et le rayon de livraison sont déterminés par chaque application.",
     tags: ["delivery", "delivery zone", "delivery radius"],
   },
   {
@@ -211,34 +180,12 @@ export const faqEntries: FaqEntry[] = [
     tags: ["locations", "where", "address"],
   },
   {
-    id: "coming-soon",
-    category: "locations",
-    questionEn: "Which locations are coming soon?",
-    questionFr: "Quels emplacements ouvriront bientôt?",
-    answerEn: `New BMBD kitchens are planned for ${comingSoonNamesEn}. No opening dates are confirmed yet — check back on the Locations page for updates.`,
-    answerFr: `De nouvelles cuisines BMBD sont prévues à ${comingSoonNamesFr}. Aucune date d'ouverture n'est confirmée pour le moment — revenez consulter la page Emplacements pour les mises à jour.`,
-    tags: ["coming soon", "new location", "opening"],
-  },
-  {
-    id: "montreal-nord-closed",
-    category: "locations",
-    questionEn: "Is the former Montréal-Nord address still open?",
-    questionFr: "L'ancienne adresse de Montréal-Nord est-elle toujours ouverte?",
-    answerEn:
-      "No, the former Montréal-Nord address is closed. Please order from an open BMBD kitchen instead — see the Locations page for current addresses and phone numbers.",
-    answerFr:
-      "Non, l'ancienne adresse de Montréal-Nord est fermée. Veuillez commander auprès d'une cuisine BMBD ouverte — consultez la page Emplacements pour les adresses et numéros actuels.",
-    tags: ["montreal-nord", "montréal-nord", "closed", "old location"],
-  },
-  {
     id: "account-why",
     category: "account",
-    questionEn: "Why should I create an account?",
-    questionFr: "Pourquoi créer un compte?",
-    answerEn:
-      "An account lets you save favourites, reorder in one tap, keep saved addresses and see any member offers or rewards tied to your account.",
-    answerFr:
-      "Un compte permet d'enregistrer vos favoris, de recommander en un clic, de garder des adresses enregistrées et de voir les offres ou récompenses membres liées à votre compte.",
+    questionEn: "Can I register for an account here?",
+    questionFr: "Puis-je créer un compte ici?",
+    answerEn: `New account registration is disabled on this site. Your cart and favourites are kept in this browser.`,
+    answerFr: `L’inscription est désactivée sur ce site. Votre panier et vos favoris sont conservés dans ce navigateur.`,
     tags: ["account", "sign up", "why account"],
   },
   {
@@ -246,10 +193,8 @@ export const faqEntries: FaqEntry[] = [
     category: "account",
     questionEn: "Can I earn rewards as a guest?",
     questionFr: "Puis-je accumuler des récompenses en tant qu'invité?",
-    answerEn:
-      "Rewards and loyalty points are tracked on your BMBD account. Create a free account before ordering so any eligible order counts toward your rewards.",
-    answerFr:
-      "Les récompenses et les points de fidélité sont suivis sur votre compte BMBD. Créez un compte gratuit avant de commander pour qu'une commande admissible compte pour vos récompenses.",
+    answerEn: `This site does not award loyalty points to guests.`,
+    answerFr: `Ce site n’attribue pas de points de fidélité aux invités.`,
     tags: ["rewards", "loyalty", "points", "guest"],
   },
   {
@@ -272,7 +217,7 @@ export const faqEntries: FaqEntry[] = [
       "Use the franchise contact option on the Contact or Support page to send a request. A member of the BMBD team will follow up with next steps.",
     answerFr:
       "Utilisez l'option de contact franchise sur la page Contact ou Support pour envoyer une demande. Un membre de l'équipe BMBD fera un suivi avec les prochaines étapes.",
-    tags: ["franchise", "own a ppp", "franchising"],
+    tags: ["franchise", "own a bmbd", "franchising"],
   },
   {
     id: "careers-apply",
@@ -297,29 +242,18 @@ export const faqEntries: FaqEntry[] = [
     tags: ["privacy", "data", "personal information"],
   },
   {
-    id: "phone-not-published",
-    category: "locations",
-    questionEn: "A location's phone number isn't showing — why?",
-    questionFr: "Le numéro de téléphone d'un emplacement ne s'affiche pas — pourquoi?",
-    answerEn:
-      "Some newer or upcoming locations don't have a published phone number yet. Once confirmed by the restaurant, it will appear on that location's page.",
-    answerFr:
-      "Certains emplacements récents ou à venir n'ont pas encore de numéro publié. Une fois confirmé par le restaurant, il apparaîtra sur la page de cet emplacement.",
-    tags: ["phone", "not published", "no number"],
-  },
-  {
     id: "track-ppp-order",
     category: "ordering",
     questionEn: "How do I track my BMBD order?",
     questionFr: "Comment suivre ma commande BMBD?",
     answerEn:
-      "For an order placed directly on this site (BMBD Direct), use the Track Order page and choose BMBD Direct. For a phone order, choose Phone order on the same page. Orders placed on Uber Eats, DoorDash or SkipTheDishes are tracked inside that app, not on this site.",
+      "For an order placed directly on this site (BMBD Direct), use the Track Order page and choose BMBD Direct. For a phone order, choose Phone order on the same page. Orders placed on a listed delivery app are tracked inside that app, not on this site.",
     answerFr:
-      "Pour une commande passée directement sur ce site (BMBD Direct), utilisez la page Suivi de commande et choisissez BMBD Direct. Pour une commande par téléphone, choisissez Commande téléphonique sur la même page. Les commandes passées sur Uber Eats, DoorDash ou SkipTheDishes se suivent dans cette application, pas sur ce site.",
+      "Pour une commande passée directement sur ce site (BMBD Direct), utilisez la page Suivi de commande et choisissez BMBD Direct. Pour une commande par téléphone, choisissez Commande téléphonique sur la même page. Les commandes passées sur une application de livraison proposée se suivent dans cette application, pas sur ce site.",
     tags: ["track", "tracking", "where is my order", "status"],
-    ctaEn: "Go to Support",
-    ctaFr: "Aller au Support",
-    ctaHref: "/support",
+    ctaEn: "Track my order",
+    ctaFr: "Suivre ma commande",
+    ctaHref: "/track",
   },
   {
     id: "phone-order-how",
@@ -340,25 +274,21 @@ export const faqEntries: FaqEntry[] = [
     category: "ordering",
     questionEn: "Can I request a callback?",
     questionFr: "Puis-je demander un rappel?",
-    answerEn:
-      "A dedicated callback request feature is coming. For now, the fastest way to reach a BMBD location is to call it directly during open hours — see the Contact page for numbers.",
-    answerFr:
-      "Une fonction de demande de rappel dédiée s'en vient. Pour l'instant, le moyen le plus rapide de joindre un emplacement BMBD est de l'appeler directement pendant les heures d'ouverture — voir la page Contact pour les numéros.",
+    answerEn: `On the support page, choose the callback option, enter your details and send the message from your email app.`,
+    answerFr: `Sur la page d’aide, choisissez l’option de rappel, indiquez vos coordonnées et envoyez le message depuis votre application de courriel.`,
     tags: ["callback", "call me back", "request a call"],
-    ctaEn: "Go to Contact",
-    ctaFr: "Aller à Contact",
-    ctaHref: "/contact",
+    ctaEn: "Open support",
+    ctaFr: "Ouvrir la page d’aide",
+    ctaHref: "/support",
   },
   {
     id: "marketplace-vs-direct",
     category: "ordering",
     questionEn: "What's the difference between BMBD Direct and ordering through a delivery app?",
     questionFr: "Quelle est la différence entre BMBD Direct et une application de livraison?",
-    answerEn:
-      "BMBD Direct means you're ordering straight from this website or by phone — BMBD handles the whole order. Uber Eats, DoorDash and SkipTheDishes are separate marketplaces: they own the order, the courier and the refund process for anything placed through them.",
-    answerFr:
-      "BMBD Direct signifie que vous commandez directement sur ce site ou par téléphone — BMBD gère toute la commande. Uber Eats, DoorDash et SkipTheDishes sont des plateformes distinctes : elles gèrent la commande, le livreur et le remboursement pour tout ce qui y est commandé.",
-    tags: ["marketplace", "ppp direct", "difference", "third party"],
+    answerEn: `For orders placed on this site or by phone, contact BMBD. For an order placed on a delivery app, use that app for tracking and refunds.`,
+    answerFr: `Pour une commande sur ce site ou par téléphone, communiquez avec BMBD. Pour une commande via une application de livraison, utilisez cette application pour le suivi et les remboursements.`,
+    tags: ["marketplace", "bmbd direct", "difference", "third party"],
   },
   {
     id: "refund-ppp-direct",
@@ -366,16 +296,12 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "How do I get a refund for a BMBD Direct order?",
     questionFr: "Comment obtenir un remboursement pour une commande BMBD Direct?",
     answerEn:
-      "Call the location you ordered from with your order details. For a marketplace order (Uber Eats, DoorDash, Skip), the refund must be requested in that app — BMBD cannot issue a refund on an order it doesn't control.",
+      "Call the location you ordered from with your order details. For a marketplace order, the refund must be requested in that app — BMBD cannot issue a refund on an order it doesn't control.",
     answerFr:
-      "Appelez l'emplacement où vous avez commandé avec les détails de votre commande. Pour une commande sur une plateforme (Uber Eats, DoorDash, Skip), le remboursement doit être demandé dans cette application — BMBD ne peut pas rembourser une commande qu'il ne contrôle pas.",
+      "Appelez l'emplacement où vous avez commandé avec les détails de votre commande. Pour une commande sur une plateforme, le remboursement doit être demandé dans cette application — BMBD ne peut pas rembourser une commande qu'il ne contrôle pas.",
     tags: ["refund", "money back", "payment issue"],
   },
 ];
-
-export const uberEatsHelpUrl = uberEats.supportUrl;
-export const doorDashHelpUrl = doorDash.supportUrl;
-export const skipHelpUrl = skip.supportUrl;
 
 export function faqByCategory(category: FaqCategory) {
   return faqEntries.filter((f) => f.category === category);

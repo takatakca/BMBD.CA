@@ -8,6 +8,7 @@ import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { CallbackSheet } from "@/components/support/callback-sheet";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { dailySchedule } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/phone-order")({
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/phone-order")({
 });
 
 function PhoneOrderPage() {
-  const { t } = usePPP();
+  const { lang, t } = usePPP();
   const location = useSelectedRestaurantLocation();
   const hasPhone = Boolean(location.phone);
 
@@ -99,7 +100,8 @@ function PhoneOrderPage() {
               )}
 
               <p className="mt-4 text-sm text-muted-foreground">
-                {location.statusNote ??
+                {dailySchedule(location)?.[lang] ??
+                  location.statusNote ??
                   t(
                     "Live open/closed status for this location isn't confirmed yet — please call to check.",
                     "L'état ouvert/fermé en direct de cet emplacement n'est pas encore confirmé — veuillez appeler pour vérifier.",

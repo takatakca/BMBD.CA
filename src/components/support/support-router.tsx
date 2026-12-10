@@ -32,9 +32,9 @@ const CHANNELS: { id: Channel; labelEn: string; labelFr: string; icon: typeof St
     icon: Store,
   },
   { id: "phone", labelEn: "Called it in", labelFr: "Commandé par téléphone", icon: Phone },
-  { id: "uber_eats", labelEn: "Uber Eats", labelFr: "Uber Eats", icon: Package },
-  { id: "doordash", labelEn: "DoorDash", labelFr: "DoorDash", icon: Package },
-  { id: "skip", labelEn: "SkipTheDishes", labelFr: "SkipTheDishes", icon: Package },
+  ...orderingChannels
+    .filter((c) => c.supportUrl.trim())
+    .map(({ id, name }) => ({ id, labelEn: name, labelFr: name, icon: Package })),
   {
     id: "not_yet",
     labelEn: "Haven't ordered yet",
@@ -42,12 +42,6 @@ const CHANNELS: { id: Channel; labelEn: string; labelFr: string; icon: typeof St
     icon: HelpCircle,
   },
 ];
-
-const marketplaceById: Record<string, (typeof orderingChannels)[number] | undefined> = {
-  uber_eats: orderingChannels.find((c) => c.id === "uber_eats"),
-  doordash: orderingChannels.find((c) => c.id === "doordash"),
-  skip: orderingChannels.find((c) => c.id === "skip"),
-};
 
 type Issue =
   | "missing_item"
@@ -124,7 +118,9 @@ const THIRD_PARTY_ISSUES: {
  */
 export function SupportRouter() {
   const { t, setSupportContext, lastSupportChannel, lastSupportLocationId } = usePPP();
-  const [channel, setChannel] = useState<Channel | null>(lastSupportChannel ?? null);
+  const [channel, setChannel] = useState<Channel | null>(
+    () => CHANNELS.find((c) => c.id === lastSupportChannel)?.id ?? null,
+  );
   const [issue, setIssue] = useState<Issue | "food" | "delivery" | null>(null);
   const [locSlug, setLocSlug] = useState<string>(
     (locationById(lastSupportLocationId ?? "")?.slug as string | undefined) ?? "ndg",
@@ -138,7 +134,7 @@ export function SupportRouter() {
   const isThirdParty = channel === "uber_eats" || channel === "doordash" || channel === "skip";
   const isFirstParty = channel === "direct" || channel === "phone";
 
-  const marketplace = channel ? marketplaceById[channel] : undefined;
+  const marketplace = orderingChannels.find((c) => c.id === channel);
 
   const issueOptions = useMemo(
     () => (isThirdParty ? THIRD_PARTY_ISSUES : FIRST_PARTY_ISSUES),
@@ -171,7 +167,7 @@ export function SupportRouter() {
       )}
 
       <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-        {t("Support router", "Aiguillage support")}
+        {t("Order help", "Aide à la commande", "Ayuda con el pedido")}
       </p>
       <h3 className="mt-1 font-display text-2xl uppercase leading-none sm:text-3xl">
         {channel === null

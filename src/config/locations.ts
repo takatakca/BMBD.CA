@@ -209,7 +209,8 @@ export const restaurantLocations: RestaurantLocation[] = [
     social: emptySocial,
     ordering: {
       ...emptyOrdering,
-      direct: true,
+      // Saint-Léonard has no verified direct order transport. Keep phone and app links.
+      direct: false,
       uberEats: externalPresence.ordering.uberEatsSaintLeonard,
     },
     discovery: { birdeye: null, restoEnLigne: null },
@@ -265,3 +266,40 @@ export function locationSocial(loc: RestaurantLocation) {
 }
 
 export const defaultLocation = restaurantLocations[0]!;
+
+const days = [
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+  "sunday",
+] as const;
+
+/** Only advertise a daily schedule if all seven days have one identical time range. */
+export function dailySchedule(loc: RestaurantLocation) {
+  const range = loc.openingHours?.monday?.[0];
+  if (
+    !range ||
+    loc.specialHours?.length ||
+    !days.every((day) => {
+      const slots = loc.openingHours?.[day];
+      return (
+        slots?.length === 1 && slots[0]?.opens === range.opens && slots[0]?.closes === range.closes
+      );
+    })
+  )
+    return null;
+  const fr = (time: string) => time.replace(/:00$/, " h").replace(":", " h ");
+  return {
+    fr: "Tous les jours de " + fr(range.opens) + " à " + fr(range.closes),
+    en: "Daily from " + range.opens + " to " + range.closes,
+    es: "Todos los días de " + range.opens + " a " + range.closes,
+    schema: "Mo-Su " + range.opens + "-" + range.closes,
+  };
+}
+
+export function supportsCart(loc: RestaurantLocation, cartLocationId: string | null) {
+  return canOrder(loc) && loc.id === cartLocationId;
+}

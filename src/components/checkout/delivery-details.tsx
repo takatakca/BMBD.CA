@@ -1,12 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Crosshair, Loader2, MapPin } from "lucide-react";
-import {
-  DELIVERY_FEE_CENTS,
-  RESTAURANT_COORDS,
-  deliversTo,
-  distanceKm,
-  postalCodeOf,
-} from "@/config/delivery";
+import { DELIVERY_FEE_CENTS, RESTAURANT_COORDS, distanceKm, postalCodeOf } from "@/config/delivery";
 import { usePPP, type SavedAddress } from "@/context/ppp-store";
 import type { Location } from "@/data/menu";
 import { cn } from "@/lib/utils";
@@ -17,7 +11,7 @@ import {
   type AddressSuggestion,
 } from "./address-search";
 import { CheckoutMap } from "./checkout-map";
-import { deliveryAreaStatus, type DeliveryAddressValue } from "./checkout-values";
+import { addressForDevice, deliveryAreaStatus, type DeliveryAddressValue } from "./checkout-values";
 import { fieldClass, hintClass, labelClass, missingClass } from "./styles";
 
 export function DeliveryDetails({
@@ -32,9 +26,12 @@ export function DeliveryDetails({
   /** After "Place order" with an incomplete address. */
   highlight: boolean;
 }) {
-  const { t, savedAddresses } = usePPP();
+  const { t, savedAddresses, addSavedAddress, removeSavedAddress } = usePPP();
   const listId = useId();
-  const [query, setQuery] = useState(value.street);
+  const query = value.street;
+  const [suggestionsEnabled, setSuggestionsEnabled] = useState(false);
+  const [storageFailed, setStorageFailed] = useState(false);
+  const geoRequest = useRef<AbortController | null>(null);
   const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -42,17 +39,24 @@ export function DeliveryDetails({
   const [locateError, setLocateError] = useState<string | null>(null);
   const typed = useRef(false);
 
-  useEffect(() => setQuery(value.street), [value.street]);
+  useEffect(() => () => geoRequest.current?.abort(), []);
+  const cancelLocation = () => {
+    geoRequest.current?.abort();
+    setLocating(false);
+    setLocateError(null);
+  };
 
   // Suggestions follow the typing, a little after the last key (fair use of the free service).
   useEffect(() => {
-    if (!typed.current || query.trim().length < 3) {
+    if (!suggestionsEnabled || !typed.current || query.trim().length < 3) {
+      setOpen(false);
       setSuggestions([]);
       return;
     }
     const controller = new AbortController();
     const timer = setTimeout(() => {
       void searchAddresses(query, controller.signal).then((found) => {
+        if (controller.signal.aborted || !typed.current) return;
         setSuggestions(found);
         setActive(-1);
         setOpen(found.length > 0);
@@ -62,9 +66,10 @@ export function DeliveryDetails({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query]);
+  }, [query, suggestionsEnabled]);
 
   const choose = (s: AddressSuggestion) => {
+    cancelLocation();
     typed.current = false;
     setOpen(false);
     onChange({
@@ -78,6 +83,8 @@ export function DeliveryDetails({
   };
 
   const pickSaved = (a: SavedAddress) => {
+    cancelLocation();
+    setOpen(false);
     typed.current = false;
     onChange({
       street: a.street,
@@ -91,10 +98,16 @@ export function DeliveryDetails({
   };
 
   const locate = async () => {
+    cancelLocation();
+    const controller = new AbortController();
+    geoRequest.current = controller;
+    typed.current = false;
+    setOpen(false);
     setLocating(true);
     setLocateError(null);
     const here = await currentPosition();
-    const found = here ? await addressAt(here.lat, here.lng) : null;
+    const found = here ? await addressAt(here.lat, here.lng, controller.signal) : null;
+    if (controller.signal.aborted) return;
     setLocating(false);
     if (found) choose(found);
     else
@@ -113,6 +126,16 @@ export function DeliveryDetails({
       );
   };
 
+  const candidate = addressForDevice(value);
+  const alreadySaved =
+    candidate &&
+    savedAddresses.some(
+      (a) =>
+        a.street.trim() === candidate.street &&
+        (a.unit ?? "").trim() === candidate.unit &&
+        a.city.trim() === candidate.city &&
+        postalCodeOf(a.postalCode) === candidate.postalCode,
+    );
   const status = deliveryAreaStatus(value);
   const streetMissing = highlight && !value.street.trim();
   const postalMissing = highlight && !postalCodeOf(value.postalCode);
@@ -133,20 +156,67 @@ export function DeliveryDetails({
   return (
     <div className="grid gap-4">
       {savedAddresses.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {savedAddresses.slice(-3).map((a) => (
-            <button
-              key={a.id}
-              type="button"
-              onClick={() => pickSaved(a)}
-              className="flex items-center gap-1.5 border border-border px-3 py-2 text-xs focus-ppp hover:border-primary"
-            >
-              <MapPin className="h-3.5 w-3.5 text-primary" />
-              {a.label || a.street}
-            </button>
-          ))}
-        </div>
+        <details className="border border-border p-3 text-sm">
+          <summary className="cursor-pointer py-1 font-bold focus-ppp">
+            {t(
+              "Addresses on this device",
+              "Adresses sur cet appareil",
+              "Direcciones en este dispositivo",
+            )}{" "}
+            ({savedAddresses.length})
+          </summary>
+          <ul className="mt-2 divide-y divide-border">
+            {savedAddresses.map((a) => (
+              <li key={a.id} className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => pickSaved(a)}
+                  className="flex min-h-11 min-w-0 items-center gap-2 py-2 text-left focus-ppp hover:underline"
+                >
+                  <MapPin className="h-4 w-4 shrink-0 text-primary" />
+                  <span className="break-words">
+                    {[a.street, a.unit, a.postalCode].filter(Boolean).join(", ")}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  aria-label={`${t("Remove", "Supprimer", "Eliminar")} ${a.street} ${a.unit ?? ""}`}
+                  onClick={() => setStorageFailed(!removeSavedAddress(a.id))}
+                  className="min-h-11 shrink-0 text-xs underline focus-ppp"
+                >
+                  {t("Remove", "Supprimer", "Eliminar")}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
+      {storageFailed && (
+        <p role="alert" className={hintClass}>
+          {t(
+            "Your browser could not update saved addresses. Check your site data settings.",
+            "Votre navigateur n’a pas pu modifier les adresses enregistrées. Vérifiez les réglages des données du site.",
+            "Tu navegador no pudo actualizar las direcciones guardadas. Revisa la configuración de datos del sitio.",
+          )}
+        </p>
+      )}
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-primary focus-ppp"
+          checked={suggestionsEnabled}
+          onChange={(e) => {
+            setSuggestionsEnabled(e.target.checked);
+            setOpen(false);
+          }}
+        />
+        {t(
+          "Suggest addresses as I type. Photon (Komoot) receives the street text.",
+          "Suggérer des adresses pendant la saisie. Photon (Komoot) reçoit le texte de la rue.",
+          "Sugerir direcciones al escribir. Photon (Komoot) recibe el texto de la calle.",
+        )}
+      </label>
 
       <div className="relative">
         <label htmlFor={`${listId}-street`} className={labelClass}>
@@ -155,10 +225,11 @@ export function DeliveryDetails({
         <div className="mt-1.5 flex gap-2">
           <input
             id={`${listId}-street`}
-            role="combobox"
-            aria-expanded={open}
-            aria-controls={`${listId}-list`}
-            aria-autocomplete="list"
+            role={suggestionsEnabled ? "combobox" : undefined}
+            aria-expanded={suggestionsEnabled ? open : undefined}
+            aria-controls={open ? `${listId}-list` : undefined}
+            aria-activedescendant={open && active >= 0 ? `${listId}-option-${active}` : undefined}
+            aria-autocomplete={suggestionsEnabled ? "list" : undefined}
             aria-invalid={streetMissing || undefined}
             autoComplete="street-address"
             placeholder={t(
@@ -168,8 +239,9 @@ export function DeliveryDetails({
             )}
             value={query}
             onChange={(e) => {
+              cancelLocation();
+              setOpen(false);
               typed.current = true;
-              setQuery(e.target.value);
               onChange({ ...value, street: e.target.value, lat: null, lng: null });
             }}
             onKeyDown={(e) => {
@@ -188,12 +260,13 @@ export function DeliveryDetails({
               }
             }}
             onBlur={() => setTimeout(() => setOpen(false), 150)}
-            className={cn(fieldClass, "mt-0 flex-1", streetMissing && missingClass)}
+            className={cn(fieldClass, "mt-0 min-w-0 flex-1", streetMissing && missingClass)}
           />
           <button
             type="button"
             onClick={() => void locate()}
             disabled={locating}
+            aria-describedby={`${listId}-geo`}
             aria-label={t("Use my location", "Utiliser ma position", "Usar mi ubicación")}
             className="flex h-12 shrink-0 items-center gap-2 border border-border px-3 text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary disabled:opacity-60"
           >
@@ -214,6 +287,7 @@ export function DeliveryDetails({
             {suggestions.map((s, i) => (
               <li
                 key={s.label}
+                id={`${listId}-option-${i}`}
                 role="option"
                 aria-selected={i === active}
                 onMouseDown={(e) => {
@@ -241,7 +315,26 @@ export function DeliveryDetails({
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <p id={`${listId}-geo`} className="-mt-2 text-xs text-muted-foreground">
+        {t(
+          "Use my location sends your coordinates to Nominatim (OpenStreetMap) once to find your street.",
+          "« Utiliser ma position » envoie vos coordonnées une fois à Nominatim (OpenStreetMap) pour trouver votre rue.",
+          "«Usar mi ubicación» envía tus coordenadas una vez a Nominatim (OpenStreetMap) para encontrar tu calle.",
+        )}
+      </p>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <label className="col-span-2 block sm:col-span-1">
+          <span className={labelClass}>{t("City", "Ville", "Ciudad")}</span>
+          <input
+            value={value.city}
+            onChange={(e) => {
+              cancelLocation();
+              onChange({ ...value, city: e.target.value, lat: null, lng: null });
+            }}
+            autoComplete="address-level2"
+            className={fieldClass}
+          />
+        </label>
         <label className="block">
           <span className={labelClass}>{t("Apt / unit", "App. / unité", "Depto. / unidad")}</span>
           <input
@@ -255,7 +348,10 @@ export function DeliveryDetails({
           <span className={labelClass}>{t("Postal code", "Code postal", "Código postal")}</span>
           <input
             value={value.postalCode}
-            onChange={(e) => onChange({ ...value, postalCode: e.target.value.toUpperCase() })}
+            onChange={(e) => {
+              cancelLocation();
+              onChange({ ...value, postalCode: e.target.value.toUpperCase() });
+            }}
             autoComplete="postal-code"
             placeholder="H4A 1G1"
             maxLength={7}
@@ -269,6 +365,39 @@ export function DeliveryDetails({
           )}
         </label>
       </div>
+
+      {candidate && (
+        <div className="text-sm">
+          {alreadySaved ? (
+            <p role="status">
+              {t(
+                "Saved in this browser",
+                "Enregistrée dans ce navigateur",
+                "Guardada en este navegador",
+              )}
+            </p>
+          ) : (
+            <button
+              type="button"
+              className="min-h-11 text-left underline focus-ppp"
+              onClick={() => setStorageFailed(!addSavedAddress(candidate))}
+            >
+              {t(
+                "Save this address in this browser",
+                "Enregistrer cette adresse dans ce navigateur",
+                "Guardar esta dirección en este navegador",
+              )}
+            </button>
+          )}
+          <p className="text-xs text-muted-foreground">
+            {t(
+              "Anyone using this browser can see saved addresses until you remove them.",
+              "Toute personne qui utilise ce navigateur peut voir les adresses enregistrées jusqu’à leur suppression.",
+              "Cualquier persona que use este navegador puede ver las direcciones guardadas hasta que las elimines.",
+            )}
+          </p>
+        </div>
+      )}
 
       <label className="block">
         <span className={labelClass}>

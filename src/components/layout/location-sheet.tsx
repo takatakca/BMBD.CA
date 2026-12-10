@@ -4,6 +4,7 @@ import { ArrowUpRight, Bell, MapPin, Phone, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import {
+  dailySchedule,
   canOrder,
   comingSoonLocations,
   openLocations,
@@ -129,7 +130,7 @@ function LocationRow({
   badgeClass: string;
   selected: boolean;
 }) {
-  const { t, setSelectedLocationId, closeLocationSheet } = usePPP();
+  const { t, lang, setSelectedLocationId, closeLocationSheet } = usePPP();
   const orderable = canOrder(loc);
   const isClosed = loc.lifecycleStatus === "closed" || loc.lifecycleStatus === "temporarily_closed";
   const isComingSoon = loc.lifecycleStatus === "coming_soon";
@@ -140,7 +141,14 @@ function LocationRow({
         selected ? "border-primary bg-card" : "border-border bg-card"
       }`}
     >
-      <button onClick={() => setSelectedLocationId(loc.id)} className="w-full text-left focus-ppp">
+      <button
+        aria-pressed={selected}
+        onClick={() => {
+          setSelectedLocationId(loc.id);
+          closeLocationSheet();
+        }}
+        className="w-full text-left focus-ppp"
+      >
         <div className="flex items-center justify-between gap-2">
           <p className="font-display text-xl uppercase">{loc.neighborhood}</p>
           <span
@@ -150,12 +158,13 @@ function LocationRow({
               ? t("Closed", "Fermé")
               : isComingSoon
                 ? t("Coming soon", "Bientôt")
-                : t("Open", "Ouvert")}
+                : t("Location", "Succursale", "Sucursal")}
           </span>
         </div>
         <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
           <MapPin className="h-4 w-4 text-primary" /> {loc.address}, {loc.city} ({loc.province})
         </p>
+        <span className="block mt-1 text-sm">{dailySchedule(loc)?.[lang]}</span>
         {loc.phone && (
           <p className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
             <Phone className="h-4 w-4 text-primary" /> {loc.phone.display}
@@ -164,15 +173,20 @@ function LocationRow({
       </button>
 
       <div className="mt-3 flex gap-2">
-        {orderable ? (
+        {!isClosed && !isComingSoon ? (
           <>
             <Link
               to="/locations/$slug"
               params={{ slug: loc.slug }}
-              onClick={closeLocationSheet}
+              onClick={() => {
+                setSelectedLocationId(loc.id);
+                closeLocationSheet();
+              }}
               className="flex-1 bg-primary px-3 py-2 text-center text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
             >
-              {t("Order", "Commander")}
+              {orderable
+                ? t("Order", "Commander", "Pedir")
+                : t("Phone and apps", "Téléphone et applis", "Teléfono y apps")}
             </Link>
             {loc.google.directionsUrl && (
               <a

@@ -7,7 +7,13 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
-import { canOrder, comingSoonLocations, openLocations, pastLocations } from "@/config/locations";
+import {
+  canOrder,
+  dailySchedule,
+  comingSoonLocations,
+  openLocations,
+  pastLocations,
+} from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/locations/")({
@@ -51,7 +57,7 @@ function LocationsPage() {
         </p>
 
         <Section
-          title={t("Open now", "Ouverts")}
+          title={t("Montréal locations", "Succursales à Montréal", "Sucursales en Montreal")}
           locations={openLocations}
           badgeClass="border-primary text-foreground"
         />
@@ -84,7 +90,7 @@ function Section({
   locations: typeof openLocations;
   badgeClass: string;
 }) {
-  const { t } = usePPP();
+  const { t, lang } = usePPP();
   if (locations.length === 0) return null;
 
   return (
@@ -99,7 +105,7 @@ function Section({
                 className={`shrink-0 border px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest ${badgeClass}`}
               >
                 {l.lifecycleStatus === "open"
-                  ? t("Open", "Ouvert")
+                  ? t("Location", "Succursale", "Sucursal")
                   : l.lifecycleStatus === "coming_soon"
                     ? t("Coming soon", "Bientôt")
                     : t("Closed", "Fermé")}
@@ -111,6 +117,7 @@ function Section({
                 {l.address}, {l.city} ({l.province})
               </span>
             </p>
+            <p className="mt-2 text-sm">{dailySchedule(l)?.[lang]}</p>
             <Link
               to="/locations/$slug"
               params={{ slug: l.slug }}

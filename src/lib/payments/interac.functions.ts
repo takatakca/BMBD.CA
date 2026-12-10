@@ -9,9 +9,17 @@ export type { InteracBoardRow } from "./interac.server";
 
 /** Offered at checkout only when switched on (INTERAC_REQUESTS_ENABLED). */
 export const getInteracOption = createServerFn({ method: "GET" }).handler(
-  async (): Promise<{ available: boolean }> => {
+  async (): Promise<{ available: boolean; onlineOrdering: boolean }> => {
     const { interacRequestsEnabled } = await import("./interac-config.server");
-    return { available: interacRequestsEnabled() };
+    // Mirror the server's NDG checkout gates. Expose no provider or credential details.
+    const { orderAccessConfigured } = await import("@/lib/security/order-access.server");
+    const { cloverCheckoutConfigured } =
+      await import("@/lib/integration/providers/clover/config.server");
+    const { NDG_LOCATION_ID } = await import("@/config/locations");
+    return {
+      available: interacRequestsEnabled(),
+      onlineOrdering: orderAccessConfigured() && cloverCheckoutConfigured(NDG_LOCATION_ID),
+    };
   },
 );
 

@@ -16,11 +16,11 @@ export const pppSocials = [
   {
     id: "facebook" as const,
     name: "Facebook",
-    href: externalPresence.social.facebookNdg,
+    href: externalPresence.social.facebookNdg ?? externalPresence.social.facebook,
     Icon: Facebook,
   },
   { id: "x" as const, name: "X", href: externalPresence.social.x, Icon: XIcon },
-];
+].filter((social) => Boolean(social.href));
 
 /** Compact social module — icons only, no third-party timeline embeds. */
 export function FollowPPP() {

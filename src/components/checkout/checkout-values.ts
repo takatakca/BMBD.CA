@@ -43,3 +43,15 @@ export function tipCents(choice: TipChoice, subtotalCents: number): number {
   }
   return 0;
 }
+
+/** Only these fields belong in an explicitly saved address. Exclude driver notes and GPS. */
+export function addressForDevice(value: DeliveryAddressValue) {
+  if (deliveryAreaStatus(value) !== "served") return null;
+  return {
+    street: value.street.trim(),
+    unit: value.unit.trim(),
+    city: value.city.trim() || "Montréal",
+    province: "QC",
+    postalCode: postalCodeOf(value.postalCode)!,
+  };
+}

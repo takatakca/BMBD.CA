@@ -68,10 +68,24 @@ const PLATFORM_TO_CHANNEL = { ubereats: "uber_eats", doordash: "doordash", skip:
  * Delivery-app buttons for the order sheet and the mobile menu: PPP's own channels on PPP, the brand's live
  * store pages elsewhere (first kitchen that has one per app).
  */
-export function useOrderingChannels(lang: "en" | "fr" | "es"): OrderingChannelConfig[] {
+export function useOrderingChannels(
+  lang: "en" | "fr" | "es",
+  location?: import("@/config/locations").RestaurantLocation,
+): OrderingChannelConfig[] {
   const brand = useBrand();
   return useMemo(() => {
-    if (brand.id === DEFAULT_BRAND_ID) return orderingChannels;
+    if (brand.id === DEFAULT_BRAND_ID) {
+      if (!location) return orderingChannels;
+      const urls = {
+        uber_eats: location.ordering.uberEats,
+        doordash: location.ordering.doorDash,
+        skip: location.ordering.skip,
+      };
+      return orderingChannels.flatMap((channel) => {
+        const orderingUrl = urls[channel.id];
+        return orderingUrl ? [{ ...channel, orderingUrl }] : [];
+      });
+    }
     const seen = new Set<string>();
     const out: OrderingChannelConfig[] = [];
     for (const { kitchen } of brand.kitchens) {
@@ -93,5 +107,5 @@ export function useOrderingChannels(lang: "en" | "fr" | "es"): OrderingChannelCo
       }
     }
     return out;
-  }, [brand, lang]);
+  }, [brand, lang, location]);
 }

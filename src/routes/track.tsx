@@ -1,14 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Bike,
-  ChefHat,
-  CheckCircle2,
-  ExternalLink,
-  PackageCheck,
-  Phone,
-  ShoppingBag,
-} from "lucide-react";
+import { ExternalLink, Phone } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
@@ -30,7 +22,7 @@ export const Route = createFileRoute("/track")({
       {
         name: "description",
         content:
-          "Find out where to track a Bin Molle & Bin Dure order — BMBD Direct, phone orders, Uber Eats, DoorDash or Skip the Dishes.",
+          "Suivez une commande BMBD Direct, retrouvez une commande dans votre application de livraison ou appelez votre succursale.",
       },
       { property: "og:title", content: "Track your BMBD order" },
       {
@@ -47,39 +39,13 @@ export const Route = createFileRoute("/track")({
 
 type Provider = "ppp_direct" | "phone" | "uber_eats" | "doordash" | "skip" | null;
 
-const statusLadder = [
-  { key: "received", en: "Received", fr: "Reçue", icon: PackageCheck },
-  { key: "preparing", en: "Preparing", fr: "En préparation", icon: ChefHat },
-  { key: "ready", en: "Ready", fr: "Prête", icon: ShoppingBag },
-  { key: "out_for_delivery", en: "Out for delivery", fr: "En livraison", icon: Bike },
-  { key: "delivered", en: "Delivered", fr: "Livrée", icon: CheckCircle2 },
-] as const;
-
-const marketplaceMeta: Record<
-  "uber_eats" | "doordash" | "skip",
-  { labelEn: string; labelFr: string; appUrl: string }
-> = {
-  uber_eats: {
-    labelEn: "Uber Eats",
-    labelFr: "Uber Eats",
-    appUrl: orderingChannels.find((c) => c.id === "uber_eats")!.trackingUrl,
-  },
-  doordash: {
-    labelEn: "DoorDash",
-    labelFr: "DoorDash",
-    appUrl: orderingChannels.find((c) => c.id === "doordash")!.trackingUrl,
-  },
-  skip: {
-    labelEn: "Skip the Dishes",
-    labelFr: "Skip the Dishes",
-    appUrl: orderingChannels.find((c) => c.id === "skip")!.trackingUrl,
-  },
-};
+const trackingChannels = orderingChannels.filter((channel) => channel.trackingUrl.trim());
 
 function TrackPage() {
   const { t, lang } = usePPP();
   const location = useSelectedRestaurantLocation();
   const [provider, setProvider] = useState<Provider>(null);
+  const marketplace = trackingChannels.find((channel) => channel.id === provider);
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
   const [lookupTried, setLookupTried] = useState(false);
@@ -92,9 +58,6 @@ function TrackPage() {
     setLookupError(null);
     setLookupTried(false);
     trackProviderSelected(p);
-    if (p === "uber_eats" || p === "doordash" || p === "skip") {
-      trackExternalOrder(p, location.id, "/track");
-    }
   }
 
   async function handleLookup(e: React.FormEvent) {
@@ -150,14 +113,12 @@ function TrackPage() {
           <p className="mb-3 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
             {t("How did you order?", "Comment avez-vous commandé?")}
           </p>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {(
               [
                 { key: "ppp_direct", en: "BMBD Direct", fr: "BMBD Direct" },
                 { key: "phone", en: "Phone", fr: "Téléphone" },
-                { key: "uber_eats", en: "Uber Eats", fr: "Uber Eats" },
-                { key: "doordash", en: "DoorDash", fr: "DoorDash" },
-                { key: "skip", en: "Skip", fr: "Skip" },
+                ...trackingChannels.map(({ id, name }) => ({ key: id, en: name, fr: name })),
               ] as const
             ).map((p) => (
               <button
@@ -207,8 +168,8 @@ function TrackPage() {
                 {lookupTried && !lookupError && !foundOrder && (
                   <p className="border border-border bg-card/50 p-3 text-xs text-muted-foreground">
                     {t(
-                      "We couldn't find a BMBD Direct order with those details. Phone and marketplace orders are tracked in the app you used.",
-                      "Nous n'avons pas trouvé de commande BMBD Direct avec ces détails. Les commandes téléphoniques et par plateforme se suivent dans l'application utilisée.",
+                      "No matching order is available here. Check the receipt code and use the browser or account you ordered with.",
+                      "Aucune commande correspondante ici. Vérifiez le code du reçu et utilisez le navigateur ou le compte de la commande.",
                     )}
                   </p>
                 )}
@@ -266,39 +227,15 @@ function TrackPage() {
                   "Les commandes téléphoniques ne sont pas encore enregistrées en ligne chez BMBD. Pour une réponse en temps réel, veuillez appeler l'établissement directement.",
                 )}
               </p>
-              <form onSubmit={handleLookup} className="mt-5 grid max-w-md gap-3">
-                <input
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  type="tel"
-                  placeholder={t(
-                    "Phone number used for the order",
-                    "Numéro utilisé pour la commande",
-                  )}
-                  className="h-10 border border-border bg-background px-3 text-sm focus-ppp"
-                />
-                <input
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  placeholder={t("Order code", "Code de commande")}
-                  className="h-10 border border-border bg-background px-3 text-sm focus-ppp"
-                />
-                {lookupError && <p className="text-xs text-destructive">{lookupError}</p>}
-                {lookupTried && !lookupError && !foundOrder && (
-                  <p className="border border-border bg-card/50 p-3 text-xs text-muted-foreground">
-                    {t(
-                      "Thanks — phone order lookup isn't available yet, so we can't show a status here. Please call the location directly for an update.",
-                      "Merci — la consultation des commandes téléphoniques n'est pas encore disponible, nous ne pouvons donc pas afficher d'état ici. Veuillez appeler l'établissement directement pour un suivi.",
-                    )}
-                  </p>
-                )}
-                <button
-                  type="submit"
-                  className="press-tap h-10 bg-primary font-display text-sm uppercase leading-none text-primary-foreground focus-ppp"
+              {location.phone && (
+                <a
+                  className="mt-4 inline-flex items-center gap-2 bg-primary px-4 py-3 font-bold text-primary-foreground focus-ppp"
+                  href={`tel:${location.phone.e164}`}
                 >
-                  {t("Check status", "Vérifier l'état")}
-                </button>
-              </form>
+                  <Phone className="h-4 w-4" />
+                  {t("Call BMBD", "Appeler BMBD", "Llamar a BMBD")} {location.phone.display}
+                </a>
+              )}
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link
                   to="/phone-order"
@@ -312,29 +249,26 @@ function TrackPage() {
             </div>
           )}
 
-          {(provider === "uber_eats" || provider === "doordash" || provider === "skip") && (
+          {marketplace && (
             <div className="mt-8 border border-border p-5">
               <h2 className="font-display text-2xl uppercase leading-none">
                 {t("Tracked on ", "Suivie sur ")}
-                {marketplaceMeta[provider].labelEn}
+                {marketplace.name}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
-                  `Orders placed on ${marketplaceMeta[provider].labelEn} are tracked entirely in that app or on its website — BMBD does not have access to live status for marketplace orders.`,
-                  `Les commandes passées sur ${marketplaceMeta[provider].labelFr} sont suivies entièrement dans cette application ou sur son site — BMBD n'a pas accès à l'état en direct des commandes de plateformes tierces.`,
+                  `Orders placed on ${marketplace.name} are tracked entirely in that app or on its website — BMBD does not have access to live status for marketplace orders.`,
+                  `Les commandes passées sur ${marketplace.name} sont suivies entièrement dans cette application ou sur son site — BMBD n'a pas accès à l'état en direct des commandes de plateformes tierces.`,
                 )}
               </p>
               <a
-                href={marketplaceMeta[provider].appUrl}
+                href={marketplace.trackingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackExternalOrder(provider, location.id, "/track")}
+                onClick={() => trackExternalOrder(marketplace.id, location.id, "/track")}
                 className="press-tap mt-5 inline-flex items-center gap-2 border border-border px-4 py-2.5 font-display text-sm uppercase leading-none hover:border-primary focus-ppp"
               >
-                {t(
-                  `Open ${marketplaceMeta[provider].labelEn} orders`,
-                  `Ouvrir les commandes ${marketplaceMeta[provider].labelFr}`,
-                )}
+                {t(`Open ${marketplace.name} orders`, `Ouvrir les commandes ${marketplace.name}`)}
                 <ExternalLink className="h-4 w-4" />
               </a>
             </div>

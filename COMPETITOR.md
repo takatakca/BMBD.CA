@@ -1,4 +1,14 @@
-# Concurrent direct analysé : Atlas Pizza (NDG, av. Somerled)
+# BMBD et La Diperie — 10 décembre 2026
+
+Le [site officiel de La Diperie](https://ladiperie.com/fr/) permet d’accéder directement aux gaufres, aux gâteaux, aux boissons et à d’autres desserts. Sa foire aux questions explique comment choisir une succursale et une heure de ramassage. Ces fonctions sont décrites par l’enseigne. Aucune commande n’a été passée.
+
+Pour BMBD, les desserts doivent être faciles à trouver dès l’entrée dans le parcours de commande. Le correctif place les desserts et les boissons en tête de la page de commande et relie chaque résultat de recherche à sa fiche ou à sa catégorie. Les raccourcis de recherche correspondent à des articles du catalogue. Les rabais exigent un prix de référence supérieur au prix de vente.
+
+La comparaison reste à vérifier sur le domaine public après déploiement. Tester sur mobile le chemin de la recherche « gaufre » jusqu’aux options du produit, puis revenir aux boissons. Vérifier les trois langues. Les trois offres téléphoniques restent réservées au ramassage par téléphone. La disponibilité de la commande directe à Saint-Léonard et du ramassage planifié reste à confirmer avant de les annoncer.
+
+## Historique de la comparaison avec Atlas Pizza (NDG, av. Somerled)
+
+Les observations antérieures sur la pizzeria concernent le volet salé. Pour le rapprochement des produits avec Clover, consulter la [mise à jour du 10 décembre](BLOCKERS.md).
 
 Signé Taktak — 2026-12-06. Sources : fiches publiques seulement (RestoMontréal, Skip, Uber Eats), consultées en direct. Le site officiel d'Atlas n'a pas été trouvé/consulté : tout ce qui suit est limité à ces fiches.
 
