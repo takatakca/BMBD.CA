@@ -1,8 +1,7 @@
 name: Deploy BMBD to Coolify
 
-# BMBD is a source-less Coolify Dockerfile application. This workflow is a fail-closed
-# delivery path: it runs only after a successful main CI, targets the recorded BMBD UUID,
-# forces a cache-free rebuild, and does not count a queued deploy as a release.
+# Fail-closed delivery for the existing source-less BMBD Coolify application.
+# It runs only after a successful push CI on the current main revision.
 on:
   workflow_run:
     workflows: ["PPPMTL CI"]
@@ -19,7 +18,7 @@ jobs:
   deploy:
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 18
     steps:
       - name: Confirm CI verified the current main commit
         env:
@@ -29,7 +28,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          MAIN_SHA="$(curl --fail --silent --show-error             --header "Authorization: Bearer ${GH_TOKEN}"             --header "Accept: application/vnd.github+json"             "https://api.github.com/repos/${REPO}/branches/main"             | python3 -c 'import sys,json; print(json.load(sys.stdin)["commit"]["sha"])')"
+          MAIN_SHA="$(curl --fail --silent --show-error --header "Authorization: Bearer ${GH_TOKEN}" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/branches/main" | python3 -c 'import sys,json; print(json.load(sys.stdin)["commit"]["sha"])')"
           if [ "${VERIFIED_SHA}" != "${MAIN_SHA}" ]; then
             echo "::error::Successful CI is for an outdated main commit; refusing BMBD deployment."
             exit 1
@@ -52,6 +51,57 @@ jobs:
             exit 1
           fi
 
+      - name: Synchronize BMBD inline Dockerfile and exact source revision
+        env:
+          BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
+          GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN}}"
+          API_ORIGIN="https://coolify.takatak.ca"
+          APP_UUID="td7hwku7bjyfq5gb82fotapc"
+
+          VERIFIED_SHA="${VERIFIED_SHA}" python3 - <<'PY' > "${RUNNER_TEMP}/bmbd-app-patch.json"
+          import json, os
+          from pathlib import Path
+          payload = {
+              "build_pack": "dockerfile",
+              "dockerfile": Path("Dockerfile").read_text(),
+              "dockerfile_location": "/Dockerfile",
+              "git_commit_sha": os.environ["VERIFIED_SHA"],
+              "include_source_commit_in_build": True,
+              "inject_build_args_to_dockerfile": True,
+              "disable_build_cache": True,
+          }
+          print(json.dumps(payload))
+          PY
+
+          curl --fail-with-body --silent --show-error --connect-timeout 10 --max-time 60 --request PATCH --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RUNNER_TEMP}/bmbd-app-patch.json" "https://coolify.takatak.ca/api/v1/applications/${APP_UUID}" > "${RUNNER_TEMP}/bmbd-app-patch-response.json"
+
+          VERIFIED_SHA="${VERIFIED_SHA}" python3 - <<'PY' > "${RUNNER_TEMP}/bmbd-source-env.json"
+          import json, os
+          print(json.dumps({
+              "key": "SOURCE_COMMIT",
+              "value": os.environ["VERIFIED_SHA"],
+              "is_preview": False,
+              "is_literal": True,
+              "is_multiline": False,
+              "is_shown_once": False,
+          }))
+          PY
+
+          env_code="$(curl --silent --show-error --connect-timeout 10 --max-time 60 --output "${RUNNER_TEMP}/bmbd-env-response.json" --write-out '%{http_code}' --request PATCH --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RUNNER_TEMP}/bmbd-source-env.json" "${API_ORIGIN}/api/v1/applications/${APP_UUID}/envs" || true)"
+          if [ "${env_code}" != "200" ] && [ "${env_code}" != "201" ]; then
+            env_code="$(curl --silent --show-error --connect-timeout 10 --max-time 60 --output "${RUNNER_TEMP}/bmbd-env-response.json" --write-out '%{http_code}' --request POST --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RUNNER_TEMP}/bmbd-source-env.json" "${API_ORIGIN}/api/v1/applications/${APP_UUID}/envs" || true)"
+          fi
+          if [ "${env_code}" != "200" ] && [ "${env_code}" != "201" ]; then
+            echo "::error::Could not pin BMBD SOURCE_COMMIT in Coolify (HTTP ${env_code})."
+            exit 1
+          fi
+          echo "Coolify BMBD configuration synchronized to the CI-verified source revision."
+
       - name: Queue forced BMBD deployment
         id: queue
         env:
@@ -61,10 +111,9 @@ jobs:
         run: |
           set -euo pipefail
           TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN}}"
-          API_ORIGIN="https://coolify.takatak.ca"
           APP_UUID="td7hwku7bjyfq5gb82fotapc"
           RESPONSE="${RUNNER_TEMP}/bmbd-coolify-response.json"
-          curl --fail-with-body --silent --show-error             --retry 2 --retry-delay 3 --connect-timeout 10 --max-time 60             --request POST             --header "Authorization: Bearer ${TOKEN}"             --header "Accept: application/json"             --output "${RESPONSE}"             "${API_ORIGIN}/api/v1/deploy?uuid=${APP_UUID}&force=true&cancel_previous=queued"
+          curl --fail-with-body --silent --show-error --retry 2 --retry-delay 3 --connect-timeout 10 --max-time 60 --request POST --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --output "${RESPONSE}" "https://coolify.takatak.ca/api/v1/deploy?uuid=${APP_UUID}&force=true&cancel_previous=queued"
           RESPONSE="${RESPONSE}" APP_UUID="${APP_UUID}" python3 - <<'PY'
           import json, os
           from pathlib import Path
@@ -93,8 +142,8 @@ jobs:
           set -euo pipefail
           TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN}}"
           URL="https://coolify.takatak.ca/api/v1/deployments/${DEPLOYMENT_UUID}"
-          for attempt in $(seq 1 40); do
-            code="$(curl --silent --show-error --output "${RUNNER_TEMP}/bmbd-deployment.json"               --write-out '%{http_code}' --connect-timeout 10 --max-time 20               --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" "${URL}" || true)"
+          for attempt in $(seq 1 45); do
+            code="$(curl --silent --show-error --output "${RUNNER_TEMP}/bmbd-deployment.json" --write-out '%{http_code}' --connect-timeout 10 --max-time 20 --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" "${URL}" || true)"
             if [ "${code}" = "200" ]; then
               status="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("status","unknown"))' "${RUNNER_TEMP}/bmbd-deployment.json")"
               echo "Coolify deployment status: ${status}"
@@ -142,12 +191,7 @@ jobs:
                   status, final_url, body = get("https://bmbd.ca/healthz")
                   health = json.loads(body)
                   last = health
-                  if (
-                      status == 200
-                      and health.get("status") == "ok"
-                      and health.get("service") == "bmbd"
-                      and health.get("commit") == expected
-                  ):
+                  if status == 200 and health.get("status") == "ok" and health.get("service") == "bmbd" and health.get("commit") == expected:
                       break
               except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
                   last = str(exc)
