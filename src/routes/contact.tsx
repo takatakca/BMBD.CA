@@ -12,26 +12,30 @@ import { usePPP } from "@/context/ppp-store";
 import { locationSocial, restaurantLocations } from "@/config/locations";
 import { CallbackSheet } from "@/components/support/callback-sheet";
 import { canonicalUrl } from "@/config/site";
+import { useBrand } from "@/context/brand";
+import { currentBrand } from "@/lib/brand/current";
+import { brandPhone } from "@/config/brands";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact | Bin Molle & Bin Dure" },
-      {
-        name: "description",
-        content:
-          "Contact a Bin Molle & Bin Dure location by phone or directions, or reach the BMBD team about franchise, careers or a general question.",
-      },
-      { property: "og:title", content: "BMBD Contact" },
-      {
-        property: "og:description",
-        content: "Per-location contact info plus general brand, franchise and careers contact.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/contact") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const title = `Contact | ${brand.name}`;
+    const description =
+      brand.id === "bmbd"
+        ? "Contact a Bin Molle & Bin Dure location by phone or directions, or reach the BMBD team about franchise, careers or a general question."
+        : `Contact ${brand.name} by telephone. Confirm restaurant locations and other contact methods before placing an order.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/contact") }],
+    };
+  },
   component: ContactPage,
 });
 
@@ -44,8 +48,44 @@ function ContactPage() {
   const [locSlug, setLocSlug] = useState(restaurantLocations[0]!.slug);
   const [generalTopic, setGeneralTopic] = useState<GeneralTopic>("brand");
 
+  const brand = useBrand();
   const location = restaurantLocations.find((l) => l.slug === locSlug) ?? restaurantLocations[0]!;
   const social = locationSocial(location);
+
+  // BMBD's corporate mailbox, callback requests and location social accounts are brand-specific.
+  if (brand.id !== "bmbd") {
+    const phone = brandPhone(brand);
+    return (
+      <div className="min-h-screen bg-background pb-16 lg:pb-0">
+        <PPPHeader />
+        <main className="mx-auto max-w-4xl px-4 pt-24 sm:px-6 lg:pt-28">
+          <h1 className="font-display text-4xl uppercase leading-tight sm:text-6xl">
+            {t(`Contact ${brand.name}`, `Joindre ${brand.name}`, `Contactar con ${brand.name}`)}
+          </h1>
+          <p className="mt-5 max-w-2xl text-sm text-muted-foreground">
+            {t(
+              "For questions about this restaurant, call the number below. Other contact addresses, social accounts and forms have not been verified for this brand.",
+              "Pour une question concernant ce restaurant, appelez au numéro ci-dessous. Les autres adresses, comptes sociaux et formulaires ne sont pas encore vérifiés pour cette marque.",
+              "Para preguntas sobre este restaurante, llama al número indicado. Todavía no se han verificado otras direcciones, redes sociales o formularios de esta marca.",
+            )}
+          </p>
+          <a
+            href={`tel:${phone.e164}`}
+            className="mt-6 inline-flex bg-primary px-5 py-3 font-display text-xl uppercase text-primary-foreground"
+          >
+            {phone.display}
+          </a>
+          <div className="mt-8">
+            <a href="/help" className="text-accent underline">
+              {t("Other help", "Autre aide", "Más ayuda")}
+            </a>
+          </div>
+        </main>
+        <PPPFooter />
+        <MobileOrderBar />
+      </div>
+    );
+  }
 
   const generalLabels: Record<GeneralTopic, { en: string; fr: string }> = {
     brand: { en: "General question", fr: "Question générale" },
