@@ -105,6 +105,9 @@ describe("isolated fulfillment scheduler", () => {
       manualReview: 1,
       quarantinedPrints: 2,
       oldestDueAgeMs: 120_000,
+      queueDue: 4,
+      queueRunning: 2,
+      queueFailed: 1,
     }));
     const scheduler = createFulfillmentScheduler({ enabled: true, runBatch });
     scheduler.start();
@@ -116,6 +119,9 @@ describe("isolated fulfillment scheduler", () => {
       manualReview: 2,
       quarantinedPrints: 4,
       oldestDueAgeMs: 120_000,
+      queueDue: 8,
+      queueRunning: 4,
+      queueFailed: 2,
     });
     expect(scheduler.status().heartbeatAt).not.toBeNull();
     await scheduler.stop();
