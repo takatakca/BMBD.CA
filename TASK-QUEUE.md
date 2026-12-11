@@ -341,3 +341,19 @@ CI actuelle main #235 et PR #42 #236 : 2/2 verts. CD #165 documentation-only et 
 | P1 | Admin intégrations | Réactiver Google Drive, actuellement DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. | Accès activé puis sync vérifiée. |
 
 Preuve positive limitée : Place Afrique alias GET 200 + TLS + health SHA 0079326 au run 48844390072 (#46). Pas de preuve apex/www BMBD ni Clover 200. BMBD main CI #239 et PR42 CI #240 verts 2/2; PR42 demeure DRAFT/no review. #36 no merge/no deploy.
+
+
+## File de fermeture — dernier contrôle 11 décembre 2026, 23:05 UTC
+
+| Priorité | Responsable | Action exacte | Preuve de clôture |
+|---|---|---|---|
+| P0 | Admin GitHub BMBD | Configurer BMBD_COOLIFY_API_TOKEN comme secret Actions repository, jeton Coolify scoped à la seule app td7hwku7bjyfq5gb82fotapc; aucune valeur dans notes/chat. | CD autorisé dépasse le credential gate. |
+| P0 | Opérateur release | Après autorisation, publier app SHA 984c7112f540485da55dc3e36093246f57b04954; vérifier /healthz 200 exact SHA bmbd.ca + www + alias on2go et 8 alias .ca, TLS, assets, /terms, Clover feed HTTP 200 + parity inventory. | Rapport GET-only pour chaque host et inventaire égal snapshot; aucun checkout submit. |
+| P0 | Matt / mainteneur | Review #42 (sélecteur de cuisine), #45 (aide phone brand), #47 (promos téléphoniques) sur leurs nouvelles têtes; décision explicite Draft/merge. CI #260/#261/#262 toutes green 2/2, reviews 0. | Reviews humaines et décision formelle; ne pas merger à la place du propriétaire. |
+| P0 | Matt | Harmoniser la description PR Place Afrique #1 (elle mentionne encore 10 plats) avec l'ordre récent de clone partagé PPPMTL/même menu-prix-Clover; confirmer si cet ordre prévaut et rafraîchir PR text. | Confirmation écrite, IDs/prix/Clover/canaux approuvés. |
+| P0 | Admin DNS/registrar | Vérifier les A records des alias boloncafe.ca, nutritionshake.ca, dejeunermontreal.ca, pitalibanais.ca, mythosgo.ca, pizzaalgerie.ca, pouletexpress.ca, placeafrique.ca (+www) vers 209.145.49.63, MX/SPF intacts. | Chaque alias TLS + bonne marque + health exact SHA. inntime.ca reste exclu. |
+| P1 | Matt / TAKATAK #34 | Master merchant UUID, local_vendor_id bmbd, tenant approuvé, source_merchants préprovisionné, clé read-only dédiée, config prod et autorisation migrations 0001–0003. | Provisioning sécurisé et fenêtre autorisée. |
+| P1 | Matt / Pierre | Délégation Loi 25, inventaire final des données/finalités/tiers, EFVP, conditions FR/EN approuvées. | Pièces validées; /terms revu avant publication. |
+| P1 | Admin intégrations | Réactiver Google Drive (DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false). | Connector disponible, notes miroir uploadées et read-back confirmé. |
+
+Statut application : main 8049 (docs au-dessus de l'app SHA 984c); dernière production lue 2d547. CD#188 a échoué credential + exact SHA; CD#189 docs-only, #190 skipped. Place Afrique alias #48 success HTTPS/GET 200 mais SHA 2d547, home 193 / menu 196. BMBD public reader home 192 / menu 195. Clover 200 pas établi. #34/#36 restent bloquées; #36 no merge/no deploy.
