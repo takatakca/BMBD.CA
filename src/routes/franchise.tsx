@@ -11,27 +11,32 @@ import { Reveal } from "@/components/motion/reveal";
 import { usePPP } from "@/context/ppp-store";
 import { openLocations, comingSoonLocations, pastLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
+import { currentBrand } from "@/lib/brand/current";
+import { useBrand } from "@/context/brand";
 
 export const Route = createFileRoute("/franchise")({
-  head: () => ({
+  head: () => {
+    const brand = currentBrand();
+    const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
+    return {
     meta: [
-      { title: "Franchise With Bin Molle & Bin Dure | Bring BMBD To Your City" },
+      { title: `Franchise With ${brand.name} | Bring ${brandLabel} To Your City` },
       {
         name: "description",
-        content:
-          "Explore franchising with Bin Molle & Bin Dure — a proven multi-location kitchen system, loyal customer base and digital-first ordering ecosystem.",
+        content: `Explore franchising with ${brand.name} — a proven multi-location kitchen system, loyal customer base and digital-first ordering ecosystem.`,
       },
-      { property: "og:title", content: "Franchise With Bin Molle & Bin Dure" },
+      { property: "og:title", content: `Franchise With ${brand.name}` },
       {
         property: "og:description",
-        content: "The brand, the food, the customer experience and the digital system behind BMBD.",
+        content: `The brand, the food, the customer experience and the digital system behind ${brandLabel}.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: canonicalUrl("/franchise") },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/franchise") }],
-  }),
+    };
+  },
   component: FranchisePage,
 });
 
@@ -97,6 +102,8 @@ const pillars = [
 
 function FranchisePage() {
   const { t, lang } = usePPP();
+  const brand = useBrand();
+  const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
@@ -109,7 +116,7 @@ function FranchisePage() {
               {t("Franchise", "Franchise")}
             </p>
             <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] sm:text-8xl">
-              {t("Bring BMBD to", "Amenez BMBD dans")}
+              {t(`Bring ${brandLabel} to`, `Amenez ${brandLabel} dans`)}
               <br />
               <span className="text-flame">{t("your city", "votre ville")}</span>
             </h1>
@@ -208,7 +215,7 @@ function FranchisePage() {
             )}
           </p>
           <a
-            href={`mailto:${pppBusiness.email}?subject=${encodeURIComponent("BMBD — Franchise")}`}
+            href={`mailto:${pppBusiness.email}?subject=${encodeURIComponent(`${brandLabel} — Franchise`)}`}
             className="mt-4 inline-block rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground focus-ppp"
           >
             {t("Write to", "Écrire à", "Escribir a")} {pppBusiness.email}

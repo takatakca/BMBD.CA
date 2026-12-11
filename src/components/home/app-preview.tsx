@@ -15,6 +15,7 @@ import {
   Zap,
 } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import { backendEnabled } from "@/lib/customer/repositories";
 import { menuRepository } from "@/lib/menu-repository";
 import { localizedName } from "@/lib/search";
@@ -40,6 +41,7 @@ function PhoneChrome({
   active: Screen;
 }) {
   const { t } = usePPP();
+  const brand = useBrand();
   const tabs = [
     { id: "order", Icon: Home, label: t("Order", "Commander") },
     { id: "menu", Icon: MenuIcon, label: "Menu" },
@@ -53,7 +55,7 @@ function PhoneChrome({
         <span className="flex items-center gap-1.5">
           <PPPLogo variant="appIcon" className="h-6" />
           <span className="font-display text-[0.6rem] uppercase leading-none tracking-widest">
-            Bin Molle & Bin Dure
+            {brand.name}
             <span className="block text-[0.5rem] text-muted-foreground">NDG</span>
           </span>
         </span>
@@ -82,6 +84,8 @@ function PhoneChrome({
 
 export function AppPreview() {
   const { locationId, lang, t, openOrderSheet } = usePPP();
+  const brand = useBrand();
+  const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
   const items = useMemo(() => menuRepository.getPopularItems(locationId, 6), [locationId]);
   const categories = useMemo(
     () => menuRepository.getCategories(locationId).slice(0, 5),
@@ -165,10 +169,10 @@ export function AppPreview() {
       <div className="mx-auto grid max-w-[110rem] items-center gap-6 px-3 py-10 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
         <div>
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            {t("BMBD on your phone", "BMBD sur votre téléphone")}
+            {t(`${brandLabel} on your phone`, `${brandLabel} sur votre téléphone`)}
           </p>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.85] sm:text-7xl">
-            {t("Your BMBD.", "Votre BMBD.")}
+            {t(`Your ${brandLabel}.`, `Votre ${brandLabel}.`)}
             <span className="block text-flame">{t("In your pocket.", "Dans votre poche.")}</span>
           </h2>
           <ul className="mt-5 grid max-w-lg grid-cols-2 gap-1.5">
@@ -186,8 +190,8 @@ export function AppPreview() {
           <p className="mt-3 max-w-md text-sm text-muted-foreground">
             {backendEnabled
               ? t(
-                  "Create an account to keep your BMBD experience together — addresses, favourites and offers in one place.",
-                  "Créez un compte pour garder votre expérience BMBD au même endroit — adresses, favoris et offres.",
+                  `Create an account to keep your ${brandLabel} experience together — addresses, favourites and offers in one place.`,
+                  `Créez un compte pour garder votre expérience ${brandLabel} au même endroit — adresses, favoris et offres.`,
                 )
               : t(
                   "Choose your dishes and options from your phone.",
@@ -205,7 +209,7 @@ export function AppPreview() {
             >
               <Smartphone className="h-4 w-4" />
               {canInstall
-                ? t("Add BMBD to your phone", "Ajouter BMBD à votre téléphone")
+                ? t(`Add ${brandLabel} to your phone`, `Ajouter ${brandLabel} à votre téléphone`)
                 : t("Start an order", "Commencer une commande")}
             </button>
             {backendEnabled && (

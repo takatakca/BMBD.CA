@@ -10,27 +10,32 @@ import { Reveal } from "@/components/motion/reveal";
 import { usePPP } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
+import { currentBrand } from "@/lib/brand/current";
+import { useBrand } from "@/context/brand";
 
 export const Route = createFileRoute("/careers")({
-  head: () => ({
+  head: () => {
+    const brand = currentBrand();
+    const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
+    return {
     meta: [
-      { title: "Careers at Bin Molle & Bin Dure | Work With BMBD" },
+      { title: `Careers at ${brand.name} | Work With ${brandLabel}` },
       {
         name: "description",
-        content:
-          "Kitchen, counter and delivery roles at Bin Molle & Bin Dure. See what it's like to work with BMBD and how to apply.",
+        content: `Kitchen, counter and delivery roles at ${brand.name}. See what it's like to work with ${brandLabel} and how to apply.`,
       },
-      { property: "og:title", content: "Careers at Bin Molle & Bin Dure" },
+      { property: "og:title", content: `Careers at ${brand.name}` },
       {
         property: "og:description",
-        content: "Work with BMBD — kitchen, counter and delivery roles.",
+        content: `Work with ${brandLabel} — kitchen, counter and delivery roles.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: canonicalUrl("/careers") },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/careers") }],
-  }),
+    };
+  },
   component: CareersPage,
 });
 
@@ -64,13 +69,15 @@ const roles = [
   },
   {
     icon: Wrench,
-    en: { t: "Management", d: "Shift leads and store management across BMBD locations." },
-    fr: { t: "Gestion", d: "Chefs de quart et gestion de commerce dans les emplacements BMBD." },
+    en: { t: "Management", d: "Shift leads and store management across our locations." },
+    fr: { t: "Gestion", d: "Chefs de quart et gestion de commerce dans nos emplacements." },
   },
 ];
 
 function CareersPage() {
   const { t, lang } = usePPP();
+  const brand = useBrand();
+  const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
@@ -83,7 +90,7 @@ function CareersPage() {
               {t("Careers", "Carrières")}
             </p>
             <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] sm:text-8xl">
-              {t("Work with BMBD", "Travaillez chez BMBD")}
+              {t(`Work with ${brandLabel}`, `Travaillez chez ${brandLabel}`)}
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
               {t(
@@ -125,15 +132,15 @@ function CareersPage() {
           <div className="mx-auto max-w-[70rem] px-3 py-12 sm:px-6 lg:py-16">
             <Reveal className="max-w-2xl">
               <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-                {t("Life at BMBD", "La vie chez BMBD")}
+                {t(`Life at ${brandLabel}`, `La vie chez ${brandLabel}`)}
               </p>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
                 {t("Real kitchens, real teams", "De vraies cuisines, de vraies équipes")}
               </h2>
               <p className="mt-3 text-sm text-muted-foreground sm:text-base">
                 {t(
-                  "BMBD crews cook rotisserie, pizza and poutine to order, every shift, at every location. As we open new kitchens, the same team culture goes with them.",
-                  "Les équipes BMBD cuisinent rôtisserie, pizza et poutine sur commande, à chaque quart, à chaque emplacement. En ouvrant de nouvelles cuisines, cette culture d'équipe les accompagne.",
+                  `${brandLabel} crews cook rotisserie, pizza and poutine to order, every shift, at every location. As we open new kitchens, the same team culture goes with them.`,
+                  `Les équipes ${brandLabel} cuisinent rôtisserie, pizza et poutine sur commande, à chaque quart, à chaque emplacement. En ouvrant de nouvelles cuisines, cette culture d'équipe les accompagne.`,
                 )}
               </p>
             </Reveal>
@@ -157,7 +164,7 @@ function CareersPage() {
             )}
           </p>
           <a
-            href={`mailto:${pppBusiness.email}?subject=${encodeURIComponent("BMBD — Candidature")}`}
+            href={`mailto:${pppBusiness.email}?subject=${encodeURIComponent(`${brandLabel} — Candidature`)}`}
             className="mt-4 inline-block rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground focus-ppp"
           >
             {t("Write to", "Écrire à", "Escribir a")} {pppBusiness.email}

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import { Reveal } from "@/components/motion/reveal";
 import {
   comingSoonLocations,
@@ -24,13 +25,15 @@ const statusLabel: Record<RestaurantLocation["lifecycleStatus"], { en: string; f
  */
 export function LocationStrip() {
   const { t, lang } = usePPP();
+  const brand = useBrand();
+  const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
 
   return (
     <section id="locations-strip" className="border-y border-border bg-secondary/40">
       <div className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">
         <Reveal>
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            {t("BMBD is growing", "BMBD est en croissance")}
+            {t(`${brandLabel} is growing`, `${brandLabel} est en croissance`)}
           </p>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.85] sm:text-6xl">
             {openLocations.length} {t("locations open", "emplacements ouverts")}
@@ -61,7 +64,7 @@ export function LocationStrip() {
             href="#franchise"
             className="inline-flex items-center gap-2 border border-border px-6 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
           >
-            {t("Bring BMBD to your city", "Amenez BMBD dans votre ville")}
+            {t(`Bring ${brandLabel} to your city`, `Amenez ${brandLabel} dans votre ville`)}
           </a>
         </Reveal>
       </div>
