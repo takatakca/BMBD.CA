@@ -111,8 +111,7 @@ function dbFixture(
             oldest_due_age_ms: 12500,
           },
         ];
-      }
-      else if (sql.includes("ppp.quarantine_expired_prints")) rows = [{ count: expired }];
+      } else if (sql.includes("ppp.quarantine_expired_prints")) rows = [{ count: expired }];
       else if (sql.includes("ppp.claim_due_fulfillment")) rows = task ? [task] : [];
       else if (sql.includes("SELECT order_document FROM ppp.orders"))
         rows = saved ? [{ order_document: saved }] : [];
