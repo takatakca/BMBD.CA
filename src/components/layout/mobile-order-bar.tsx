@@ -1,7 +1,8 @@
 import { BadgePercent, ShoppingBag, User, Utensils } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { storefrontActions } from "@/lib/storefront-actions";
-import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { usePPP } from "@/context/ppp-store";
+import { useSelectedBrandKitchenLocation } from "@/context/brand";
 
 /**
  * The single app-quality bottom dock: Order, Menu, Offers, Account.
@@ -10,7 +11,7 @@ import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 export function MobileOrderBar() {
   const { mode, t } = usePPP();
 
-  const selected = useSelectedRestaurantLocation();
+  const selected = useSelectedBrandKitchenLocation();
   const { direct } = storefrontActions(selected);
 
   const tabs = [
