@@ -72,7 +72,7 @@ describe("BMBD TAKATAK merchant context", () => {
     const [, request] = fetcher.mock.calls[0] ?? [];
     expect(request?.method).toBe("POST");
     expect(request?.headers).toMatchObject({
-      Authorization: `Bearer ${env.TAKATAK_FOODHUB_API_KEY}`,
+      Authorization: `Bearer ${env.TAKATAK_BMBD_API_KEY}`,
     });
     expect(String(request?.body)).toContain('"source_application":"bmbd"');
   });
