@@ -14,6 +14,10 @@ const mobileOrderBar = readFileSync(
   new URL("../../layout/mobile-order-bar.tsx", import.meta.url),
   "utf8",
 );
+const header = readFileSync(
+  new URL("../../layout/ppp-header.tsx", import.meta.url),
+  "utf8",
+);
 const orderYourWay = readFileSync(new URL("../order-your-way.tsx", import.meta.url), "utf8");
 
 describe("franchise location picker", () => {
@@ -29,6 +33,7 @@ describe("franchise location picker", () => {
   it("uses the resolved brand kitchen for order links and mobile direct-order availability", () => {
     expect(orderSheet).toContain("useSelectedBrandKitchenLocation()");
     expect(mobileOrderBar).toContain("useSelectedBrandKitchenLocation()");
+    expect(header).toContain('isPPP && !location.ordering.direct ? "/locations" : "/order"');
     expect(orderYourWay).toContain("useSelectedBrandKitchenLocation()");
   });
 
