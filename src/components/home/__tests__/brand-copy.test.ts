@@ -15,7 +15,7 @@ const orderRoute = readFileSync(new URL("../../../routes/order.tsx", import.meta
 
 describe("shared homepage brand isolation", () => {
   it("gets marketplace destinations from the selected brand, never BMBD's global list", () => {
-    expect(orderYourWay).toContain("useOrderingChannels(lang)");
+    expect(orderYourWay).toContain("useOrderingChannels(lang, selected)");
     expect(orderYourWay).toContain("channels.length > 0");
     expect(orderYourWay).not.toContain(
       'import { orderingChannels } from "@/config/external-presence"',
