@@ -21,6 +21,16 @@ import {
 } from "../order-service";
 import { verifiedCheckoutCustomer } from "@/lib/security/guest-identity";
 import { resetOrderStoreForTests } from "../order-store.server";
+
+vi.mock("../bmbd-merchant-context.server", () => ({
+  resolveBmbdMerchantContext: vi.fn(async () => ({
+    tenantId: process.env["PPP_TENANT_ID"] ?? "ppp_ci_test",
+    masterMerchantId: "123e4567-e89b-42d3-a456-426614174000",
+    localVendorId: "bmbd-ci-vendor",
+    cloverMerchantId: "YJ4W50YPJQSQ1",
+    sourceApplication: "bmbd",
+  })),
+}));
 import { withPppTenantTransaction } from "../postgres-transactions.server";
 
 const databaseUrl = process.env["PPP_TEST_DATABASE_URL"];
