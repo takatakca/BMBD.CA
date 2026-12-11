@@ -65,7 +65,8 @@ export function createFulfillmentScheduler(options: SchedulerOptions) {
         oldestDueAgeMs =
           metrics.oldestDueAgeMs === undefined ? oldestDueAgeMs : count(metrics.oldestDueAgeMs);
         queueDue = metrics.queueDue === undefined ? queueDue : count(metrics.queueDue);
-        queueRunning = metrics.queueRunning === undefined ? queueRunning : count(metrics.queueRunning);
+        queueRunning =
+          metrics.queueRunning === undefined ? queueRunning : count(metrics.queueRunning);
         queueFailed = metrics.queueFailed === undefined ? queueFailed : count(metrics.queueFailed);
       }
       completed++;
