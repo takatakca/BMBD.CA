@@ -8,6 +8,7 @@
  * Uncertain physical prints are NEVER retried automatically.
  */
 import type { InternalOrder } from "./types";
+import { resolveBmbdMerchantContext } from "./bmbd-merchant-context.server";
 import {
   assertPppFulfillmentSchemaReady,
   claimFulfillmentWork,
@@ -185,8 +186,8 @@ export async function processPppCloverFulfillmentBatch(
   verifiedServerTenantId: string,
   maxTasks = 10,
 ): Promise<CloverFulfillmentBatchResult> {
-  // A PostgreSQL restart or incomplete migration must stop the batch before Clover is touched.\n  await assertPppFulfillmentSchemaReady(pool, verifiedServerTenantId);\n  const quarantinedPrints = await quarantineExpiredPrintWork(pool, verifiedServerTenantId);
-  const claims = await claimFulfillmentWork(pool, verifiedServerTenantId, maxTasks);
+  // A PostgreSQL restart or incomplete migration must stop the batch before Clover is touched.\n  await assertPppFulfillmentSchemaReady(pool, verifiedServerTenantId);\n  const quarantinedPrints = await quarantineExpiredPrintWork(pool, merchant.tenantId);
+  const claims = await claimFulfillmentWork(pool, merchant.tenantId, maxTasks);
   const summary: CloverFulfillmentBatchResult = {
     claimed: claims.length,
     done: 0,
@@ -198,7 +199,7 @@ export async function processPppCloverFulfillmentBatch(
   for (const work of claims) {
     let outcome: WorkResult;
     try {
-      const order = await readPaidOrder(pool, verifiedServerTenantId, work);
+      const order = await readPaidOrder(pool, merchant.tenantId, work);
       outcome = await reconcileWork(work, order);
     } catch {
       // Remote exceptions may be ambiguous for physical printing; SQL's
@@ -211,7 +212,7 @@ export async function processPppCloverFulfillmentBatch(
       };
     }
 
-    const state = await finishFulfillmentWork(pool, verifiedServerTenantId, {
+    const state = await finishFulfillmentWork(pool, merchant.tenantId, {
       id: work.id,
       leaseToken: work.lease_token,
       success: outcome.success,
