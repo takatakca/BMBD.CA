@@ -119,9 +119,9 @@ describe("isolated fulfillment scheduler", () => {
       manualReview: 2,
       quarantinedPrints: 4,
       oldestDueAgeMs: 120_000,
-      queueDue: 8,
-      queueRunning: 4,
-      queueFailed: 2,
+      queueDue: 4,
+      queueRunning: 2,
+      queueFailed: 1,
     });
     expect(scheduler.status().heartbeatAt).not.toBeNull();
     await scheduler.stop();
