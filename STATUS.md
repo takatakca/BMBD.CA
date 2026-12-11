@@ -78,3 +78,11 @@ Google Drive : connecteur référencé mais `DISABLED_BY_ADMIN`, installation `N
 - Menu public: 17 catégories, 195 produits, 3 offres par téléphone hors Add/panier. Accueil: titre HTML legacy Pizza/Chicken/Poutine et footer PPP Direct; source attend title desserts et BMBD Direct.
 - www, healthz, API Clover, logo, privacy/deletion non accessibles au lecteur; aucun SHA LIVE vérifié. NON CERTIFIÉ LIVE.
 - Google Drive non disponible car disabled by admin.
+
+
+## CD et PR techniques revérifiés — 11 décembre 2026, 10 h 42 HNE
+
+- Main CI #190: successful 2/2.
+- CD #120: SHA guard passed, credential guard failed (missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN, COOLIFY_API_TOKEN); no Coolify API write/deploy. Its public proof ran anyway and found live app SHA 0a6e474 vs docs-only main SHA f64026f; this is a docs-only exact-SHA mismatch, not site outage. #121 and #122 skipped.
+- PR #34 scheduler: current head CI run #182 has one failing test for uncertain physical print result; PostgreSQL and static checks pass. PR #36 offline integration test CI #188 is green but deliberately draft/no merge/no deploy. Missing master merchant UUID, BMBD source vendor ID, tenant mapping, read-only API key and production DB migrations remain owner/operator blockers.
+- This update leaves overall result NOT 100%: production hosted Clover checkout works as fallback according to prior direct verification, but embedded card checkout/menu API remains disabled, legal/EFVP documents unapproved, Actions deployment secret absent, and non-BMBD franchise location labels await Matt.
