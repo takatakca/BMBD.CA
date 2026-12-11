@@ -190,6 +190,14 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     expect(stored?.total).toBeGreaterThan(stored?.subtotal ?? 0);
 
     restart();
+    // Close and recreate the actual pg.Pool: durable rows must survive an app-process restart.
+    await closePppDatabaseForTests();
+    expect(await loadDurableOrder(created.id)).toMatchObject({
+      id: created.id,
+      status: "SUBMITTED",
+      providerOrderId: session,
+      paymentUrl: paymentHref,
+    });
     expect(await getOrderById(created.id)).toMatchObject({
       status: "SUBMITTED",
       total: stored?.total,
@@ -210,7 +218,14 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     expect(await first.json()).toMatchObject({
       applied: true,
       duplicate: false,
-      kitchen: { done: 2, retry: 0, manualReview: 0 },
+      kitchen: {
+        done: 2,
+        retry: 0,
+        manualReview: 0,
+        queueDue: 0,
+        queueRunning: 0,
+        oldestDueAgeMs: 0,
+      },
     });
     expect(title.startsWith("🌐 Site web · BMBD-")).toBe(true);
     expect(printed).toBe(1);
@@ -233,7 +248,15 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
     titleFailures = 1;
     const first = await webhook();
     expect(first.status).toBe(200);
-    expect(await first.json()).toMatchObject({ kitchen: { done: 0, retry: 1 } });
+    expect(await first.json()).toMatchObject({
+      kitchen: {
+        done: 0,
+        retry: 1,
+        queueDue: 1,
+        queueRunning: 0,
+        oldestDueAgeMs: expect.any(Number),
+      },
+    });
     expect(printed).toBe(0);
 
     restart();
