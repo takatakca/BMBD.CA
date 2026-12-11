@@ -186,7 +186,14 @@ export async function processPppCloverFulfillmentBatch(
   verifiedServerTenantId: string,
   maxTasks = 10,
 ): Promise<CloverFulfillmentBatchResult> {
-  // A PostgreSQL restart or incomplete migration must stop the batch before Clover is touched.\n  await assertPppFulfillmentSchemaReady(pool, verifiedServerTenantId);\n  const quarantinedPrints = await quarantineExpiredPrintWork(pool, merchant.tenantId);
+  // Resolve only the dedicated BMBD source scope; never borrow the Food Hub key.
+  const merchant = await resolveBmbdMerchantContext();
+  if (merchant.tenantId !== verifiedServerTenantId) {
+    throw new Error("Resolved BMBD tenant does not match the worker tenant");
+  }
+  // A PostgreSQL restart or incomplete migration must stop the batch before Clover is touched.
+  await assertPppFulfillmentSchemaReady(pool, merchant.tenantId);
+  const quarantinedPrints = await quarantineExpiredPrintWork(pool, merchant.tenantId);
   const claims = await claimFulfillmentWork(pool, merchant.tenantId, maxTasks);
   const summary: CloverFulfillmentBatchResult = {
     claimed: claims.length,
