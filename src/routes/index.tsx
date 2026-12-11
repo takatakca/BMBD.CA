@@ -47,7 +47,12 @@ function franchiseHomeHead(brand: Brand) {
       ...(image ? [{ property: "og:image", content: `${currentOrigin()}${image}` }] : []),
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/") }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(brandJsonLd(brand, currentOrigin())) }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(brandJsonLd(brand, currentOrigin())),
+      },
+    ],
   };
 }
 
