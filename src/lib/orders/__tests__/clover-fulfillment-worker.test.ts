@@ -92,13 +92,26 @@ function dbFixture(
     async query<Row>(sql: string, args: readonly unknown[] = []) {
       queries.push({ sql, args });
       let rows: unknown[] = [];
-      if (sql.includes("to_regclass('ppp.orders')")) rows = [{
-        orders_ready: schemaReady, outbox_ready: schemaReady, claim_ready: schemaReady,
-        finish_ready: schemaReady, quarantine_ready: schemaReady,
-      }];
-      else if (sql.includes("oldest_due_age_ms")) rows = [{
-        due_count: 2, running_count: 1, failed_count: 3, oldest_due_age_ms: 12500,
-      }];
+      if (sql.includes("to_regclass('ppp.orders')")) {
+        rows = [
+          {
+            orders_ready: schemaReady,
+            outbox_ready: schemaReady,
+            claim_ready: schemaReady,
+            finish_ready: schemaReady,
+            quarantine_ready: schemaReady,
+          },
+        ];
+      } else if (sql.includes("oldest_due_age_ms")) {
+        rows = [
+          {
+            due_count: 2,
+            running_count: 1,
+            failed_count: 3,
+            oldest_due_age_ms: 12500,
+          },
+        ];
+      }
       else if (sql.includes("ppp.quarantine_expired_prints")) rows = [{ count: expired }];
       else if (sql.includes("ppp.claim_due_fulfillment")) rows = task ? [task] : [];
       else if (sql.includes("SELECT order_document FROM ppp.orders"))
@@ -202,18 +215,18 @@ describe("Clover fulfillment batch (mocked DB and provider)", () => {
       sourceApplication: "bmbd",
     });
     const db = dbFixture();
-    await expect(
-      processPppCloverFulfillmentBatch(db.pool, work.tenant_id),
-    ).rejects.toThrow("does not match the worker tenant");
+    await expect(processPppCloverFulfillmentBatch(db.pool, work.tenant_id)).rejects.toThrow(
+      "does not match the worker tenant",
+    );
     expect(orderForPayment).not.toHaveBeenCalled();
     expect(db.queries).toHaveLength(0);
   });
 
   it("fails closed before Clover calls when PostgreSQL migrations are missing", async () => {
     const db = dbFixture(work, paidOrder, "DONE", 0, false);
-    await expect(
-      processPppCloverFulfillmentBatch(db.pool, work.tenant_id),
-    ).rejects.toThrow("PostgreSQL fulfillment schema is not ready");
+    await expect(processPppCloverFulfillmentBatch(db.pool, work.tenant_id)).rejects.toThrow(
+      "PostgreSQL fulfillment schema is not ready",
+    );
     expect(orderForPayment).not.toHaveBeenCalled();
     expect(titleCloverOrder).not.toHaveBeenCalled();
     expect(printCloverOrder).not.toHaveBeenCalled();
