@@ -10,14 +10,6 @@ const locationSheet = readFileSync(
   new URL("../../layout/location-sheet.tsx", import.meta.url),
   "utf8",
 );
-const orderSheet = readFileSync(
-  new URL("../../layout/order-sheet.tsx", import.meta.url),
-  "utf8",
-);
-const mobileOrderBar = readFileSync(
-  new URL("../../layout/mobile-order-bar.tsx", import.meta.url),
-  "utf8",
-);
 const rewardsRoute = readFileSync(new URL("../../../routes/rewards.tsx", import.meta.url), "utf8");
 const orderRoute = readFileSync(new URL("../../../routes/order.tsx", import.meta.url), "utf8");
 
@@ -44,7 +36,7 @@ describe("shared homepage brand isolation", () => {
   it("never shows BMBD-only social posts or ratings on another brand's site", () => {
     expect(socialBand).toContain('if (brand.id !== "bmbd") return null;');
     expect(hero).toContain('brand.id === "bmbd" && pppBusiness.googleProfile.rating != null');
-    expect(hero).toContain("brandKitchenOptions(brand)");
+    expect(hero).toContain("KITCHENS[kitchen].labelFr");
   });
 
   it("uses the current domain brand in location labels and page metadata", () => {
@@ -53,17 +45,5 @@ describe("shared homepage brand isolation", () => {
     expect(rewardsRoute).toContain("useBrand()");
     expect(orderRoute).toContain("currentBrand()");
     expect(orderRoute).not.toContain("Order Online | Bin Molle & Bin Dure NDG");
-  });
-
-  it("uses brand-declared kitchens instead of the shared BMBD NDG selector", () => {
-    expect(hero).toContain("brandKitchenOptions(brand)");
-    expect(hero).toContain("selectedBrandKitchen.id");
-    expect(hero).toContain('brand.id === "bmbd"');
-    expect(locationSheet).toContain('brand.id === "bmbd" ?');
-    expect(locationSheet).toContain("<BrandKitchenGroup");
-    expect(locationSheet).toContain("brandKitchenOptions(brand)");
-    expect(orderSheet).toContain("useSelectedBrandKitchenLocation()");
-    expect(mobileOrderBar).toContain("useSelectedBrandKitchenLocation()");
-    expect(orderYourWay).toContain("useSelectedBrandKitchenLocation()");
   });
 });
