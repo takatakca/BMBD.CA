@@ -8,6 +8,7 @@ import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { orderSearch } from "@/lib/order-links";
 import { track } from "@/lib/analytics";
 import { pppBusiness } from "@/config/business";
+import { KITCHENS } from "@/config/brands";
 import { usePointerDepth } from "@/components/motion/reveal";
 import { useBrand } from "@/context/brand";
 
@@ -24,6 +25,7 @@ export function Hero() {
   const { lang, mode, setMode, openSearch, openLocationSheet, locationId, t } = usePPP();
   const brand = useBrand();
   const brandShort = brand.id === "bmbd" ? "BMBD" : brand.name;
+  const kitchenLabels = brand.kitchens.map(({ kitchen }) => KITCHENS[kitchen].labelFr).join(" · ");
   const location = useSelectedLocation();
   const { containerRef, layer } = usePointerDepth(14);
   const showcase = menuRepository.getPopularItems(locationId, 3);
@@ -56,8 +58,12 @@ export function Hero() {
         <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-8">
           <div className="min-w-0">
             <p className="rise-in flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              <span>{pppBusiness.neighbourhood} · 6280 Somerled</span>
-              {pppBusiness.googleProfile.rating != null && (
+              <span>
+                {brand.id === "bmbd"
+                  ? `${pppBusiness.neighbourhood} · 6280 Somerled`
+                  : `${brand.name} · ${kitchenLabels}`}
+              </span>
+              {brand.id === "bmbd" && pppBusiness.googleProfile.rating != null && (
                 <span className="inline-flex items-center gap-1 text-muted-foreground">
                   <Star className="h-3 w-3 fill-current text-accent" />
                   {pppBusiness.googleProfile.rating.toFixed(1)}
@@ -76,10 +82,15 @@ export function Hero() {
               className="line-rise mt-1.5 max-w-xl text-xs text-muted-foreground sm:text-sm"
               style={{ animationDelay: "280ms" }}
             >
-              {t(
-                `Chicken · pizza · poutine, from our NDG kitchen — ${itemCount} items, pickup or delivery.`,
-                `Poulet · pizza · poutine, de notre cuisine NDG — ${itemCount} articles, cueillette ou livraison.`,
-              )}
+              {brand.id === "bmbd"
+                ? t(
+                    `Chicken · pizza · poutine, from our NDG kitchen — ${itemCount} items, pickup or delivery.`,
+                    `Poulet · pizza · poutine, de notre cuisine NDG — ${itemCount} articles, cueillette ou livraison.`,
+                  )
+                : t(
+                    `Explore ${itemCount} menu items. Pickup or delivery where available.`,
+                    `Découvrez ${itemCount} articles du menu. Cueillette ou livraison selon disponibilité.`,
+                  )}
             </p>
 
             {/* Mobile campaign strip — real product, real price, no wasted height */}
