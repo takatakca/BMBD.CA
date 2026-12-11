@@ -13,7 +13,7 @@ export interface BmbdMerchantContext {
   masterMerchantId: string;
   localVendorId: string;
   cloverMerchantId: string;
-  sourceApplication: "foodhub";
+  sourceApplication: "bmbd";
 }
 
 export type BmbdMerchantEnvironment = Record<string, string | undefined>;
@@ -35,7 +35,7 @@ export async function resolveBmbdMerchantContext(
   const expectedMasterMerchantId =
     env["BMBD_TAKATAK_MASTER_MERCHANT_ID"]?.trim() ?? "";
   const apiBase = env["TAKATAK_MASTER_API_URL"]?.trim() ?? "";
-  const apiKey = env["TAKATAK_FOODHUB_API_KEY"]?.trim() ?? "";
+  const apiKey = env["TAKATAK_BMBD_API_KEY"]?.trim() ?? "";
   const cloverMerchantId = env["CLOVER_MERCHANT_ID"]?.trim() ?? "";
   const cloverEnvironment = env["CLOVER_ENV"]?.trim().toLowerCase() ?? "";
 
@@ -72,7 +72,7 @@ export async function resolveBmbdMerchantContext(
       Accept: "application/json",
     },
     body: JSON.stringify({
-      source_application: "foodhub",
+      source_application: "bmbd",
       local_vendor_id: localVendorId,
     }),
     signal: AbortSignal.timeout(8_000),
@@ -97,6 +97,6 @@ export async function resolveBmbdMerchantContext(
     masterMerchantId: expectedMasterMerchantId,
     localVendorId,
     cloverMerchantId,
-    sourceApplication: "foodhub",
+    sourceApplication: "bmbd",
   };
 }
