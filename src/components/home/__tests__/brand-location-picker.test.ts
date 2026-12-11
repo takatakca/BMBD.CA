@@ -6,18 +6,12 @@ const locationSheet = readFileSync(
   new URL("../../layout/location-sheet.tsx", import.meta.url),
   "utf8",
 );
-const orderSheet = readFileSync(
-  new URL("../../layout/order-sheet.tsx", import.meta.url),
-  "utf8",
-);
+const orderSheet = readFileSync(new URL("../../layout/order-sheet.tsx", import.meta.url), "utf8");
 const mobileOrderBar = readFileSync(
   new URL("../../layout/mobile-order-bar.tsx", import.meta.url),
   "utf8",
 );
-const header = readFileSync(
-  new URL("../../layout/ppp-header.tsx", import.meta.url),
-  "utf8",
-);
+const header = readFileSync(new URL("../../layout/ppp-header.tsx", import.meta.url), "utf8");
 const orderYourWay = readFileSync(new URL("../order-your-way.tsx", import.meta.url), "utf8");
 
 describe("franchise location picker", () => {
