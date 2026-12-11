@@ -352,3 +352,15 @@ Aucun courriel/brouillon envoyé ou préparé, aucune review/approbation, aucune
 **Verdict inchangé : pas 100 % LIVE.** Main CI #233 et PR #42 CI #234 vertes, mais aucun déploiement applicatif exact-SHA récent, aucun Clover feed 200 vérifié, aucun accès runtime confirmé, aucune revue propriétaire de #42, provisioning #34 et documents conformité incomplets, Drive désactivé.
 
 Aucun email/draft, aucune approbation/review, aucun partage de données personnelles, aucun accès secret, aucun déploiement applicatif, changement Coolify/DNS/Clover, migration LIVE, commande, impression, achat ou paiement effectué.
+
+
+
+## 2026-12-11 — Reprise à 13 h 01 HNE / 18 h 01 UTC
+
+1. Lecture GitHub : main `98dcc600fb0d3c139d7d90b59772a395c1284f04`; CI main #235 `48840467503` completed/success 2/2.
+2. PR #42 relue : OPEN/DRAFT, head `98f6cdd6004dc4ae64de79a7679371ab603afc91`, base = main, GitHub compare ahead 33 / behind 0, mergeable; zéro review. CI #236 `48840566024` completed/success 2/2 sur ce SHA. Aucun statut Draft, review ou merge modifié.
+3. CD #165 `48840592612` = documentation-only; credential, sync, queue, observe et proof skipped. CD #166 `48840708833` skipped.
+4. Job/log du CD applicatif #156 `48830291973` relus : credential gate failure, message exact de secret Coolify absent; health check historique dans ce run = SHA `f5b7aa2a20bdf1d4bd7cbca76e446d80810a8580`, différent du SHA attendu `007932617ff5f6e41cd911555f3f80ed35316796`.
+5. Lecture web publique : accueil 192 articles; menu 17 catégories / 195 produits; healthz, Clover feed, terms et Place Afrique non accessibles au lecteur. Aucune conclusion HTTP depuis ces échecs de lecture.
+6. Plugin Google Drive recontrôlé : disabled by admin, policy non disponible, non installé; pas de sync.
+7. Suivi GitHub actualisé; pas de commit applicatif, déploiement, migration, email, review/approbation, commande ou paiement.

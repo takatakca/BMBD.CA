@@ -311,3 +311,18 @@ Aucun courriel/brouillon envoyé ou préparé, aucune review/approbation, aucune
 **Verdict inchangé : pas 100 % LIVE.** Main CI #233 et PR #42 CI #234 vertes, mais aucun déploiement applicatif exact-SHA récent, aucun Clover feed 200 vérifié, aucun accès runtime confirmé, aucune revue propriétaire de #42, provisioning #34 et documents conformité incomplets, Drive désactivé.
 
 Aucun email/draft, aucune approbation/review, aucun partage de données personnelles, aucun accès secret, aucun déploiement applicatif, changement Coolify/DNS/Clover, migration LIVE, commande, impression, achat ou paiement effectué.
+
+
+
+## File actuelle — recontrôle 11 décembre 2026, 13 h 01 HNE
+
+| Priorité | Responsable | Action concrète | Condition de fermeture |
+|---|---|---|---|
+| P0 | Admin GitHub dépôt | Créer le secret Actions `BMBD_COOLIFY_API_TOKEN` avec jeton Coolify scoped à la seule app BMBD `td7hwku7bjyfq5gb82fotapc`; jamais dans le chat/notes. | CD dépasse le credential gate sans exposer le secret. |
+| P0 | Propriétaire/mainteneur | Revoir PR #42 (head `98f6cdd6004dc4ae64de79a7679371ab603afc91`), valider logique cuisine/labels par marque, fournir review et décision explicite Draft/merge. | Review et décision du propriétaire; aucune fusion automatique. |
+| P0 | Opérateur Coolify/release | Vérifier config Clover/DB/migrations, puis après autorisation déployer le SHA approuvé et vérifier healthz 200 exact-SHA apex/www, assets et Clover feed 200 + inventaire; checkout seulement jusqu’avant soumission. | Preuves exactes en lecture seule archivées; aucune transaction. |
+| P1 | Matt / TAKATAK (#34) | Fournir master merchant UUID, local_vendor_id source_application=bmbd, tenant PostgreSQL autorisé, source_merchants préprovisionné, clé BMBD read-only et fenêtre migrations 0001–0003. | Tous les identifiants/provisioning et fenêtre approuvés. |
+| P1 | Matt / Pierre Lévesque | Fournir délégation Loi 25, inventaire final, EFVP approuvée et conditions FR/EN validées. | Pièces signées/approuvées avant finalisation de /terms. |
+| P1 | Admin intégrations | Réactiver Google Drive. | Statut plus DISABLED_BY_ADMIN; ensuite sync et confirmer. |
+
+CI actuelle main #235 et PR #42 #236 : 2/2 verts. CD #165 documentation-only et #166 skipped; dernier CD applicatif #156 échoue sur secret manquant et ne certifie pas le SHA attendu. Public accueil = 192, menu = 17 catégories / 195. Healthz/Clover/terms et PlaceAfrique non lisibles actuellement. Drive non synchronisé. #36 : ne pas fusionner/ne pas déployer.
