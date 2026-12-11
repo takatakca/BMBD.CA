@@ -1,11 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { Gift } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import { PPPLogo } from "@/components/brand/ppp-logo";
 
 /** Compact homepage gift-card promo. No fake balances, no fake denominations. */
 export function GiftCardBlock() {
   const { t } = usePPP();
+  const brand = useBrand();
+  const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
 
   return (
     <section id="gift-cards" className="mx-auto max-w-[110rem] px-3 py-8 sm:px-6 lg:py-12">
@@ -15,10 +18,10 @@ export function GiftCardBlock() {
       >
         <div>
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            {t("BMBD gift cards", "Cartes-cadeaux BMBD", "Tarjetas de regalo BMBD")}
+            {t(`${brandLabel} gift cards`, `Cartes-cadeaux ${brandLabel}`, `Tarjetas de regalo ${brandLabel}`)}
           </p>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
-            {t("Give BMBD.", "Offrez BMBD.", "Regala BMBD.")}
+            {t(`Give ${brandLabel}.`, `Offrez ${brandLabel}.`, `Regala ${brandLabel}.`)}
           </h2>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
             {t(
@@ -43,7 +46,7 @@ export function GiftCardBlock() {
                   {t("Gift card", "Carte-cadeau", "Tarjeta de regalo")}
                 </p>
                 <p className="text-[0.6rem] uppercase tracking-[0.3em] text-muted-foreground">
-                  Bin Molle & Bin Dure · NDG
+                  {brand.name} · Montréal
                 </p>
               </div>
             </div>
