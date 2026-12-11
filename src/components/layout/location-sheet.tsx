@@ -279,8 +279,10 @@ function BrandKitchenGroup({
                   setSelectedLocationId(option.locationId);
                   closeLocationSheet();
                 }}
-                className={"w-full rounded-2xl border p-4 text-left transition-colors focus-ppp " +
-                  (selected ? "border-primary bg-card" : "border-border bg-card")}
+                className={
+                  "w-full rounded-2xl border p-4 text-left transition-colors focus-ppp " +
+                  (selected ? "border-primary bg-card" : "border-border bg-card")
+                }
               >
                 <span className="block font-display text-xl uppercase">{label}</span>
                 <span className="mt-1 block text-xs text-muted-foreground">
