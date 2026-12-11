@@ -140,13 +140,13 @@ class MenuProof(unittest.TestCase):
         program = compile("import re\n" + predicate, "BMBD menu verifier", "exec")
         en = "The full BMBD menu"
         fr = "Le menu BMBD complet"
-        english = "17 categories · 195 products"
-        french = "17 catégories · 195 produits"
+        english = "17 categories · 196 products"
+        french = "17 catégories · 196 produits"
         for title, count, valid in [
             (fr, french, True), (en, english, True),
             (fr, english, False), (en, french, False),
             (fr, "17 catégories · 173 produits", False),
-            (en, "17 categories · 1195 products", False),
+            (en, "17 categories · 1196 products", False),
             ("Le menu PPP complet", french, False),
             ("The full PPP menu", english, False),
         ]:
