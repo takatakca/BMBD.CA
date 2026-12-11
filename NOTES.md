@@ -111,3 +111,13 @@ Le run CD #120 48813704298 a validé la tête CI mais s'est arrêté avant toute
 ## Actualisation PR scheduler — 11 décembre 2026, 10 h 52 HNE
 
 Le test rouge historique de PR #34 a été corrigé sur la branche canonique avec la seule modification du sélecteur de requête dans le test. CI #203 48818108427 sur HEAD 99fefeb est green 2/2; toutes les assertions de non-réimpression restent. Le scheduler reste non activé et PR #34 DRAFT, car les identifiants du master marchand, local_vendor_id, tenant PostgreSQL, enregistrement source_merchants, clé BMBD read-only, configuration prod et migrations 0001-0003 autorisées restent à fournir. La base de PR #34 (a0d25e9) et la base de PR #36 (0a6e474) sont en retard sur main; ne pas fusionner avant réalignement, revue et autorisation Matt. PR #36 CI #188 green 2/2, mais no-merge/no-deploy reste la règle.
+
+
+## Recontrôle du 11 décembre 2026 — 10 h 56 HNE
+
+- #40 fusionné 77bbc3647cd668527dcae7837ba222630a814451. Sa CI #208 48818992546 est 2/2 verte; elle vérifie les chemins Markdown imbriqués (docs/guide.md et src/content/terms.md) comme nécessitant déploiement strict, alors que seuls Markdown racine restent docs-only. CI main push #209 48819182773 pending à la dernière lecture.
+- CD #137 48819195234 skipped est le workflow_run du CI PR #40, pas du main push; ne le signaler ni comme échec ni comme confirmation de production. Le CD déclenché par le CI main #209 doit être revu après son achèvement.
+- PR34 canonical HEAD 99fefeb CI #203 48818108427 success 2/2, test selector only; PR remains draft, base outdated and owner identifiers/config/migration authorizations missing. PR36 remains draft, no merge/deploy, CI #188 green 2/2, integration base outdated.
+- Main application code still 0a6e474; root/menu public today readable. Homepage exposes Get our offers / Subscribe despite no clear code-path mapping (StayInTheLoop mounted on /connect only), so it remains an anomaly to identify, not a safe blind deletion. /menu lists 17 categories / 195 products.
+- Current web reader can't open /healthz, /api/public/clover-menu, /api/mobile/v1/catalog or /terms. Earlier independent direct probe in BLOCKERS remains explicit: health 0a6e474, Clover API 503, terms 404. Do not infer new status from web-reader errors.
+- Google Drive rechecked DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, not synced. No email, order, print, purchase or payment.
