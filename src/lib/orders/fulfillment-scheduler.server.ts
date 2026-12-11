@@ -6,6 +6,9 @@ export interface FulfillmentBatchMetrics {
   manualReview: number;
   quarantinedPrints: number;
   oldestDueAgeMs?: number;
+  queueDue?: number;
+  queueRunning?: number;
+  queueFailed?: number;
 }
 
 export interface SchedulerOptions {
@@ -33,6 +36,9 @@ export function createFulfillmentScheduler(options: SchedulerOptions) {
   let manualReview = 0;
   let quarantinedPrints = 0;
   let oldestDueAgeMs: number | null = null;
+  let queueDue = 0;
+  let queueRunning = 0;
+  let queueFailed = 0;
   let inFlight: Promise<void> | undefined;
 
   function schedule(delay: number) {
@@ -58,6 +64,9 @@ export function createFulfillmentScheduler(options: SchedulerOptions) {
         quarantinedPrints += count(metrics.quarantinedPrints);
         oldestDueAgeMs =
           metrics.oldestDueAgeMs === undefined ? oldestDueAgeMs : count(metrics.oldestDueAgeMs);
+        queueDue = metrics.queueDue === undefined ? queueDue : count(metrics.queueDue);
+        queueRunning = metrics.queueRunning === undefined ? queueRunning : count(metrics.queueRunning);
+        queueFailed = metrics.queueFailed === undefined ? queueFailed : count(metrics.queueFailed);
       }
       completed++;
       failures = 0;
@@ -109,6 +118,9 @@ export function createFulfillmentScheduler(options: SchedulerOptions) {
         manualReview,
         quarantinedPrints,
         oldestDueAgeMs,
+        queueDue,
+        queueRunning,
+        queueFailed,
       };
     },
   };
