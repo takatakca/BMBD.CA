@@ -91,3 +91,14 @@ Google Drive : connecteur référencé mais `DISABLED_BY_ADMIN`, installation `N
 ## Correctif du test de fulfillment — 11 décembre 2026, 10 h 52 HNE
 
 PR #34 head 99fefeb, CI #203 48818108427 = success 2/2. L'échec « uncertain physical print » était un mauvais sélecteur de test (sonde de schéma au lieu de SELECT ppp.finish_fulfillment(...)); un changement d'une ligne test-only a corrigé le sélecteur, sans changer le worker ni les assertions false qui empêchent la réimpression. PR #34 reste DRAFT : informations master/vendor/tenant manquantes, source_merchants à pré-provisionner, clé read-only, configuration Clover et migrations PostgreSQL 0001-0003 non autorisées en production. Sa base est plus ancienne que main et doit être réalignée avant toute future fusion. PR #36 reste DRAFT no-merge/no-deploy.
+
+
+## État de reprise — 11 décembre 2026, 10 h 56 HNE
+
+Main HEAD : 77bbc3647cd668527dcae7837ba222630a814451 (PR #40, workflow/test only). PR #40 CI #208 48818992546 successful 2/2; main push CI #209 48819182773 pending à dernière lecture. Run CD #137 48819195234 skipped car lié au CI PR #40, pas une preuve de CD main; attendre workflow_run de #209.
+
+Live : accueil bmbd.ca relu aujourd'hui et montre BMBD, NDG + Saint-Léonard, heures 11:00–23:00, Clover/UberEats et toujours « Get our offers / Subscribe » (anomalie à mapper sans supprimer par supposition). Menu public = 17 catégories / 195 produits. Le lecteur web actuel ne récupère pas /healthz, API Clover, catalogue mobile ou /terms; ces erreurs ne prouvent pas une panne. Derniers probes independants 10 h 30 consignés dans BLOCKERS.md : /healthz SHA 0a6e474; /api/public/clover-menu 503; /terms 404; 66 URL internes HTTP 200.
+
+CD : PR39 fixe docs-only; PR40 restreint l'exception aux Markdown racine et deux fichiers workflow/test nommés, tout Markdown imbriqué basculant en mode déploiement strict. Secret Actions requis selon log CD #120 mais état courant de la valeur non lisible; ne jamais coller le jeton dans chat.
+
+Toujours PAS 100% LIVE : Clover API/feed et carte intégrée; variables/DB/migrations production; legal Loi25/EFVP/delegation/terms; PR34 scheduler DRAFT; décisions franchise multi-marques Matt. Drive DISABLED_BY_ADMIN/NOT_AVAILABLE/non installé, aucun sync.
