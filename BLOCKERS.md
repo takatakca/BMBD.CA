@@ -1,6 +1,32 @@
 # BLOCKERS — BMBD (état vérifié)
 
-Signé Taktak. Seulement du vérifié. Dernière mise à jour : 2026-12-10.
+Signé Taktak. Seulement du vérifié. Dernière mise à jour : 2026-12-11.
+
+## Certification LIVE — 11 décembre 2026 (source de vérité actuelle)
+
+Cette section remplace les états « NON CERTIFIÉ » plus bas, qui décrivaient le 10 décembre. Relevés directs du 11 décembre 2026, depuis un accès réseau qui résout bmbd.ca (curl + Chromium).
+
+### Production = main
+- `https://bmbd.ca/healthz` → 200 `{"status":"ok","service":"bmbd","commit":"0a6e474638ca4d4496ffa8e75adc63cdca684f20"}`. Ce SHA est la tête de `main` au contrôle (fusion de la PR #35, 2026-12-11 10:13 HNE). CI « PPPMTL CI » de ce SHA : les deux jobs en succès (run `48811117306`).
+- Le workflow GitHub « Deploy BMBD to Coolify » échoue toujours à l'étape « Check Coolify deployment credential » (runs `48811010075`, `48811279202`) : aucun secret Coolify dans Actions. La production a donc été mise à jour par une autre voie (Coolify directement). Le CD automatique reste à brancher (voir « Reste »).
+- `https://www.bmbd.ca/` → 200.
+
+### Pages et fichiers servis (HTTP 200)
+`/`, `/menu`, `/about`, `/contact`, `/offers`, `/rewards`, `/locations`, `/faq`, `/help`, `/gift-cards`, `/order`, `/checkout`, `/privacy.html`, `/data-deletion.html`, `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/api/mobile/v1/catalog`. `/terms` → 404 (aucun texte de conditions fourni, voir « Reste »).
+
+### Contenu vérifié
+- Accueil : titre « Bin Molle & Bin Dure | Gaufres et desserts à Montréal », `lang=fr-CA`, 0 occurrence visible de « PPP », 0 `alt` « PPP », lien `tel:+14509994999`.
+- Menu : H1 « Le menu Bin Molle & Bin Dure complet », **195 produits**, 0 « Bol Choix du Chef », Gâteau Oréo à 7,99 $, sous-marins 14" présents. Catalogue mobile : 192 articles commandables.
+- Logo officiel : `/brand/bmbd-logo.png`, `/brand/bmbd-logo-badge-256.webp`, `/brand/icon-512.png` servis avec la même empreinte SHA-256 que le dépôt (`e2145c3f…`, `061ff31c…`, `768a1f6d…`) ; favicon, apple-touch-icon, manifeste et `og:image` présents dans le HTML ; logo affiché dans l'en-tête, la fiche et le pied de page ; `logo` du catalogue mobile = `https://bmbd.ca/brand/bmbd-logo-badge-512.png`.
+- Navigateur (Chromium, 1280 px et 390 px, `fr-CA`) : `/`, `/menu`, `/about` sans erreur console ni réponse 4xx, sans défilement horizontal.
+- Commande : le bouton « Commander en ligne » mène à `https://www.clover.com/online-ordering/6280` → `https://6280.cloveronline.com/menu/all`, boutique Clover « On2GO.ca », 6284 av. Somerled, (450) 999-4999, menu complet (rendu vérifié dans le navigateur, sans commande ni paiement).
+
+### Reste (hors code, actions propriétaire — aucune invention)
+1. **Paiement par carte dans le site** : désactivé en production (`checkout.onlineOrdering=false`, `card=false`) et `/api/public/clover-menu` → 503 « Live Clover menu unavailable ». Cause dans le code : variables Coolify absentes de l'app `td7hwku7bjyfq5gb82fotapc` (`CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN`, `CLOVER_ECOMM_PRIVATE_KEY`, `CLOVER_WEBHOOK_SECRET`, `DATABASE_URL`). La commande en ligne passe par la boutique Clover hébergée ci-dessus (décision Matt : « commande = Clover »).
+2. **CD automatique** : ajouter le secret Actions `BMBD_COOLIFY_API_TOKEN` (jeton limité à l'app `td7hwku7bjyfq5gb82fotapc`) pour que chaque fusion sur `main` se déploie seule. Le jeton n'a pas été fourni à la session du 11 décembre.
+3. **Loi 25 / conditions** : délégation écrite, inventaire des collectes et tiers validé, EFVP approuvée et texte des conditions d'utilisation FR/EN (route `/terms` à créer ensuite) — documents à fournir par Matt / Pierre Lévesque.
+
+Aucun achat, paiement, commande, modification Clover, DNS ou Coolify n'a été fait pendant ce contrôle.
 
 ## État Clover actualisé — 10 décembre 2026
 
