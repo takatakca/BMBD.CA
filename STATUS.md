@@ -350,3 +350,20 @@ Aucun email/draft, aucune approbation/review, aucun partage de données personne
 - Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, non synchronisé.
 
 Actions : admin secret Coolify scoped BMBD; mainteneur/Matt review PR #42; Matt choix menu Place Afrique; opérateur preuves apex/www + Clover + /terms; Matt/TAKATAK provisioning #34; Matt/Pierre compliance; administrateur intégrations réactive Drive. Aucun mail, merge, approbation, transaction, migration ou déploiement applicatif.
+
+
+## Statut actualisé — 11 décembre 2026, 23:05 UTC
+
+**NON CERTIFIÉ 100 % LIVE.**
+
+- Main 8049b3d7cb7f6657e9fcacdf34e3947e066c5cc8; app SHA visé 984c7112f540485da55dc3e36093246f57b04954. CI main #259 / 48893757012 success 2/2; CI app #258 / 48885378095 success 2/2.
+- CD app #188 / 48885495194 failed : secret Coolify repository manquant; bmbd.ca health renvoie 2d547be0f50e200a4da926d0d208ee5696ef772a au lieu de 984c. Aucun deploy/sync. CD #189 documentation-only; #190 skipped.
+- PR #42 OPEN/DRAFT, head d751f9b717c26bae0230aca8e2069b0569c7fc3f, CI #260 success 2/2, 0 reviews. PR #45 OPEN/DRAFT head 0f1a578c7498bfbe2ac909cb418069ec76662c50, CI #261 success 2/2, 0 reviews. PR #47 OPEN/DRAFT head 7f36dd55f1b59624115c7ddb212f584e29ef8def, CI #262 success 2/2, 0 reviews. Toutes attendent revue/décision propriétaire.
+- Le code app 2d547 ajoute le service traiteur NOEL (Clover ID 7X4NWSHNHSJTM, 434,88 $) au menu partagé; le code app 984c ajoute les 8 domaines .ca allowlistés.
+- Place Afrique alias run #48 / 48894085576 success 3/3 : GET /,/menu,/order,/robots,/sitemap,/healthz HTTP 200, TLS vérifié, health SHA 2d547, accueil 193 / menu 17 catégories 196. No external order href sampled; rewards/gift cards not active/confirmed. PR#1 still DRAFT.
+- bmbd.ca current web reader : 192 articles / menu 17 catégories-195 products. Clover feed, /terms, www and /healthz not readable by web reader; CD#188 saw apex health old SHA. Counts differ between apex and alias.
+- Eight .ca aliases in code not proven LIVE; direct web reader couldn't open them. Registrar action A->209.145.49.63 (keep MX/SPF) then operator verifies.
+- Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; no mirror sync.
+- #34 missing master/vendor/tenant/source_merchants/read-only key/prod config/approved migration window; #36 no-merge/no-deploy; Matt/Pierre legal validation still outstanding.
+
+Actions: admin provisions Coolify token scoped only BMBD; operator release 984c and checks apex/www/aliases/TLS/Clover feed parity/terms; Matt/maintainer reviews #42/#45/#47; Matt resolves Place Afrique PR #1 description against clone-all/shared-menu order; registrar admin checks .ca DNS; Matt/TAKATAK #34 provisioning; Matt/Pierre legal approvals; admin re-enables Drive.

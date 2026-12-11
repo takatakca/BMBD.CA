@@ -671,3 +671,35 @@ Aucun email/draft, merge, review, approbation, déploiement applicatif, partage 
 - **Google Drive :** revérifié via gestion des intégrations : `google-drive` = `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`. Pas de connecteur ni d'écriture Drive disponible; aucune copie miroir n'est affirmée. Un administrateur doit réactiver l'intégration avant synchronisation.
 
 **Verdict : non finalisé à 100 % LIVE.** Aucun merge de PR, review/approbation, déploiement, changement DNS/Coolify/Clover, migration, achat, commande, paiement, email ou brouillon effectué. Aucun secret ou donnée personnelle partagé.
+
+
+## Recontrôle du 11 décembre 2026 — 23:05 UTC : release, aliases, PRs et preuve Place Afrique
+
+### P0 — Déploiement exact SHA
+- Main actuel 8049b3d7cb7f6657e9fcacdf34e3947e066c5cc8; dernier SHA applicatif 984c7112f540485da55dc3e36093246f57b04954. CI main #259 48893757012 et CI app #258 48885378095 sont vertes 2/2.
+- CD applicatif #188 48885495194 échoue au credential gate avec : Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. Étapes Coolify sync/deploy/observe skipped. Exact LIVE check lit bmbd.ca health SHA 2d547be0f50e200a4da926d0d208ee5696ef772a au lieu de 984c7112f540485da55dc3e36093246f57b04954. Administrateur doit provisionner le secret repository limité à l'app BMBD td7hwku7bjyfq5gb82fotapc, puis opérateur relancer le CD contrôlé après autorisation.
+- CD #189 48893844841 documentation-only; #190 48893956377 skipped. Aucun déploiement de 984c prouvé.
+
+### PR marque en attente de revue
+- #42 OPEN/DRAFT, d751f9b717c26bae0230aca8e2069b0569c7fc3f, compare main 8049 → head 38 ahead / 0 behind, CI #260 48893833248 green 2/2, reviews 0.
+- #45 OPEN/DRAFT, 0f1a578c7498bfbe2ac909cb418069ec76662c50, CI #261 48894677487 green 2/2, reviews 0; libellé aide téléphonique par marque.
+- #47 OPEN/DRAFT, 7f36dd55f1b59624115c7ddb212f584e29ef8def, CI #262 48894683711 green 2/2, reviews 0; texte + téléphone des promos de ramassage selon marque.
+- #45/#47 ont été synchronisées avec main par merge de branche non forcé. Toutes trois restent à examiner par Matt/mainteneur; aucune fusion automatique.
+- #34 OPEN/DRAFT mergeable=false; nécessite master UUID, local_vendor_id bmbd, tenant approuvé, source_merchants provisionné, clé read-only, config et fenêtre migrations 0001–0003.
+- #36 OPEN/DRAFT, consigne explicite NE PAS FUSIONNER / NE PAS DÉPLOYER.
+
+### Place Afrique / domaines
+- PR #1 Place Afrique OPEN/DRAFT; CI #48 48894085576 green 3/3.
+- Le run #48 prouve l'alias Place Afrique HTTP 200/TLS et health service=bmbd, mais SHA servi = 2d547be0f50e200a4da926d0d208ee5696ef772a; le commit app de routage .ca 984c n'est pas prouvé live.
+- Rendu du run #48 : accueil 193 articles; /menu 17 catégories/196 produits; /order HTTP 200 mais aucun href externe Clover/Uber/DoorDash/Skip repéré dans l'échantillon; rewards en préparation; Gift Cards non confirmées. Le public Place Afrique contient un hit de texte BMBD sur accueil et menu, aucun PPP.
+- L'ancienne description de PR #1 conserve « menu limité aux 10 plats »; ordre Matt de clonage PPP partagé indique même menu/prix/Clover pour les marques. Matt doit confirmer/mettre en cohérence le texte PR avec l'ordre plus récent; pas de modification catalogue à l'aveugle.
+- bmbd.ca via lecteur web: accueil 192 articles, menu 17 catégories/195 produits; web reader ne lit pas /healthz, Clover, /terms ou www. CD #188 health apex a servi l'ancien SHA 2d547 au lieu de 984c. Le flux Clover HTTP 200 n'est pas établi.
+- Huit domaines .ca ajoutés au resolver app (placeafrique.ca, boloncafe.ca, nutritionshake.ca, dejeunermontreal.ca, pitalibanais.ca, mythosgo.ca, pizzaalgerie.ca, pouletexpress.ca + www). Tous non vérifiables par lecteur web en ce contrôle; vérifier A=209.145.49.63 et conserver MX/SPF au registrar, puis tester TLS/brand/health. inntime.ca reste exclu.
+- Le site bmbd.ca affiche 192/195 alors que Place Afrique affiche 193/196; effectuer une réconciliation des domaines/caches/feed avant d'affirmer la parité.
+
+### Autres blocages
+- Google Drive toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; non synchronisé.
+- Matt/Pierre : délégation Loi 25, inventaire données/finalités/tiers, EFVP, conditions FR/EN.
+- PR #34 : provisioning TAKATAK dédié; PR #36 no merge/no deploy.
+
+**Verdict : pas 100 % LIVE.** L'admin et les propriétaires ont des actions exactes à effectuer; CI vertes et alias Place Afrique en HTTP 200 ne remplacent pas le CD exact-SHA, Clover 200 et conformité.
