@@ -16,7 +16,7 @@ describe("isolated fulfillment scheduler", () => {
     expect(runBatch).not.toHaveBeenCalled();
   });
 
-  it("never overlaps batches and stops scheduling", async () => {
+  it("never overlaps batches and drains the active batch on stop", async () => {
     vi.useFakeTimers();
     let release!: () => void;
     const runBatch = vi.fn(() => new Promise<void>((resolve) => (release = resolve)));
@@ -28,11 +28,44 @@ describe("isolated fulfillment scheduler", () => {
     const stopped = scheduler.stop();
     expect(scheduler.status().running).toBe(true);
     release();
-    await stopped;
+    await expect(stopped).resolves.toBe(true);
     expect(scheduler.status().running).toBe(false);
     expect(scheduler.status().completed).toBe(1);
     await vi.advanceTimersByTimeAsync(90_000);
     expect(runBatch).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports aggregate queue metrics and heartbeat", async () => {
+    vi.useFakeTimers();
+    const scheduler = createFulfillmentScheduler({
+      enabled: true,
+      runBatch: async () => ({
+        claimed: 4, done: 2, retry: 1, manualReview: 1,
+        quarantinedPrints: 1, oldestDueAgeMs: 12_500,
+      }),
+    });
+    scheduler.start();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(scheduler.status()).toMatchObject({
+      claimed: 4, done: 2, retry: 1, manualReview: 1,
+      quarantinedPrints: 1, oldestDueAgeMs: 12_500,
+      completed: 1,
+    });
+    expect(scheduler.status().heartbeatAt).not.toBeNull();
+    await scheduler.stop();
+  });
+
+  it("bounds graceful stop if a provider batch never resolves", async () => {
+    vi.useFakeTimers();
+    const runBatch = vi.fn(() => new Promise<void>(() => {}));
+    const scheduler = createFulfillmentScheduler({ enabled: true, runBatch });
+    scheduler.start();
+    await vi.advanceTimersByTimeAsync(0);
+    const stopped = scheduler.stop(5_000);
+    await vi.advanceTimersByTimeAsync(5_000);
+    await expect(stopped).resolves.toBe(false);
+    expect(scheduler.status().active).toBe(false);
+    expect(scheduler.status().running).toBe(true);
   });
 
   it("backs off after failure and resets after success", async () => {
