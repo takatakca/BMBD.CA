@@ -15,8 +15,7 @@ export interface SchedulerOptions {
   stopTimeoutMs?: number;
 }
 
-const count = (value: number) =>
-  Number.isSafeInteger(value) && value >= 0 ? value : 0;
+const count = (value: number) => (Number.isSafeInteger(value) && value >= 0 ? value : 0);
 
 export function createFulfillmentScheduler(options: SchedulerOptions) {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -96,9 +95,20 @@ export function createFulfillmentScheduler(options: SchedulerOptions) {
     },
     status() {
       return {
-        active, running, failures, lastSuccess, lastAttempt, heartbeatAt,
-        completed, failed, claimed, done, retry, manualReview,
-        quarantinedPrints, oldestDueAgeMs,
+        active,
+        running,
+        failures,
+        lastSuccess,
+        lastAttempt,
+        heartbeatAt,
+        completed,
+        failed,
+        claimed,
+        done,
+        retry,
+        manualReview,
+        quarantinedPrints,
+        oldestDueAgeMs,
       };
     },
   };
