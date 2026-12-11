@@ -19,7 +19,6 @@ export { itemForClover };
 import { orderingChannels, type OrderingChannelConfig } from "@/config/external-presence";
 import {
   NDG_LOCATION_ID,
-  SAINT_LEONARD_LOCATION_ID,
   locationById,
   type RestaurantLocation,
 } from "@/config/locations";
