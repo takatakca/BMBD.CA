@@ -1,13 +1,5 @@
-import {
-  DEFAULT_BRAND_ID,
-  KITCHENS,
-  type Brand,
-  type KitchenId,
-} from "@/config/brands";
-import {
-  NDG_LOCATION_ID,
-  SAINT_LEONARD_LOCATION_ID,
-} from "@/config/locations";
+import { DEFAULT_BRAND_ID, KITCHENS, type Brand, type KitchenId } from "@/config/brands";
+import { NDG_LOCATION_ID, SAINT_LEONARD_LOCATION_ID } from "@/config/locations";
 
 export interface BrandKitchenOption {
   kitchen: KitchenId;
@@ -26,12 +18,14 @@ export function brandKitchenOptions(brand: Pick<Brand, "kitchens">): BrandKitche
     if (seen.has(kitchen)) return [];
     seen.add(kitchen);
     const facts = KITCHENS[kitchen];
-    return [{
-      kitchen,
-      locationId: kitchen === "ndg" ? NDG_LOCATION_ID : SAINT_LEONARD_LOCATION_ID,
-      labelEn: facts.labelEn,
-      labelFr: facts.labelFr,
-    }];
+    return [
+      {
+        kitchen,
+        locationId: kitchen === "ndg" ? NDG_LOCATION_ID : SAINT_LEONARD_LOCATION_ID,
+        labelEn: facts.labelEn,
+        labelFr: facts.labelFr,
+      },
+    ];
   });
 }
 
@@ -47,7 +41,9 @@ export function selectedBrandLocationId(
 ): string {
   if (brand.id === DEFAULT_BRAND_ID) return selectedLocationId;
   const options = brandKitchenOptions(brand);
-  return options.find((option) => option.locationId === selectedLocationId)?.locationId
-    ?? options[0]?.locationId
-    ?? selectedLocationId;
+  return (
+    options.find((option) => option.locationId === selectedLocationId)?.locationId ??
+    options[0]?.locationId ??
+    selectedLocationId
+  );
 }
