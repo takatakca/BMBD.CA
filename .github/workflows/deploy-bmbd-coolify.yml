@@ -38,8 +38,43 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      - name: Decide whether source changes require a production deployment
+        id: source_scope
+        env:
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent="$(git rev-parse "${VERIFIED_SHA}^1")"
+          changed_files="$(git diff --name-only "${parent}" "${VERIFIED_SHA}")"
+          if [ -z "${changed_files}" ]; then
+            echo "::error::Could not determine files changed by the verified main commit."
+            exit 1
+          fi
+
+          deploy_required=false
+          while IFS= read -r path; do
+            case "${path}" in
+              *.md|docs/*|.github/workflows/deploy-bmbd-coolify.yml|scripts/test_bmbd_deploy.py)
+                ;;
+              *)
+                deploy_required=true
+                break
+                ;;
+            esac
+          done <<< "${changed_files}"
+
+          echo "deploy_required=${deploy_required}" >> "${GITHUB_OUTPUT}"
+          if [ "${deploy_required}" = "true" ]; then
+            echo "Application or production asset changes detected; deployment and exact-SHA proof are required."
+          else
+            echo "Documentation/deploy-workflow regression-test changes only; no production deployment is required."
+          fi
 
       - name: Check Coolify deployment credential
+        if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
         env:
           BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
           GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
@@ -53,6 +88,7 @@ jobs:
           fi
 
       - name: Synchronize BMBD inline Dockerfile and exact source revision
+        if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
         env:
           BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
           GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
@@ -130,6 +166,7 @@ jobs:
           echo "Coolify BMBD configuration synchronized to the CI-verified source revision."
 
       - name: Queue forced BMBD deployment
+        if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
         id: queue
         env:
           BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
@@ -171,6 +208,7 @@ jobs:
           PY
 
       - name: Observe Coolify deployment when token has read permission
+        if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
         env:
           BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
           GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
@@ -199,7 +237,7 @@ jobs:
           echo "Deployment status did not finish in the observation window; continuing to public proof."
 
       - name: Prove exact LIVE SHA, BMBD pages, assets and Clover inventory
-        if: ${{ always() }}
+        if: ${{ always() && steps.source_scope.outputs.deploy_required == 'true' }}
         env:
           VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
           DEPLOYMENT_UUID: ${{ steps.queue.outputs.deployment_uuid }}
@@ -369,3 +407,8 @@ jobs:
           print("Checkout page was fetched only; no order or payment was submitted.")
 
           PY
+
+      - name: Record documentation-only change without deploying production
+        if: ${{ steps.source_scope.outputs.deploy_required == 'false' }}
+        shell: bash
+        run: echo "BMBD source changed only in documentation or deployment-test files; production remains on the last verified application SHA."
