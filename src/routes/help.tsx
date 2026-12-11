@@ -22,27 +22,32 @@ import { orderingChannels } from "@/config/external-presence";
 import { factsForTopic, type KnowledgeTopic } from "@/knowledge";
 import { trackExternalOrder, trackSupportRouted } from "@/lib/analytics";
 import { canonicalUrl } from "@/config/site";
+import { useBrand } from "@/context/brand";
+import { currentBrand } from "@/lib/brand/current";
+import { brandPhone } from "@/config/brands";
 
 export const Route = createFileRoute("/help")({
-  head: () => ({
-    meta: [
-      { title: "Bin Molle & Bin Dure Help Centre | Orders, Delivery & Account" },
-      {
-        name: "description",
-        content:
-          "Get help with a Bin Molle & Bin Dure order, delivery on Uber Eats, DoorDash or Skip, your BMBD account, and questions about the menu, hours and locations.",
-      },
-      { property: "og:title", content: "Bin Molle & Bin Dure Help Centre" },
-      {
-        property: "og:description",
-        content: "Order help, delivery help, account help and restaurant questions, in one place.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/help") },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/help") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const title = brand.id === "bmbd"
+      ? "Bin Molle & Bin Dure Help Centre | Orders, Delivery & Account"
+      : `Help | ${brand.name} Montréal`;
+    const description = brand.id === "bmbd"
+      ? "Get help with a Bin Molle & Bin Dure order, delivery on Uber Eats, DoorDash or Skip, your BMBD account, and questions about the menu, hours and locations."
+      : `Contact ${brand.name} to confirm menu, location and ordering information. Marketplace and account support vary by provider.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/help") },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/help") }],
+    };
+  },
   component: HelpPage,
 });
 
@@ -50,7 +55,45 @@ type Branch = "order" | "account" | "restaurant" | "delivery";
 
 function HelpPage() {
   const { t, tr } = usePPP();
+  const brand = useBrand();
   const [branch, setBranch] = useState<Branch | null>(null);
+
+  // The shared knowledge base and BMBD marketplace destinations are NOT verified for a franchise.
+  // Keep the existing BMBD help experience unchanged; offer verified, non-transactional paths elsewhere.
+  if (brand.id !== "bmbd") {
+    const phone = brandPhone(brand);
+    return (
+      <div className="min-h-dvh bg-background pb-20 lg:pb-0">
+        <PPPHeader />
+        <main className="mx-auto max-w-4xl px-4 pt-24 sm:px-6 lg:pt-28">
+          <h1 className="font-display text-4xl uppercase leading-tight sm:text-6xl">
+            {t(`Help — ${brand.name}`, `Aide — ${brand.name}`, `Ayuda — ${brand.name}`)}
+          </h1>
+          <p className="mt-5 max-w-2xl text-sm text-muted-foreground">
+            {t(
+              "For menu, location or order questions, contact the restaurant directly. For an existing order on a delivery platform, use that platform's own support. Available services have not all been confirmed.",
+              "Pour une question sur le menu, l'emplacement ou une commande, communiquez directement avec le restaurant. Pour une commande passée sur une application de livraison, utilisez l'aide de cette application. Tous les services ne sont pas encore confirmés.",
+              "Para preguntas sobre el menú, el local o un pedido, contacta directamente con el restaurante. Para un pedido realizado en una plataforma de entrega, utiliza su propio servicio de ayuda. No todos los servicios están confirmados.",
+            )}
+          </p>
+          <a
+            href={`tel:${phone.e164}`}
+            className="mt-6 inline-flex bg-primary px-5 py-3 font-display text-xl uppercase text-primary-foreground focus-ppp"
+          >
+            {t(`Call ${brand.name}: ${phone.display}`, `Appeler ${brand.name} : ${phone.display}`, `Llamar a ${brand.name}: ${phone.display}`)}
+          </a>
+          <nav className="mt-8 flex flex-wrap gap-4 underline" aria-label={t("Help links", "Liens d'aide", "Enlaces de ayuda")}>
+            <Link to="/menu">{t("Menu", "Menu", "Menú")}</Link>
+            <Link to="/faq">{t("Questions", "Questions fréquentes", "Preguntas")}</Link>
+            <Link to="/contact">{t("Contact", "Contact", "Contacto")}</Link>
+          </nav>
+        </main>
+        <PPPFooter />
+        <MobileOrderBar />
+        <SearchOverlay />
+      </div>
+    );
+  }
 
   const topics: Array<{ id: Branch; icon: typeof ShoppingBag; title: string; body: string }> = [
     {
