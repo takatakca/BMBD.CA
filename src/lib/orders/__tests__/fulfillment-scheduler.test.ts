@@ -87,4 +87,45 @@ describe("isolated fulfillment scheduler", () => {
     expect(scheduler.status().completed).toBe(1);
     await scheduler.stop();
   });
+
+  it("aggregates queue metrics from simulated batches", async () => {
+    vi.useFakeTimers();
+    const runBatch = vi.fn(async () => ({
+      claimed: 3,
+      done: 1,
+      retry: 1,
+      manualReview: 1,
+      quarantinedPrints: 2,
+      oldestDueAgeMs: 120_000,
+    }));
+    const scheduler = createFulfillmentScheduler({ enabled: true, runBatch });
+    scheduler.start();
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(scheduler.status()).toMatchObject({
+      claimed: 6,
+      done: 2,
+      retry: 2,
+      manualReview: 2,
+      quarantinedPrints: 4,
+      oldestDueAgeMs: 120_000,
+    });
+    expect(scheduler.status().heartbeatAt).not.toBeNull();
+    await scheduler.stop();
+  });
+
+  it("reports an undrained batch without starting another", async () => {
+    vi.useFakeTimers();
+    let release!: () => void;
+    const runBatch = vi.fn(() => new Promise<void>((resolve) => (release = resolve)));
+    const scheduler = createFulfillmentScheduler({ enabled: true, runBatch });
+    scheduler.start();
+    await vi.advanceTimersByTimeAsync(0);
+    const stopped = scheduler.stop(100);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(await stopped).toBe(false);
+    expect(scheduler.start()).toBe(false);
+    release();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(runBatch).toHaveBeenCalledTimes(1);
+  });
 });
