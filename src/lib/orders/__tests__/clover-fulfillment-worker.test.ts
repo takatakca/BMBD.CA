@@ -203,7 +203,7 @@ describe("Clover fulfillment batch (mocked DB and provider)", () => {
     const summary = await processPppCloverFulfillmentBatch(db.pool, work.tenant_id);
     expect(summary.manualReview).toBe(1);
     expect(printCloverOrder).toHaveBeenCalledTimes(1);
-    const finish = db.queries.find((q) => q.sql.includes("ppp.finish_fulfillment"));
+    const finish = db.queries.find((q) => q.sql.includes("SELECT ppp.finish_fulfillment("));
     expect(finish?.args[3]).toBe(false);
     expect(finish?.args[5]).toBe(false);
   });
