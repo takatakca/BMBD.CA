@@ -32,7 +32,8 @@ export type BrandId =
   | "popoulet"
   | "pouletpoulet"
   | "bolon"
-  | "placeafrique";
+  | "placeafrique"
+  | "cubafood";
 
 export type KitchenId = "ndg" | "st-leonard";
 
@@ -198,8 +199,7 @@ const KITCHENS_FR =
   "dans nos cuisines de Notre-Dame-de-Grâce (NDG) et de Saint-Léonard, à Montréal";
 const KITCHENS_EN = "in our kitchens in Notre-Dame-de-Grâce (NDG) and Saint-Léonard, Montréal";
 
-/** Shared catalogue used by the mobile app and historic group links. */
-export const GROUP_BRANDS: Brand[] = [
+export const BRANDS: Brand[] = [
   {
     // PPP keeps its own home page; these values feed the shared parts (head, logo, schema, links).
     id: "ppp",
@@ -456,7 +456,7 @@ export const GROUP_BRANDS: Brand[] = [
   },
   {
     id: "dejeuner",
-    domain: "dejeuner.ooeuf.ca",
+    domain: "dejeunermontreal.on2go.ca",
     name: "Déjeuner Montréal",
     icon: "burger",
     primary: "#8a5a00",
@@ -617,7 +617,7 @@ export const GROUP_BRANDS: Brand[] = [
   },
   {
     id: "pitalibanais",
-    domain: "pitalibanais.pppmtl.com",
+    domain: "pitalibanais.on2go.ca",
     name: "Pita Libanais",
     icon: "pita",
     primary: "#b3261e",
@@ -708,7 +708,7 @@ export const GROUP_BRANDS: Brand[] = [
   },
   {
     id: "mythos",
-    domain: "mythos.pppmtl.com",
+    domain: "mythosgo.on2go.ca",
     name: "Mythos & Go",
     icon: "skewer",
     primary: "#1f4e9c",
@@ -998,17 +998,17 @@ export const GROUP_BRANDS: Brand[] = [
     seoDish: { fr: "desserts glacés, gaufres et slush", en: "icy desserts, waffles and slush" },
     hook: { en: ["Craving", "dessert?"], fr: ["Envie d’un", "dessert ?"] },
     description: {
-      fr: `Bin Molle & Bin Dure, c’est le comptoir à desserts glacés du quartier : slush, gaufres, crêpes, cheesecakes Oreo et pistache, et breuvages bien froids, préparés ${KITCHENS_FR}.`,
-      en: `Bin Molle & Bin Dure is the neighbourhood icy dessert counter: slush, waffles, crêpes, Oreo and pistachio cheesecakes, and ice-cold soft drinks, made ${KITCHENS_EN}.`,
+      fr: `Bin Molle & Bin Dure, c’est le comptoir à desserts glacés du quartier : slush, gaufres, crêpes, cheesecakes Oreo et aux brisures de chocolat, et breuvages bien froids, préparés ${KITCHENS_FR}.`,
+      en: `Bin Molle & Bin Dure is the neighbourhood icy dessert counter: slush, waffles, crêpes, Oreo and chocolate chip cheesecakes, and ice-cold soft drinks, made ${KITCHENS_EN}.`,
     },
     about: {
       fr: [
         "Une slush bleue ou rouge, du petit au grand format, une gaufre ou une crêpe avec le coulis de votre choix : le dessert parfait après le souper.",
-        "Envie de partager ? Choisissez un gâteau entier ou goûtez une pointe de cheesecake Oreo ou pistache. Pour accompagner le tout, on sert aussi de la racinette et du soda crème.",
+        "Pour fêter : cheesecake Oreo ou aux brisures de chocolat, à la pointe ou en gâteau complet. Et un root beer, un cream soda ou un breuvage gazeux bien froid.",
       ],
       en: [
         "A blue or red slush, small to large, a waffle or a crêpe with the sauce you choose: the perfect dessert after dinner.",
-        "Sharing dessert? Choose a whole cake or try a slice of Oreo or pistachio cheesecake. Add an ice-cold root beer or cream soda.",
+        "To celebrate: Oreo or chocolate chip cheesecake, by the slice or whole. And an ice-cold root beer, cream soda or soft drink.",
       ],
     },
     menu: [
@@ -1019,11 +1019,11 @@ export const GROUP_BRANDS: Brand[] = [
           "4RZHQEWZ5EZ8W",
           "FM3GRQBRXJT5M",
           "9BH4C37D32D98",
-          "6JV0JDXBMS79A",
+          "XKXMJ1EQ0XT9T",
         ],
       },
       {
-        title: { fr: "Breuvages froids", en: "Cold drinks" },
+        title: { fr: "Breuvages froides", en: "Cold drinks" },
         items: [
           "BMVW3SX774K7G",
           "E2D6NW8BY4ZNR",
@@ -1048,7 +1048,7 @@ export const GROUP_BRANDS: Brand[] = [
         {
           platform: "ubereats",
           uuid: "7656b055-48d1-5f46-a6a7-2a0d23668c0b",
-          slug: "bin-molle-&-bin-dure-saint-leonard",
+          slug: "bin-molle-%26-bin-dure-hochelaga",
           live: true,
         },
         { platform: "doordash", store: "33598151", live: false, note: "inactive" },
@@ -1410,7 +1410,7 @@ export const GROUP_BRANDS: Brand[] = [
   },
   {
     id: "pizzaalgerie",
-    domain: "pizzaalgerie.pppmtl.com",
+    domain: "pizzaalgerie.on2go.ca",
     name: "Pizza Algérie",
     icon: "pizza",
     primary: "#166534",
@@ -1568,7 +1568,7 @@ export const GROUP_BRANDS: Brand[] = [
   },
   {
     id: "pouletpoulet",
-    domain: "pouletpoulet.popoulet.ca",
+    domain: "pouletexpress.on2go.ca",
     name: "Poulet Poulet",
     // Never advertise "24/7": the kitchens close at 3:15 at NDG and 23:00 at Saint-Léonard.
     alternateNames: ["Poulet Express"],
@@ -1758,7 +1758,7 @@ export const GROUP_BRANDS: Brand[] = [
   },
   {
     id: "placeafrique",
-    domain: "placeafrique.bolon.ca",
+    domain: "placeafrique.on2go.ca",
     name: "Place Afrique",
     alternateNames: ["Place d'Afrique"],
     icon: "flame",
@@ -1823,10 +1823,74 @@ export const GROUP_BRANDS: Brand[] = [
     phone: null,
     email: null,
   },
+  {
+    // Cuba Food: clone PPP (ordre Matt 2026-12-10), branchement cubafood.ca.
+    id: "cubafood",
+    domain: "cubafood.ca",
+    name: "Cuba Food",
+    icon: "flame",
+    primary: "#0e7490",
+    accent: "#fbbf24",
+    accent2: "#4ade80",
+    cuisine: { en: ["Cuban", "Grill", "Sandwiches"], fr: ["Cubain", "Grillades", "Sandwichs"] },
+    titleHead: "cuisine cubaine",
+    keywords: [
+      "cuba food",
+      "cubafood",
+      "cuisine cubaine montréal",
+      "restaurant cubain ndg",
+      "sandwich cubain montréal",
+      "grillades cubaines",
+      "cuban food montreal",
+      "cuban restaurant montreal",
+      "sandwich cubain livraison",
+      "assiette cubaine",
+      "brochettes montréal",
+      "empanadas montréal",
+      "cuisine latine ndg",
+      "cuban sandwich near me",
+      "cuba food livraison",
+    ],
+    seoDish: { fr: "grillades et sandwichs cubains", en: "Cuban grills and sandwiches" },
+    hook: { en: ["Craving", "Cuban?"], fr: ["Envie de", "cubain ?"] },
+    description: {
+      fr: `Cuba Food propose grillades, sandwichs cubains, empanadas et assiettes généreuses, préparés ${KITCHENS_FR}.`,
+      en: `Cuba Food offers grills, Cuban sandwiches, empanadas and generous plates, made ${KITCHENS_EN}.`,
+    },
+    about: {
+      fr: [
+        "Sandwichs cubains, empanadas et grillades : des saveurs de Cuba, préparées à Montréal.",
+        "À côté : frites maison, salade de chou et breuvages bien froids.",
+      ],
+      en: [
+        "Cuban sandwiches, empanadas and grills: flavours of Cuba, made in Montréal.",
+        "On the side: house fries, coleslaw and ice-cold drinks.",
+      ],
+    },
+    menu: [
+      {
+        title: { fr: "Bouchées", en: "Snacks" },
+        items: ["RGHG7YHPHPY1A", "0WJWVRF0E30HY", "GRY1026TH1T6M"],
+      },
+      {
+        title: { fr: "Grillades et à-côtés", en: "Grill and sides" },
+        items: [
+          "H5QAG8XDM7KC0",
+          "D74FME072WNFE",
+          "93A61ZY15KTWY",
+          "DMC178ED7GTPC",
+          "YR956YC5NHQQG",
+          "N27C2RAXVV4Y8",
+          "Z98BT09DS5GRT",
+        ],
+      },
+    ],
+    heroItems: ["H5QAG8XDM7KC0", "RGHG7YHPHPY1A", "0WJWVRF0E30HY"],
+    kitchens: both([], []),
+    phone: null,
+    email: null,
+  },
 ];
-
-/** Ce site ne sert que BMBD (Bin Molle & Bin Dure). */
-export const BRANDS: Brand[] = GROUP_BRANDS.filter((b) => b.id === "bmbd");
 
 export const DEFAULT_BRAND_ID: BrandId = "bmbd";
 

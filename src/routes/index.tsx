@@ -24,11 +24,12 @@ import { LocationStrip } from "@/components/home/location-strip";
 import { PromoTicker } from "@/components/marketing/promo-ticker";
 import { FranchiseCareers } from "@/components/home/franchise-careers";
 import { OrderSheet } from "@/components/layout/order-sheet";
+import { usePPP } from "@/context/ppp-store";
+import { businessJsonLd, pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
 import { useBrand } from "@/context/brand";
 import { currentBrand, currentOrigin } from "@/lib/brand/current";
 import { brandJsonLd } from "@/lib/brand/schema";
-import { hasLogoArtwork } from "@/components/brand/brand-mark";
 import { itemForClover } from "@/lib/brand/facts";
 import { FranchiseShell } from "@/components/franchise/franchise-shell";
 import { BrandStorePage } from "@/components/franchise/brand-store";
@@ -38,8 +39,7 @@ import type { Brand } from "@/config/brands";
 /** Home of a franchise domain: the brand's store page, its schema.org and its own canonical address. */
 function franchiseHomeHead(brand: Brand) {
   const { title, description } = brandSeo(brand);
-  // The root head publishes the official artwork together with its dimensions and alt text.
-  const image = hasLogoArtwork(brand) ? undefined : itemForClover(brand.heroItems[0] ?? "")?.image;
+  const image = itemForClover(brand.heroItems[0] ?? "")?.image;
   return {
     meta: [
       { title },
@@ -55,19 +55,39 @@ function franchiseHomeHead(brand: Brand) {
 }
 
 export const Route = createFileRoute("/")({
-  head: () => franchiseHomeHead(currentBrand()),
+  head: () => {
+    const brand = currentBrand();
+    return brand.id === "bmbd" ? pppHomeHead() : franchiseHomeHead(brand);
+  },
   component: Index,
 });
 
+function pppHomeHead() {
+  return {
+    meta: [
+      { title: "Bin Molle & Bin Dure | Pizza, Chicken & Poutine in NDG" },
+      {
+        name: "description",
+        content:
+          "Order pickup or delivery from Bin Molle & Bin Dure in Notre-Dame-de-Grâce, 6280 Av. Somerled. Pizza, rotisserie chicken, poutine, shawarma and combo deals.",
+      },
+      { property: "og:title", content: "Bin Molle & Bin Dure NDG | Poulet · Pizza · Poutine" },
+      {
+        property: "og:description",
+        content:
+          "Voice and text food search, pickup or delivery, combos and PPP Rewards — 6280 Av. Somerled, Notre-Dame-de-Grâce.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: canonicalUrl("/") },
+    ],
+    links: [{ rel: "canonical", href: canonicalUrl("/") }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessJsonLd()) }],
+  };
+}
+
 function Index() {
-  const brand = useBrand();
-  if (brand.id !== "ppp") {
-    return (
-      <FranchiseShell>
-        <BrandStorePage brand={brand} origin={currentOrigin()} />
-      </FranchiseShell>
-    );
-  }
+  // Ordre Matt 2026-12-10 : chaque marque = clone de pppmtl.com, seul le logo/nom change.
   return <PPPIndex />;
 }
 

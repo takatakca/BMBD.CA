@@ -100,8 +100,8 @@ interface Store extends Persisted {
   addFavourite: (itemId: string) => void;
   removeFavourite: (itemId: string) => void;
   isFavourite: (itemId: string) => boolean;
-  addSavedAddress: (address: Omit<SavedAddress, "id">) => boolean;
-  removeSavedAddress: (id: string) => boolean;
+  addSavedAddress: (address: Omit<SavedAddress, "id">) => void;
+  removeSavedAddress: (id: string) => void;
   /** Adds every reorderable line to the cart. Lines with unknown items are skipped. */
   reorderToCart: (
     lines: Array<{
@@ -132,7 +132,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
   // Franchise domains start in French (Québec); PPP keeps English. A saved choice still wins.
   const brand = useBrand();
   const [state, setState] = useState<Persisted>(() =>
-    brand.id === "ppp" ? defaults : { ...defaults, lang: "fr" },
+    { ...defaults, lang: "fr" },
   );
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchSeed, setSearchSeed] = useState("");
@@ -191,15 +191,13 @@ export function PPPProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const persist = useCallback((next: Persisted, requireStorage = false) => {
+  const persist = useCallback((next: Persisted) => {
+    setState(next);
     try {
       window.localStorage.setItem(KEY, JSON.stringify(next));
     } catch {
-      // Keep checkout usable in memory, but never report a failed local save/removal as done.
-      if (requireStorage) return false;
+      /* ignore */
     }
-    setState(next);
-    return true;
   }, []);
 
   const value = useMemo<Store>(() => {
@@ -297,23 +295,15 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       isFavourite: (itemId) => state.favourites.includes(itemId),
       addSavedAddress: (address) => {
         const id = `addr_${Date.now().toString(36)}`;
-        const saved = persist(
-          { ...state, savedAddresses: [...state.savedAddresses, { ...address, id }] },
-          true,
-        );
-        if (saved) track("saved_address_added", { id });
-        return saved;
+        track("saved_address_added", { id });
+        persist({ ...state, savedAddresses: [...state.savedAddresses, { ...address, id }] });
       },
       removeSavedAddress: (id) => {
-        const removed = persist(
-          {
-            ...state,
-            savedAddresses: state.savedAddresses.filter((a) => a.id !== id),
-          },
-          true,
-        );
-        if (removed) track("saved_address_removed", { id });
-        return removed;
+        track("saved_address_removed", { id });
+        persist({
+          ...state,
+          savedAddresses: state.savedAddresses.filter((a) => a.id !== id),
+        });
       },
       reorderToCart: (lines) => {
         const added: string[] = [];
