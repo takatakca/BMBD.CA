@@ -83,3 +83,23 @@ undefined
 - CD run #8 `48673968053` pour `07b4a1e`: SHA guard success puis credentials failure `Missing BMBD_COOLIFY_API_TOKEN or COOLIFY_TOKEN repository secret.` Toutes les étapes Coolify et Live proof skipped; aucune opération/déploiement.
 - Public: /menu affiche BMBD, 17 catégories/195 produits et 3 promos téléphoniques distinctes (16,99/40,99/59,99); home H1 et adresses BMBD mais title legacy et footer PPP Direct. www/healthz/feed/logo/privacy inaccessibles au lecteur.
 - Drive connector DISABLED_BY_ADMIN. Notes GitHub actualisées; aucune commande, paiement ou création Clover. Mail TERMINÉ non envoyé.
+
+
+## Reprise continue — 11 décembre 2026, 10 h 36 HNE
+
+- Dépôt `takatakca/BMBD.CA`, main `f64026f247b3b754ba35ab0286882b29e48d809e`. PR #23 et #25 : fermées/mergées. Main app en production : `0a6e474638ca4d4496ffa8e75adc63cdca684f20`, attesté par le relevé curl/Chromium 10 h 30 HNE inclus dans BLOCKERS.md; #37 n'a changé que BLOCKERS.md.
+- CI main run `48813556669` (#190): completed/success, jobs PostgreSQL schema/tenant et typecheck/lint/tests/build/deploy safeguards, 2/2.
+- PR #38 documentaire : diff initial limité à BLOCKERS.md; run #191 `48814595877` terminé avec succès, 2/2. Cet addendum actualise BLOCKERS.md, STATUS.md, NOTES.md et WORKLOG.md sur la même branche avant la validation finale du nouveau HEAD.
+- Contrôle public web aujourd'hui : accueil BMBD et menu 17 catégories / 195 produits. Le texte extrait de l'accueil conserve un champ « Get our offers / Subscribe »; aucune soumission. Le lecteur web courant ne charge pas /healthz, API Clover, catalogue mobile ni /terms; ce n'est pas un code HTTP. Voir BLOCKERS.md pour les preuves indépendantes de 10 h 30.
+- Blocages opérateur : secret Actions `BMBD_COOLIFY_API_TOKEN`; variables Coolify `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN`/clé, `CLOVER_ECOMM_PRIVATE_KEY`, `CLOVER_WEBHOOK_SECRET`, `DATABASE_URL`, `PPP_ORDER_ACCESS_SECRET`; documents Loi 25/conditions approuvés; décision de Matt sur les libellés multi-marques. Les actions précises sont dans BLOCKERS.md.
+- Google Drive revalidé `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune écriture Drive possible. Aucun reset, achat, paiement, commande, changement Clover/DNS/Coolify ou courriel.
+
+
+## Workflows du 11 décembre — 10 h 42 HNE
+
+- Main CI run #190 48813556669 vert 2/2 sur f64026f.
+- CD #120 48813704298 : garde SHA successful; garde secret en échec exact « Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. » Synchronize/Queue/Observe skipped. Aucun appel Coolify. Public proof toujours exécutée: /healthz renvoie 0a6e474 au lieu de f64026f; la tête de main est documentaire et son diff applicatif nul. Fausse alarme de SHA exact sur commit docs, distincte du blocage de secret.
+- CD #121 48814796367 et #122 48816170711: skipped.
+- PR #34 CI #182 48810480240: PostgreSQL successful, build/TS/lint successful, un test échoue — assertion sur réponse d'impression incertaine, expected undefined to be false dans clover-fulfillment-worker.test.ts. Pas de désactivation/affaiblissement autorisé.
+- PR #36 CI #188 48812080699: success 2/2, mais reste DRAFT avec consigne explicite de ne pas fusionner/déployer.
+- Action exploitant/admin : ajouter le secret Actions BMBD limité à l'app Coolify, puis corriger le workflow pour ignorer proprement les merges docs-only sans confondre SHA documentaire et SHA applicatif. La CI d'un changement app doit toujours être alignée sur un exact SHA en production.

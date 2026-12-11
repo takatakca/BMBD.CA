@@ -91,3 +91,18 @@ Google Drive est présent dans le répertoire de plugins mais désactivé par l'
 - www root/menu, /healthz sur les deux domaines, /api/public/clover-menu, logo PNG et pages privacy/data-deletion non accessibles au lecteur. Curl direct échoue en résolution DNS dans ce runtime. Aucune preuve de SHA servi, de feed Clover live ou de TLS www.
 - Google Drive connector reste `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune synchronisation Drive réalisable ici. Les notes GitHub de continuité sont à jour.
 - Verdict toujours NON CERTIFIÉ LIVE. Aucun achat, paiement, création Clover, commande ou transaction. Courriel TERMINÉ non envoyé.
+
+
+## Reprise vérifiée — 11 décembre 2026, 10 h 36 HNE
+
+- Main = `f64026f247b3b754ba35ab0286882b29e48d809e`; le code applicatif confirmé en production est `0a6e474638ca4d4496ffa8e75adc63cdca684f20` (seul BLOCKERS.md diffère entre ce code et main, PR #37 documentaire).
+- CI main run `48813556669` (#190) : les deux jobs terminés avec succès.
+- PR #23 et #25 sont fusionnées. PR #34 (scheduler désactivé par défaut) et #36 (CI de test uniquement, explicitement sans merge ni déploiement) restent des brouillons et ne doivent pas être fusionnées sans les validations/autorisation du propriétaire. PR #38 documente les bloqueurs; vérification CI #191 verte sur son HEAD `95b4569` avant cet addendum.
+- Live : le lecteur web a relu l'accueil et le menu; celui-ci affiche 17 catégories / 195 produits. Le relevé curl/Chromium 10 h 30 de BLOCKERS.md est la preuve en place pour les healthchecks et les 66 URL. L'accès de mon lecteur web à `/healthz`, aux deux API et à `/terms` a échoué comme lecture, sans constituer un statut HTTP.
+- Reste : CD sans `BMBD_COOLIFY_API_TOKEN`; variables Clover / Hosted Checkout / webhook / DB / secret d'accès commande non provisionnées ou non validées; feed public 503 et checkout carte direct désactivé; Loi 25 et conditions FR/EN non approuvées; décision de Matt sur les mentions de succursale des autres marques.
+- Google Drive est `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, non installé. Aucune synchronisation Drive. Aucun achat, paiement, commande, changement DNS/Coolify/Clover ou courriel final.
+
+
+## Blocage CD et test scheduler — 11 décembre 2026, 10 h 42 HNE
+
+Le run CD #120 48813704298 a validé la tête CI mais s'est arrêté avant toute API Coolify, faute des trois secrets candidats BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN ou COOLIFY_API_TOKEN. Sa preuve publique a échoué car /healthz sert le code applicatif 0a6e474 alors que main f64026f est un commit documentaire; ce n'est pas une panne, mais le workflow ne distingue pas encore une modification documentation-only. CD #121/#122 skipped. PR #34 reste ouverte car son test « does not retry a physical print with an uncertain response » échoue (expected undefined to be false); ne jamais affaiblir la protection de non-réimpression. PR #36 test-only est vert mais DRAFT et explicitement no-merge/no-deploy. Actions et responsables exacts dans BLOCKERS.md.

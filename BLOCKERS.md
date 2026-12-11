@@ -2,7 +2,34 @@
 
 Signé Taktak. Seulement du vérifié. Dernière mise à jour : 2026-12-11.
 
-## Certification LIVE — 11 décembre 2026 (source de vérité actuelle)
+## État vérifié, blocages exacts et prochaines actions — 11 décembre 2026, 10 h 30 HNE (source de vérité actuelle)
+
+**Verdict : pas 100 % LIVE.** Le site vitrine et la commande par la boutique Clover hébergée sont en ligne et vérifiés. Le paiement par carte dans le site, le déploiement automatique et les pages légales restent bloqués par des actions du propriétaire. Aucun courriel envoyé, aucun achat, aucune remise à zéro, aucune modification Clover, DNS ou Coolify.
+
+### Vérifié à 10 h 30 HNE
+- `main` = `f64026f` (PR nº 37, notes seulement). Entre `0a6e474` et `main`, seul `BLOCKERS.md` change : la production sert le code applicatif de `main`. CI de `main` (run `48813556669`) : les deux jobs en succès.
+- `/healthz` → 200, commit `0a6e474638ca4d4496ffa8e75adc63cdca684f20`, sur `bmbd.ca`, `www.bmbd.ca`, `bmbd.on2go.ca`, `popoulet.on2go.ca` et `ppp.on2go.ca` : ces alias sont servis par la même app.
+- 66 URL internes uniques (11 du sitemap + liens de l'accueil et du menu) → toutes 200, aucune 404. `/terms` → 404, mais aucun lien de l'accueil, du menu ou du sitemap n'y mène.
+- `/api/public/clover-menu` → 503 « Live Clover menu unavailable ». `/api/mobile/v1/catalog` → 200, `checkout` = `{onlineOrdering:false, card:false, interac:false}`.
+- PR ouvertes : nº 34 (ordonnanceur de fulfillment, désactivé par défaut) et nº 36 (« TEST SEUL… sans fusion ni déploiement »). Ce sont des brouillons d'autres sessions, non fusionnés volontairement.
+- Drive : aucun texte approuvé de conditions d'utilisation, de délégation Loi 25 ou d'EFVP (recherche titres et texte « conditions », « Terms », « Loi 25 », « EFVP » depuis le 1er novembre). Le journal Drive BMBD contient seulement un « inventaire technique… pour l'EFVP — version de travail », non approuvé.
+
+### Blocages exacts (propriétaire)
+1. **Redéploiement / CD.** Aucune voie de déploiement autorisée pour cette session : l'API Coolify répond 401 sans jeton, le secret Actions manque, et le jeton n'a pas été fourni (formulaire refusé le 11 décembre). Effet aujourd'hui : aucun, la production = code de `main`. Effet futur : une fusion de code ne sera pas en ligne sans action manuelle.
+   - Action : GitHub → Settings → Secrets and variables → Actions → New repository secret `BMBD_COOLIFY_API_TOKEN` (jeton Coolify limité à l'app `td7hwku7bjyfq5gb82fotapc`). Relancer ensuite le dernier run « Deploy BMBD to Coolify » et vérifier que `/healthz` affiche le SHA de `main`.
+2. **Paiement par carte dans le site + menu Clover en direct.** Le code exige, dans les variables de l'app Coolify `td7hwku7bjyfq5gb82fotapc` : `CLOVER_MERCHANT_ID`, `CLOVER_ECOMM_PRIVATE_KEY` (Hosted Checkout), `CLOVER_WEBHOOK_SECRET`, `CLOVER_API_TOKEN` (ou `CLOVER_API_KEY`), `DATABASE_URL` (migrations appliquées) et `PPP_ORDER_ACCESS_SECRET`. Laisser `CLOVER_ENV` vide (= production). Sans ces variables, la commande passe par la boutique Clover hébergée (`https://www.clover.com/online-ordering/6280`, vérifiée).
+   - Action : saisir ces variables dans Coolify (jamais dans le chat ni les notes), redéployer, puis vérifier `/api/public/clover-menu` → 200 et `checkout.card=true` dans `/api/mobile/v1/catalog`. Aucun paiement de test sans l'accord de Matt.
+3. **Loi 25 et conditions d'utilisation.** Délégation écrite, inventaire des collectes et des tiers validé, EFVP approuvée et texte des conditions FR/EN : à fournir par Matt ou Pierre Lévesque dans le dossier Drive BMBD. Ensuite seulement : route `/terms` et lien de pied de page (la clé i18n `footer.terms` existe), test, PR.
+4. **Sites des 16 autres marques servis par la même app (`*.on2go.ca`).** La puce d'emplacement de l'accueil et `/order` affichent « BMBD NDG ». Les promotions téléphoniques disent « Appelez BMBD NDG », et `/offers` a pour titre « Offres BMBD ». Décision de Matt requise : quel lieu de ramassage afficher pour une marque franchisée. Cas Po Poulet : « Saint-Léonard seulement, NDG jamais mentionné », alors que le ramassage Clover se fait à NDG. Rien n'est corrigé avant cette décision. Ce point ne touche pas `bmbd.ca`.
+
+### Prochaines actions, dans l'ordre
+1. Propriétaire : secret `BMBD_COOLIFY_API_TOKEN` dans Actions.
+2. Propriétaire : variables Clover, `DATABASE_URL` et `PPP_ORDER_ACCESS_SECRET` dans Coolify, puis redéploiement.
+3. Session suivante, après 1 et 2 : vérifier `/healthz` = SHA de `main` (apex et www), `/api/public/clover-menu` → 200 et `checkout.card=true`. Pas de commande ni de paiement sans accord.
+4. Matt ou Pierre : textes Loi 25 et conditions → la session suivante crée `/terms`.
+5. Matt : libellé d'emplacement des marques franchisées → la session suivante corrige les 4 textes visés au point 4.
+
+## Certification LIVE — 11 décembre 2026, 10 h 15 HNE
 
 Cette section remplace les états « NON CERTIFIÉ » plus bas, qui décrivaient le 10 décembre. Relevés directs du 11 décembre 2026, depuis un accès réseau qui résout bmbd.ca (curl + Chromium).
 
@@ -299,3 +326,21 @@ Le dernier commit documentaire avant ce rectificatif est `1027f332360b2469e5b2a6
 - Owner/admin bloque toujours l'ajout du secret repository Actions `BMBD_COOLIFY_API_TOKEN` (token limité à app UUID `td7hwku7bjyfq5gb82fotapc`). Ne pas utiliser un token plus large et ne pas le poster dans les notes.
 - Site public: menu 17 catégories/195 produits, H1 BMBD et 3 offres téléphone distinctes sans bouton Add. Accueil demeure sur ancien HTML title Pizza/Chicken/Poutine, alt PPP et footer PPP Direct bien que le code main attende le title desserts et BMBD Direct. www, /healthz, feed Clover, logo, privacy/deletion inaccessibles; impossible de prouver le déploiement.
 - Drive toujours désactivé par admin; aucune écriture Drive possible. Pas de reset, achat, paiement ou ordre. Pas de mail TERMINÉ.
+
+
+## Recontrôle public de cette reprise — 11 décembre 2026, 10 h 36 HNE
+
+- Le lecteur web a récupéré `https://bmbd.ca/` et `https://bmbd.ca/menu` aujourd'hui. L'accueil présente la marque BMBD, les deux adresses, les heures et le téléphone; le menu affiche 17 catégories, 195 produits et le H1 « The full BMBD menu ».
+- Le texte public extrait de l'accueil affiche encore un champ « Get our offers » et un bouton « Subscribe ». Aucun formulaire n'a été soumis. C'est un écart visible à garder ouvert; je ne l'assimile pas au composant `StayInTheLoop` du code sans preuve que ce composant est celui rendu sur l'accueil.
+- Dans cette reprise, le lecteur web ne peut pas charger `/healthz`, `/api/public/clover-menu`, `/api/mobile/v1/catalog` ou `/terms`. C'est une limite d'accès de ce lecteur, pas un code HTTP observé et pas une preuve que ces URL sont en panne. Le relevé indépendant curl/Chromium à 10 h 30 HNE ci-dessus reste la preuve la plus récente disponible pour ces routes.
+- Aucun clic de commande, panier transmis, compte créé, consentement marketing, commande, paiement ou test d'envoi n'a été effectué.
+
+
+## Résultats des workflows et tests techniques — 11 décembre 2026, 10 h 42 HNE
+
+- CD #120 48813704298, pour f64026f247b3b754ba35ab0286882b29e48d809e : le contrôle « CI vérifie le main actuel » a réussi. Le contrôle credential a échoué explicitement : Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. Les étapes Synchronize, Queue deployment et Observe ont été ignorées. Aucun appel d'API Coolify ni déploiement n'a eu lieu.
+- La preuve publique (étape always()) a ensuite échoué car elle attendait le SHA documentaire f64026f, alors que /healthz renvoyait le SHA applicatif 0a6e474. Ces commits diffèrent seulement par des fichiers de notes : ce résultat est une fausse alarme de SHA exact lors d'un commit documentaire, pas une preuve que l'application est en panne. Le workflow CD doit détecter/ignorer les commits documentation-only, ou comparer le dernier SHA applicatif, en gardant le contrôle exact sur chaque changement applicatif. Ne pas contourner la validation du code.
+- CD #121 48814796367 et #122 48816170711 : jobs skipped, sans étapes ni appel Coolify.
+- CI de la PR #34, run #182 48810480240, HEAD f239d2a : PostgreSQL réussi; build, TypeScript et lint réussis; tests échoués sur un seul test src/lib/orders/__tests__/clover-fulfillment-worker.test.ts — « does not retry a physical print with an uncertain response », assertion ligne 205 : expected undefined to be false; 325 tests réussis, 14 ignorés, 1 échec. Ne pas enlever ce test ni autoriser la réimpression après une réponse incertaine.
+- La PR #36, qui corrige le sélecteur de requête du test sans changer le code applicatif, a un run #188 48812080699 vert 2/2; elle reste DRAFT et explicitement sans droit de fusion/déploiement. La PR #34 reste DRAFT jusqu'à correction de son test sur sa branche canonique et fourniture par Matt des identifiants/autorisation tenant et du provisioning qui lui manquent.
+- Prochaine action exploitant/admin CD : ajouter le secret repository Actions BMBD_COOLIFY_API_TOKEN, scope strict à l'app Coolify BMBD td7hwku7bjyfq5gb82fotapc. Après, corriger le traitement documentation-only du workflow; ensuite seulement synchroniser/déployer le SHA applicatif et prouver /healthz, pages, ressources et Clover.

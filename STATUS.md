@@ -1,5 +1,18 @@
 # STATUS — BMBD.CA
 
+## Mise à jour de continuité — 11 décembre 2026, 10 h 36 HNE
+
+État source : `takatakca/BMBD.CA`, branche `main`, HEAD documentaire `f64026f247b3b754ba35ab0286882b29e48d809e`. Le code applicatif servi est `0a6e474638ca4d4496ffa8e75adc63cdca684f20`; la différence entre les deux est documentaire (BLOCKERS.md via PR #37). CI de main : run `48813556669` (#190), terminé avec succès pour les deux jobs (PostgreSQL/tenancy et build/typecheck/lint/tests + garde-fous Coolify offline).
+
+Vérification publique disponible :
+- `bmbd.ca/` et `bmbd.ca/menu` relus aujourd'hui par le lecteur web : accueil BMBD et deux succursales; menu 17 catégories / 195 produits.
+- Le relevé curl/Chromium à 10 h 30 HNE consigné dans BLOCKERS.md atteste `/healthz` = `0a6e474` sur apex, www et alias, et 66 URL internes en HTTP 200.
+- Le lecteur web de la présente reprise ne peut pas charger `/healthz`, `/api/public/clover-menu`, `/api/mobile/v1/catalog` ni `/terms`; ne pas convertir cette limite d'accès en constat de panne.
+- La page d'accueil publique expose encore « Get our offers / Subscribe » dans le texte extrait. Aucun formulaire soumis.
+
+Toujours PAS TERMINÉ : feed Clover direct 503 et commande intégrée désactivée selon le relevé 10 h 30; commande possible via boutique Clover hébergée, sans transaction effectuée; déploiement CD nécessite le secret Actions `BMBD_COOLIFY_API_TOKEN`; `/terms` attend les textes FR/EN validés, la délégation écrite, l'inventaire et l'EFVP; la décision de Matt sur le libellé de lieu des 16 autres marques reste distincte de BMBD. Google Drive recontrôlé : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun miroir Drive synchronisé. Pas de courriel envoyé.
+
+
 Date : 2026-12-10  
 Référence applicative vérifiée : `5eb290fccd0bf4fd14b0da0d5c9da484e0045593`
 État global : **PAS TERMINÉ — déploiement live et éléments externes non certifiés**.
@@ -65,3 +78,11 @@ Google Drive : connecteur référencé mais `DISABLED_BY_ADMIN`, installation `N
 - Menu public: 17 catégories, 195 produits, 3 offres par téléphone hors Add/panier. Accueil: titre HTML legacy Pizza/Chicken/Poutine et footer PPP Direct; source attend title desserts et BMBD Direct.
 - www, healthz, API Clover, logo, privacy/deletion non accessibles au lecteur; aucun SHA LIVE vérifié. NON CERTIFIÉ LIVE.
 - Google Drive non disponible car disabled by admin.
+
+
+## CD et PR techniques revérifiés — 11 décembre 2026, 10 h 42 HNE
+
+- Main CI #190: successful 2/2.
+- CD #120: SHA guard passed, credential guard failed (missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN, COOLIFY_API_TOKEN); no Coolify API write/deploy. Its public proof ran anyway and found live app SHA 0a6e474 vs docs-only main SHA f64026f; this is a docs-only exact-SHA mismatch, not site outage. #121 and #122 skipped.
+- PR #34 scheduler: current head CI run #182 has one failing test for uncertain physical print result; PostgreSQL and static checks pass. PR #36 offline integration test CI #188 is green but deliberately draft/no merge/no deploy. Missing master merchant UUID, BMBD source vendor ID, tenant mapping, read-only API key and production DB migrations remain owner/operator blockers.
+- This update leaves overall result NOT 100%: production hosted Clover checkout works as fallback according to prior direct verification, but embedded card checkout/menu API remains disabled, legal/EFVP documents unapproved, Actions deployment secret absent, and non-BMBD franchise location labels await Matt.
