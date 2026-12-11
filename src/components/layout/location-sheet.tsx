@@ -241,3 +241,56 @@ function LocationRow({
     </div>
   );
 }
+
+function BrandKitchenGroup({
+  options,
+  selectedId,
+}: {
+  options: ReturnType<typeof brandKitchenOptions>;
+  selectedId: string;
+}) {
+  const { t, lang, setSelectedLocationId, closeLocationSheet } = usePPP();
+  if (options.length === 0) {
+    return (
+      <p className="mt-6 border border-dashed border-border p-4 text-sm text-muted-foreground">
+        {t(
+          "No approved kitchen is listed for this brand yet.",
+          "Aucune cuisine approuvée n'est encore inscrite pour cette marque.",
+        )}
+      </p>
+    );
+  }
+
+  return (
+    <div className="mt-6">
+      <p className="text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+        {t("Kitchens for this brand", "Cuisines de cette marque")}
+      </p>
+      <ul className="mt-2 space-y-3">
+        {options.map((option) => {
+          const selected = option.locationId === selectedId;
+          const label = lang === "fr" ? option.labelFr : option.labelEn;
+          return (
+            <li key={option.kitchen}>
+              <button
+                type="button"
+                aria-pressed={selected}
+                onClick={() => {
+                  setSelectedLocationId(option.locationId);
+                  closeLocationSheet();
+                }}
+                className={"w-full rounded-2xl border p-4 text-left transition-colors focus-ppp " +
+                  (selected ? "border-primary bg-card" : "border-border bg-card")}
+              >
+                <span className="block font-display text-xl uppercase">{label}</span>
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  {t("Kitchen serving this brand", "Cuisine desservant cette marque")}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
