@@ -5,6 +5,8 @@ const source = (name: string) => readFileSync(new URL(name, import.meta.url), "u
 const about = source("../about.tsx");
 const help = source("../help.tsx");
 const faq = source("../faq.tsx");
+const support = source("../support.index.tsx");
+const contact = source("../contact.tsx");
 const orderSheet = source("../../components/layout/order-sheet.tsx");
 
 describe("franchise internal pages do not claim BMBD-specific facts", () => {
@@ -32,6 +34,23 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
     expect(faq).toContain('brand.id === "bmbd" ? (');
     expect(faq).toContain("<FaqList />");
     expect(faq).toContain("Answers about franchise-specific orders");
+  });
+
+  it("does not expose the BMBD support router on a franchise domain", () => {
+    expect(support).toContain("const brand = currentBrand()");
+    expect(support).toContain("const brand = useBrand()");
+    expect(support).toContain('if (brand.id !== "bmbd")');
+    expect(support).toContain("const phone = brandPhone(brand)");
+    expect(support).toContain("Support messages and order history are not connected");
+    expect(support).toContain("<SupportRouter />");
+  });
+
+  it("keeps the BMBD corporate address and callback form off franchise contact pages", () => {
+    expect(contact).toContain("const brand = currentBrand()");
+    expect(contact).toContain("const brand = useBrand()");
+    expect(contact).toContain('if (brand.id !== "bmbd")');
+    expect(contact).toContain("Other contact addresses, social accounts and forms");
+    expect(contact).toContain("pppBusiness.email");
   });
 
   it("uses neutral ordering copy on franchises without altering the existing checkout callback", () => {
