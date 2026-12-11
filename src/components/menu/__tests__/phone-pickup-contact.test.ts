@@ -8,9 +8,7 @@ describe("phone-only pickup offers on shared brand domains", () => {
     const contact = phonePickupContact(getBrand("bmbd"));
     expect(contact.href).toBe(pppBusiness.phone.href);
     expect(contact.display).toBe(pppBusiness.phone.display);
-    expect(contact.copy.en).toBe(
-      "Prices before tax. Call BMBD NDG to order and confirm pickup.",
-    );
+    expect(contact.copy.en).toBe("Prices before tax. Call BMBD NDG to order and confirm pickup.");
     expect(contact.copy.fr).toContain("Appelez BMBD NDG");
     expect(contact.copy.es).toContain("Llama a BMBD NDG");
   });
