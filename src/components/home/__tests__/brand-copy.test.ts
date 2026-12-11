@@ -10,29 +10,16 @@ const locationSheet = readFileSync(
   new URL("../../layout/location-sheet.tsx", import.meta.url),
   "utf8",
 );
+const orderSheet = readFileSync(
+  new URL("../../layout/order-sheet.tsx", import.meta.url),
+  "utf8",
+);
+const mobileOrderBar = readFileSync(
+  new URL("../../layout/mobile-order-bar.tsx", import.meta.url),
+  "utf8",
+);
 const rewardsRoute = readFileSync(new URL("../../../routes/rewards.tsx", import.meta.url), "utf8");
 const orderRoute = readFileSync(new URL("../../../routes/order.tsx", import.meta.url), "utf8");
-const orderSheet = readFileSync(
-  new URL("../../layout/order-sheet.tsx", import.meta.url),
-  "utf8",
-);
-const mobileOrderBar = readFileSync(
-  new URL("../../layout/mobile-order-bar.tsx", import.meta.url),
-  "utf8",
-);
-const hero = readFileSync(new URL("../hero.tsx", import.meta.url), "utf8");
-const locationSheet = readFileSync(
-  new URL("../../layout/location-sheet.tsx", import.meta.url),
-  "utf8",
-);
-const orderSheet = readFileSync(
-  new URL("../../layout/order-sheet.tsx", import.meta.url),
-  "utf8",
-);
-const mobileOrderBar = readFileSync(
-  new URL("../../layout/mobile-order-bar.tsx", import.meta.url),
-  "utf8",
-);
 
 describe("shared homepage brand isolation", () => {
   it("gets marketplace destinations from the selected brand, never BMBD's global list", () => {
@@ -57,7 +44,7 @@ describe("shared homepage brand isolation", () => {
   it("never shows BMBD-only social posts or ratings on another brand's site", () => {
     expect(socialBand).toContain('if (brand.id !== "bmbd") return null;');
     expect(hero).toContain('brand.id === "bmbd" && pppBusiness.googleProfile.rating != null');
-    expect(hero).toContain("KITCHENS[kitchen].labelFr");
+    expect(hero).toContain("brandKitchenOptions(brand)");
   });
 
   it("uses the current domain brand in location labels and page metadata", () => {
@@ -66,19 +53,8 @@ describe("shared homepage brand isolation", () => {
     expect(rewardsRoute).toContain("useBrand()");
     expect(orderRoute).toContain("currentBrand()");
     expect(orderRoute).not.toContain("Order Online | Bin Molle & Bin Dure NDG");
-
-  it("never presents the shared BMBD NDG selector on a franchise domain", () => {
-    expect(hero).toContain("brandKitchenOptions(brand)");
-    expect(hero).toContain("selectedBrandKitchen.id");
-    expect(hero).toContain('brand.id === "bmbd"');
-    expect(locationSheet).toContain('brand.id === "bmbd" ?');
-    expect(locationSheet).toContain("<BrandKitchenGroup");
-    expect(locationSheet).toContain("brandKitchenOptions(brand)");
-    expect(locationSheet).toContain("option.labelFr");
-    expect(orderSheet).toContain("useSelectedBrandKitchenLocation()");
-    expect(mobileOrderBar).toContain("useSelectedBrandKitchenLocation()");
-    expect(orderYourWay).toContain("useSelectedBrandKitchenLocation()");
   });
+
   it("uses brand-declared kitchens instead of the shared BMBD NDG selector", () => {
     expect(hero).toContain("brandKitchenOptions(brand)");
     expect(hero).toContain("selectedBrandKitchen.id");
@@ -89,6 +65,5 @@ describe("shared homepage brand isolation", () => {
     expect(orderSheet).toContain("useSelectedBrandKitchenLocation()");
     expect(mobileOrderBar).toContain("useSelectedBrandKitchenLocation()");
     expect(orderYourWay).toContain("useSelectedBrandKitchenLocation()");
-  });
   });
 });
