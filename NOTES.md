@@ -372,3 +372,14 @@ Aucun email/draft, aucune approbation/review, aucun partage de données personne
 - Mainteneur + Matt : review PR BMBD #42; Matt : arbitrage explicite 10-vs-195 pour Place Afrique + validation mapping/prix/canaux; opérateur : après autorisation, preuve apex/www exact SHA, Clover feed 200/parité catalogue et /terms; Matt/TAKATAK : provisioning #34; Matt/Pierre : B12/Loi 25/EFVP/conditions FR/EN; admin intégrations : réactiver Drive.
 
 **Verdict : progrès réel sur Place Afrique — alias HTTPS/healthz exact-SHA prouvé — mais BMBD non certifié 100 % LIVE.** Aucune fusion #42/#34/#36/PR Place Afrique, review/approbation, courriel/brouillon, commande, achat/paiement, migration ou déploiement applicatif effectué.
+
+## 2026-12-11 — Produit Clover « service traiteur NOEL » ajouté (ordre Matt)
+
+- Article Clover 7X4NWSHNHSJTM, 434,88 $, description « SERVICE TRAITEUR COMPLET 15 PERSONNE », sans catégorie ni modificateurs dans Clover ; photo Clover affichée via son URL cloverstatic (repli v.image dans bmbd-v3.ts, aucun binaire poussé).
+- Ajouté sans doublon au menu partagé (menu.v3.json 198→199, menu en ligne 195→196, commandables 192→193) : visible sur PPP et tous les sous-domaines on2go.ca servis par cette app, catégorie site « Family Combos ».
+- Snapshot Clover et clover-item-map mis à jour à la main avec les données exactes de Matt ; à régénérer au prochain `clover:snapshot`.
+- Aucun courriel, aucun paiement. — Taktak
+
+## Alias .ca clones PPP — 2026-12-11 (Taktak)
+Ordre Matt clones PPPMTL partout. CA_DOMAIN_BRANDS: boloncafe.ca->Bolon, nutritionshake.ca->NutriShake, dejeunermontreal.ca->Déjeuner Montréal, pitalibanais.ca->Pita Libanais, mythosgo.ca->Mythos, pizzaalgerie.ca->Pizza Algérie, pouletexpress.ca->Poulet Express, placeafrique.ca->Place Afrique (+www). Même menu traiteur NOEL 434,88. inntime.ca exclu intouché. Coolify bmbd sert déjà ces hôtes; DNS morts = parent navigateur Mochahost, A -> 209.145.49.63, MX intacts. (garde : alias-ca-clones-ppp-2026-12-11)
+— Taktak
