@@ -122,3 +122,14 @@ undefined
 - PR #34 remains draft/unmerged pending missing owner-provided master merchant UUID, BMBD local_vendor_id, approved tenant UUID, pre-provisioned source_merchants row for bmbd, read-only TAKATAK_BMBD_API_KEY, production Clover config, and authorized production migration window for PostgreSQL 0001–0003. Branch base a0d25e9 is behind current main; realign + rerun CI after owners supply config.
 - PR #36 remains draft with explicit no-merge/no-deploy, CI #188 green 2/2 on its old integration head; it does not authorize merging/deploying the scheduler.
 - No production migration, worker enablement, order, print or payment.
+
+
+## Reprise post-PR #40 — 11 décembre 2026, 10 h 56 HNE
+
+- PR #40 squash merged main at 77bbc3647cd668527dcae7837ba222630a814451; only deploy-bmbd-coolify.yml + test_bmbd_deploy.py changed. CI #208 48818992546 completed success 2/2 incl. PostgreSQL and security suite. Main push CI #209 48819182773 still pending at latest poll.
+- CD #137 48819195234 completed/skipped because it is linked to PR #40 pull_request CI, not the push main run. No deployment performed. Must verify CD main after #209 completes.
+- Scope now fails closed for nested Markdown: only .md at repository root and exact deployment workflow/test files skip app deploy. Nested Markdown examples trigger exact-SHA deployment path and require token.
+- Read-only public: root has addresses, hours, phone, online Clover and UberEats. Still shows Get our offers/Subscribe in parsed page; its code source not yet determined (StayInTheLoop imported on /connect, not index/footer), don't make blind code deletion. Menu public = 17 categories / 195 products. Web reader unable to open healthz, two API endpoints, /terms; record prior direct probe instead: 0a6e474 health SHA, Clover menu API 503, /terms 404, 66 internal URLs HTTP 200.
+- Secret absent at CD #120 guard (exact message); no current secret listing action available; next admin action: repository Actions secret BMBD_COOLIFY_API_TOKEN scoped to Coolify app td7hwku7bjyfq5gb82fotapc. Do not share value over chat.
+- PR34 green CI #203 2/2 but draft/outdated base and pending owner IDs/source merchant pre-provision/tenant/key/config/migrations; PR36 draft/no merge/no deploy, CI #188 green. No scheduler activation/migrations LIVE.
+- Drive disabled by admin / unavailable / not installed; no Drive update. No email, payments, orders, prints, production API writes or deployment.
