@@ -78,8 +78,14 @@ export function ItemSheet({
         aria-label={name}
         className="flex max-h-[92dvh] w-full max-w-2xl flex-col border border-border bg-card promo-in"
       >
-        <div className="relative">
-          <MenuImage src={item.image} alt={name} variant="promo" priority />
+        <div className="relative min-h-14">
+          <MenuImage
+            src={item.image}
+            alt={name}
+            variant="promo"
+            className="max-h-[32dvh]"
+            priority
+          />
           <div className="absolute right-3 top-3 flex gap-2">
             <button
               type="button"
