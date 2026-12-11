@@ -96,7 +96,10 @@ function dbFixture(
         rows = [
           {
             orders_ready: schemaReady,
+            webhooks_ready: schemaReady,
             outbox_ready: schemaReady,
+            create_order_ready: schemaReady,
+            record_payment_ready: schemaReady,
             claim_ready: schemaReady,
             finish_ready: schemaReady,
             quarantine_ready: schemaReady,
