@@ -9,31 +9,36 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { FaqList } from "@/components/support/faq-list";
 import { usePPP } from "@/context/ppp-store";
 import { canonicalUrl } from "@/config/site";
+import { useBrand } from "@/context/brand";
+import { currentBrand } from "@/lib/brand/current";
+import { brandPhone } from "@/config/brands";
 
 export const Route = createFileRoute("/faq")({
-  head: () => ({
-    meta: [
-      { title: "FAQ | Bin Molle & Bin Dure" },
-      {
-        name: "description",
-        content:
-          "Answers about ordering, pickup, delivery, third-party apps, accounts, rewards, gift cards, locations and careers at Bin Molle & Bin Dure.",
-      },
-      { property: "og:title", content: "BMBD FAQ" },
-      {
-        property: "og:description",
-        content: "Searchable answers about ordering, delivery, accounts and BMBD locations.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/faq") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const title = `FAQ | ${brand.name}`;
+    const description = brand.id === "bmbd"
+      ? "Answers about ordering, pickup, delivery, third-party apps, accounts, rewards, gift cards, locations and careers at Bin Molle & Bin Dure."
+      : `Questions about ${brand.name} in Montréal. Confirm ordering, pickup and delivery options with the restaurant before placing an order.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/faq") }],
+    };
+  },
   component: FaqPage,
 });
 
 function FaqPage() {
   const { t } = usePPP();
+  const brand = useBrand();
+  const phone = brandPhone(brand);
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
       <PPPHeader />
@@ -56,7 +61,29 @@ function FaqPage() {
           </div>
         </section>
         <div className="mx-auto max-w-3xl px-3 py-6 sm:px-6 lg:py-12">
-          <FaqList />
+          {brand.id === "bmbd" ? (
+            <FaqList />
+          ) : (
+            <section className="border border-border bg-card p-5 text-sm text-muted-foreground">
+              <h2 className="font-display text-2xl uppercase text-foreground">
+                {t(
+                  "Confirm with the restaurant",
+                  "À confirmer auprès du restaurant",
+                  "Consulta con el restaurante",
+                )}
+              </h2>
+              <p className="mt-3">
+                {t(
+                  "Answers about franchise-specific orders, pricing, rewards and gift cards are not verified yet. Use the menu or contact the restaurant before ordering.",
+                  "Les réponses propres à cette franchise sur les commandes, les prix, la fidélité et les cartes-cadeaux ne sont pas encore vérifiées. Consultez le menu ou joignez le restaurant avant de commander.",
+                  "Las respuestas sobre pedidos, precios, recompensas y tarjetas de regalo de esta marca aún no están verificadas. Consulta el menú o contacta con el restaurante antes de pedir.",
+                )}
+              </p>
+              <a href={`tel:${phone.e164}`} className="mt-4 inline-block text-accent underline">
+                {phone.display}
+              </a>
+            </section>
+          )}
         </div>
       </main>
       <PPPFooter />
