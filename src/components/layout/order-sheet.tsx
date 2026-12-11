@@ -17,6 +17,7 @@ export function OrderSheet() {
   const { orderSheetOpen, closeOrderSheet, mode, setMode, openLocationSheet, locationId, t, lang } =
     usePPP();
   const brand = useBrand();
+  const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
   // PPP's own store links on bmbd.ca; the brand's live store pages on a franchise domain.
   const selected = useSelectedRestaurantLocation();
   const orderingChannels = useOrderingChannels(lang, selected);
@@ -129,7 +130,7 @@ export function OrderSheet() {
                     ? address
                       ? `${t("Delivering to", "Livraison à", "Entrega a")} · ${address}`
                       : t("Add a delivery address", "Ajouter une adresse", "Añadir una dirección")
-                    : (location?.name ??
+                    : (location?.name.replace(/^BMBD/, brandLabel) ??
                       t("Choose a location", "Choisir un emplacement", "Elegir un local"))}
                 </span>
               </button>

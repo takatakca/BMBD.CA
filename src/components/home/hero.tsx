@@ -155,7 +155,8 @@ export function Hero() {
                 >
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
                   <span className="truncate text-[0.65rem] font-bold uppercase tracking-widest">
-                    {location?.name ?? t("Choose a location", "Choisir un emplacement")}
+                    {location?.name.replace(/^BMBD/, brandShort) ??
+                      t("Choose a location", "Choisir un emplacement")}
                   </span>
                 </button>
               </div>
