@@ -27,6 +27,7 @@ import type { MenuItem } from "@/data/menu";
 import { pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
 import { currentBrand } from "@/lib/brand/current";
+import { useBrand } from "@/context/brand";
 
 export const Route = createFileRoute("/order")({
   validateSearch: (
@@ -61,6 +62,8 @@ function OrderPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/order" });
   const location = useSelectedLocation();
+  const brand = useBrand();
+  const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
   const categories = useMemo(() => orderCategories(locationId), [locationId]);
   const { category, item, q } = search;
   const link = useMemo(
@@ -220,7 +223,7 @@ function OrderPage() {
               onClick={openLocationSheet}
               className="hidden truncate border border-border px-3 py-2.5 text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp lg:block"
             >
-              {location?.name ??
+              {location?.name.replace(/^BMBD/, brandLabel) ??
                 t("Choose a location", "Choisir un emplacement", "Elegir una sucursal")}
             </button>
           </div>
