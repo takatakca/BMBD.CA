@@ -74,13 +74,21 @@ function dbFixture(
   saved: InternalOrder | null = paidOrder,
   completion = "DONE",
   expired = 0,
+  schemaReady = true,
 ) {
   const queries: { sql: string; args: readonly unknown[] }[] = [];
   const client: PppSqlClient = {
     async query<Row>(sql: string, args: readonly unknown[] = []) {
       queries.push({ sql, args });
       let rows: unknown[] = [];
-      if (sql.includes("ppp.quarantine_expired_prints")) rows = [{ count: expired }];
+      if (sql.includes("to_regclass('ppp.orders')")) rows = [{
+        orders_ready: schemaReady, outbox_ready: schemaReady, claim_ready: schemaReady,
+        finish_ready: schemaReady, quarantine_ready: schemaReady,
+      }];
+      else if (sql.includes("oldest_due_age_ms")) rows = [{
+        due_count: 2, running_count: 1, failed_count: 3, oldest_due_age_ms: 12500,
+      }];
+      else if (sql.includes("ppp.quarantine_expired_prints")) rows = [{ count: expired }];
       else if (sql.includes("ppp.claim_due_fulfillment")) rows = task ? [task] : [];
       else if (sql.includes("SELECT order_document FROM ppp.orders"))
         rows = saved ? [{ order_document: saved }] : [];
@@ -122,6 +130,10 @@ describe("Clover fulfillment batch (mocked DB and provider)", () => {
       retry: 0,
       manualReview: 0,
       quarantinedPrints: 0,
+      queueDue: 2,
+      queueRunning: 1,
+      queueFailed: 3,
+      oldestDueAgeMs: 12500,
     });
     expect(titleCloverOrder).not.toHaveBeenCalled();
     expect(printCloverOrder).not.toHaveBeenCalled();
@@ -161,6 +173,17 @@ describe("Clover fulfillment batch (mocked DB and provider)", () => {
     const finish = db.queries.find((q) => q.sql.includes("ppp.finish_fulfillment"));
     expect(finish?.args[3]).toBe(false);
     expect(finish?.args[5]).toBe(false);
+  });
+
+  it("fails closed before Clover calls when PostgreSQL migrations are missing", async () => {
+    const db = dbFixture(work, paidOrder, "DONE", 0, false);
+    await expect(
+      processPppCloverFulfillmentBatch(db.pool, work.tenant_id),
+    ).rejects.toThrow("PostgreSQL fulfillment schema is not ready");
+    expect(orderForPayment).not.toHaveBeenCalled();
+    expect(titleCloverOrder).not.toHaveBeenCalled();
+    expect(printCloverOrder).not.toHaveBeenCalled();
+    expect(db.queries.some((q) => q.sql.includes("ppp.claim_due_fulfillment"))).toBe(false);
   });
 
   it("counts expired print claims without automatically reprinting", async () => {
