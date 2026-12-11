@@ -3,6 +3,7 @@ import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
 import { ArrowUpRight, Bell, MapPin, Phone, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import {
   dailySchedule,
   canOrder,
@@ -18,6 +19,7 @@ import {
  */
 export function LocationSheet() {
   const { locationSheetOpen, closeLocationSheet, mode, setMode, t } = usePPP();
+  const brand = useBrand();
   const selected = useSelectedRestaurantLocation();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -36,7 +38,7 @@ export function LocationSheet() {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl uppercase">{t("Your BMBD", "Votre BMBD")}</h2>
+            <h2 className="font-display text-2xl uppercase">{brand.name}</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {t(
                 "Pick a restaurant and how you want your order.",
