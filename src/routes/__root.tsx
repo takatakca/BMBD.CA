@@ -16,7 +16,7 @@ import { PPPProvider, usePPP } from "../context/ppp-store";
 import { CustomerSessionProvider } from "../lib/customer/session";
 import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
 import { htmlLangFor } from "../i18n/types";
-import { BrandProvider } from "../context/brand";
+import { BrandProvider, useBrand } from "../context/brand";
 import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
 import {
   BMBD_LOGO_ORIGINAL,
@@ -247,13 +247,17 @@ const LOCALIZED_TITLES: Record<string, Record<"en" | "fr" | "es", string>> = {
 
 function HtmlLangSync() {
   const { lang } = usePPP();
+  const brand = useBrand();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   // Le titre d'onglet suit la langue choisie (pages listées ci-dessus ; les autres gardent leur titre).
   useEffect(() => {
     const titles = LOCALIZED_TITLES[pathname.replace(/\/+$/, "") || "/"];
-    if (titles) document.title = titles[lang as "en" | "fr" | "es"] ?? titles.en;
-  }, [lang, pathname]);
+    // Franchise titles already use the resolved brand in their route head.
+    // Never replace them with the BMBD-only localized title map after hydration.
+    if (brand.id === "bmbd" && titles)
+      document.title = titles[lang as "en" | "fr" | "es"] ?? titles.en;
+  }, [lang, pathname, brand.id]);
 
   useEffect(() => {
     document.documentElement.lang = htmlLangFor(lang);
