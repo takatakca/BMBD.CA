@@ -396,3 +396,16 @@ Aucun email/draft, aucune approbation/review, aucun partage de données personne
 8. **Administrateur d'intégrations** : Google Drive re-vérifié par recherche de plugin : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun accès Drive, aucune synchronisation.
 
 **Verdict : BMBD / Place Afrique pas finalisé à 100 %.** CI BMBD main et PR #42 sont vertes, mais PR #42 attend une revue, le CD est documentaire/skipped pour déploiement, l'exact-SHA apex/www et Clover ne sont pas certifiés, menu/brand scope et les dossiers conformité/provisioning restent ouverts. Aucun email/draft, review/approbation, partage de données, accès secret, déploiement applicatif, changement Coolify/DNS/Clover, migration LIVE, commande, achat ou paiement effectué.
+
+
+## 2026-12-11 — Recontrôle approfondi — 18:12 UTC
+
+1. BMBD GitHub : main c750af5742ebaf98b03e5cdb844414ac7ade6d36; CI #239 48844081138 completed/success 2/2. Compare depuis le SHA app 007932617ff5f6e41cd911555f3f80ed35316796 : sept commits, uniquement six fichiers Markdown.
+2. PR #42 : OPEN/DRAFT, head 9fb0d7e3291d2664db59c151d3e1b0f8975b825b, base main, behind 0, ahead 35, mergeable, 0 reviews; CI #240 48844707109 success 2/2.
+3. CD #169 48844221573 success documentaire seulement; credential, sync, queue, observe et exact-LIVE skipped. CD #170 48844830443 skipped.
+4. Place Afrique PR #1 : head 7fe112c95bc1e44696b473f8127886911b82c27f, run CI #46 48844390072 completed/success 3/3. Job navigateur / réseau consulté dans logs.
+5. PlaceAfrique public GET du 2026-12-11T18:12:52Z : DNS 209.145.49.63; six paths /,/menu,/order,/robots.txt,/sitemap.xml,/healthz en HTTP 200; curl HTTPS ssl verify result 0; certificat Let's Encrypt YR2 CN/SAN placeafrique.on2go.ca, valid 11 Dec 2026–11 Mar 2027; health status ok, service bmbd, SHA 0079326...
+6. Playwright GET-only sur /,/menu,/order,/rewards,/gift-cards, mobile 390px : HTTP 200, identité Place Afrique, pas PPP Pizzeria/PPP Direct, pas overflow ni page errors. Home 192 items; menu 17 catégories/195 produits; one BMBD mention on both pages; order route has no sample external Clover/Uber/Doordash/Skip href; rewards/gift-cards not active/confirmed. No auth, form submission, checkout or order.
+7. Comparaison contrat PR#1 vs rendu : PR décrit 10 plats Place Afrique; site public affiche 195 produits et plats génériques BMBD. Noté comme décision Matt, aucun menu/prix modifié.
+8. Bmbd.ca apex/www endpoints: web reader cannot fetch healthz/Clover/terms; direct curl current runtime cannot resolve apex/www/Place Afrique. This runtime failure is DNS and not HTTP proof. Public root and menu bmbd.ca still readable in web reader: 192 articles / 17 catégories-195 products.
+9. Drive rechecked DISABLED_BY_ADMIN, NOT_AVAILABLE, installed=false; not synced. No email, purchase, merge/review, deploy, migration, order or payment.
