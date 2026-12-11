@@ -1,6 +1,6 @@
 /**
  * Address search for the delivery form, from the browser, with free OpenStreetMap services (no key, no cost):
- *   - suggestions while typing: Photon (photon.komoot.io), which allows search-as-you-type at fair use;
+ *   - opt-in suggestions while typing: Photon (photon.komoot.io), which allows search-as-you-type at fair use;
  *   - "Use my location": the device's position, then ONE Nominatim reverse lookup per tap
  *     (nominatim.openstreetmap.org; its policy forbids autocomplete, allows this).
  * Data © OpenStreetMap contributors (ODbL) — the form shows the credit. Everything here fails soft: the customer can
@@ -57,7 +57,13 @@ export async function searchAddresses(
     bbox: MONTREAL_BBOX,
   });
   try {
-    const res = await fetch(`https://photon.komoot.io/api/?${params}`, signal ? { signal } : {});
+    const res = await fetch(`https://photon.komoot.io/api/?${params}`, {
+      signal: signal ?? null,
+      referrerPolicy: "no-referrer",
+      credentials: "omit",
+      cache: "no-store",
+      redirect: "error",
+    });
     if (!res.ok) return [];
     const body = (await res.json()) as {
       features?: Array<{ properties?: Props; geometry?: { coordinates?: [number, number] } }>;
@@ -88,7 +94,12 @@ export function currentPosition(): Promise<{ lat: number; lng: number } | null> 
   });
 }
 
-export async function addressAt(lat: number, lng: number): Promise<AddressSuggestion | null> {
+export async function addressAt(
+  lat: number,
+  lng: number,
+  signal: AbortSignal,
+): Promise<AddressSuggestion | null> {
+  if (signal.aborted) return null;
   const params = new URLSearchParams({
     format: "jsonv2",
     lat: String(lat),
@@ -98,7 +109,14 @@ export async function addressAt(lat: number, lng: number): Promise<AddressSugges
     "accept-language": "fr",
   });
   try {
-    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?${params}`);
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?${params}`, {
+      signal,
+      // Identify our site to Nominatim without disclosing checkout paths or query strings.
+      referrerPolicy: "origin",
+      credentials: "omit",
+      cache: "no-store",
+      redirect: "error",
+    });
     if (!res.ok) return null;
     const body = (await res.json()) as { address?: Props };
     return body.address ? fromParts(body.address, lat, lng) : null;

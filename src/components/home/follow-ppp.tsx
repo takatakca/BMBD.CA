@@ -16,11 +16,11 @@ export const pppSocials = [
   {
     id: "facebook" as const,
     name: "Facebook",
-    href: externalPresence.social.facebookNdg,
+    href: externalPresence.social.facebookNdg ?? externalPresence.social.facebook,
     Icon: Facebook,
   },
   { id: "x" as const, name: "X", href: externalPresence.social.x, Icon: XIcon },
-];
+].filter((social) => Boolean(social.href));
 
 /** Compact social module — icons only, no third-party timeline embeds. */
 export function FollowPPP() {
@@ -39,8 +39,9 @@ export function FollowPPP() {
             </h2>
             <p className="mt-2 max-w-md text-sm text-muted-foreground">
               {t(
-                "Drops, late-night specials and everything coming out of the NDG kitchen.",
-                "Nouveautés, spéciaux de fin de soirée et tout ce qui sort de la cuisine NDG.",
+                "Updates, new items and what's happening at the NDG kitchen.",
+                "Nouvelles, nouveaux articles et ce qui se passe à la cuisine NDG.",
+                "Novedades, nuevos artículos y lo que pasa en la cocina de NDG.",
               )}
             </p>
           </div>

@@ -48,7 +48,7 @@ export function PPPHeader() {
   const brand = useBrand();
   const isPPP = brand.id === "bmbd";
   const { lang } = usePPP();
-  const orderingChannels = useOrderingChannels(lang);
+  const orderingChannels = useOrderingChannels(lang, location);
   const kitchenLabel = isPPP
     ? "NDG"
     : brand.kitchens.map((k) => KITCHENS[k.kitchen].labelFr).join(" · ");
@@ -226,7 +226,7 @@ export function PPPHeader() {
           </button>
           <div className="mt-4 divide-y divide-border border-y border-border">
             <Link
-              to="/order"
+              to={location.ordering.direct ? "/order" : "/locations"}
               onClick={() => setOpen(false)}
               className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
             >

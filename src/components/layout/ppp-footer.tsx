@@ -117,21 +117,12 @@ function PPPOwnFooter() {
               </Link>
             )}
 
-            <form
-              className="mt-6 flex max-w-sm border border-border"
-              onSubmit={(e) => e.preventDefault()}
+            <Link
+              to="/offers"
+              className="mt-4 inline-flex min-h-11 items-center border border-border px-4 text-sm font-bold focus-ppp hover:border-primary"
             >
-              <input
-                type="email"
-                required
-                placeholder={t("Get our offers", "Recevez nos offres", "Recibe nuestras ofertas")}
-                aria-label={t("Email address", "Adresse courriel", "Correo electrónico")}
-                className="w-full bg-secondary px-3 py-3 text-sm outline-none placeholder:text-muted-foreground"
-              />
-              <button className="bg-primary px-5 text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp">
-                {t("Subscribe", "S'abonner", "Suscribirse")}
-              </button>
-            </form>
+              {t("See pickup offers", "Voir les offres à emporter", "Ver ofertas para recoger")}
+            </Link>
 
             <ul className="mt-6 flex flex-wrap gap-2">
               {pppSocials
@@ -175,14 +166,16 @@ function PPPOwnFooter() {
                 {tr("navigation.order")}
               </h3>
               <ul className="mt-3 space-y-2">
-                <li>
-                  <Link
-                    to="/order"
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
-                  >
-                    {t("BMBD Direct", "BMBD Direct")}
-                  </Link>
-                </li>
+                {orderable && (
+                  <li>
+                    <Link
+                      to="/order"
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
+                    >
+                      {t("BMBD Direct", "BMBD Direct")}
+                    </Link>
+                  </li>
+                )}
                 {locationChannels.length > 0 ? (
                   locationChannels.map((c) => {
                     const meta = channelMeta[c.id];

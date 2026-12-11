@@ -7,7 +7,13 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
-import { canOrder, locationBySlug, locationSocial, restaurantLocations } from "@/config/locations";
+import {
+  canOrder,
+  dailySchedule,
+  locationBySlug,
+  locationSocial,
+  restaurantLocations,
+} from "@/config/locations";
 import { orderingChannels } from "@/config/external-presence";
 import { canonicalUrl } from "@/config/site";
 
@@ -39,6 +45,7 @@ export const Route = createFileRoute("/locations/$slug")({
                   "@context": "https://schema.org",
                   "@type": "Restaurant",
                   name: loc.displayName,
+                  openingHours: dailySchedule(loc)?.schema,
                   telephone: loc.phone?.e164 ?? undefined,
                   address: {
                     "@type": "PostalAddress",
@@ -60,7 +67,8 @@ export const Route = createFileRoute("/locations/$slug")({
 
 function LocationDetailPage() {
   const loc = Route.useLoaderData();
-  const { t, openOrderSheet } = usePPP();
+  const { t, lang, setSelectedLocationId } = usePPP();
+  const schedule = dailySchedule(loc);
   const social = locationSocial(loc);
   const orderable = canOrder(loc);
   const isClosed = loc.lifecycleStatus === "closed" || loc.lifecycleStatus === "temporarily_closed";
@@ -106,7 +114,7 @@ function LocationDetailPage() {
               ? t("Closed", "Fermé")
               : isComingSoon
                 ? t("Coming soon", "Bientôt ouvert")
-                : t("Open", "Ouvert")}
+                : t("Location", "Succursale", "Sucursal")}
           </span>
         </div>
 
@@ -174,7 +182,8 @@ function LocationDetailPage() {
             )}
 
             <p className="mt-4 text-sm text-muted-foreground">
-              {loc.statusNote ??
+              {schedule?.[lang] ??
+                loc.statusNote ??
                 t(
                   "Hours not confirmed for this location yet.",
                   "Heures non confirmées pour cet emplacement.",
@@ -183,12 +192,13 @@ function LocationDetailPage() {
 
             <div className="mt-5 grid gap-2 sm:grid-cols-2">
               {orderable ? (
-                <button
-                  onClick={openOrderSheet}
+                <Link
+                  to="/order"
+                  onClick={() => setSelectedLocationId(loc.id)}
                   className="bg-primary px-5 py-3.5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
                 >
-                  {t("Order", "Commander")}
-                </button>
+                  {t("Order", "Commander", "Pedir")}
+                </Link>
               ) : isComingSoon ? (
                 <button
                   disabled
@@ -196,6 +206,13 @@ function LocationDetailPage() {
                 >
                   {t("Ordering coming soon", "Commande bientôt disponible")}
                 </button>
+              ) : !isClosed && loc.phone ? (
+                <a
+                  href={`tel:${loc.phone.e164}`}
+                  className="bg-primary px-5 py-3.5 text-center font-bold text-primary-foreground focus-ppp"
+                >
+                  {t("Order by phone", "Commander par téléphone", "Pedir por teléfono")}
+                </a>
               ) : null}
               {(loc.google.directionsUrl ?? undefined) && (
                 <a
@@ -210,7 +227,7 @@ function LocationDetailPage() {
               )}
             </div>
 
-            {!isClosed && marketplaces.length === 0 && (
+            {orderable && marketplaces.length === 0 && (
               <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
                 {t("BMBD Direct only", "BMBD Direct seulement")}
               </p>
@@ -293,7 +310,7 @@ function LocationDetailPage() {
                 title={t(`Map to ${loc.neighborhood}`, `Carte vers ${loc.neighborhood}`)}
                 src={loc.google.embedUrl}
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="no-referrer"
                 className="h-72 w-full grayscale-[0.35] contrast-[1.1] lg:h-full"
               />
             ) : (

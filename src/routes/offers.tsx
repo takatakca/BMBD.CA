@@ -1,3 +1,5 @@
+import { PhonePickupOffers } from "@/components/menu/phone-pickup-offers";
+import { getPhonePickupOffers } from "@/data/phone-pickup-offers";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -15,16 +17,16 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/offers")({
   head: () => ({
     meta: [
-      { title: "Offers & Deals | Bin Molle & Bin Dure NDG Montréal" },
+      { title: "Offres à emporter | Bin Molle & Bin Dure NDG Montréal" },
       {
         name: "description",
         content:
-          "Every current BMBD NDG discount in one place — reduced fried chicken combos, pizza promos and more, for pickup or delivery from 6280 Av. Somerled.",
+          "Découvrez les offres de pizza et de repas familiaux à emporter chez BMBD NDG. Commandez par téléphone et confirmez le lieu de ramassage.",
       },
-      { property: "og:title", content: "Offers & Deals | Bin Molle & Bin Dure NDG" },
+      { property: "og:title", content: "Offres à emporter | Bin Molle & Bin Dure NDG" },
       {
         property: "og:description",
-        content: "All current BMBD Notre-Dame-de-Grâce discounts, straight from the menu.",
+        content: "Consultez les promotions à emporter de BMBD Notre-Dame-de-Grâce.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/offers") },
@@ -38,32 +40,22 @@ export const Route = createFileRoute("/offers")({
 function OffersPage() {
   const { lang, locationId, t } = usePPP();
   const deals = getDiscountedItems(locationId);
+  const phone = getPhonePickupOffers(locationId);
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Deals on now", "Rabais en cours")}
-          <span className="block text-flame">
-            {deals.length} {t("items", "articles")}
-          </span>
+          {t("BMBD offers", "Offres BMBD", "Ofertas BMBD")}
         </h1>
-        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-          {t(
-            "Every price below is a real reduction published on our Notre-Dame-de-Grâce menu.",
-            "Chaque prix ci-dessous est une réduction réelle publiée sur notre menu de Notre-Dame-de-Grâce.",
-          )}
-        </p>
-
-        {deals.length === 0 ? (
-          <p className="mt-8 border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-            {t(
-              "No discounts are running right now — browse the full menu instead.",
-              "Aucun rabais en cours — parcourez le menu complet.",
-            )}
+        <PhonePickupOffers offers={phone} heading="h2" />
+        {phone.length + deals.length === 0 && (
+          <p className="mt-6">
+            {t("No offers today.", "Aucune offre aujourd’hui.", "No hay ofertas hoy.")}
           </p>
-        ) : (
+        )}
+        {deals.length > 0 && (
           <ul className="mt-6 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {deals.map(({ item, percent, save }) => (
               <li key={item.id}>
@@ -75,7 +67,7 @@ function OffersPage() {
                   <MenuImage src={item.image} alt={localizedName(item, lang)} variant="list" />
                   <span className="min-w-0 flex-1 py-3 pr-3">
                     <span className="inline-block bg-primary px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest text-primary-foreground">
-                      −{percent}% · {t("save", "économisez")} ${save.toFixed(2)}
+                      −{percent}% · {t("save", "économisez", "ahorra")} ${save.toFixed(2)}
                     </span>
                     <span className="mt-1 block font-display text-lg uppercase leading-tight">
                       {localizedName(item, lang)}
@@ -97,6 +89,12 @@ function OffersPage() {
             ))}
           </ul>
         )}
+        <Link
+          to="/menu"
+          className="mt-4 inline-flex min-h-11 items-center font-semibold underline focus-ppp"
+        >
+          {t("See the full menu", "Voir le menu complet", "Ver el menú completo")}
+        </Link>
       </main>
       <PPPFooter />
       <MobileOrderBar />

@@ -40,7 +40,7 @@ export const externalPresence = {
     direct: null as string | null,
     uberEats: orderingChannels[0]!.orderingUrl,
     uberEatsSaintLeonard:
-      "https://www.ubereats.com/ca-fr/store/bin-molle-%26-bin-dure-hochelaga/dlawVUjRX0ampyoNI2aMCw",
+      "https://www.ubereats.com/ca-fr/store/bin-molle-&-bin-dure-saint-leonard/dlawVUjRX0ampyoNI2aMCw",
     doorDash: null as string | null,
     skip: null as string | null,
   },

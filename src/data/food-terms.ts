@@ -1,8 +1,7 @@
 /**
- * Trilingual food vocabulary used by the PPP search engine.
+ * Trilingual food vocabulary used by BMBD search.
  *
- * The catalog itself is written in English and French. Rather than duplicating
- * 175 items in a third language just so search works, every group below lists
+ * The catalog itself is written in English and French. Every group below lists
  * the same food idea in EN / FR / ES. A query term is expanded to its whole
  * group before scoring, so "pollo", "poulet" and "chicken" all reach the same
  * results. Words are stored already normalized (lowercase, no accents).
@@ -18,6 +17,11 @@ export const FOOD_TERM_GROUPS: string[][] = [
   ["sub", "sandwich", "sandwiches", "bocadillo"],
   ["salad", "salade", "ensalada"],
   ["dessert", "desserts", "postre", "postres", "sucre", "dulce"],
+  ["waffle", "waffles", "gaufre", "gaufres", "gofre", "gofres"],
+  ["crepe", "crepes", "crepa", "crepas"],
+  ["cake", "cakes", "gateau", "gateaux", "pastel", "pasteles"],
+  ["cheesecake", "cheesecakes"],
+  ["slush", "slushie", "granizado", "granizados"],
   ["drink", "drinks", "boisson", "boissons", "bebida", "bebidas"],
   ["water", "eau", "agua"],
   ["combo", "combos", "repas", "comida"],

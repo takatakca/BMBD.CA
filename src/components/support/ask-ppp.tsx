@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Search, Sparkles } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
 import { faqEntries, faqCategories, type FaqEntry } from "@/data/support";
@@ -54,8 +53,8 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
       </h3>
       <p className="mt-2 text-xs text-muted-foreground">
         {t(
-          "Answers come only from BMBD's published help articles below — never a live order lookup or an AI guess.",
-          "Les réponses proviennent uniquement des articles d'aide publiés par BMBD ci-dessous — jamais d'une vérification de commande en direct ni d'une supposition d'IA.",
+          "Search the FAQ for answers about your order or the restaurant.",
+          "Recherchez dans la FAQ des réponses sur votre commande ou le restaurant.",
         )}
       </p>
 
@@ -64,10 +63,7 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={t(
-            "Try: Where is my DoorDash order?",
-            "Essayez : Où est ma commande DoorDash?",
-          )}
+          placeholder={t("How can I track my order?", "Comment suivre ma commande?")}
           className="w-full bg-transparent text-sm outline-none"
           aria-label={t("Ask BMBD a question", "Posez une question à BMBD")}
         />
@@ -78,8 +74,8 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
           {isOrderStatusQuery && (
             <p className="border border-border bg-background p-3 text-xs text-muted-foreground">
               {t(
-                "I can't see a current BMBD order status yet. Use the support router below and I'll route you to the right place.",
-                "Je ne peux pas encore voir le statut actuel d'une commande BMBD. Utilisez l'aiguillage support ci-dessous et je vous dirigerai au bon endroit.",
+                "To track an order, choose how you placed it in the order help section.",
+                "Pour suivre une commande, choisissez votre mode de commande dans la section d’aide.",
               )}
             </p>
           )}
@@ -100,13 +96,14 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
                       {lang === "fr" ? r.answerFr : r.answerEn}
                     </p>
                     {r.ctaHref && (
-                      <Link
-                        to={r.ctaHref}
+                      <a
+                        href={r.ctaHref}
+                        rel={r.ctaExternal ? "noreferrer" : undefined}
                         className="mt-2 inline-flex items-center gap-1 text-xs uppercase tracking-widest text-accent underline focus-ppp"
                       >
                         {lang === "fr" ? r.ctaFr : r.ctaEn}
                         <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
+                      </a>
                     )}
                     <p className="mt-2 text-[0.6rem] uppercase tracking-[0.2em] text-muted-foreground/70">
                       {t("Source: BMBD help article", "Source : article d'aide BMBD")}

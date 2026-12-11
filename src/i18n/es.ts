@@ -143,7 +143,7 @@ export const es: DeepPartial<Dictionary> = {
     notes: "Notas",
     noOrders: "Aún no hay pedidos",
     noOrdersBody:
-      "Tus pedidos BMBD Direct aparecerán aquí en cuanto abra el pedido en línea. Mientras tanto, puedes pedir por teléfono o por Uber Eats, DoorDash y Skip.",
+      "Tus pedidos BMBD Direct aparecerán aquí en cuanto abra el pedido en línea. Mientras tanto, puedes pedir por teléfono o por Uber Eats.",
     startOrder: "Empezar un pedido",
     notFound: "No encontramos ese pedido.",
     lookupHint: "Ingresa el teléfono usado en el pedido y tu número de pedido.",

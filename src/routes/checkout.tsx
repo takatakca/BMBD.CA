@@ -25,7 +25,8 @@ import {
   missingClass,
 } from "@/components/checkout/styles";
 import { TipPicker } from "@/components/checkout/tip-picker";
-import { usePPP, useSelectedLocation } from "@/context/ppp-store";
+import { supportsCart } from "@/config/locations";
+import { usePPP, useSelectedLocation, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { placeOrder } from "@/lib/orders/orders.functions";
 import { useCustomerSession } from "@/lib/customer/session";
 import {
@@ -35,12 +36,7 @@ import {
 import { getInteracOption } from "@/lib/payments/interac.functions";
 import { cartTotals, selectionLabels } from "@/lib/cart";
 import { menuRepository } from "@/lib/menu-repository";
-import {
-  DELIVERY_FEE_CENTS,
-  deliveryAddressLine,
-  postalCodeOf,
-  websiteDeliveryAt,
-} from "@/config/delivery";
+import { DELIVERY_FEE_CENTS, deliveryAddressLine, websiteDeliveryAt } from "@/config/delivery";
 import { canonicalUrl } from "@/config/site";
 import { track } from "@/lib/analytics";
 import { orderError, type OrderError } from "@/lib/orders/errors";
@@ -84,17 +80,7 @@ type Problem =
   "delivery_closed" | "address" | "outside" | "name" | "phone" | "email" | "email_needed";
 
 function CheckoutPage() {
-  const {
-    cart,
-    mode,
-    setMode,
-    lang,
-    t,
-    openLocationSheet,
-    savedAddresses,
-    addSavedAddress,
-    clearCart,
-  } = usePPP();
+  const { cart, mode, setMode, lang, t, openLocationSheet, clearCart } = usePPP();
   const location = useSelectedLocation();
   const { accountsAvailable, customer } = useCustomerSession();
   const submitOrderFn = useServerFn(placeOrder);
@@ -102,6 +88,10 @@ function CheckoutPage() {
   const interacFn = useServerFn(getInteracOption);
   // Interac e-Transfer is offered only when the restaurant switched it on.
   const [interacAvailable, setInteracAvailable] = useState(false);
+  const [onlineOrdering, setOnlineOrdering] = useState<boolean | null>(null);
+  const selectedStore = useSelectedRestaurantLocation();
+  const matchesStore = supportsCart(selectedStore, location?.id ?? null);
+  const ready = matchesStore && onlineOrdering === true;
   const [payWith, setPayWith] = useState<"card" | "interac">("card");
   // "Sign in with TAKATAK" (Google, e-mail or phone on takatak.ca); null until the server answered.
   const [takatak, setTakatak] = useState<CustomerSessionView | null>(null);
@@ -148,9 +138,9 @@ function CheckoutPage() {
     switch (p) {
       case "delivery_closed":
         return t(
-          "This restaurant delivers through Uber Eats, DoorDash and Skip. Choose pickup to order here.",
-          "Ce restaurant livre par Uber Eats, DoorDash et Skip. Choisissez la cueillette pour commander ici.",
-          "Este restaurante entrega por Uber Eats, DoorDash y Skip. Elige recoger para pedir aquí.",
+          "Website delivery isn't available right now. Choose pickup, call the restaurant, or use a delivery app listed for this location.",
+          "La livraison par le site n'est pas disponible pour le moment. Choisissez la cueillette, appelez la succursale ou utilisez une application de livraison indiquée pour cet emplacement.",
+          "La entrega desde el sitio no está disponible por ahora. Elige recogida, llama al restaurante o usa una aplicación de entrega indicada para esta sucursal.",
         );
       case "address":
         return errorText(orderError("missing_address"));
@@ -187,9 +177,19 @@ function CheckoutPage() {
     (showMissing && problems[0] ? problemText(problems[0]) : null) ?? orderMessage;
 
   useEffect(() => {
+    let active = true;
     void interacFn()
-      .then((r) => setInteracAvailable(r.available))
-      .catch(() => setInteracAvailable(false));
+      .then((r) => {
+        if (!active) return;
+        setInteracAvailable(r.available);
+        setOnlineOrdering(r.onlineOrdering === true);
+      })
+      .catch(() => {
+        if (active) setOnlineOrdering(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [interacFn]);
 
   // Signed in with TAKATAK: fill the details the customer has not typed yet.
@@ -245,6 +245,7 @@ function CheckoutPage() {
    * delivery fee and the delivery area are decided again on the server.
    */
   const finishOrder = async () => {
+    if (!ready || submitting) return;
     const first = problems[0];
     if (first) {
       setShowMissing(true);
@@ -291,23 +292,6 @@ function CheckoutPage() {
       });
 
       if (response.ok && response.order?.paymentUrl) {
-        if (
-          delivery &&
-          !savedAddresses.some(
-            (a) =>
-              a.street === address.street &&
-              postalCodeOf(a.postalCode) === postalCodeOf(address.postalCode),
-          )
-        ) {
-          addSavedAddress({
-            street: address.street,
-            unit: address.unit,
-            city: address.city || "Montréal",
-            province: "QC",
-            postalCode: postalCodeOf(address.postalCode) ?? address.postalCode,
-            instructions: address.instructions,
-          });
-        }
         // Clover Hosted Checkout: the customer pays on Clover's page, then comes back to the order page.
         track("checkout_payment_redirect", { lines: cart.length, mode });
         window.location.assign(response.order.paymentUrl);
@@ -416,6 +400,69 @@ function CheckoutPage() {
               {t("Browse the menu", "Voir le menu", "Ver el menú")}
             </Link>
           </div>
+        ) : !ready ? (
+          <section className="mt-6 border border-border bg-card p-5 sm:p-8">
+            {matchesStore && onlineOrdering === null ? (
+              <p role="status">
+                {t(
+                  "Checking checkout availability…",
+                  "Vérification de la caisse…",
+                  "Verificando la disponibilidad del pago…",
+                )}
+              </p>
+            ) : (
+              <>
+                <h2 className="font-display text-2xl">{selectedStore.neighborhood}</h2>
+                <p role="status" className="mt-3 max-w-xl">
+                  {matchesStore
+                    ? t(
+                        "Online checkout is unavailable. Call the restaurant to confirm your order and pickup address. Your cart has not been sent.",
+                        "La caisse en ligne est indisponible. Appelez le restaurant pour confirmer votre commande et le lieu de ramassage. Votre panier n’a pas été transmis.",
+                        "El pago en línea no está disponible. Llama para confirmar el pedido y la dirección de recogida. No se ha enviado tu carrito.",
+                      )
+                    : t(
+                        "The website cart is for NDG. To order here, call the restaurant or use its own Uber Eats page. Your cart has not been sent.",
+                        "Le panier du site est réservé à NDG. Pour commander ici, appelez la succursale ou ouvrez sa page Uber Eats. Votre panier n’a pas été transmis.",
+                        "El carrito web es para NDG. Para pedir aquí, llama o visita la página de Uber Eats de la sucursal. No se ha enviado tu carrito.",
+                      )}
+                </p>
+                <ul className="my-4 space-y-1">
+                  {lines.map((line) => (
+                    <li key={line.id}>
+                      {line.quantity} × {line.name} {line.options.join(", ")}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-3">
+                  {selectedStore.phone && (
+                    <a
+                      className="bg-primary text-primary-foreground px-4 py-3 font-semibold focus-ppp"
+                      href={"tel:" + selectedStore.phone.e164}
+                    >
+                      {t("Call", "Appeler", "Llamar al")} {selectedStore.phone.display}
+                    </a>
+                  )}
+                  {selectedStore.ordering.uberEats && (
+                    <a
+                      className="border border-border px-4 py-3 font-semibold focus-ppp"
+                      href={selectedStore.ordering.uberEats}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Uber Eats · {selectedStore.neighborhood}
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    className="underline px-2 py-3 focus-ppp"
+                    onClick={openLocationSheet}
+                  >
+                    {t("Change location", "Changer de succursale", "Cambiar de sucursal")}
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
         ) : (
           <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
             <div className="space-y-6">
@@ -751,7 +798,7 @@ function CheckoutPage() {
         )}
       </main>
 
-      {cart.length > 0 && (
+      {cart.length > 0 && ready && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 py-3 backdrop-blur lg:hidden">
           {statusMessage && (
             <p role="status" className="mb-2 text-center text-xs">

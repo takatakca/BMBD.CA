@@ -42,7 +42,9 @@ function statusFor(customer: RestaurantCustomer | null): CustomerSessionStatus {
 }
 
 export function CustomerSessionProvider({ children }: { children: ReactNode }) {
-  const [status, setStatus] = useState<CustomerSessionStatus>("loading");
+  const [status, setStatus] = useState<CustomerSessionStatus>(
+    backendEnabled ? "loading" : "signed_out",
+  );
   const [customer, setCustomer] = useState<RestaurantCustomer | null>(null);
 
   const refresh = useCallback(async () => {
@@ -53,7 +55,7 @@ export function CustomerSessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refresh();
+    if (backendEnabled) void refresh();
   }, [refresh]);
 
   const value = useMemo<CustomerSession>(

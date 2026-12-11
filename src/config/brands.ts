@@ -998,17 +998,17 @@ export const GROUP_BRANDS: Brand[] = [
     seoDish: { fr: "desserts glacés, gaufres et slush", en: "icy desserts, waffles and slush" },
     hook: { en: ["Craving", "dessert?"], fr: ["Envie d’un", "dessert ?"] },
     description: {
-      fr: `Bin Molle & Bin Dure, c’est le comptoir à desserts glacés du quartier : slush, gaufres, crêpes, cheesecakes Oreo et aux brisures de chocolat, et breuvages bien froids, préparés ${KITCHENS_FR}.`,
-      en: `Bin Molle & Bin Dure is the neighbourhood icy dessert counter: slush, waffles, crêpes, Oreo and chocolate chip cheesecakes, and ice-cold soft drinks, made ${KITCHENS_EN}.`,
+      fr: `Bin Molle & Bin Dure, c’est le comptoir à desserts glacés du quartier : slush, gaufres, crêpes, cheesecakes Oreo et pistache, et breuvages bien froids, préparés ${KITCHENS_FR}.`,
+      en: `Bin Molle & Bin Dure is the neighbourhood icy dessert counter: slush, waffles, crêpes, Oreo and pistachio cheesecakes, and ice-cold soft drinks, made ${KITCHENS_EN}.`,
     },
     about: {
       fr: [
         "Une slush bleue ou rouge, du petit au grand format, une gaufre ou une crêpe avec le coulis de votre choix : le dessert parfait après le souper.",
-        "Pour fêter : cheesecake Oreo ou aux brisures de chocolat, à la pointe ou en gâteau complet. Et un root beer, un cream soda ou un breuvage gazeux bien froid.",
+        "Envie de partager ? Choisissez un gâteau entier ou goûtez une pointe de cheesecake Oreo ou pistache. Pour accompagner le tout, on sert aussi de la racinette et du soda crème.",
       ],
       en: [
         "A blue or red slush, small to large, a waffle or a crêpe with the sauce you choose: the perfect dessert after dinner.",
-        "To celebrate: Oreo or chocolate chip cheesecake, by the slice or whole. And an ice-cold root beer, cream soda or soft drink.",
+        "Sharing dessert? Choose a whole cake or try a slice of Oreo or pistachio cheesecake. Add an ice-cold root beer or cream soda.",
       ],
     },
     menu: [
@@ -1019,7 +1019,7 @@ export const GROUP_BRANDS: Brand[] = [
           "4RZHQEWZ5EZ8W",
           "FM3GRQBRXJT5M",
           "9BH4C37D32D98",
-          "XKXMJ1EQ0XT9T",
+          "6JV0JDXBMS79A",
         ],
       },
       {
@@ -1048,7 +1048,7 @@ export const GROUP_BRANDS: Brand[] = [
         {
           platform: "ubereats",
           uuid: "7656b055-48d1-5f46-a6a7-2a0d23668c0b",
-          slug: "bin-molle-%26-bin-dure-hochelaga",
+          slug: "bin-molle-&-bin-dure-saint-leonard",
           live: true,
         },
         { platform: "doordash", store: "33598151", live: false, note: "inactive" },

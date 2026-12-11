@@ -13,9 +13,9 @@ import { MenuRail } from "@/components/menu/menu-rail";
 import { ProductCard } from "@/components/menu/product-card";
 import { usePPP } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
-import { pppBusiness } from "@/config/business";
+import { PhonePickupOffers } from "@/components/menu/phone-pickup-offers";
 import { getPhonePickupOffers } from "@/data/phone-pickup-offers";
-import { localizedDescription, localizedName } from "@/lib/search";
+import { categoryLabel, orderCategories } from "@/lib/order-discovery";
 import type { MenuItem } from "@/data/menu";
 import { canonicalUrl } from "@/config/site";
 
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/menu")({
 
 function MenuPage() {
   const { lang, locationId, t, openSearch } = usePPP();
-  const categories = menuRepository.getCategories(locationId);
+  const categories = orderCategories(locationId);
   const popular = menuRepository.getPopularItems(locationId, 14);
   const [active, setActive] = useState<MenuItem | null>(null);
   const [activeCat, setActiveCat] = useState("most-ordered");
@@ -116,14 +116,6 @@ function MenuPage() {
 
   const phoneOffers = getPhonePickupOffers(locationId);
   const total = menuRepository.getItems(locationId).length + phoneOffers.length;
-  const priceFormat = new Intl.NumberFormat(
-    lang === "en" ? "en-CA" : lang === "fr" ? "fr-CA" : "es-CA",
-    {
-      style: "currency",
-      currency: "CAD",
-    },
-  );
-
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
       <PPPHeader />
@@ -139,7 +131,7 @@ function MenuPage() {
             </p>
             <div className="mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
               <h1 className="min-w-0 font-display text-3xl uppercase leading-none sm:text-6xl">
-                {t("The full BMBD menu", "Le menu BMBD complet")}
+                {t("The full BMBD menu", "Le menu BMBD complet", "El menú completo de BMBD")}
               </h1>
               <button
                 onClick={() => openSearch()}
@@ -159,8 +151,8 @@ function MenuPage() {
           className="no-scrollbar sticky top-14 z-40 flex gap-1.5 overflow-x-auto border-t border-border bg-background/95 px-3 py-2 backdrop-blur-xl sm:px-6 lg:top-24"
         >
           {[
-            { id: "most-ordered", label: t("Most ordered", "Plus commandés") },
-            ...categories.map((c) => ({ id: c.id, label: localizedName(c, lang) })),
+            { id: "most-ordered", label: t("Popular", "Populaires", "Populares") },
+            ...categories.map((c) => ({ id: c.id, label: categoryLabel(c, lang) })),
           ].map((c) => (
             <a
               key={c.id}
@@ -187,11 +179,15 @@ function MenuPage() {
             kicker={
               <>
                 <Flame className="h-3.5 w-3.5" />
-                {t("Ordered again and again", "Commandé encore et encore")}
+                {t("Popular picks", "Choix populaires", "Opciones populares")}
               </>
             }
-            title={t("Most ordered", "Les plus commandés")}
-            count={t(`${popular.length} products`, `${popular.length} produits`)}
+            title={t("Popular picks", "Choix populaires", "Opciones populares")}
+            count={t(
+              `${popular.length} products`,
+              `${popular.length} produits`,
+              `${popular.length} productos`,
+            )}
           >
             {popular.map((item, i) => (
               <ProductCard
@@ -199,7 +195,7 @@ function MenuPage() {
                 item={item}
                 index={i}
                 onOpen={setActive}
-                badge={t("Popular", "Populaire")}
+                badge={t("Popular", "Populaire", "Popular")}
               />
             ))}
           </MenuRail>
@@ -213,7 +209,7 @@ function MenuPage() {
               <section key={c.id} id={c.id} className="scroll-mt-28 py-3 sm:py-4">
                 <div className="mx-auto grid max-w-[110rem] grid-cols-[minmax(0,1fr)_auto] items-end gap-3 px-3 sm:px-6">
                   <h2 className="mt-0.5 truncate font-display text-xl uppercase leading-none sm:text-3xl lg:text-4xl">
-                    {localizedName(c, lang)}
+                    {categoryLabel(c, lang)}
                   </h2>
                   <span className="hidden text-[0.6rem] font-bold uppercase tracking-[0.25em] text-muted-foreground sm:inline">
                     {t(`${count} products`, `${count} produits`, `${count} productos`)}
@@ -224,43 +220,7 @@ function MenuPage() {
                     <ProductCard key={item.id} item={item} index={i} onOpen={setActive} fluid />
                   ))}
                 </ul>
-                {phone.length > 0 && (
-                  <div className="mx-auto max-w-[110rem] px-3 pb-5 sm:px-6">
-                    <h3 className="font-display text-2xl uppercase">
-                      {t(
-                        "Pickup offers by phone",
-                        "Promotions à emporter par téléphone",
-                        "Promociones para recoger por teléfono",
-                      )}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {t(
-                        "Prices before tax. Call BMBD NDG to order and confirm pickup.",
-                        "Prix avant taxes. Appelez BMBD NDG pour commander et confirmer le lieu de ramassage.",
-                        "Precios antes de impuestos. Llama a BMBD NDG para pedir y confirmar el lugar de recogida.",
-                      )}
-                    </p>
-                    <ul className="mt-3 grid gap-2 md:grid-cols-3">
-                      {phone.map((item) => (
-                        <li key={item.id} className="border border-border bg-card p-4">
-                          <h4 className="font-bold">{localizedName(item, lang)}</h4>
-                          {item.price !== null && (
-                            <p className="mt-1 font-bold">{priceFormat.format(item.price)}</p>
-                          )}
-                          <p className="mt-1 text-sm text-muted-foreground">
-                            {localizedDescription(item, lang)}
-                          </p>
-                        </li>
-                      ))}
-                    </ul>
-                    <a
-                      className="mt-3 inline-block bg-primary px-4 py-3 font-bold text-primary-foreground focus-ppp"
-                      href={pppBusiness.phone.href}
-                    >
-                      {t("Call", "Appeler", "Llamar al")} {pppBusiness.phone.display}
-                    </a>
-                  </div>
-                )}
+                <PhonePickupOffers offers={phone} heading="h3" />
               </section>
             );
           })}

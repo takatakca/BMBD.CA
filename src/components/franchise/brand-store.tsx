@@ -10,7 +10,7 @@ import {
   Plus,
   ShoppingBag,
 } from "lucide-react";
-import { usePPP } from "@/context/ppp-store";
+import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { brandKitchens, railItems, useBrand } from "@/context/brand";
 import {
   KITCHENS,
@@ -151,19 +151,22 @@ function OrderButtons({
   const { t, lang } = usePPP();
   const phone = brandPhone(brand);
   const primary = primaryOrderUrl(origin);
+  const selectedStore = useSelectedRestaurantLocation();
+  const activeKitchen = selectedStore.slug === "saint-leonard" ? "st-leonard" : "ndg";
   const hasNdg = brand.kitchens.some((k) => k.kitchen === "ndg");
   const apps = useMemo(() => {
     const seen = new Set<string>();
     return brandKitchens(brand, lang)
+      .filter((k) => brand.id !== "bmbd" || k.kitchen.id === activeKitchen)
       .flatMap((k) => k.links)
       .filter((l) => (seen.has(l.link.platform) ? false : (seen.add(l.link.platform), true)));
-  }, [brand, lang]);
+  }, [brand, lang, activeKitchen]);
   const btn = compact ? "px-3.5 py-2 text-sm" : "px-5 py-3 text-base";
 
   return (
     <div className="flex flex-wrap items-center gap-2">
       {/* Clover online ordering first: pickup at the NDG kitchen only. */}
-      {hasNdg && (
+      {hasNdg && (brand.id !== "bmbd" || activeKitchen === "ndg") && (
         <a
           href={primary.external ? primary.url : "/order"}
           {...(primary.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -171,7 +174,7 @@ function OrderButtons({
           style={{ boxShadow: "var(--shadow-glow)" }}
         >
           <ShoppingBag className="h-4 w-4" />
-          {t("Order online", "Commander en ligne")}
+          {t("Clover pickup · NDG", "Cueillette Clover à NDG", "Recogida Clover en NDG")}
         </a>
       )}
       {apps.map(({ link, name, url }) => (
@@ -184,6 +187,7 @@ function OrderButtons({
           className={`inline-flex items-center gap-1.5 rounded-full border border-border font-semibold transition-colors hover:border-primary focus-ppp ${btn}`}
         >
           {name}
+          {brand.id === "bmbd" ? " · " + (activeKitchen === "ndg" ? "NDG" : "Saint-Léonard") : ""}
           <ArrowUpRight className="h-3.5 w-3.5" />
         </a>
       ))}
@@ -261,6 +265,15 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
           </p>
           <div className="mt-4">
             <OrderButtons brand={brand} origin={origin} />
+            {brand.id === "bmbd" && (
+              <p className="mt-3 text-sm text-muted-foreground">
+                {t(
+                  "Confirm your pickup address and time with the restaurant before travelling.",
+                  "Confirmez le lieu et l’heure du ramassage avec le restaurant avant de vous déplacer.",
+                  "Confirma el lugar y la hora de recogida con el restaurante antes de salir.",
+                )}
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -562,8 +575,8 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
           {kitchen === "ndg"
             ? t(
-                "One kitchen, many restaurants: add dishes from several of them to the same cart and pay once.",
-                "Une cuisine, plusieurs restaurants : ajoutez des plats de plusieurs d’entre eux au même panier et payez une seule fois.",
+                "Browse the NDG menu and call to confirm your pickup location.",
+                "Consultez le menu de NDG et appelez pour confirmer le lieu du ramassage.",
               )
             : t(
                 "Order from these restaurants on the delivery apps or by phone.",
