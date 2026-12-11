@@ -1,10 +1,10 @@
 /**
- * BMBD menu master v3 (catalogue maître, 198 articles) — la loi des prix et de la liste d'articles.
+ * BMBD menu master v3 (catalogue maître, 199 articles) — la loi des prix et de la liste d'articles.
  * Les prix affichés sont les prix en magasin (livraison = ×1,20 côté plateformes, flux Merchant).
  * Chaque article garde son créneau Clover (photo, options, disponibilité, commande en ligne) quand un article
  * du catalogue de base correspond ; sinon il est affiché sans commande en ligne (commande par téléphone).
- * Menu en ligne : 195 articles — les 3 bols Choix du Chef sont exclus (décision Matt 2026-12-10, voir
- * ONLINE_MENU_EXCLUDED ci-dessous) ; le catalogue maître v3 reste à 198 articles.
+ * Menu en ligne : 196 articles — les 3 bols Choix du Chef sont exclus (décision Matt 2026-12-10, voir
+ * ONLINE_MENU_EXCLUDED ci-dessous) ; le catalogue maître v3 reste à 199 articles.
  */
 import v3Json from "./menu.v3.json";
 import { generatedItems } from "@/data/catalog.generated";
@@ -18,6 +18,7 @@ interface V3Item {
   category: string;
   price_store: number | null;
   price_delivery: number | null;
+  image?: string | null;
 }
 
 const CATEGORY_BY_V3: Record<string, string> = {
@@ -81,7 +82,7 @@ export interface V3Resolved {
  * Décision Matt 2026-12-10 : les 3 bols Choix du Chef sont des promotions / du marketing —
  * ils n'apparaissent PAS dans le menu en ligne et ne sont pas créés dans Clover pour la commande
  * en ligne (ils existent déjà dans Clover, catégorie « Bol Choix du Chef », mais restent hors ligne).
- * Ils restent dans le catalogue maître v3 (198 articles) avec leurs prix magasin.
+ * Ils restent dans le catalogue maître v3 (199 articles) avec leurs prix magasin.
  */
 const ONLINE_MENU_EXCLUDED = new Set([
   "bol-choix-du-chef-salade-reguliere",
@@ -111,7 +112,7 @@ export const v3Catalog: GeneratedItem[] = (() => {
         aliasesFr: base?.aliasesFr ?? [],
         price: v.price_store,
         compareAtPrice: null,
-        image: (clover && cloverPhotoUrl(clover.id)) || "",
+        image: (clover && cloverPhotoUrl(clover.id)) || v.image || "",
         modifierGroups: clover ? siteModifierGroups(clover.id) : [],
       } satisfies GeneratedItem;
     });

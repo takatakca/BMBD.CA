@@ -478,4 +478,5 @@ export const cloverItemMap: CloverSlot[] = [
     clover: "0R7QXJAEN3YBE",
     cloverName: "Substitution — petite poutine",
   },
+  { site: "service-traiteur-noel", clover: "7X4NWSHNHSJTM", cloverName: "service traiteur NOEL" },
 ];

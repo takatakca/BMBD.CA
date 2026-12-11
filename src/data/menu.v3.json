@@ -1,7 +1,7 @@
 {
   "source": "flux-google-merchant-bmbd (catalogue maître v3)",
   "rule": "store = delivery/1.20",
-  "count": 198,
+  "count": 199,
   "items": [
     {
       "id": "6-mcx-frites-sauce-pepsi-croq-ou-ail",
@@ -1784,6 +1784,15 @@
       "price_store": 10.99,
       "price_delivery": 15.39,
       "image": null
+    },
+    {
+      "id": "service-traiteur-noel",
+      "title": "service traiteur NOEL",
+      "description": "SERVICE TRAITEUR COMPLET 15 PERSONNE",
+      "category": "Family Combos",
+      "price_store": 434.88,
+      "price_delivery": 521.86,
+      "image": "https://cloverstatic.com/menu-assets/items/7X4NWSHNHSJTM.jpeg"
     }
   ]
 }
