@@ -326,3 +326,11 @@ Le dernier commit documentaire avant ce rectificatif est `1027f332360b2469e5b2a6
 - Owner/admin bloque toujours l'ajout du secret repository Actions `BMBD_COOLIFY_API_TOKEN` (token limité à app UUID `td7hwku7bjyfq5gb82fotapc`). Ne pas utiliser un token plus large et ne pas le poster dans les notes.
 - Site public: menu 17 catégories/195 produits, H1 BMBD et 3 offres téléphone distinctes sans bouton Add. Accueil demeure sur ancien HTML title Pizza/Chicken/Poutine, alt PPP et footer PPP Direct bien que le code main attende le title desserts et BMBD Direct. www, /healthz, feed Clover, logo, privacy/deletion inaccessibles; impossible de prouver le déploiement.
 - Drive toujours désactivé par admin; aucune écriture Drive possible. Pas de reset, achat, paiement ou ordre. Pas de mail TERMINÉ.
+
+
+## Recontrôle public de cette reprise — 11 décembre 2026, 10 h 36 HNE
+
+- Le lecteur web a récupéré `https://bmbd.ca/` et `https://bmbd.ca/menu` aujourd'hui. L'accueil présente la marque BMBD, les deux adresses, les heures et le téléphone; le menu affiche 17 catégories, 195 produits et le H1 « The full BMBD menu ».
+- Le texte public extrait de l'accueil affiche encore un champ « Get our offers » et un bouton « Subscribe ». Aucun formulaire n'a été soumis. C'est un écart visible à garder ouvert; je ne l'assimile pas au composant `StayInTheLoop` du code sans preuve que ce composant est celui rendu sur l'accueil.
+- Dans cette reprise, le lecteur web ne peut pas charger `/healthz`, `/api/public/clover-menu`, `/api/mobile/v1/catalog` ou `/terms`. C'est une limite d'accès de ce lecteur, pas un code HTTP observé et pas une preuve que ces URL sont en panne. Le relevé indépendant curl/Chromium à 10 h 30 HNE ci-dessus reste la preuve la plus récente disponible pour ces routes.
+- Aucun clic de commande, panier transmis, compte créé, consentement marketing, commande, paiement ou test d'envoi n'a été effectué.
