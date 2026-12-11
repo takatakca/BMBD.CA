@@ -194,6 +194,10 @@ export async function processPppCloverFulfillmentBatch(
     retry: 0,
     manualReview: 0,
     quarantinedPrints,
+    queueDue: 0,
+    queueRunning: 0,
+    queueFailed: 0,
+    oldestDueAgeMs: 0,
   };
 
   for (const work of claims) {
@@ -225,5 +229,10 @@ export async function processPppCloverFulfillmentBatch(
     else summary.manualReview++;
   }
 
+  const queue = await readFulfillmentQueueMetrics(pool, merchant.tenantId);
+  summary.queueDue = queue.due;
+  summary.queueRunning = queue.running;
+  summary.queueFailed = queue.failed;
+  summary.oldestDueAgeMs = queue.oldestDueAgeMs;
   return summary;
 }
