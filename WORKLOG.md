@@ -460,3 +460,16 @@ Aucun email/draft, aucune approbation/review, aucun partage de données personne
 - **Google Drive :** revérifié via gestion des intégrations : `google-drive` = `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`. Pas de connecteur ni d'écriture Drive disponible; aucune copie miroir n'est affirmée. Un administrateur doit réactiver l'intégration avant synchronisation.
 
 **Verdict : non finalisé à 100 % LIVE.** Aucun merge de PR, review/approbation, déploiement, changement DNS/Coolify/Clover, migration, achat, commande, paiement, email ou brouillon effectué. Aucun secret ou donnée personnelle partagé.
+
+
+## 2026-12-11 — Reprise complète, snapshot 23:05 UTC
+
+1. Relecture main BMBD : current 8049b3d7cb7f6657e9fcacdf34e3947e066c5cc8; app commit underneath 984c7112f540485da55dc3e36093246f57b04954, previous app commit 2d547be0f50e200a4da926d0d208ee5696ef772a. Main #259 CI 48893757012 success 2/2; app #258 48885378095 success 2/2.
+2. CD #188 48885495194 log re-read: exact credential failure message Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. No Coolify sync/deploy. Health proof exact target 984c failed because bmbd.ca returned SHA 2d547be0f50e200a4da926d0d208ee5696ef772a. CD #189 48893844841 docs-only, #190 48893956377 skipped.
+3. App commit 2d547 added Clover service traiteur NOEL ID 7X4NWSHNHSJTM, price 434.88, description for 15 persons; v3 shared master menu 199, online catalog 196, commandable 193. App commit 984c added CA_DOMAIN_BRANDS entries for eight .ca hosts.
+4. BMBD public web read: bmbd.ca home 192 articles, menu 17 categories / 195 products; title says desserts à NDG even though body identifies BMBD menu. /healthz / Clover feed /terms / www not readable in web reader. No HTTP status derived from reader failure.
+5. Place Afrique CI #48 / 48894085576 completed success 3/3 on PR#1 head 3449615b9d439021109cac0d125977f8d3270b1e. Public observation at 23:02:40 UTC: DNS 209.145.49.63; GET /,/menu,/order,/robots.txt,/sitemap.xml,/healthz all 200, curl TLS verify 0, cert Let's Encrypt placeafrique.on2go.ca; health status ok/service bmbd/SHA 2d547be0f50e200a4da926d0d208ee5696ef772a.
+6. Place Afrique rendered pages /,/menu,/order,/rewards,/gift-cards HTTP 200, FR-CA, zero PPP Pizzeria/Direct, one BMBD hit in home/menu, no overflow/error. Home 193 items, menu 17 categories / 196 products. Order no sample Clover/Uber/Doordash/Skip href. Rewards "coming soon", Gift Cards availability/terms unconfirmed.
+7. BMBD PR42 #260 CI 48893833248 success 2/2 on d751f9b7; PR45 #261 48894677487 success 2/2 on new head 0f1a578; PR47 #262 48894683711 success 2/2 on new head 7f36dd5. #45/#47 branches synchronized to current main via non-force merge commits. All #42/#45/#47 remain DRAFT, zero reviews.
+8. PR34/36 checked OPEN/DRAFT/non-mergeable; #36 no merge/no deploy. PR #1 Place Afrique remains OPEN/DRAFT, CI #48 green; its description still says 10 items despite current Matt order note for shared clone menu. Note for Matt review.
+9. Google Drive rechecked DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; no sync. Web direct tests of .ca aliases could not open; this is not an HTTP status. No secrets or personal data read/shared, no mail, purchase, payment, order, migration, merge, approval or production deploy.

@@ -353,3 +353,30 @@ Run PlaceAfrique CI #46 48844390072, head PR#1 7fe112c95bc1e44696b473f8127886911
 6. Admin des intégrations réactive Drive avant miroir.
 
 Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, non synchronisé. Aucun mail/draft, review/approbation, merge, commande, paiement, achat, migration ou déploiement applicatif n'a été effectué. Verdict BMBD/Place Afrique : non finalisé 100 %.
+
+
+## Handoff opérateur — 11 décembre 2026, état vérifié à 23:05 UTC
+
+### Snapshot
+- BMBD main 8049b3d7cb7f6657e9fcacdf34e3947e066c5cc8; application SHA courant attendu 984c7112f540485da55dc3e36093246f57b04954; application immédiatement antérieure 2d547be0f50e200a4da926d0d208ee5696ef772a.
+- CI #259 main (8049) success 2/2; CI #258 app code (984c) success 2/2. CD #188 failed : secret Coolify manquant; exact health on bmbd.ca returned 2d547 not 984c. CD #189 docs-only success with all deploy steps skipped; #190 skipped.
+- PR #42 HEAD d751f9b7 CI #260 green 2/2; PR #45 HEAD 0f1a578c CI #261 green 2/2; PR #47 HEAD 7f36dd55 CI #262 green 2/2. All OPEN/DRAFT, zero reviews, no merge; branches #45/#47 non-force synced to main.
+- PR34 OPEN/DRAFT, not mergeable, missing merchant/vendor/tenant/source_merchants/key/migration provisioning. PR36 no merge/no deploy.
+- Place Afrique PR#1 HEAD 3449615, CI #48 green 3/3; no review, remains draft.
+
+### Public evidence
+- bmbd.ca web reader : home 192 items, /menu 17 categories/195; /healthz, Clover API, /terms and www inaccessible in reader. CD #188 direct health got SHA 2d547 not expected 984c. Clover HTTP 200 not proven.
+- placeafrique.on2go.ca CI #48 at 23:02:40 UTC: DNS 209.145.49.63, 6 GET HTTP 200, TLS verify 0, certificate valid until 2027-03-11, health ok/bmbd/SHA 2d547. Rendered home 193, /menu 17 categories/196; /order no external Clover/Uber/Doordash/Skip link sampled; rewards inactive and gift card terms unconfirmed. This is alias-only proof at old SHA, not the 984c domain routing change.
+- .ca alias websites aren't proven live; web reader unable to open. registrar must verify A -> 209.145.49.63 with MX/SPF retained.
+- The Place Afrique PR #1 old summary still claims 10 brand dishes, but BMBD current notes record Matt's newer instruction to clone all PPPMTL brands with shared menu/prices/Clover. Matt must reconcile the PR description and confirm.
+
+### Strict next actions
+1. Admin GitHub adds app-scoped BMBD_COOLIFY_API_TOKEN; secret never enters chat or notes.
+2. Matt/maintainer review #42/#45/#47; explicitly decide if to exit Draft / merge.
+3. Release operator, only after approval, deploy exact app SHA 984c and GET-verify healthz/TLS/pages/assets/Clover 200 + menu parity on bmbd.ca, www, 17 ON2GO subdomains and 8 .ca domains; verify /terms. Do not submit checkout.
+4. Registrar/admin verifies eight .ca A records; preserve MX/SPF.
+5. Matt confirms Place Afrique clone menu directive vs stale 10-dish PR description; validates item/prices/canals.
+6. Matt/TAKATAK provides PR34 tenant provisioning; Matt/Pierre supplies Loi25/EFVP/FR-EN terms.
+7. Drive remains DISABLED_BY_ADMIN/NOT_AVAILABLE/installed=false; admin re-enables before sync.
+
+No email/draft, review/approval, merge, deploy, secret access, migration, order, purchase or payment performed. Verdict: not 100% LIVE.

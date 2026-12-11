@@ -383,3 +383,40 @@ Aucun email/draft, aucune approbation/review, aucun partage de données personne
 ## Alias .ca clones PPP — 2026-12-11 (Taktak)
 Ordre Matt clones PPPMTL partout. CA_DOMAIN_BRANDS: boloncafe.ca->Bolon, nutritionshake.ca->NutriShake, dejeunermontreal.ca->Déjeuner Montréal, pitalibanais.ca->Pita Libanais, mythosgo.ca->Mythos, pizzaalgerie.ca->Pizza Algérie, pouletexpress.ca->Poulet Express, placeafrique.ca->Place Afrique (+www). Même menu traiteur NOEL 434,88. inntime.ca exclu intouché. Coolify bmbd sert déjà ces hôtes; DNS morts = parent navigateur Mochahost, A -> 209.145.49.63, MX intacts. (garde : alias-ca-clones-ppp-2026-12-11)
 — Taktak
+
+
+## Reprise vérifiée depuis zéro — 11 décembre 2026, 23:05 UTC
+
+### Main, application et déploiement
+- Main actuel avant ce relevé : 8049b3d7cb7f6657e9fcacdf34e3947e066c5cc8, commit documentaire sur l'application 984c7112f540485da55dc3e36093246f57b04954.
+- Le dernier commit applicatif précédent est 2d547be0f50e200a4da926d0d208ee5696ef772a : article Clover « service traiteur NOEL » ID 7X4NWSHNHSJTM, 434,88 $, description « SERVICE TRAITEUR COMPLET 15 PERSONNE ». Données ajoutées au menu partagé dans menu.v3.json et au snapshot Clover / mapping; entrée Clover documentée sans catégorie ni modificateurs.
+- Commit applicatif 984c7112f540485da55dc3e36093246f57b04954 ajoute CA_DOMAIN_BRANDS pour boloncafe.ca, nutritionshake.ca, dejeunermontreal.ca, pitalibanais.ca, mythosgo.ca, pizzaalgerie.ca, pouletexpress.ca et placeafrique.ca; les hôtes www sont normalisés par resolveBrandId. inntime.ca demeure exclu. Ce code est testé, mais pas encore prouvé déployé.
+- CI main #259 / run 48893757012 sur 8049 : completed/success 2/2. CI applicative main #258 / run 48885378095 sur 984c : completed/success 2/2.
+- CD applicatif #188 / run 48885495194 sur 984c : FAILURE. Étape « Check Coolify deployment credential » échoue avec le message exact : Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. Synchronisation Coolify, mise en queue, observation : SKIPPED. La preuve d'exact SHA échoue aussi : le health de bmbd.ca renvoie service=bmbd, commit 2d547be0f50e200a4da926d0d208ee5696ef772a, non le commit visé 984c7112f540485da55dc3e36093246f57b04954. Aucun déploiement du commit 984c prouvé.
+- CD #189 / run 48893844841 : success documentaire seulement; credential, sync, queue, observation et exact-LIVE proof tous SKIPPED. CD #190 / run 48893956377 : skipped. Aucun déploiement applicatif depuis le dernier commit.
+
+### PR ouvertes BMBD
+- PR #42 : OPEN/DRAFT, HEAD d751f9b717c26bae0230aca8e2069b0569c7fc3f; comparaison main 8049 → head = 38 ahead / 0 behind; mergeable. CI #260 / run 48893833248 success 2/2. Reviews = 0. Le maintien doit vérifier sélecteur/cuisine et la portée des données par marque; pas de sortie Draft ni merge sans review propriétaire.
+- PR #45 : CTA aide téléphonique par marque, OPEN/DRAFT, nouvelle tête synchronisée 0f1a578c7498bfbe2ac909cb418069ec76662c50; CI #261 / run 48894677487 success 2/2; base main 8049, mergeable, reviews 0. Elle conserve le lien tel existant et change le libellé selon la marque.
+- PR #47 : offres de ramassage téléphoniques par marque, OPEN/DRAFT, nouvelle tête synchronisée 7f36dd55f1b59624115c7ddb212f584e29ef8def; CI #262 / run 48894683711 success 2/2; base main 8049, mergeable, reviews 0. Elle conserve le texte/téléphone BMBD et utilise l'identité/téléphone connus de chaque franchise, sans inventer marketplace, prix ni disponibilité.
+- Les synchronisations #45/#47 avec main sont des merges de branche non forcés. Aucune PR n'a été fusionnée.
+- PR #34 : OPEN/DRAFT, head 99fefeb8dcfb7ba79569e79ab26f715d4de1c55b, base historique a0d25e9c3c0f49d352bb6e051a6bd2f00a6564b5, mergeable=false. Manquent master merchant UUID, local_vendor_id source_application=bmbd, tenant PostgreSQL autorisé, ligne source_merchants préprovisionnée, clé TAKATAK_BMBD_API_KEY read-only dédiée, config de production et fenêtre autorisée migrations 0001–0003.
+- PR #36 : OPEN/DRAFT, base historique, mergeable=false, consigne explicite NE PAS FUSIONNER / NE PAS DÉPLOYER.
+
+### LIVE lu en lecture seule
+- bmbd.ca/ et /menu, via lecteur web du 11 déc. : accueil Envie de BMBD, 192 articles; menu 17 catégories / 195 produits. Le titre HTML affiché au lecteur indique « desserts à NDG » malgré le contenu général BMBD. /healthz, /api/public/clover-menu, /terms et www /healthz ne sont pas lisibles par le lecteur web; aucune conclusion HTTP n'est tirée de ces erreurs de lecture.
+- Le log CD #188 a toutefois lu bmbd.ca/healthz : health service=bmbd, SHA 2d547..., différent de la cible 984c. Cette observation est une preuve que le SHA visé n'était pas servi, pas une preuve du feed Clover.
+- Place Afrique alias, CI PR #1 run #48 / 48894085576 sur head 3449615b9d439021109cac0d125977f8d3270b1e : completed/success 3/3. Observation GET du 11 déc. à 23:02:40 UTC : DNS 209.145.49.63; /, /menu, /order, /robots.txt, /sitemap.xml, /healthz HTTP 200; curl HTTPS tls_verify=0; certificat Let's Encrypt CN/SAN placeafrique.on2go.ca valide jusqu'au 11 mars 2027. /healthz = status ok, service bmbd, SHA 2d547be0f50e200a4da926d0d208ee5696ef772a, pas le 984c alias .ca attendu.
+- Rendu navigateur GET-only du même run : /,/menu,/order,/rewards,/gift-cards HTTP 200 en FR-CA, sans PPP Pizzeria/PPP Direct, aucun overflow ni erreur page. Accueil 193 articles; menu 17 catégories / 196 produits. Un seul hit BMBD dans le texte de / et /menu; zéro PPP. /order affiche Commander NDG mais aucun href externe Clover/UberEats/DoorDash/Skip dans l'échantillon; Rewards en préparation; Gift Cards disponibilité/conditions non confirmées, aucun achat possible.
+- Le public Place Afrique est donc au SHA 2d547 (article traiteur inclus), tandis que le changement de routage .ca 984c n'est pas certifié live. Les domaines .ca placeafrique.ca, boloncafe.ca, nutritionshake.ca, dejeunermontreal.ca, pitalibanais.ca, mythosgo.ca, pizzaalgerie.ca et pouletexpress.ca n'ont pas pu être ouverts par le lecteur web; ces échecs ne donnent pas de code HTTP. Action registrar à vérifier : A vers 209.145.49.63 pour chaque alias approuvé, MX/SPF préservés, puis TLS/brand/health par alias.
+- Écart d'inventaire à réconcilier : lecteur bmbd.ca affiche 192 articles / 195 produits; l'alias Place Afrique CI #48 affiche 193 articles / 196 produits. Ne pas supposer que c'est une simple cache ou changer le catalogue sans rapprochement des pages/domains et du feed Clover.
+
+### Drive et décisions externes
+- Google Drive : DISABLED_BY_ADMIN, installation policy NOT_AVAILABLE, installed=false. Notes GitHub non synchronisées dans Drive; aucun accès d'écriture disponible.
+- Admin GitHub : créer/vérifier BMBD_COOLIFY_API_TOKEN scoping minimal app Coolify BMBD td7hwku7bjyfq5gb82fotapc; valeur secrète jamais dans chat/notes.
+- Mainteneur/Matt : revue #42, #45, #47 et décision explicite Draft/merge.
+- Matt : confirmer l'ordre catalogue partagé pour toutes les marques et clarifier la description Place Afrique PR #1 qui contient encore l'ancien texte « menu limité aux 10 plats » alors que directive d'alias partagée du 11 décembre clone le même menu/prix/Clover.
+- Opérateur release : après secret et autorisation, déployer exact app SHA 984c; vérifier health exact-SHA sur bmbd.ca, www, 17 aliases on2go et 8 domaines .ca, TLS, pages/assets, Clover feed HTTP 200 et parité IDs/inventaire; vérifier /terms et arrêter le checkout avant toute soumission.
+- Matt/TAKATAK #34 : fournir provisioning dédié via canal sécurisé. Matt/Pierre : délégation Loi 25 signée, inventaire final des données/finalités/tiers, EFVP approuvée, conditions FR/EN validées. Admin intégrations : réactiver Drive avant miroir.
+
+**Statut : NON CERTIFIÉ 100 % LIVE.** Aucun merge, review/approbation, déploiement, changement DNS/Coolify/Clover, migration, commande, achat, paiement, mail/brouillon ou partage de données personnelles effectué dans cette reprise.
