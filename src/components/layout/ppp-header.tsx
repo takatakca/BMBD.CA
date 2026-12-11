@@ -226,7 +226,7 @@ export function PPPHeader() {
           </button>
           <div className="mt-4 divide-y divide-border border-y border-border">
             <Link
-              to={location.ordering.direct ? "/order" : "/locations"}
+              to={isPPP && !location.ordering.direct ? "/locations" : "/order"}
               onClick={() => setOpen(false)}
               className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
             >
