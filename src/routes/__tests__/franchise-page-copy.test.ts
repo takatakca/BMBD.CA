@@ -14,8 +14,8 @@ describe("franchise metadata and non-transactional offers", () => {
   it("uses the selected franchise for menu SEO and headings", () => {
     expect(menu).toContain("const brand = currentBrand()");
     expect(menu).toContain("const brand = useBrand()");
-    expect(menu).toContain('Full menu | ${brand.name} Montréal');
-    expect(menu).toContain('Le menu ${brand.name} complet');
+    expect(menu).toContain("Full menu | ${brand.name} Montréal");
+    expect(menu).toContain("Le menu ${brand.name} complet");
     expect(menu).not.toContain("Le menu BMBD complet");
   });
 
