@@ -17,6 +17,7 @@ import type { MenuItem } from "@/data/menu";
 
 export { itemForClover };
 import { orderingChannels, type OrderingChannelConfig } from "@/config/external-presence";
+import { NDG_LOCATION_ID, type RestaurantLocation } from "@/config/locations";
 
 const BrandContext = createContext<Brand>(getBrand(DEFAULT_BRAND_ID));
 
@@ -65,47 +66,73 @@ export function brandKitchens(brand: Brand, lang: "en" | "fr" | "es"): BrandKitc
 const PLATFORM_TO_CHANNEL = { ubereats: "uber_eats", doordash: "doordash", skip: "skip" } as const;
 
 /**
- * Delivery-app buttons for the order sheet and the mobile menu: PPP's own channels on PPP, the brand's live
- * store pages elsewhere (first kitchen that has one per app).
+ * Resolve marketplace links for the *selected* restaurant, not for another kitchen
+ * of the same brand. A missing/unknown selection fails closed: never fall back to
+ * the first active merchant link from a different location.
+ *
+ * Kept pure so NDG/Saint-Léonard routing can be regression-tested without a browser.
  */
+export function orderingChannelsForSelectedLocation(
+  brand: Brand,
+  lang: "en" | "fr" | "es",
+  location?: RestaurantLocation,
+): OrderingChannelConfig[] {
+  if (!location) return [];
+
+  // The selected store is from config/locations.ts; only these two ids map to kitchens.
+  const kitchen: Kitchen["id"] | null =
+    location.id === NDG_LOCATION_ID
+      ? "ndg"
+      : location.id === "loc-saint-leonard"
+        ? "st-leonard"
+        : null;
+  if (!kitchen) return [];
+
+  // BMBD retains its verified per-location links from the existing location registry.
+  if (brand.id === DEFAULT_BRAND_ID) {
+    const urls = {
+      uber_eats: location.ordering.uberEats,
+      doordash: location.ordering.doorDash,
+      skip: location.ordering.skip,
+    };
+    return orderingChannels.flatMap((channel) => {
+      const orderingUrl = urls[channel.id];
+      return orderingUrl ? [{ ...channel, orderingUrl }] : [];
+    });
+  }
+
+  // A franchise can advertise only live links belonging to its selected kitchen.
+  // A closed/unavailable storefront is never substituted with another location.
+  if (!brand.kitchens.some((store) => store.kitchen === kitchen)) return [];
+  const seen = new Set<string>();
+  const out: OrderingChannelConfig[] = [];
+  for (const link of liveLinks(brand, kitchen)) {
+    const id = PLATFORM_TO_CHANNEL[link.platform];
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const base = orderingChannels.find((c) => c.id === id);
+    out.push({
+      id,
+      name: PLATFORM_NAMES[link.platform],
+      orderingUrl: orderLinkUrl(link, lang),
+      supportUrl: base?.supportUrl ?? "",
+      trackingUrl: base?.trackingUrl ?? "",
+      logo: base?.logo ?? null,
+      labelEn: `Order on ${PLATFORM_NAMES[link.platform]}`,
+      labelFr: `Commander sur ${PLATFORM_NAMES[link.platform]}`,
+    });
+  }
+  return out;
+}
+
+/** Marketplace links from the selected kitchen, or none when unverified/unavailable. */
 export function useOrderingChannels(
   lang: "en" | "fr" | "es",
-  location?: import("@/config/locations").RestaurantLocation,
+  location?: RestaurantLocation,
 ): OrderingChannelConfig[] {
   const brand = useBrand();
-  return useMemo(() => {
-    if (brand.id === DEFAULT_BRAND_ID) {
-      if (!location) return orderingChannels;
-      const urls = {
-        uber_eats: location.ordering.uberEats,
-        doordash: location.ordering.doorDash,
-        skip: location.ordering.skip,
-      };
-      return orderingChannels.flatMap((channel) => {
-        const orderingUrl = urls[channel.id];
-        return orderingUrl ? [{ ...channel, orderingUrl }] : [];
-      });
-    }
-    const seen = new Set<string>();
-    const out: OrderingChannelConfig[] = [];
-    for (const { kitchen } of brand.kitchens) {
-      for (const link of liveLinks(brand, kitchen)) {
-        const id = PLATFORM_TO_CHANNEL[link.platform];
-        if (seen.has(id)) continue;
-        seen.add(id);
-        const base = orderingChannels.find((c) => c.id === id);
-        out.push({
-          id,
-          name: PLATFORM_NAMES[link.platform],
-          orderingUrl: orderLinkUrl(link, lang),
-          supportUrl: base?.supportUrl ?? "",
-          trackingUrl: base?.trackingUrl ?? "",
-          logo: base?.logo ?? null,
-          labelEn: `Order on ${PLATFORM_NAMES[link.platform]}`,
-          labelFr: `Commander sur ${PLATFORM_NAMES[link.platform]}`,
-        });
-      }
-    }
-    return out;
-  }, [brand, lang, location]);
+  return useMemo(
+    () => orderingChannelsForSelectedLocation(brand, lang, location),
+    [brand, lang, location],
+  );
 }
