@@ -94,6 +94,8 @@ git() {
             ("BLOCKERS.md\nNOTES.md\nSTATUS.md", "false"),
             ("README.md\n.github/workflows/deploy-bmbd-coolify.yml\nscripts/test_bmbd_deploy.py", "false"),
             ("README.md\nsrc/routes/index.tsx", "true"),
+            ("src/content/terms.md", "true"),
+            ("docs/guide.md", "true"),
             ("Dockerfile", "true"),
             ("public/brand/bmbd-logo.png", "true"),
         ]
