@@ -9,7 +9,9 @@ describe("shared homepage brand isolation", () => {
   it("gets marketplace destinations from the selected brand, never BMBD's global list", () => {
     expect(orderYourWay).toContain("useOrderingChannels(lang)");
     expect(orderYourWay).toContain("channels.length > 0");
-    expect(orderYourWay).not.toContain('import { orderingChannels } from "@/config/external-presence"');
+    expect(orderYourWay).not.toContain(
+      'import { orderingChannels } from "@/config/external-presence"',
+    );
   });
 
   it("uses the current brand in order, rewards and gift-card copy", () => {
