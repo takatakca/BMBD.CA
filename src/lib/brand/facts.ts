@@ -249,8 +249,7 @@ export function factualAbout(brand: Brand, lang: "fr" | "en"): string {
 }
 
 /** llms.txt for one brand domain (https://llmstxt.org): facts only, French first. */
-export function llmsTxt(brand: Brand): string {
-  const origin = brandOrigin(brand);
+export function llmsTxt(brand: Brand, origin = brandOrigin(brand)): string {
   const phone = brandPhone(brand);
   const lines: string[] = [];
   lines.push(`# ${brand.name}`, "");
@@ -308,10 +307,10 @@ export function llmsTxt(brand: Brand): string {
 }
 
 /** llms.txt on PPP's domain: PPP first, then every brand of the group with its own site. */
-export function hubLlmsTxt(): string {
+export function hubLlmsTxt(origin?: string): string {
   const ppp = BRANDS.find((b) => b.id === "bmbd")!;
   const lines = [
-    llmsTxt(ppp).trimEnd(),
+    llmsTxt(ppp, origin).trimEnd(),
     "",
     "## Les restaurants de nos cuisines (NDG et Saint-Léonard)",
   ];
