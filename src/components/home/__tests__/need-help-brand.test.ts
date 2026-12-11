@@ -7,11 +7,11 @@ describe("homepage support CTA brand isolation", () => {
   it("uses the resolved brand's name rather than labeling all franchise phone links BMBD", () => {
     expect(source).toContain('import { useBrand } from "@/context/brand"');
     expect(source).toContain('brand.id === "bmbd" ? "BMBD" : brand.name');
-    expect(source).toContain('t(`Call ${brandLabel}`, `Appeler ${brandLabel}`)');
+    expect(source).toContain("t(`Call ${brandLabel}`, `Appeler ${brandLabel}`)");
     expect(source).not.toContain('t("Call BMBD", "Appeler BMBD")');
   });
 
   it("does not invent or change a merchant phone destination", () => {
-    expect(source).toContain('href={`tel:${openLocation.phone.e164}`}');
+    expect(source).toContain("href={`tel:${openLocation.phone.e164}`}");
   });
 });
