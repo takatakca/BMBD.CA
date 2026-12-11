@@ -2,8 +2,9 @@ import { useRef } from "react";
 import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
 import { ArrowUpRight, Bell, MapPin, Phone, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
-import { useBrand } from "@/context/brand";
+import { usePPP } from "@/context/ppp-store";
+import { useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
+import { brandKitchenOptions } from "@/lib/brand/selected-location";
 import {
   dailySchedule,
   canOrder,
@@ -19,8 +20,9 @@ import {
  */
 export function LocationSheet() {
   const { locationSheetOpen, closeLocationSheet, mode, setMode, t } = usePPP();
-  const selected = useSelectedRestaurantLocation();
+  const selected = useSelectedBrandKitchenLocation();
   const brand = useBrand();
+  const kitchenOptions = brandKitchenOptions(brand);
   const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
