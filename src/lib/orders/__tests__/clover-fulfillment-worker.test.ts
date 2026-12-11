@@ -6,12 +6,23 @@ import type {
   PppSqlPool,
 } from "../postgres-transactions.server";
 import { processPppCloverFulfillmentBatch } from "../clover-fulfillment-worker.server";
+import { resolveBmbdMerchantContext } from "../bmbd-merchant-context.server";
 import {
   orderForPayment,
   printCloverOrder,
   titleCloverOrder,
 } from "@/lib/integration/providers/clover/api.server";
 import { printWebOrders, siteBaseUrl } from "@/lib/integration/providers/clover/config.server";
+
+vi.mock("../bmbd-merchant-context.server", () => ({
+  resolveBmbdMerchantContext: vi.fn(async () => ({
+    tenantId: "ppp_ci_worker_a",
+    masterMerchantId: "123e4567-e89b-42d3-a456-426614174000",
+    localVendorId: "bmbd-ci-vendor",
+    cloverMerchantId: "YJ4W50YPJQSQ1",
+    sourceApplication: "bmbd",
+  })),
+}));
 
 vi.mock("@/lib/integration/providers/clover/api.server", () => ({
   orderForPayment: vi.fn(),
@@ -107,6 +118,13 @@ function dbFixture(
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.mocked(resolveBmbdMerchantContext).mockResolvedValue({
+    tenantId: "ppp_ci_worker_a",
+    masterMerchantId: "123e4567-e89b-42d3-a456-426614174000",
+    localVendorId: "bmbd-ci-vendor",
+    cloverMerchantId: "YJ4W50YPJQSQ1",
+    sourceApplication: "bmbd",
+  });
   vi.mocked(printWebOrders).mockReturnValue(true);
   vi.mocked(siteBaseUrl).mockReturnValue("https://bmbd.ca");
   vi.mocked(orderForPayment).mockResolvedValue({
@@ -173,6 +191,22 @@ describe("Clover fulfillment batch (mocked DB and provider)", () => {
     const finish = db.queries.find((q) => q.sql.includes("ppp.finish_fulfillment"));
     expect(finish?.args[3]).toBe(false);
     expect(finish?.args[5]).toBe(false);
+  });
+
+  it("refuses a tenant that differs from the TAKATAK entitlement", async () => {
+    vi.mocked(resolveBmbdMerchantContext).mockResolvedValueOnce({
+      tenantId: "different-tenant",
+      masterMerchantId: "123e4567-e89b-42d3-a456-426614174000",
+      localVendorId: "bmbd-ci-vendor",
+      cloverMerchantId: "YJ4W50YPJQSQ1",
+      sourceApplication: "bmbd",
+    });
+    const db = dbFixture();
+    await expect(
+      processPppCloverFulfillmentBatch(db.pool, work.tenant_id),
+    ).rejects.toThrow("does not match the worker tenant");
+    expect(orderForPayment).not.toHaveBeenCalled();
+    expect(db.queries).toHaveLength(0);
   });
 
   it("fails closed before Clover calls when PostgreSQL migrations are missing", async () => {
