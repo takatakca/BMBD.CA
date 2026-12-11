@@ -18,31 +18,34 @@ import { getPhonePickupOffers } from "@/data/phone-pickup-offers";
 import { categoryLabel, orderCategories } from "@/lib/order-discovery";
 import type { MenuItem } from "@/data/menu";
 import { canonicalUrl } from "@/config/site";
+import { currentBrand } from "@/lib/brand/current";
+import { useBrand } from "@/context/brand";
 
 export const Route = createFileRoute("/menu")({
-  head: () => ({
-    meta: [
-      { title: "Full menu | Bin Molle & Bin Dure Montréal" },
-      {
-        name: "description",
-        content:
-          "Explore waffles, crêpes, cheesecakes, slush and the full Bin Molle & Bin Dure menu in Notre-Dame-de-Grâce and Saint-Léonard.",
-      },
-      { property: "og:title", content: "Full Menu — Bin Molle & Bin Dure NDG" },
-      {
-        property: "og:description",
-        content: "Browse desserts, drinks and meals at Bin Molle & Bin Dure in Montréal.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/menu") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const description =
+      brand.id === "bmbd"
+        ? "Explore waffles, crêpes, cheesecakes, slush and the full Bin Molle & Bin Dure menu in Notre-Dame-de-Grâce and Saint-Léonard."
+        : brand.description.fr;
+    return {
+      meta: [
+        { title: `Full menu | ${brand.name} Montréal` },
+        { name: "description", content: description },
+        { property: "og:title", content: `Full Menu — ${brand.name} Montréal` },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/menu") }],
+    };
+  },
   component: MenuPage,
 });
 
 function MenuPage() {
   const { lang, locationId, t, openSearch } = usePPP();
+  const brand = useBrand();
   const categories = orderCategories(locationId);
   const popular = menuRepository.getPopularItems(locationId, 14);
   const [active, setActive] = useState<MenuItem | null>(null);
@@ -131,7 +134,11 @@ function MenuPage() {
             </p>
             <div className="mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
               <h1 className="min-w-0 font-display text-3xl uppercase leading-none sm:text-6xl">
-                {t("The full BMBD menu", "Le menu BMBD complet", "El menú completo de BMBD")}
+                {t(
+                  `The full ${brand.name} menu`,
+                  `Le menu ${brand.name} complet`,
+                  `El menú completo de ${brand.name}`,
+                )}
               </h1>
               <button
                 onClick={() => openSearch()}

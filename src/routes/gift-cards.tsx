@@ -11,26 +11,31 @@ import { usePPP } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
 import { PPPLogo } from "@/components/brand/ppp-logo";
+import { useBrand } from "@/context/brand";
+import { currentBrand } from "@/lib/brand/current";
 
 export const Route = createFileRoute("/gift-cards")({
-  head: () => ({
-    meta: [
-      { title: "BMBD Gift Cards | Notre-Dame-de-Grâce, Montréal" },
-      {
-        name: "description",
-        content:
-          "Preview Bin Molle & Bin Dure NDG gift cards. Online checkout is not yet available; contact the restaurant to confirm current purchase and redemption options.",
-      },
-      { property: "og:title", content: "BMBD Gift Cards | NDG Montréal" },
-      {
-        property: "og:description",
-        content: "Bin Molle & Bin Dure gift-card preview and restaurant purchase information.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/gift-cards") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const franchise = brand.id !== "bmbd";
+    const title = franchise
+      ? `Cartes-cadeaux | ${brand.name} — disponibilité à confirmer`
+      : "BMBD Gift Cards | Notre-Dame-de-Grâce, Montréal";
+    const description = franchise
+      ? `La disponibilité des cartes-cadeaux ${brand.name} reste à confirmer. Aucun achat ou envoi en ligne.`
+      : "Preview Bin Molle & Bin Dure NDG gift cards. Online checkout is not yet available; contact the restaurant to confirm current purchase and redemption options.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/gift-cards") }],
+    };
+  },
   component: GiftCards,
 });
 
@@ -38,6 +43,7 @@ const AMOUNTS = [25, 50, 75, 100, 150];
 
 function GiftCards() {
   const { t } = usePPP();
+  const brand = useBrand();
   const [amount, setAmount] = useState(50);
   const [custom, setCustom] = useState("");
   const [to, setTo] = useState("");
@@ -45,6 +51,31 @@ function GiftCards() {
   const [note, setNote] = useState("");
 
   const value = custom ? Number(custom) || 0 : amount;
+
+  // This preview belongs to BMBD. Other brands have no verified card offering or terms.
+  if (brand.id !== "bmbd") {
+    return (
+      <div className="min-h-screen bg-background pb-16 lg:pb-0">
+        <PPPHeader />
+        <main className="mx-auto max-w-3xl px-4 pt-24 pb-24 sm:px-6 lg:pt-32">
+          <h1 className="font-display text-4xl uppercase leading-none sm:text-6xl">
+            {t(`Gift cards — ${brand.name}`, `Cartes-cadeaux — ${brand.name}`)}
+          </h1>
+          <p className="mt-5 text-sm text-muted-foreground">
+            {t(
+              "Gift-card availability and terms have not been confirmed for this restaurant. No online purchase, card issuance or delivery is available here.",
+              "La disponibilité et les conditions des cartes-cadeaux de ce restaurant ne sont pas confirmées. Aucun achat, émission ou envoi de carte n’est possible ici.",
+            )}
+          </p>
+        </main>
+        <PPPFooter />
+        <MobileOrderBar />
+        <SearchOverlay />
+        <LocationSheet />
+        <OrderSheet />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
