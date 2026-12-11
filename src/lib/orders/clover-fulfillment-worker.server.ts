@@ -9,9 +9,11 @@
  */
 import type { InternalOrder } from "./types";
 import {
+  assertPppFulfillmentSchemaReady,
   claimFulfillmentWork,
   finishFulfillmentWork,
   quarantineExpiredPrintWork,
+  readFulfillmentQueueMetrics,
   withPppTenantTransaction,
   type ClaimedFulfillmentWork,
   type PppSqlPool,
@@ -168,6 +170,10 @@ export interface CloverFulfillmentBatchResult {
   retry: number;
   manualReview: number;
   quarantinedPrints: number;
+  queueDue: number;
+  queueRunning: number;
+  queueFailed: number;
+  oldestDueAgeMs: number;
 }
 
 /**
@@ -179,7 +185,7 @@ export async function processPppCloverFulfillmentBatch(
   verifiedServerTenantId: string,
   maxTasks = 10,
 ): Promise<CloverFulfillmentBatchResult> {
-  const quarantinedPrints = await quarantineExpiredPrintWork(pool, verifiedServerTenantId);
+  // A PostgreSQL restart or incomplete migration must stop the batch before Clover is touched.\n  await assertPppFulfillmentSchemaReady(pool, verifiedServerTenantId);\n  const quarantinedPrints = await quarantineExpiredPrintWork(pool, verifiedServerTenantId);
   const claims = await claimFulfillmentWork(pool, verifiedServerTenantId, maxTasks);
   const summary: CloverFulfillmentBatchResult = {
     claimed: claims.length,
