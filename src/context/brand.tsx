@@ -17,11 +17,7 @@ import type { MenuItem } from "@/data/menu";
 
 export { itemForClover };
 import { orderingChannels, type OrderingChannelConfig } from "@/config/external-presence";
-import {
-  NDG_LOCATION_ID,
-  locationById,
-  type RestaurantLocation,
-} from "@/config/locations";
+import { NDG_LOCATION_ID, locationById, type RestaurantLocation } from "@/config/locations";
 import { useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { selectedBrandLocationId } from "@/lib/brand/selected-location";
 
