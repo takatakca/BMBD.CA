@@ -32,8 +32,7 @@ export async function resolveBmbdMerchantContext(
   const tenantId = env["PPP_TENANT_ID"]?.trim() ?? "";
   const expectedTenantId = env["BMBD_TAKATAK_TENANT_ID"]?.trim() ?? "";
   const localVendorId = env["BMBD_TAKATAK_LOCAL_VENDOR_ID"]?.trim() ?? "";
-  const expectedMasterMerchantId =
-    env["BMBD_TAKATAK_MASTER_MERCHANT_ID"]?.trim() ?? "";
+  const expectedMasterMerchantId = env["BMBD_TAKATAK_MASTER_MERCHANT_ID"]?.trim() ?? "";
   const apiBase = env["TAKATAK_MASTER_API_URL"]?.trim() ?? "";
   const apiKey = env["TAKATAK_BMBD_API_KEY"]?.trim() ?? "";
   const cloverMerchantId = env["CLOVER_MERCHANT_ID"]?.trim() ?? "";
@@ -51,7 +50,9 @@ export async function resolveBmbdMerchantContext(
     cloverMerchantId !== APPROVED_CLOVER_MERCHANT_ID ||
     cloverEnvironment !== "production"
   ) {
-    throw new Error("BMBD merchant binding is incomplete or conflicts with owner-approved configuration");
+    throw new Error(
+      "BMBD merchant binding is incomplete or conflicts with owner-approved configuration",
+    );
   }
 
   let endpoint: URL;
