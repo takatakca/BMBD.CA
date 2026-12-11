@@ -18,22 +18,22 @@ export const Route = createFileRoute("/careers")({
     const brand = currentBrand();
     const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
     return {
-    meta: [
-      { title: `Careers at ${brand.name} | Work With ${brandLabel}` },
-      {
-        name: "description",
-        content: `Kitchen, counter and delivery roles at ${brand.name}. See what it's like to work with ${brandLabel} and how to apply.`,
-      },
-      { property: "og:title", content: `Careers at ${brand.name}` },
-      {
-        property: "og:description",
-        content: `Work with ${brandLabel} — kitchen, counter and delivery roles.`,
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: canonicalUrl("/careers") },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/careers") }],
+      meta: [
+        { title: `Careers at ${brand.name} | Work With ${brandLabel}` },
+        {
+          name: "description",
+          content: `Kitchen, counter and delivery roles at ${brand.name}. See what it's like to work with ${brandLabel} and how to apply.`,
+        },
+        { property: "og:title", content: `Careers at ${brand.name}` },
+        {
+          property: "og:description",
+          content: `Work with ${brandLabel} — kitchen, counter and delivery roles.`,
+        },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { property: "og:url", content: canonicalUrl("/careers") },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/careers") }],
     };
   },
   component: CareersPage,

@@ -19,22 +19,22 @@ export const Route = createFileRoute("/franchise")({
     const brand = currentBrand();
     const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
     return {
-    meta: [
-      { title: `Franchise With ${brand.name} | Bring ${brandLabel} To Your City` },
-      {
-        name: "description",
-        content: `Explore franchising with ${brand.name} — a proven multi-location kitchen system, loyal customer base and digital-first ordering ecosystem.`,
-      },
-      { property: "og:title", content: `Franchise With ${brand.name}` },
-      {
-        property: "og:description",
-        content: `The brand, the food, the customer experience and the digital system behind ${brandLabel}.`,
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: canonicalUrl("/franchise") },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/franchise") }],
+      meta: [
+        { title: `Franchise With ${brand.name} | Bring ${brandLabel} To Your City` },
+        {
+          name: "description",
+          content: `Explore franchising with ${brand.name} — a proven multi-location kitchen system, loyal customer base and digital-first ordering ecosystem.`,
+        },
+        { property: "og:title", content: `Franchise With ${brand.name}` },
+        {
+          property: "og:description",
+          content: `The brand, the food, the customer experience and the digital system behind ${brandLabel}.`,
+        },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { property: "og:url", content: canonicalUrl("/franchise") },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/franchise") }],
     };
   },
   component: FranchisePage,

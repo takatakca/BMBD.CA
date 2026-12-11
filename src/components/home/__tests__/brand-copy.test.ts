@@ -15,7 +15,10 @@ const orderRoute = readFileSync(new URL("../../../routes/order.tsx", import.meta
 const franchiseCareers = readFileSync(new URL("../franchise-careers.tsx", import.meta.url), "utf8");
 const locationStrip = readFileSync(new URL("../location-strip.tsx", import.meta.url), "utf8");
 const appPreview = readFileSync(new URL("../app-preview.tsx", import.meta.url), "utf8");
-const franchiseRoute = readFileSync(new URL("../../../routes/franchise.tsx", import.meta.url), "utf8");
+const franchiseRoute = readFileSync(
+  new URL("../../../routes/franchise.tsx", import.meta.url),
+  "utf8",
+);
 const careersRoute = readFileSync(new URL("../../../routes/careers.tsx", import.meta.url), "utf8");
 
 describe("shared homepage brand isolation", () => {
@@ -53,7 +56,13 @@ describe("shared homepage brand isolation", () => {
   });
 
   it("uses the current brand in franchise, app and careers sections", () => {
-    for (const source of [franchiseCareers, locationStrip, appPreview, franchiseRoute, careersRoute]) {
+    for (const source of [
+      franchiseCareers,
+      locationStrip,
+      appPreview,
+      franchiseRoute,
+      careersRoute,
+    ]) {
       expect(source).toContain("useBrand()");
       expect(source).toContain('brand.id === "bmbd" ? "BMBD" : brand.name');
       expect(source).not.toContain("Amenez BMBD");
