@@ -36,9 +36,7 @@ describe("ON2GO public canonical origin", () => {
       expect(resolveBrandId(host), host).toBe(brandId);
       expect(canonicalOriginForHost(host), host).toBe(`https://${host}`);
       expect(canonicalOriginForHost(`www.${host}`), host).toBe(`https://${host}`);
-      expect(canonicalOriginForHost(`WWW.${host.toUpperCase()}:443`), host).toBe(
-        `https://${host}`,
-      );
+      expect(canonicalOriginForHost(`WWW.${host.toUpperCase()}:443`), host).toBe(`https://${host}`);
     }
   });
 
@@ -61,9 +59,7 @@ describe("ON2GO public canonical origin", () => {
 
   it("preserves direct brand domains and the distinct Cuba Food exception", () => {
     for (const host of ["bmbd.ca", "www.bmbd.ca", "ooeuf.ca", "pipita.ca"]) {
-      expect(canonicalOriginForHost(host)).toBe(
-        brandOrigin(getBrand(resolveBrandId(host))),
-      );
+      expect(canonicalOriginForHost(host)).toBe(brandOrigin(getBrand(resolveBrandId(host))));
     }
     expect(canonicalOriginForHost("cubafood.ca")).toBe("https://cubafood.ca");
   });
