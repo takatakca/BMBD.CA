@@ -1930,6 +1930,18 @@ export const ON2GO_SUBDOMAIN_BRANDS: Record<string, BrandId> = {
   placeafrique: "placeafrique",
 };
 
+/** Alias .ca (ordre Matt 2026-12-11, clones PPP partout) : domaine .ca -> marque, + www. inntime.ca exclu/intouché. */
+export const CA_DOMAIN_BRANDS: Record<string, BrandId> = {
+  "boloncafe.ca": "bolon",
+  "nutritionshake.ca": "nutrishake",
+  "dejeunermontreal.ca": "dejeuner",
+  "pitalibanais.ca": "pitalibanais",
+  "mythosgo.ca": "mythos",
+  "pizzaalgerie.ca": "pizzaalgerie",
+  "pouletexpress.ca": "pouletpoulet",
+  "placeafrique.ca": "placeafrique",
+};
+
 export function resolveBrandId(rawHost: string | null | undefined): BrandId {
   const host = (rawHost ?? "").trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
   if (!host) return DEFAULT_BRAND_ID;
@@ -1937,6 +1949,8 @@ export function resolveBrandId(rawHost: string | null | undefined): BrandId {
   const bare = host.replace(/^(www|preview)\./, "");
   const exact = BRANDS.find((b) => b.domain === bare);
   if (exact) return exact.id;
+  const caAlias = CA_DOMAIN_BRANDS[bare];
+  if (caAlias) return caAlias;
 
   const subdomain = bare.match(/^([a-z0-9-]+)\.on2go\.ca$/)?.[1];
   if (subdomain) {
@@ -1980,6 +1994,10 @@ export function canonicalOriginForHost(rawHost: string | null | undefined): stri
   const alias = host.match(/^(?:www\.)?([a-z0-9-]+)\.on2go\.ca$/)?.[1];
   if (alias && Object.prototype.hasOwnProperty.call(ON2GO_SUBDOMAIN_BRANDS, alias)) {
     return `https://${alias}.on2go.ca`;
+  }
+  const bare = host.replace(/^(www|preview)\./, "");
+  if (Object.prototype.hasOwnProperty.call(CA_DOMAIN_BRANDS, bare)) {
+    return `https://${bare}`;
   }
   return brandOrigin(getBrand(resolveBrandId(host)));
 }
