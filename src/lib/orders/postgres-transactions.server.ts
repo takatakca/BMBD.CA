@@ -350,3 +350,97 @@ export async function quarantineExpiredPrintWork(
     return value;
   });
 }
+
+export interface FulfillmentQueueMetrics {
+  due: number;
+  running: number;
+  failed: number;
+  oldestDueAgeMs: number;
+}
+
+/** Verify the durable order/outbox schema after a DB restart before any provider call. */
+export async function assertPppFulfillmentSchemaReady(
+  pool: PppSqlPool,
+  verifiedServerTenantId: string,
+): Promise<void> {
+  await withPppTenantTransaction(pool, verifiedServerTenantId, async (client) => {
+    const result = await client.query<{
+      orders_ready: boolean;
+      webhooks_ready: boolean;
+      outbox_ready: boolean;
+      create_order_ready: boolean;
+      record_payment_ready: boolean;
+      claim_ready: boolean;
+      finish_ready: boolean;
+      quarantine_ready: boolean;
+    }>(
+      `SELECT
+         to_regclass('ppp.orders') IS NOT NULL AS orders_ready,
+         to_regclass('ppp.inbound_webhooks') IS NOT NULL AS webhooks_ready,
+         to_regclass('ppp.fulfillment_outbox') IS NOT NULL AS outbox_ready,
+         to_regprocedure('ppp.create_order_once(text,text,text,text,jsonb,text)') IS NOT NULL AS create_order_ready,
+         to_regprocedure('ppp.record_verified_clover_payment(text,text,text,text,text)') IS NOT NULL AS record_payment_ready,
+         to_regprocedure('ppp.claim_due_fulfillment(integer,integer)') IS NOT NULL AS claim_ready,
+         to_regprocedure('ppp.finish_fulfillment(bigint,uuid,boolean,boolean,text,boolean)') IS NOT NULL AS finish_ready,
+         to_regprocedure('ppp.quarantine_expired_prints()') IS NOT NULL AS quarantine_ready`,
+    );
+    const schema = result.rows[0];
+    if (
+      !schema ||
+      !schema.orders_ready ||
+      !schema.webhooks_ready ||
+      !schema.outbox_ready ||
+      !schema.create_order_ready ||
+      !schema.record_payment_ready ||
+      !schema.claim_ready ||
+      !schema.finish_ready ||
+      !schema.quarantine_ready
+    ) {
+      throw new Error("PostgreSQL fulfillment schema is not ready; worker remains fail-closed");
+    }
+  });
+}
+
+/** Read real tenant-scoped queue counts and oldest due age; no order data or customer data is returned. */
+export async function readFulfillmentQueueMetrics(
+  pool: PppSqlPool,
+  verifiedServerTenantId: string,
+): Promise<FulfillmentQueueMetrics> {
+  return withPppTenantTransaction(pool, verifiedServerTenantId, async (client) => {
+    const result = await client.query<{
+      due_count: number | string;
+      running_count: number | string;
+      failed_count: number | string;
+      oldest_due_age_ms: number | string;
+    }>(
+      `SELECT
+         count(*) FILTER (
+           WHERE state IN ('PENDING', 'RETRY') AND next_attempt_at <= now()
+         )::bigint AS due_count,
+         count(*) FILTER (WHERE state = 'RUNNING')::bigint AS running_count,
+         count(*) FILTER (WHERE state = 'FAILED')::bigint AS failed_count,
+         coalesce(
+           (extract(epoch FROM (
+             now() - min(created_at) FILTER (
+               WHERE state IN ('PENDING', 'RETRY') AND next_attempt_at <= now()
+             )
+           )) * 1000)::bigint,
+           0
+         ) AS oldest_due_age_ms
+       FROM ppp.fulfillment_outbox
+       WHERE tenant_id = current_setting('ppp.tenant_id', true)`,
+    );
+    const row = result.rows[0];
+    if (!row) throw new Error("PostgreSQL fulfillment metrics unavailable");
+    const metrics = {
+      due: Number(row.due_count),
+      running: Number(row.running_count),
+      failed: Number(row.failed_count),
+      oldestDueAgeMs: Number(row.oldest_due_age_ms),
+    };
+    if (Object.values(metrics).some((value) => !Number.isSafeInteger(value) || value < 0)) {
+      throw new Error("PostgreSQL fulfillment metrics invalid");
+    }
+    return metrics;
+  });
+}
