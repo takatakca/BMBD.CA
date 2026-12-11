@@ -102,3 +102,16 @@ Live : accueil bmbd.ca relu aujourd'hui et montre BMBD, NDG + Saint-Léonard, he
 CD : PR39 fixe docs-only; PR40 restreint l'exception aux Markdown racine et deux fichiers workflow/test nommés, tout Markdown imbriqué basculant en mode déploiement strict. Secret Actions requis selon log CD #120 mais état courant de la valeur non lisible; ne jamais coller le jeton dans chat.
 
 Toujours PAS 100% LIVE : Clover API/feed et carte intégrée; variables/DB/migrations production; legal Loi25/EFVP/delegation/terms; PR34 scheduler DRAFT; décisions franchise multi-marques Matt. Drive DISABLED_BY_ADMIN/NOT_AVAILABLE/non installé, aucun sync.
+
+
+## Résultats CI/CD définitifs de cette reprise — 11 décembre 2026, 11 h 01 HNE
+
+- Merge PR #40 : 77bbc3647cd668527dcae7837ba222630a814451; PR #40 close/merged et diff de 2 fichiers uniquement, garde CD + tests.
+- CI PR #40 #208 (48818992546) : success 2/2.
+- CI merge main #209 (48819182773) : canceled pendant lint après un push plus récent; PostgreSQL avait fini success. Il n'est pas compté comme succès.
+- CI main le plus récent avant ce relevé #213 (48819565855), sur HEAD documentaire 1f9e9d6 : success 2/2. PostgreSQL, build/Nitro, TypeScript, lint, tests de comportement et garde-fous CD offline ont tous réussi.
+- CD main #143 (48819696640) : success. Garde CI-current-main passée; scope a émis deploy_required=false; credential, sync, queue, observe et preuve exact-SHA ont été skipped; message du job : « Documentation/deploy-workflow regression-test changes only; no production deployment is required. » Aucun appel Coolify et aucun déploiement prod.
+- CD #137/#140/#141/#142 skipped étaient des événements antérieurs (CI PR #40, pushes antérieurs/cancelled); #143 est le résultat main push après CI #213 et confirme que le correctif docs-only fonctionne.
+- Le SHA applicatif live prouvé au dernier probe direct indépendant reste 0a6e474; les commits 77bbc et les notes docs n'ont pas changé le code app. Le lecteur web actuel confirme accueil et menu mais ne peut pas lire /healthz/API/terms. Le feed Clover direct 503 et /terms 404 restent les derniers statuts HTTP indépendamment relevés à 10 h 30 HNE.
+- PR #34 : HEAD 99fefeb, CI #203 2/2 green, mais draft/non fusionnée; IDs marchand master, vendor local, tenant, source_merchants bmbd, clé read-only, paramètres Clover prod et fenêtre de migration autorisée absents. PR #36 reste draft no-merge/no-deploy, CI #188 2/2 green.
+- Drive recontrôlé DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; non synchronisé. Aucun email, ordre, impression, transaction, changement de prod.
