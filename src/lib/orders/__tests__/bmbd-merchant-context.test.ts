@@ -7,7 +7,7 @@ const env = {
   BMBD_TAKATAK_LOCAL_VENDOR_ID: "bmbd-source-vendor",
   BMBD_TAKATAK_MASTER_MERCHANT_ID: "123e4567-e89b-42d3-a456-426614174000",
   TAKATAK_MASTER_API_URL: "https://takatak.ca",
-  TAKATAK_FOODHUB_API_KEY: "x".repeat(40),
+  TAKATAK_BMBD_API_KEY: "x".repeat(40),
   CLOVER_MERCHANT_ID: "YJ4W50YPJQSQ1",
   CLOVER_ENV: "production",
 };
@@ -67,13 +67,13 @@ describe("BMBD TAKATAK merchant context", () => {
       masterMerchantId: env.BMBD_TAKATAK_MASTER_MERCHANT_ID,
       localVendorId: env.BMBD_TAKATAK_LOCAL_VENDOR_ID,
       cloverMerchantId: "YJ4W50YPJQSQ1",
-      sourceApplication: "foodhub",
+      sourceApplication: "bmbd",
     });
     const [, request] = fetcher.mock.calls[0] ?? [];
     expect(request?.method).toBe("POST");
     expect(request?.headers).toMatchObject({
       Authorization: `Bearer ${env.TAKATAK_FOODHUB_API_KEY}`,
     });
-    expect(String(request?.body)).toContain('"source_application":"foodhub"');
+    expect(String(request?.body)).toContain('"source_application":"bmbd"');
   });
 });
