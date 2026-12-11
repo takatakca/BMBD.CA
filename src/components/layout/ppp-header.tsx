@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, MapPin, Menu, Mic, Search, User, X } from "lucide-react";
-import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
-import { useBrand, useOrderingChannels } from "@/context/brand";
+import { usePPP } from "@/context/ppp-store";
+import { useBrand, useOrderingChannels, useSelectedBrandKitchenLocation } from "@/context/brand";
 import { KITCHENS } from "@/config/brands";
 import { trackExternalOrder, trackSocialLink } from "@/lib/analytics";
 import { pppSocials } from "@/components/home/follow-ppp";
@@ -42,7 +42,7 @@ const mobileLinks: Array<{ key: TranslationKey; href: string }> = [
 
 export function PPPHeader() {
   const { mode, openSearch, openLocationSheet, openOrderSheet, t, tr } = usePPP();
-  const location = useSelectedRestaurantLocation();
+  const location = useSelectedBrandKitchenLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const brand = useBrand();
