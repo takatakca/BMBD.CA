@@ -344,3 +344,14 @@ Le dernier commit documentaire avant ce rectificatif est `1027f332360b2469e5b2a6
 - CI de la PR #34, run #182 48810480240, HEAD f239d2a : PostgreSQL réussi; build, TypeScript et lint réussis; tests échoués sur un seul test src/lib/orders/__tests__/clover-fulfillment-worker.test.ts — « does not retry a physical print with an uncertain response », assertion ligne 205 : expected undefined to be false; 325 tests réussis, 14 ignorés, 1 échec. Ne pas enlever ce test ni autoriser la réimpression après une réponse incertaine.
 - La PR #36, qui corrige le sélecteur de requête du test sans changer le code applicatif, a un run #188 48812080699 vert 2/2; elle reste DRAFT et explicitement sans droit de fusion/déploiement. La PR #34 reste DRAFT jusqu'à correction de son test sur sa branche canonique et fourniture par Matt des identifiants/autorisation tenant et du provisioning qui lui manquent.
 - Prochaine action exploitant/admin CD : ajouter le secret repository Actions BMBD_COOLIFY_API_TOKEN, scope strict à l'app Coolify BMBD td7hwku7bjyfq5gb82fotapc. Après, corriger le traitement documentation-only du workflow; ensuite seulement synchroniser/déployer le SHA applicatif et prouver /healthz, pages, ressources et Clover.
+
+
+## Validation finale du correctif docs-only CD — 11 décembre 2026, 10 h 49 HNE
+
+- PR #38 notes (BLOCKERS/STATUS/NOTES/WORKLOG) fusionnée dans main : 346bc51d752d08036240353ddc7d0262e0cee785.
+- PR #39 garde CD docs-only fusionnée dans main : e23fe57ee8644de1c3950a686762d97e61dd5933; seulement .github/workflows/deploy-bmbd-coolify.yml et scripts/test_bmbd_deploy.py.
+- CI PR #39 run #199 48817443319 : 2/2 succès sur HEAD 12c3f46 (build, TypeScript, lint, tests, test offline Coolify + PostgreSQL/tenant).
+- CI main run #200 48817689557 : 2/2 succès sur le merge e23fe57.
+- CD main #130 48817832009 : completed/success. Étape « Decide whether source changes require a production deployment » a écrit deploy_required=false; le journal confirme « Documentation/deploy-workflow regression-test changes only; no production deployment is required. » Credential, sync, queue, observe et exact-SHA proof sont skipped; l'étape Record documentation-only a réussi. Aucun appel Coolify et aucun déploiement. C'est la preuve du chemin docs-only seulement, pas une preuve du déploiement app ni une résolution du secret manquant.
+- Le contrôle strict reste obligatoire si un fichier applicatif, Dockerfile ou asset public change. Pour ce chemin code, le prochain blocage propriétaire reste le secret GitHub Actions BMBD_COOLIFY_API_TOKEN avec portée sur l'app td7hwku7bjyfq5gb82fotapc; sans lui le workflow doit refuser toute écriture Coolify.
+- L'état global reste PAS 100 % LIVE : feed Clover 503 et commande carte embarquée désactivée selon le contrôle de 10 h 30; obligations Loi 25/conditions et décision multi-marques toujours en attente.
