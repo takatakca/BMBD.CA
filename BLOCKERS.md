@@ -355,3 +355,13 @@ Le dernier commit documentaire avant ce rectificatif est `1027f332360b2469e5b2a6
 - CD main #130 48817832009 : completed/success. Étape « Decide whether source changes require a production deployment » a écrit deploy_required=false; le journal confirme « Documentation/deploy-workflow regression-test changes only; no production deployment is required. » Credential, sync, queue, observe et exact-SHA proof sont skipped; l'étape Record documentation-only a réussi. Aucun appel Coolify et aucun déploiement. C'est la preuve du chemin docs-only seulement, pas une preuve du déploiement app ni une résolution du secret manquant.
 - Le contrôle strict reste obligatoire si un fichier applicatif, Dockerfile ou asset public change. Pour ce chemin code, le prochain blocage propriétaire reste le secret GitHub Actions BMBD_COOLIFY_API_TOKEN avec portée sur l'app td7hwku7bjyfq5gb82fotapc; sans lui le workflow doit refuser toute écriture Coolify.
 - L'état global reste PAS 100 % LIVE : feed Clover 503 et commande carte embarquée désactivée selon le contrôle de 10 h 30; obligations Loi 25/conditions et décision multi-marques toujours en attente.
+
+
+## Scheduler — validation technique actualisée après correctif du test — 11 décembre 2026, 10 h 52 HNE
+
+- PR #34 branche canonique HEAD 99fefeb8dcfb7ba79569e79ab26f715d4de1c55b. Une seule ligne de test corrigée : le mock sélectionne la requête SELECT ppp.finish_fulfillment(...) au lieu de la sonde de schéma; les assertions args[3] = false et args[5] = false restent présentes. Aucun code worker modifié.
+- CI #203 48818108427 sur ce HEAD : completed/success 2/2. Build Nitro, TypeScript, lint, tests et garde-fous Coolify offline passent; PostgreSQL schema/tenant, rôle limité, durabilité commande/courier et leasing passent.
+- PR #34 demeure DRAFT et non fusionnée. Base SHA notée par GitHub a0d25e9, tandis que main a progressé jusqu'à 060c9ee par des merges/docs; réaligner la branche sur main courant et rerun CI après réception des informations propriétaire, avant toute fusion.
+- Prérequis Matt/administrateur toujours manquants : TAKATAK master merchant UUID; BMBD local_vendor_id; PostgreSQL tenant ID approuvé; enregistrement source_merchants pré-provisionné (source=bmbd); clé TAKATAK_BMBD_API_KEY read-only; configuration Clover production confirmée; autorisation et fenêtre de migration production pour 0001–0003. Le worker refuse de continuer sans les correspondances exactes et migration readiness.
+- PR #36 demeure DRAFT et explicitement no-merge/no-deploy; sa CI #188 sur HEAD bf3e4a9 est verte 2/2. Elle est seulement une branche d'intégration/tests, et sa base 0a6e474 est elle aussi antérieure au main courant.
+- Aucun scheduler activé, aucune migration LIVE, commande, impression ou paiement.
