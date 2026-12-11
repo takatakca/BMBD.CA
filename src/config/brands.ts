@@ -1909,6 +1909,27 @@ export function getBrand(id: BrandId): Brand {
  * (`ooeuf-ca.31-220-96-134.sslip.io`: first label = the host with dashes) and local hosts (`ooeuf.localhost`,
  * `ooeuf-ca.localhost`). Anything else is BMBD (the default brand of this site).
  */
+/** Sous-domaines on2go.ca (décision Matt 2026-12-11) : <marque>.on2go.ca sert la marque, clone PPP. */
+export const ON2GO_SUBDOMAIN_BRANDS: Record<string, BrandId> = {
+  ppp: "ppp",
+  ooeuf: "ooeuf",
+  dejeunermontreal: "dejeuner",
+  pipita: "pipita",
+  pitalibanais: "pitalibanais",
+  mythosgo: "mythos",
+  nutrishake: "nutrishake",
+  bmbd: "bmbd",
+  ocrepe: "ocrepe",
+  viennoise: "viennoise",
+  tacomontreal: "tacomontreal",
+  inntime: "inntime",
+  pizzaalgerie: "pizzaalgerie",
+  popoulet: "popoulet",
+  pouletexpress: "pouletpoulet",
+  bolon: "bolon",
+  placeafrique: "placeafrique",
+};
+
 export function resolveBrandId(rawHost: string | null | undefined): BrandId {
   const host = (rawHost ?? "").trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
   if (!host) return DEFAULT_BRAND_ID;
@@ -1916,6 +1937,12 @@ export function resolveBrandId(rawHost: string | null | undefined): BrandId {
   const bare = host.replace(/^(www|preview)\./, "");
   const exact = BRANDS.find((b) => b.domain === bare);
   if (exact) return exact.id;
+
+  const subdomain = bare.match(/^([a-z0-9-]+)\.on2go\.ca$/)?.[1];
+  if (subdomain) {
+    const alias = ON2GO_SUBDOMAIN_BRANDS[subdomain];
+    if (alias) return alias;
+  }
 
   const first = host.split(".")[0] ?? "";
   if (/\.(sslip|nip)\.io$/.test(host) || host.endsWith(".localhost")) {
