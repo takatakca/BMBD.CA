@@ -177,7 +177,7 @@ function pppHead() {
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "BMBD NDG" },
+      { name: "apple-mobile-web-app-title", content: "PPP Pizzeria" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
     ],
     links: [

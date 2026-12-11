@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 const crew = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
 const storefront = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import { Reveal } from "@/components/motion/reveal";
 
 /**
@@ -11,6 +12,8 @@ import { Reveal } from "@/components/motion/reveal";
  */
 export function FranchiseCareers() {
   const { t } = usePPP();
+  const brand = useBrand();
+  const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
 
   return (
     <>
@@ -27,7 +30,7 @@ export function FranchiseCareers() {
             {t("Franchise", "Franchise")}
           </p>
           <h2 className="font-display text-4xl uppercase leading-[0.86] sm:text-6xl lg:text-7xl">
-            {t("Bring BMBD to", "Amenez BMBD dans")}
+            {t(`Bring ${brandLabel} to`, `Amenez ${brandLabel} dans`)}
             <br />
             <span className="text-flame">{t("your city", "votre ville")}</span>
           </h2>
@@ -62,7 +65,7 @@ export function FranchiseCareers() {
                 {t("Careers", "Carrières")}
               </p>
               <h2 className="mt-1 font-display text-4xl uppercase leading-none sm:text-6xl">
-                {t("Work with BMBD", "Travaillez chez BMBD")}
+                {t(`Work with ${brandLabel}`, `Travaillez chez ${brandLabel}`)}
               </h2>
               <p className="mt-2 max-w-sm text-sm text-muted-foreground">
                 {t(
