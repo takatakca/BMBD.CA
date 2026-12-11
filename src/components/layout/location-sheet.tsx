@@ -75,24 +75,30 @@ export function LocationSheet() {
           ))}
         </div>
 
-        <LocationGroup
-          label={t("Open locations", "Emplacements ouverts")}
-          badgeClass="border-primary text-foreground"
-          locations={openLocations}
-          selectedId={selected.id}
-        />
-        <LocationGroup
-          label={t("Coming soon", "Bientôt ouvert")}
-          badgeClass="border-accent text-accent"
-          locations={comingSoonLocations}
-          selectedId={selected.id}
-        />
-        <LocationGroup
-          label={t("Past locations", "Anciens emplacements")}
-          badgeClass="border-border text-muted-foreground"
-          locations={pastLocations}
-          selectedId={selected.id}
-        />
+        {brand.id === "bmbd" ? (
+          <>
+            <LocationGroup
+              label={t("Open locations", "Emplacements ouverts")}
+              badgeClass="border-primary text-foreground"
+              locations={openLocations}
+              selectedId={selected.id}
+            />
+            <LocationGroup
+              label={t("Coming soon", "Bientôt ouvert")}
+              badgeClass="border-accent text-accent"
+              locations={comingSoonLocations}
+              selectedId={selected.id}
+            />
+            <LocationGroup
+              label={t("Past locations", "Anciens emplacements")}
+              badgeClass="border-border text-muted-foreground"
+              locations={pastLocations}
+              selectedId={selected.id}
+            />
+          </>
+        ) : (
+          <BrandKitchenGroup options={kitchenOptions} selectedId={selected.id} />
+        )}
       </div>
     </div>
   );
