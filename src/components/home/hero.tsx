@@ -37,7 +37,7 @@ export function Hero() {
   );
   const locationButtonLabel =
     brand.id === "bmbd"
-      ? location?.name ?? t("Choose a location", "Choisir un emplacement")
+      ? (location?.name ?? t("Choose a location", "Choisir un emplacement"))
       : selectedKitchen
         ? lang === "fr"
           ? selectedKitchen.labelFr
