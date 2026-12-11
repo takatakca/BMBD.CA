@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Gift, Smartphone, Star } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import { Reveal, usePrefersReducedMotion } from "@/components/motion/reveal";
 
 /** Animated tier dial: purely decorative, never a fake points balance. */
@@ -55,6 +56,8 @@ function TierDial() {
 /** Membership-pass loyalty block — QSR, not SaaS pricing cards. */
 export function Rewards() {
   const { t, openOrderSheet } = usePPP();
+  const brand = useBrand();
+  const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
 
   return (
     <section id="rewards" className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">
@@ -64,10 +67,10 @@ export function Rewards() {
             <TierDial />
             <div>
               <p className="font-display text-xs uppercase tracking-[0.35em] text-primary-foreground/80">
-                BMBD Rewards
+                {brandLabel} Rewards
               </p>
               <h2 className="mt-2 font-display text-5xl uppercase leading-[0.9] text-primary-foreground lg:text-7xl">
-                {t("BMBD", "Les", "Las")}
+                {t(brandLabel, "Les", "Las")}
                 <br />
                 {t("rewards", "récompenses", "recompensas")}
                 <br />
@@ -77,9 +80,9 @@ export function Rewards() {
           </div>
           <p className="mt-4 max-w-md text-sm text-primary-foreground/85">
             {t(
-              "BMBD Rewards is in preparation. Points are not being earned or tracked yet, and registration is not available.",
-              "Les récompenses BMBD sont en préparation. Aucun point n'est actuellement accumulé ou comptabilisé et l'inscription n'est pas disponible.",
-              "BMBD Rewards está en preparación. Todavía no se acumulan ni registran puntos y la inscripción no está disponible.",
+              `${brandLabel} Rewards is in preparation. Points are not being earned or tracked yet, and registration is not available.`,
+              `Les récompenses ${brandLabel} sont en préparation. Aucun point n'est actuellement accumulé ou comptabilisé et l'inscription n'est pas disponible.`,
+              `Las recompensas de ${brandLabel} están en preparación. Todavía no se acumulan ni registran puntos y la inscripción no está disponible.`,
             )}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
@@ -107,8 +110,8 @@ export function Rewards() {
             </h3>
             <p className="mt-2 text-sm text-muted-foreground">
               {t(
-                "Preview BMBD gift cards; online purchase is not available yet.",
-                "Découvrez les cartes-cadeaux BMBD; l'achat en ligne n'est pas encore disponible.",
+                `Preview ${brandLabel} gift cards; online purchase is not available yet.`,
+                `Découvrez les cartes-cadeaux ${brandLabel}; l'achat en ligne n'est pas encore disponible.`,
               )}
             </p>
             <Link
