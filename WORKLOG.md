@@ -103,3 +103,13 @@ undefined
 - PR #34 CI #182 48810480240: PostgreSQL successful, build/TS/lint successful, un test échoue — assertion sur réponse d'impression incertaine, expected undefined to be false dans clover-fulfillment-worker.test.ts. Pas de désactivation/affaiblissement autorisé.
 - PR #36 CI #188 48812080699: success 2/2, mais reste DRAFT avec consigne explicite de ne pas fusionner/déployer.
 - Action exploitant/admin : ajouter le secret Actions BMBD limité à l'app Coolify, puis corriger le workflow pour ignorer proprement les merges docs-only sans confondre SHA documentaire et SHA applicatif. La CI d'un changement app doit toujours être alignée sur un exact SHA en production.
+
+
+## Validation finale docs-only CD — 11 décembre 2026, 10 h 49 HNE
+
+- PR #38 fusionnée : notes canoniques actualisées dans main (merge 346bc51d752d08036240353ddc7d0262e0cee785).
+- PR #39 fusionnée : workflow CD détecte les diffs premier-parent → SHA vérifié et saute toutes les actions de production si seuls Markdown/workflow deployment/test offline changent (merge e23fe57ee8644de1c3950a686762d97e61dd5933).
+- CI PR #39 run #199 48817443319 et CI main #200 48817689557 : completed/success, 2/2 jobs chacun. PostgreSQL, build, TS, lint, tests et offline deployment checks verts.
+- CD #130 48817832009 : completed/success. Scope detection output deploy_required=false; log « Documentation/deploy-workflow regression-test changes only; no production deployment is required. » Credential, sync, queue, observe et live exact-SHA proof skipped; step documentation-only successful. Aucun appel API Coolify, aucun changement de configuration et aucun redéploiement.
+- Ce résultat certifie uniquement le chemin sans déploiement pour les commits documentation/workflow-tests. Tout changement app/assets reste strictement exact-SHA et bloqué tant que le secret d'Actions BMBD_COOLIFY_API_TOKEN n'est pas fourni par l'administrateur.
+- Drive toujours DISABLED_BY_ADMIN / NOT_AVAILABLE; aucune synchronisation. Aucun courriel, achat, commande, paiement, impression ou action Clover/DNS/production.
