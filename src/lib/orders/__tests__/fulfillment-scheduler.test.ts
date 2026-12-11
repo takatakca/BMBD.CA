@@ -40,15 +40,23 @@ describe("isolated fulfillment scheduler", () => {
     const scheduler = createFulfillmentScheduler({
       enabled: true,
       runBatch: async () => ({
-        claimed: 4, done: 2, retry: 1, manualReview: 1,
-        quarantinedPrints: 1, oldestDueAgeMs: 12_500,
+        claimed: 4,
+        done: 2,
+        retry: 1,
+        manualReview: 1,
+        quarantinedPrints: 1,
+        oldestDueAgeMs: 12_500,
       }),
     });
     scheduler.start();
     await vi.advanceTimersByTimeAsync(0);
     expect(scheduler.status()).toMatchObject({
-      claimed: 4, done: 2, retry: 1, manualReview: 1,
-      quarantinedPrints: 1, oldestDueAgeMs: 12_500,
+      claimed: 4,
+      done: 2,
+      retry: 1,
+      manualReview: 1,
+      quarantinedPrints: 1,
+      oldestDueAgeMs: 12_500,
       completed: 1,
     });
     expect(scheduler.status().heartbeatAt).not.toBeNull();
