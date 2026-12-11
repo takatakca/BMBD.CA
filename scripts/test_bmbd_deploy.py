@@ -70,10 +70,64 @@ class PublicProofFallback(unittest.TestCase):
     def test_public_proof_runs_even_when_deploy_is_blocked(self):
         marker = "      - name: Prove exact LIVE SHA, BMBD pages, assets and Clover inventory"
         section = WORKFLOW.split(marker, 1)[1].split("\n      - name: ", 1)[0]
-        self.assertIn("if: ${{ always() }}", section)
+        self.assertIn("if: ${{ always() && steps.source_scope.outputs.deploy_required == 'true' }}", section)
         self.assertIn("DEPLOYMENT_UUID: ${{ steps.queue.outputs.deployment_uuid }}", section)
         proof = step("Prove exact LIVE SHA")
         self.assertIn('attempts = 60 if os.environ.get("DEPLOYMENT_UUID") else 1', proof)
+
+
+class DeploymentScope(unittest.TestCase):
+    def test_docs_only_commit_skips_production_actions(self):
+        script = step("Decide whether source changes require a production deployment")
+        mock_git = r"""
+git() {
+  if [[ "$1" == "rev-parse" ]]; then
+    printf '%s\n' "parent-sha"
+  elif [[ "$1" == "diff" ]]; then
+    printf '%s\n' "$MOCK_CHANGED_FILES"
+  else
+    return 1
+  fi
+}
+"""
+        cases = [
+            ("BLOCKERS.md\nNOTES.md\nSTATUS.md", "false"),
+            ("README.md\n.github/workflows/deploy-bmbd-coolify.yml\nscripts/test_bmbd_deploy.py", "false"),
+            ("README.md\nsrc/routes/index.tsx", "true"),
+            ("Dockerfile", "true"),
+            ("public/brand/bmbd-logo.png", "true"),
+        ]
+        for changed, expected in cases:
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp) / "github-output"
+                result = subprocess.run(
+                    ["bash", "-c", mock_git + script],
+                    capture_output=True,
+                    text=True,
+                    env={
+                        "PATH": os.environ["PATH"],
+                        "VERIFIED_SHA": "2" * 40,
+                        "GITHUB_OUTPUT": str(output),
+                        "MOCK_CHANGED_FILES": changed,
+                    },
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(f"deploy_required={expected}", output.read_text())
+
+    def test_all_production_steps_require_application_changes(self):
+        for name in (
+            "Check Coolify deployment credential",
+            "Synchronize BMBD inline Dockerfile and exact source revision",
+            "Queue forced BMBD deployment",
+            "Observe Coolify deployment when token has read permission",
+        ):
+            section = WORKFLOW.split("      - name: " + name, 1)[1].split("\\n      - name: ", 1)[0]
+            self.assertIn("steps.source_scope.outputs.deploy_required == 'true'", section)
+        proof = WORKFLOW.split(
+            "      - name: Prove exact LIVE SHA, BMBD pages, assets and Clover inventory", 1
+        )[1].split("\\n      - name: ", 1)[0]
+        self.assertIn("always()", proof)
+        self.assertIn("steps.source_scope.outputs.deploy_required == 'true'", proof)
 
 
 class MenuProof(unittest.TestCase):
