@@ -11,7 +11,7 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
   it("uses the resolved brand for about SEO, schema and franchise description", () => {
     expect(about).toContain("const brand = currentBrand()");
     expect(about).toContain("const brand = useBrand()");
-    expect(about).toContain('name: brand.name, url: brandOrigin(brand)');
+    expect(about).toContain("name: brand.name, url: brandOrigin(brand)");
     expect(about).toContain('if (brand.id !== "bmbd")');
     expect(about).toContain("brand.about[lang]");
     expect(about).not.toContain('getBrand("bmbd")');
