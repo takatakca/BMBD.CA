@@ -106,3 +106,8 @@ Google Drive est présent dans le répertoire de plugins mais désactivé par l'
 ## Blocage CD et test scheduler — 11 décembre 2026, 10 h 42 HNE
 
 Le run CD #120 48813704298 a validé la tête CI mais s'est arrêté avant toute API Coolify, faute des trois secrets candidats BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN ou COOLIFY_API_TOKEN. Sa preuve publique a échoué car /healthz sert le code applicatif 0a6e474 alors que main f64026f est un commit documentaire; ce n'est pas une panne, mais le workflow ne distingue pas encore une modification documentation-only. CD #121/#122 skipped. PR #34 reste ouverte car son test « does not retry a physical print with an uncertain response » échoue (expected undefined to be false); ne jamais affaiblir la protection de non-réimpression. PR #36 test-only est vert mais DRAFT et explicitement no-merge/no-deploy. Actions et responsables exacts dans BLOCKERS.md.
+
+
+## Actualisation PR scheduler — 11 décembre 2026, 10 h 52 HNE
+
+Le test rouge historique de PR #34 a été corrigé sur la branche canonique avec la seule modification du sélecteur de requête dans le test. CI #203 48818108427 sur HEAD 99fefeb est green 2/2; toutes les assertions de non-réimpression restent. Le scheduler reste non activé et PR #34 DRAFT, car les identifiants du master marchand, local_vendor_id, tenant PostgreSQL, enregistrement source_merchants, clé BMBD read-only, configuration prod et migrations 0001-0003 autorisées restent à fournir. La base de PR #34 (a0d25e9) et la base de PR #36 (0a6e474) sont en retard sur main; ne pas fusionner avant réalignement, revue et autorisation Matt. PR #36 CI #188 green 2/2, mais no-merge/no-deploy reste la règle.
