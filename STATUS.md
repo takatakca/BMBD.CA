@@ -321,3 +321,18 @@ Aucun courriel/brouillon envoyé ou préparé, aucune review/approbation, aucune
 **Verdict inchangé : pas 100 % LIVE.** Main CI #233 et PR #42 CI #234 vertes, mais aucun déploiement applicatif exact-SHA récent, aucun Clover feed 200 vérifié, aucun accès runtime confirmé, aucune revue propriétaire de #42, provisioning #34 et documents conformité incomplets, Drive désactivé.
 
 Aucun email/draft, aucune approbation/review, aucun partage de données personnelles, aucun accès secret, aucun déploiement applicatif, changement Coolify/DNS/Clover, migration LIVE, commande, impression, achat ou paiement effectué.
+
+
+
+## Contrôle de statut — 2026-12-11 13:01 HNE
+
+**Verdict actuel : NON CERTIFIÉ 100 % LIVE.**
+
+- Main avant ce relevé : `98dcc600fb0d3c139d7d90b59772a395c1284f04`; CI #235 `48840467503` success 2/2. Dernier SHA applicatif fusionné : `007932617ff5f6e41cd911555f3f80ed35316796`.
+- PR #42 : OPEN / DRAFT, head `98f6cdd6004dc4ae64de79a7679371ab603afc91`, base main `98dcc600...`, GitHub comparison behind 0, mergeable. CI #236 `48840566024` success 2/2. Reviews 0; décision propriétaire requise.
+- CD #165 `48840592612` documentation-only; toutes les étapes réelles Coolify et exact-LIVE sont skipped. CD #166 `48840708833` skipped.
+- CD applicatif #156 `48830291973` : échec au secret Coolify absent. Son healthcheck expose `f5b7aa2...`, différent de `0079326...`. Aucune preuve de publication exacte.
+- Public : accueil 192 articles; menu 17 catégories / 195 produits. Healthz, Clover feed, terms et Place Afrique non lisibles par le contrôle actuel; pas de code HTTP frais à conclure.
+- Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`, non synchronisé.
+
+**P0 :** admin ajoute le secret `BMBD_COOLIFY_API_TOKEN` dédié à l’app `td7hwku7bjyfq5gb82fotapc`; propriétaire révise #42 avant tout merge; opérateur fait la preuve exact-SHA/Clover après autorisation. #34 attend les identifiants et provisioning approuvés; #36 ne doit pas être fusionnée; conformité Loi 25/EFVP/termes attend les validations Matt/Pierre. Aucun email, achat, paiement, commande, migration, approbation, partage de données ou déploiement n’a eu lieu.

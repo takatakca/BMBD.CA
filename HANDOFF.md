@@ -308,3 +308,27 @@ Aucun courriel/brouillon envoyé ou préparé, aucune review/approbation, aucune
 **Verdict inchangé : pas 100 % LIVE.** Main CI #233 et PR #42 CI #234 vertes, mais aucun déploiement applicatif exact-SHA récent, aucun Clover feed 200 vérifié, aucun accès runtime confirmé, aucune revue propriétaire de #42, provisioning #34 et documents conformité incomplets, Drive désactivé.
 
 Aucun email/draft, aucune approbation/review, aucun partage de données personnelles, aucun accès secret, aucun déploiement applicatif, changement Coolify/DNS/Clover, migration LIVE, commande, impression, achat ou paiement effectué.
+
+
+
+## Handoff à la reprise — 11 décembre 2026, 13 h 01 HNE
+
+### Snapshot certifié côté GitHub
+- Main avant cette note : `98dcc600fb0d3c139d7d90b59772a395c1284f04`; CI #235 `48840467503` success 2/2.
+- PR #42 ouverte/brouillon; head `98f6cdd6004dc4ae64de79a7679371ab603afc91`, base main, behind 0, mergeable, reviews 0. CI #236 `48840566024` success 2/2. Ne pas sortir de Draft ni fusionner avant review propriétaire.
+- CD #165 `48840592612` documentation-only (déploiement et preuve LIVE skipped); CD #166 `48840708833` skipped.
+- Le CD applicatif #156 `48830291973` s’arrête sur le credential Coolify manquant. Dernier health JSON du run indique `f5b7aa2...`, pas le SHA applicatif `0079326...` attendu. Pas de preuve exact-SHA.
+
+### Ce qui est visible sur le public
+Accueil `bmbd.ca` = 192 articles; `/menu` = 17 catégories / 195 produits. Les pages /healthz, /api/public/clover-menu, /terms et Place Afrique ne sont pas lisibles par les outils du contrôle; aucune réponse HTTP nouvelle n’en est déduite. Ne pas confondre lecture inaccessible et site hors ligne.
+
+### Actions suivantes — ordre strict
+1. Admin GitHub : configurer `BMBD_COOLIFY_API_TOKEN`, un token limité à la seule application BMBD `td7hwku7bjyfq5gb82fotapc`; valeur secrète jamais au chat/notes.
+2. Mainteneur/propriétaire : reviewer PR #42, confirmer comportement par marque, décider explicitement de sortir de Draft/merge.
+3. Opérateur Coolify : vérifier variables Clover/DB et migrations; aucun changement de migration sans fenêtre approuvée.
+4. Opérateur release : déployer seulement après CI et autorisation; prouver healthz 200 exact SHA apex et www, pages/assets, Clover feed 200 et parité inventaire, checkout en arrêt avant soumission.
+5. Matt/TAKATAK : fournir provisioning master/vendor/tenant/source_merchants/read-only/migrations pour #34 par canal sécurisé.
+6. Matt/Pierre : valider Loi 25, inventaire de données, EFVP et conditions FR/EN.
+7. Admin intégrations : Google Drive est encore `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune sync avant réactivation.
+
+Aucun email/draft, achat, paiement, commande, impression, review/approbation, partage de données, migration LIVE ou déploiement applicatif n’a été effectué. Verdict : pas 100 % LIVE.

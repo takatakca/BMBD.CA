@@ -589,3 +589,17 @@ Aucun courriel/brouillon envoyé ou préparé, aucune review/approbation, aucune
 **Verdict inchangé : pas 100 % LIVE.** Main CI #233 et PR #42 CI #234 vertes, mais aucun déploiement applicatif exact-SHA récent, aucun Clover feed 200 vérifié, aucun accès runtime confirmé, aucune revue propriétaire de #42, provisioning #34 et documents conformité incomplets, Drive désactivé.
 
 Aucun email/draft, aucune approbation/review, aucun partage de données personnelles, aucun accès secret, aucun déploiement applicatif, changement Coolify/DNS/Clover, migration LIVE, commande, impression, achat ou paiement effectué.
+
+
+
+## Recontrôle P0 — 11 décembre 2026, 13 h 01 HNE
+
+- **GitHub main/CI :** main avant ce checkpoint `98dcc600fb0d3c139d7d90b59772a395c1284f04`; CI #235 `48840467503` success 2/2. Dernier code applicatif fusionné #44 = `007932617ff5f6e41cd911555f3f80ed35316796`.
+- **PR #42 :** OPEN/DRAFT, head `98f6cdd6004dc4ae64de79a7679371ab603afc91`, base main `98dcc600...`, ahead 33 / behind 0 / mergeable. CI #236 `48840566024` success 2/2; zéro review. Bloqueur : propriétaire/mainteneur doit examiner le comportement de cuisine par marque et fournir une review/décision avant sortie de Draft ou merge.
+- **Déploiement :** CD #165 `48840592612` est documentation-only (credential check, sync, queue, observe, exact-LIVE proof tous skipped); CD #166 `48840708833` skipped. Le dernier CD applicatif #156 `48830291973` échoue avant Coolify : log exact `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` Admin GitHub doit ajouter `BMBD_COOLIFY_API_TOKEN` scoped seulement à l’app BMBD `td7hwku7bjyfq5gb82fotapc`. Ne jamais demander/copier la valeur dans le chat.
+- **SHA LIVE :** le healthcheck du CD #156 répondait sain mais exposait `f5b7aa2a20bdf1d4bd7cbca76e446d80810a8580`, pas l’app SHA `007932617ff5f6e41cd911555f3f80ed35316796`. Exact-SHA non certifié.
+- **Public aujourd’hui :** accueil 192 articles; menu 17 catégories / 195 produits. `/healthz`, Clover feed, `/terms` et Place Afrique non lisibles dans le contrôle courant; ne pas traiter cette erreur comme code HTTP. Aucun Clover 200 frais.
+- **Drive :** `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun miroir modifié.
+- **Autres bloqueurs inchangés :** #34 exige master merchant UUID, `local_vendor_id` BMBD, tenant PostgreSQL autorisé, source_merchants préprovisionné, clé read-only dédiée et fenêtre de migrations 0001–0003; #36 demeure explicitement « NE PAS FUSIONNER / NE PAS DÉPLOYER »; Matt/Pierre doivent fournir délégation Loi 25, inventaire de données, EFVP et conditions FR/EN approuvées.
+
+**Ordre d’action :** 1) admin secret Coolify dédié; 2) propriétaire review #42; 3) opérateur valide variables runtime et état migrations, puis release autorisée sur SHA exact et preuves apex/www/Clover; 4) Matt complète provisioning #34; 5) validations Loi 25/termes; 6) admin réactive Drive. Aucun déploiement/migration/transaction sans autorisations préalables.
