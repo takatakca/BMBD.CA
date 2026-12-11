@@ -12,6 +12,14 @@ const locationSheet = readFileSync(
 );
 const rewardsRoute = readFileSync(new URL("../../../routes/rewards.tsx", import.meta.url), "utf8");
 const orderRoute = readFileSync(new URL("../../../routes/order.tsx", import.meta.url), "utf8");
+const orderSheet = readFileSync(
+  new URL("../../layout/order-sheet.tsx", import.meta.url),
+  "utf8",
+);
+const mobileOrderBar = readFileSync(
+  new URL("../../layout/mobile-order-bar.tsx", import.meta.url),
+  "utf8",
+);
 const hero = readFileSync(new URL("../hero.tsx", import.meta.url), "utf8");
 const locationSheet = readFileSync(
   new URL("../../layout/location-sheet.tsx", import.meta.url),
@@ -67,6 +75,17 @@ describe("shared homepage brand isolation", () => {
     expect(locationSheet).toContain("<BrandKitchenGroup");
     expect(locationSheet).toContain("brandKitchenOptions(brand)");
     expect(locationSheet).toContain("option.labelFr");
+    expect(orderSheet).toContain("useSelectedBrandKitchenLocation()");
+    expect(mobileOrderBar).toContain("useSelectedBrandKitchenLocation()");
+    expect(orderYourWay).toContain("useSelectedBrandKitchenLocation()");
+  });
+  it("uses brand-declared kitchens instead of the shared BMBD NDG selector", () => {
+    expect(hero).toContain("brandKitchenOptions(brand)");
+    expect(hero).toContain("selectedBrandKitchen.id");
+    expect(hero).toContain('brand.id === "bmbd"');
+    expect(locationSheet).toContain('brand.id === "bmbd" ?');
+    expect(locationSheet).toContain("<BrandKitchenGroup");
+    expect(locationSheet).toContain("brandKitchenOptions(brand)");
     expect(orderSheet).toContain("useSelectedBrandKitchenLocation()");
     expect(mobileOrderBar).toContain("useSelectedBrandKitchenLocation()");
     expect(orderYourWay).toContain("useSelectedBrandKitchenLocation()");
