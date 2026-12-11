@@ -1,7 +1,7 @@
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
-import { useBrand, useOrderingChannels } from "@/context/brand";
+import { usePPP } from "@/context/ppp-store";
+import { useBrand, useOrderingChannels, useSelectedBrandKitchenLocation } from "@/context/brand";
 import { trackExternalOrder } from "@/lib/analytics";
 import { Reveal } from "@/components/motion/reveal";
 
@@ -12,7 +12,7 @@ import { Reveal } from "@/components/motion/reveal";
 export function OrderYourWay() {
   const { t, lang, openOrderSheet } = usePPP();
   const brand = useBrand();
-  const selected = useSelectedRestaurantLocation();
+  const selected = useSelectedBrandKitchenLocation();
   const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
   const channels = useOrderingChannels(lang, selected);
 
