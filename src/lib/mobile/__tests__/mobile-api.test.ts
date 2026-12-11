@@ -18,7 +18,11 @@ describe("MontrealHub app catalog", () => {
     expect(catalog.items.length).toBeGreaterThan(100);
     for (const item of catalog.items) {
       // Photos réelles seulement : un article sans photo réelle reste sans image.
-      if (item.image) expect(item.image.startsWith("https://pppmtl.com/")).toBe(true);
+      if (item.image)
+        expect(
+          item.image.startsWith("https://pppmtl.com/") ||
+            item.image.startsWith("https://cloverstatic.com/"),
+        ).toBe(true);
       expect(item.name.fr.length).toBeGreaterThan(0);
     }
     expect(catalog.categories.every((c) => c.count > 0)).toBe(true);

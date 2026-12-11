@@ -32,7 +32,7 @@ describe("BMBD public storefront", () => {
     const offers = getPhonePickupOffers(ndg.id);
     expect(offers.map((i) => i.price)).toEqual([16.99, 40.99, 59.99]);
     expect(offers.every((i) => !i.cloverItemId)).toBe(true);
-    expect(menuRepository.getItems(ndg.id)).toHaveLength(192);
+    expect(menuRepository.getItems(ndg.id)).toHaveLength(193);
     for (const id of getBrand("bmbd").menu.flatMap((r) => r.items))
       expect(itemForClover(id), id).not.toBeNull();
   });

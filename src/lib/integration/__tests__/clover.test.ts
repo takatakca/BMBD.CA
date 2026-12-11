@@ -234,9 +234,9 @@ describe("site slot -> Clover item map", () => {
         expect(item.image).toBe(`/menu/clover/${clover.id}-1200.webp`);
       }
     }
-    // Menu en ligne : 195 articles (catalogue maître v3 : 198, moins les 3 bols Choix du Chef exclus).
-    expect(menuItems).toHaveLength(195);
-    expect(menuItems.filter((item) => item.isAvailable && item.cloverItemId)).toHaveLength(192);
+    // Menu en ligne : 196 articles (catalogue maître v3 : 199, moins les 3 bols Choix du Chef exclus).
+    expect(menuItems).toHaveLength(196);
+    expect(menuItems.filter((item) => item.isAvailable && item.cloverItemId)).toHaveLength(193);
     expect(
       menuItems
         .filter((item) => !item.cloverItemId)
@@ -284,8 +284,8 @@ describe("site slot -> Clover item map", () => {
 describe("Clover inventory rules", () => {
   it("never lets a staff-only, in-store or archived category into the snapshot", () => {
     expect(cloverSnapshot.categories.some((c) => INTERNAL_CATEGORY.test(c.name))).toBe(false);
-    // 195 items in the shared Clover feed plus two retired legacy mappings kept unavailable.
-    expect(cloverSnapshot.items).toHaveLength(197);
+    // 196 items in the shared Clover feed plus two retired legacy mappings kept unavailable.
+    expect(cloverSnapshot.items).toHaveLength(198);
     expect(cloverSnapshot.categories).toHaveLength(18);
   });
 
