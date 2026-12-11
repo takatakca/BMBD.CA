@@ -195,6 +195,8 @@ describe("links and facts", () => {
 
   it("lists the active storefront in BMBD’s llms.txt", () => {
     const hub = hubLlmsTxt();
-    for (const b of BRANDS) expect(hub).toContain(`https://${b.domain}/`);
+    // 0 mention PPP sur bmbd.ca (ordre Matt) : pppmtl.com exclu du hub BMBD.
+    for (const b of BRANDS.filter((x) => x.id !== "ppp"))
+      expect(hub).toContain(`https://${b.domain}/`);
   });
 });
