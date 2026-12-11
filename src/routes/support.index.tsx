@@ -7,33 +7,67 @@ import { SupportRouter } from "@/components/support/support-router";
 import { usePPP } from "@/context/ppp-store";
 import { restaurantLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
+import { useBrand } from "@/context/brand";
+import { currentBrand } from "@/lib/brand/current";
+import { brandPhone } from "@/config/brands";
 
 export const Route = createFileRoute("/support/")({
-  head: () => ({
-    meta: [
-      { title: "Support | Bin Molle & Bin Dure" },
-      {
-        name: "description",
-        content:
-          "Obtenez de l’aide pour votre commande BMBD en ligne, par téléphone ou sur une application de livraison.",
-      },
-      { property: "og:title", content: "BMBD Support" },
-      {
-        property: "og:description",
-        content: "Order help, routed intelligently — BMBD Direct, phone or marketplace orders.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/support") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const title = `Support | ${brand.name}`;
+    const description =
+      brand.id === "bmbd"
+        ? "Obtenez de l’aide pour votre commande BMBD en ligne, par téléphone ou sur une application de livraison."
+        : `Pour une question sur ${brand.name}, contactez le restaurant. Les liens de commande et les plateformes doivent être confirmés par marque.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/support") }],
+    };
+  },
   component: SupportIndexPage,
 });
 
 function SupportIndexPage() {
   const { t } = usePPP();
+  const brand = useBrand();
   const routerRef = useRef<HTMLDivElement | null>(null);
   const openLocation = restaurantLocations.find((l) => l.lifecycleStatus === "open");
+
+  // BMBD's callback form and support router are not verified for other merchants.
+  if (brand.id !== "bmbd") {
+    const phone = brandPhone(brand);
+    return (
+      <main className="mx-auto max-w-4xl px-4 py-24 sm:px-6 lg:py-32">
+        <h1 className="font-display text-4xl uppercase leading-tight sm:text-6xl">
+          {t(`Support — ${brand.name}`, `Soutien — ${brand.name}`, `Ayuda — ${brand.name}`)}
+        </h1>
+        <p className="mt-5 max-w-2xl text-sm text-muted-foreground">
+          {t(
+            "Support messages and order history are not connected for this brand yet. Contact the restaurant by phone, or use the delivery platform where an existing order was placed.",
+            "Les messages de soutien et l’historique des commandes ne sont pas encore reliés à cette marque. Appelez le restaurant ou utilisez l’aide de la plateforme où une commande a été passée.",
+            "Los mensajes de ayuda y el historial de pedidos todavía no están conectados a esta marca. Llama al restaurante o usa el soporte de la plataforma donde hiciste el pedido.",
+          )}
+        </p>
+        <a href={`tel:${phone.e164}`} className="mt-6 inline-block text-accent underline">
+          {phone.display}
+        </a>
+        <nav
+          className="mt-8 flex gap-5 underline"
+          aria-label={t("Support links", "Liens de soutien", "Enlaces de ayuda")}
+        >
+          <Link to="/help">{t("Help", "Aide", "Ayuda")}</Link>
+          <Link to="/faq">{t("FAQ", "FAQ", "Preguntas")}</Link>
+        </nav>
+      </main>
+    );
+  }
 
   return (
     <main className="pt-14 lg:pt-24">
