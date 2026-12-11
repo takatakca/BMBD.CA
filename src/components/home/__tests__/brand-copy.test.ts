@@ -36,7 +36,7 @@ describe("shared homepage brand isolation", () => {
   it("never shows BMBD-only social posts or ratings on another brand's site", () => {
     expect(socialBand).toContain('if (brand.id !== "bmbd") return null;');
     expect(hero).toContain('brand.id === "bmbd" && pppBusiness.googleProfile.rating != null');
-    expect(hero).toContain("KITCHENS[kitchen].labelFr");
+    expect(hero).toContain("brandKitchenOptions(brand)");
   });
 
   it("uses the current domain brand in location labels and page metadata", () => {
