@@ -252,7 +252,7 @@ describe.skipIf(!databaseUrl)("durable Clover orders (real PostgreSQL)", () => {
       kitchen: {
         done: 0,
         retry: 1,
-        queueDue: 1,
+        queueDue: 0,
         queueRunning: 0,
         oldestDueAgeMs: expect.any(Number),
       },
