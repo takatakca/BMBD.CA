@@ -644,3 +644,16 @@ Aucun email/draft, aucune approbation/review, aucun partage de données personne
 7. Admin intégrations : Drive toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, non synchronisé; réactiver avant miroir.
 
 **Pas 100 % LIVE** : Place Afrique alias prouvé au SHA applicatif, mais manque arbitrage menu, livraison de PR, apex/www, Clover, /terms et validations propriétaires.
+
+
+## Contrôle final — 2026-12-11 18:32 UTC
+
+- **BMBD main :** `1096275259d0ac5ce1e7757a3088bfd9c37c561e`; CI `48848030297` success 2/2; la dernière avance depuis `c750af5...` touche seulement six fichiers Markdown.
+- **PR #42 :** OPEN/DRAFT, HEAD `3dd6aac72e2254d2e286ff76855ae61850703dc9`, base main, 36 commits/12 fichiers, mergeable; CI `48848099562` success 2/2; aucune review. Le descriptif est périmé et doit être actualisé par le mainteneur avant revue.
+- **CD :** `48848178963` = succès documentaire seulement, credentials/sync/queue/observe/exact-LIVE skipped; `48848277806` = skipped. Dernier CD applicatif historique `48830291973` échouait au secret Coolify; statut actuel non inspecté.
+- **Place Afrique alias :** run CI #46 `48844390072` success 3/3; six GET HTTP 200, DNS 209.145.49.63, TLS certifié pour l'alias, health SHA app 007932617...; rendu 192 articles accueil, menu 17 catégories/195 produits, une mention BMBD accueil et menu, Rewards préparation, Gift Cards conditions à confirmer.
+- **Aucune preuve récente apex/www BMBD ou Clover HTTP 200**; opérateur doit contrôler après autorisation.
+- **Owner :** Matt doit trancher menu 10 vs 195 et confirmer architecture alias; Matt/mainteneur doit relire #42 et enregistrer une review; admin doit vérifier/créer secret Coolify limité à l'app; opérateur doit exécuter CD autorisé, exact-SHA apex/www et Clover feed 200/parité; Matt/Pierre finalisent Loi25/EFVP/termes; provisioning #34 reste incomplet; #36 reste no-merge/no-deploy.
+- **Drive** : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, non synchronisé.
+
+Aucun email/draft, merge, review, approbation, déploiement applicatif, partage de données personnelles, commande, paiement, achat ou migration.

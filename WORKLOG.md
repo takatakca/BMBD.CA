@@ -409,3 +409,40 @@ Aucun email/draft, aucune approbation/review, aucun partage de données personne
 7. Comparaison contrat PR#1 vs rendu : PR décrit 10 plats Place Afrique; site public affiche 195 produits et plats génériques BMBD. Noté comme décision Matt, aucun menu/prix modifié.
 8. Bmbd.ca apex/www endpoints: web reader cannot fetch healthz/Clover/terms; direct curl current runtime cannot resolve apex/www/Place Afrique. This runtime failure is DNS and not HTTP proof. Public root and menu bmbd.ca still readable in web reader: 192 articles / 17 catégories-195 products.
 9. Drive rechecked DISABLED_BY_ADMIN, NOT_AVAILABLE, installed=false; not synced. No email, purchase, merge/review, deploy, migration, order or payment.
+
+
+---
+
+## Reprise — état vérifié au 11 décembre 2026, 18:32 UTC
+
+### Main / PR #42 / CI
+- BMBD main : `1096275259d0ac5ce1e7757a3088bfd9c37c561e`. Le commit depuis `c750af5...` est documentaire (six fichiers Markdown seulement); le dernier code applicatif connu reste `007932617ff5f6e41cd911555f3f80ed35316796`.
+- CI main `48848030297` : completed/success, 2/2.
+- PR #42 : OPEN/DRAFT/non fusionnée, HEAD `3dd6aac72e2254d2e286ff76855ae61850703dc9`, base égale à main `1096275...`, 36 commits / 12 fichiers, mergeable=true, aucune review.
+- CI PR #42 `48848099562` sur la tête actuelle : completed/success, 2/2.
+- Les 12 fichiers du diff sont le correctif du sélecteur de cuisine / Brand Picker sur franchises. Le descriptif PR contient encore des références d'ancien HEAD/run et doit être rafraîchi avant la revue humaine; aucune review ni approbation n'a été soumise ici.
+
+### CD / preuve de déploiement
+- CD `48848178963` : completed/success seulement comme exécution documentation-only. Contrôle secret, sync Coolify, mise en file du déploiement, observation et preuve exact-SHA LIVE sont **skipped**.
+- CD `48848277806` : completed/skipped.
+- Le dernier CD applicatif historiquement observé, `48830291973`, avait échoué au contrôle du secret : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` C'est l'état du credential à ce moment précis; la valeur/l'existence actuelle du secret n'a pas été inspectée et ne doit pas être déclarée encore absente ou corrigée.
+- Aucun nouveau déploiement applicatif n'est démontré par les runs listés ci-dessus.
+
+### Preuve Place Afrique, strictement limitée à l'alias
+- PR Place Afrique #1 HEAD `7fe112c95bc1e44696b473f8127886911b82c27f`; CI #46 `48844390072` completed/success, 3/3.
+- Job public read-only à 18:12:52 UTC : DNS `placeafrique.on2go.ca` → `209.145.49.63`; GET /, /menu, /order, /robots.txt, /sitemap.xml, /healthz : HTTP 200; validation TLS curl réussie; certificat Let's Encrypt CN/SAN exact placeafrique.on2go.ca valide jusqu'au 11 mars 2027.
+- Health = `status=ok service=bmbd commit=007932617ff5f6e41cd911555f3f80ed35316796`, conforme au modèle partagé des alias de la note Matt.
+- Rendu navigateur GET-only : accueil 192 articles, menu 17 catégories / 195 produits, 1 mention BMBD sur chaque page; /order HTTP 200 sans lien externe marchand repéré dans l'échantillon; Rewards en préparation; Gift Cards conditions/disponibilité non confirmées. Aucun checkout ni flux Clover/paiement exercé.
+- Cette preuve ne valide pas `bmbd.ca` apex ou `www.bmbd.ca`, ne prouve pas le feed Clover HTTP 200 et ne certifie aucune transaction.
+
+### Actions exactes restantes
+1. **Matt** : arbitrer explicitement Place Afrique menu de 10 plats (contrat PR #1) vs menu partagé 195 produits (note alias propriétaire); confirmer que l'architecture multi-alias partagée reste canonique avant changement de menu/prix/FQDN.
+2. **Matt + mainteneur BMBD** : actualiser la description PR #42 avec HEAD `3dd6aac...` et CI `48848099562`, revoir le diff du Brand Picker, enregistrer une review formelle et décider Draft/merge. Aucun merge sans décision propriétaire.
+3. **Administrateur GitHub BMBD** : vérifier si `BMBD_COOLIFY_API_TOKEN` est présent; si absent, créer un secret à moindre privilège, seulement pour l'app Coolify BMBD `td7hwku7bjyfq5gb82fotapc`. Ne jamais exposer sa valeur dans notes/logs/chat.
+4. **Opérateur Coolify** : après décision/review/autorisation et CI, déclencher le CD applicatif autorisé; prouver SHA exact sur apex, www et alias, pages/assets, sans modifier DNS/proxy par supposition.
+5. **Opérateur Clover** : GET-only `/api/public/clover-menu`, obtenir HTTP 200, comparer IDs et inventaire approuvés; vérifier CTA sans soumission de commande ou paiement.
+6. **Matt / Pierre / conformité** : compléter délégation Loi 25, inventaire, EFVP, conditions FR/EN, prix/horaires et données des succursales.
+7. **Matt / TAKATAK — PR #34** : fournir master merchant UUID, local_vendor_id de source_application=bmbd, tenant PostgreSQL approuvé, source_merchants pré-provisionné, clé read-only dédiée et fenêtre de migration 0001–0003. PR #36 demeure explicitement NE PAS FUSIONNER / NE PAS DÉPLOYER.
+8. **Administrateur d'intégrations** : Google Drive toujours `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; réactiver avant miroir. Aucune synchronisation Drive n'est effectuée.
+
+**Verdict : CI verte et preuve positive sur l'alias Place Afrique, mais BMBD / Place Afrique pas finalisé à 100 %.** PR #42 attend la revue propriétaire; CD applicatif exact-SHA, apex/www, Clover, résolution menu/brand, provisioning #34 et conformité restent à faire. Aucun email/draft, merge, review/approbation, déploiement applicatif, partage de données, achat, commande, paiement ou migration effectué.
