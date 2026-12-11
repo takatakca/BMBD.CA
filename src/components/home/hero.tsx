@@ -9,6 +9,7 @@ import { orderSearch } from "@/lib/order-links";
 import { track } from "@/lib/analytics";
 import { pppBusiness } from "@/config/business";
 import { usePointerDepth } from "@/components/motion/reveal";
+import { useBrand } from "@/context/brand";
 
 const cravings = [
   { en: "Poutine", fr: "Poutine" },
@@ -21,6 +22,8 @@ const cravings = [
 
 export function Hero() {
   const { lang, mode, setMode, openSearch, openLocationSheet, locationId, t } = usePPP();
+  const brand = useBrand();
+  const brandShort = brand.id === "bmbd" ? "BMBD" : brand.name;
   const location = useSelectedLocation();
   const { containerRef, layer } = usePointerDepth(14);
   const showcase = menuRepository.getPopularItems(locationId, 3);
@@ -66,7 +69,7 @@ export function Hero() {
                 {t("Craving", "Envie de")}
               </span>
               <span className="line-rise block" style={{ animationDelay: "170ms" }}>
-                <span className="text-flame">{t("BMBD?", "BMBD?")}</span>
+                <span className="text-flame">{`${brandShort}?`}</span>
               </span>
             </h1>
             <p

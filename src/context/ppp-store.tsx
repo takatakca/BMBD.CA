@@ -18,7 +18,6 @@ import {
   type CartLine,
   type LineSelections,
 } from "@/lib/cart";
-import { useBrand } from "@/context/brand";
 import { keepKnownSelections } from "@/lib/modifiers";
 import { menuRepository } from "@/lib/menu-repository";
 import { isLang } from "@/i18n/types";
@@ -129,11 +128,8 @@ const defaults: Persisted = {
 const PPPContext = createContext<Store | null>(null);
 
 export function PPPProvider({ children }: { children: ReactNode }) {
-  // Franchise domains start in French (Québec); PPP keeps English. A saved choice still wins.
-  const brand = useBrand();
-  const [state, setState] = useState<Persisted>(() =>
-    brand.id === "ppp" ? defaults : { ...defaults, lang: "fr" },
-  );
+  // Français par défaut partout (ordre Matt 2026-12-10). A saved choice still wins.
+  const [state, setState] = useState<Persisted>(() => ({ ...defaults, lang: "fr" }));
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchSeed, setSearchSeed] = useState("");
   const [locationSheetOpen, setLocationSheetOpen] = useState(false);

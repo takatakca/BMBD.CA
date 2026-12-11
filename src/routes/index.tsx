@@ -25,13 +25,10 @@ import { PromoTicker } from "@/components/marketing/promo-ticker";
 import { FranchiseCareers } from "@/components/home/franchise-careers";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { canonicalUrl } from "@/config/site";
-import { useBrand } from "@/context/brand";
 import { currentBrand, currentOrigin } from "@/lib/brand/current";
 import { brandJsonLd } from "@/lib/brand/schema";
 import { hasLogoArtwork } from "@/components/brand/brand-mark";
 import { itemForClover } from "@/lib/brand/facts";
-import { FranchiseShell } from "@/components/franchise/franchise-shell";
-import { BrandStorePage } from "@/components/franchise/brand-store";
 import { brandSeo } from "@/lib/brand/facts";
 import type { Brand } from "@/config/brands";
 
@@ -60,14 +57,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const brand = useBrand();
-  if (brand.id !== "ppp") {
-    return (
-      <FranchiseShell>
-        <BrandStorePage brand={brand} origin={currentOrigin()} />
-      </FranchiseShell>
-    );
-  }
+  // Ordre Matt 2026-12-10 : chaque marque = clone de pppmtl.com, seul le logo/nom change.
   return <PPPIndex />;
 }
 

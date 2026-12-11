@@ -32,7 +32,8 @@ export type BrandId =
   | "popoulet"
   | "pouletpoulet"
   | "bolon"
-  | "placeafrique";
+  | "placeafrique"
+  | "cubafood";
 
 export type KitchenId = "ndg" | "st-leonard";
 
@@ -456,7 +457,7 @@ export const GROUP_BRANDS: Brand[] = [
   },
   {
     id: "dejeuner",
-    domain: "dejeuner.ooeuf.ca",
+    domain: "dejeunermontreal.on2go.ca",
     name: "Déjeuner Montréal",
     icon: "burger",
     primary: "#8a5a00",
@@ -617,7 +618,7 @@ export const GROUP_BRANDS: Brand[] = [
   },
   {
     id: "pitalibanais",
-    domain: "pitalibanais.pppmtl.com",
+    domain: "pitalibanais.on2go.ca",
     name: "Pita Libanais",
     icon: "pita",
     primary: "#b3261e",
@@ -708,7 +709,7 @@ export const GROUP_BRANDS: Brand[] = [
   },
   {
     id: "mythos",
-    domain: "mythos.pppmtl.com",
+    domain: "mythosgo.on2go.ca",
     name: "Mythos & Go",
     icon: "skewer",
     primary: "#1f4e9c",
@@ -1410,7 +1411,7 @@ export const GROUP_BRANDS: Brand[] = [
   },
   {
     id: "pizzaalgerie",
-    domain: "pizzaalgerie.pppmtl.com",
+    domain: "pizzaalgerie.on2go.ca",
     name: "Pizza Algérie",
     icon: "pizza",
     primary: "#166534",
@@ -1568,7 +1569,7 @@ export const GROUP_BRANDS: Brand[] = [
   },
   {
     id: "pouletpoulet",
-    domain: "pouletpoulet.popoulet.ca",
+    domain: "pouletexpress.on2go.ca",
     name: "Poulet Poulet",
     // Never advertise "24/7": the kitchens close at 3:15 at NDG and 23:00 at Saint-Léonard.
     alternateNames: ["Poulet Express"],
@@ -1758,7 +1759,7 @@ export const GROUP_BRANDS: Brand[] = [
   },
   {
     id: "placeafrique",
-    domain: "placeafrique.bolon.ca",
+    domain: "placeafrique.on2go.ca",
     name: "Place Afrique",
     alternateNames: ["Place d'Afrique"],
     icon: "flame",
@@ -1823,10 +1824,77 @@ export const GROUP_BRANDS: Brand[] = [
     phone: null,
     email: null,
   },
+  {
+    // Cuba Food: clone PPP (ordre Matt 2026-12-10), branchement cubafood.ca.
+    id: "cubafood",
+    domain: "cubafood.ca",
+    name: "Cuba Food",
+    icon: "flame",
+    primary: "#0e7490",
+    accent: "#fbbf24",
+    accent2: "#4ade80",
+    cuisine: { en: ["Cuban", "Grill", "Sandwiches"], fr: ["Cubain", "Grillades", "Sandwichs"] },
+    titleHead: "cuisine cubaine",
+    keywords: [
+      "cuba food",
+      "cubafood",
+      "cuisine cubaine montréal",
+      "restaurant cubain ndg",
+      "sandwich cubain montréal",
+      "grillades cubaines",
+      "cuban food montreal",
+      "cuban restaurant montreal",
+      "sandwich cubain livraison",
+      "assiette cubaine",
+      "brochettes montréal",
+      "empanadas montréal",
+      "cuisine latine ndg",
+      "cuban sandwich near me",
+      "cuba food livraison",
+    ],
+    seoDish: { fr: "grillades et sandwichs cubains", en: "Cuban grills and sandwiches" },
+    hook: { en: ["Craving", "Cuban?"], fr: ["Envie de", "cubain ?"] },
+    description: {
+      fr: `Cuba Food propose grillades, sandwichs cubains, empanadas et assiettes généreuses, préparés ${KITCHENS_FR}.`,
+      en: `Cuba Food offers grills, Cuban sandwiches, empanadas and generous plates, made ${KITCHENS_EN}.`,
+    },
+    about: {
+      fr: [
+        "Sandwichs cubains, empanadas et grillades : des saveurs de Cuba, préparées à Montréal.",
+        "À côté : frites maison, salade de chou et breuvages bien froids.",
+      ],
+      en: [
+        "Cuban sandwiches, empanadas and grills: flavours of Cuba, made in Montréal.",
+        "On the side: house fries, coleslaw and ice-cold drinks.",
+      ],
+    },
+    menu: [
+      {
+        title: { fr: "Bouchées", en: "Snacks" },
+        items: ["RGHG7YHPHPY1A", "0WJWVRF0E30HY", "GRY1026TH1T6M"],
+      },
+      {
+        title: { fr: "Grillades et à-côtés", en: "Grill and sides" },
+        items: [
+          "H5QAG8XDM7KC0",
+          "D74FME072WNFE",
+          "93A61ZY15KTWY",
+          "DMC178ED7GTPC",
+          "YR956YC5NHQQG",
+          "N27C2RAXVV4Y8",
+          "Z98BT09DS5GRT",
+        ],
+      },
+    ],
+    heroItems: ["H5QAG8XDM7KC0", "RGHG7YHPHPY1A", "0WJWVRF0E30HY"],
+    kitchens: both([], []),
+    phone: null,
+    email: null,
+  },
 ];
 
-/** Ce site ne sert que BMBD (Bin Molle & Bin Dure). */
-export const BRANDS: Brand[] = GROUP_BRANDS.filter((b) => b.id === "bmbd");
+/** Clone PPP partout (ordre Matt 2026-12-10) : ce site sert toutes les marques, le domaine choisit la marque. */
+export const BRANDS: Brand[] = GROUP_BRANDS;
 
 export const DEFAULT_BRAND_ID: BrandId = "bmbd";
 
