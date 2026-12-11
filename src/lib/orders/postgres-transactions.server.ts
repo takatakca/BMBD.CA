@@ -366,14 +366,20 @@ export async function assertPppFulfillmentSchemaReady(
   await withPppTenantTransaction(pool, verifiedServerTenantId, async (client) => {
     const result = await client.query<{
       orders_ready: boolean;
+      webhooks_ready: boolean;
       outbox_ready: boolean;
+      create_order_ready: boolean;
+      record_payment_ready: boolean;
       claim_ready: boolean;
       finish_ready: boolean;
       quarantine_ready: boolean;
     }>(
       `SELECT
          to_regclass('ppp.orders') IS NOT NULL AS orders_ready,
+         to_regclass('ppp.inbound_webhooks') IS NOT NULL AS webhooks_ready,
          to_regclass('ppp.fulfillment_outbox') IS NOT NULL AS outbox_ready,
+         to_regprocedure('ppp.create_order_once(text,text,text,text,jsonb,text)') IS NOT NULL AS create_order_ready,
+         to_regprocedure('ppp.record_verified_clover_payment(text,text,text,text,text)') IS NOT NULL AS record_payment_ready,
          to_regprocedure('ppp.claim_due_fulfillment(integer,integer)') IS NOT NULL AS claim_ready,
          to_regprocedure('ppp.finish_fulfillment(bigint,uuid,boolean,boolean,text,boolean)') IS NOT NULL AS finish_ready,
          to_regprocedure('ppp.quarantine_expired_prints()') IS NOT NULL AS quarantine_ready`,
@@ -382,7 +388,10 @@ export async function assertPppFulfillmentSchemaReady(
     if (
       !schema ||
       !schema.orders_ready ||
+      !schema.webhooks_ready ||
       !schema.outbox_ready ||
+      !schema.create_order_ready ||
+      !schema.record_payment_ready ||
       !schema.claim_ready ||
       !schema.finish_ready ||
       !schema.quarantine_ready
