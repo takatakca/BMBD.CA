@@ -229,9 +229,9 @@ describe("Clover fulfillment batch (mocked DB and provider)", () => {
     expect(orderForPayment).not.toHaveBeenCalled();
     expect(titleCloverOrder).not.toHaveBeenCalled();
     expect(printCloverOrder).not.toHaveBeenCalled();
-    expect(
-      db.queries.some((q) => q.sql.includes("SELECT * FROM ppp.claim_due_fulfillment")),
-    ).toBe(false);
+    expect(db.queries.some((q) => q.sql.includes("SELECT * FROM ppp.claim_due_fulfillment"))).toBe(
+      false,
+    );
   });
 
   it("counts expired print claims without automatically reprinting", async () => {
