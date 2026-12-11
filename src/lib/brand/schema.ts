@@ -53,8 +53,7 @@ function extraItemLd(item: ExtraItem) {
   };
 }
 
-export function brandJsonLd(brand: Brand) {
-  const origin = brandOrigin(brand);
+export function brandJsonLd(brand: Brand, origin = brandOrigin(brand)) {
   const phone = brandPhone(brand);
   const heroImages = brand.heroItems
     .map(itemForClover)
