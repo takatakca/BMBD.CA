@@ -17,9 +17,10 @@ export const Route = createFileRoute("/faq")({
   head: () => {
     const brand = currentBrand();
     const title = `FAQ | ${brand.name}`;
-    const description = brand.id === "bmbd"
-      ? "Answers about ordering, pickup, delivery, third-party apps, accounts, rewards, gift cards, locations and careers at Bin Molle & Bin Dure."
-      : `Questions about ${brand.name} in Montréal. Confirm ordering, pickup and delivery options with the restaurant before placing an order.`;
+    const description =
+      brand.id === "bmbd"
+        ? "Answers about ordering, pickup, delivery, third-party apps, accounts, rewards, gift cards, locations and careers at Bin Molle & Bin Dure."
+        : `Questions about ${brand.name} in Montréal. Confirm ordering, pickup and delivery options with the restaurant before placing an order.`;
     return {
       meta: [
         { title },
