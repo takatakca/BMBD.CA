@@ -40,7 +40,7 @@ describe("shared homepage brand isolation", () => {
   });
 
   it("uses the current domain brand in location labels and page metadata", () => {
-    expect(locationSheet).toContain('t(`Your ${brandLabel}`, `Votre ${brandLabel}`)');
+    expect(locationSheet).toContain("t(`Your ${brandLabel}`, `Votre ${brandLabel}`)");
     expect(rewardsRoute).toContain("currentBrand()");
     expect(rewardsRoute).toContain("useBrand()");
     expect(orderRoute).toContain("currentBrand()");
