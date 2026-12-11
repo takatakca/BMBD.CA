@@ -336,3 +336,17 @@ Aucun email/draft, aucune approbation/review, aucun partage de données personne
 - Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`, non synchronisé.
 
 **P0 :** admin ajoute le secret `BMBD_COOLIFY_API_TOKEN` dédié à l’app `td7hwku7bjyfq5gb82fotapc`; propriétaire révise #42 avant tout merge; opérateur fait la preuve exact-SHA/Clover après autorisation. #34 attend les identifiants et provisioning approuvés; #36 ne doit pas être fusionnée; conformité Loi 25/EFVP/termes attend les validations Matt/Pierre. Aucun email, achat, paiement, commande, migration, approbation, partage de données ou déploiement n’a eu lieu.
+
+
+## Recontrôle actuel — 11 décembre 2026, dernier constat 18:12 UTC
+
+- Main BMBD c750af5742ebaf98b03e5cdb844414ac7ade6d36; CI #239 48844081138 success 2/2. Dernier SHA applicatif 007932617ff5f6e41cd911555f3f80ed35316796; depuis, uniquement six fichiers Markdown de suivi.
+- PR #42 OPEN/DRAFT, head 9fb0d7e3291d2664db59c151d3e1b0f8975b825b, base c750, 35 ahead / 0 behind, mergeable, reviews 0; CI #240 48844707109 success 2/2. Attente review/décision propriétaire.
+- CD #169 48844221573 documentation-only; credential/sync/deploy/observe/proof skipped. CD #170 48844830443 skipped.
+- Place Afrique alias : workflow CI #46 48844390072 de la PR #1, success 3/3, observation publique 18:12:52 UTC. DNS 209.145.49.63, six GET 200 dont /healthz, TLS vérifié par curl tls_verify=0, Let's Encrypt CN/SAN placeafrique.on2go.ca (11 déc 2026–11 mars 2027); health status ok/service bmbd/SHA exact 0079326... C'est une preuve positive pour cet alias uniquement.
+- Place Afrique / et /menu : branding affiché, mais /menu 17 catégories / 195 produits vs demande de PR#1 limitée à 10 plats; accueil 192. Le menu garde des plats génériques BMBD. Matt doit arbitrer 10 vs 195 et approuver le mapping/prix/canal.
+- BMBD apex/www : /healthz, Clover feed et /terms non lisibles; curl runtime DNS resolution exit 6; aucun code HTTP à conclure, aucun feed Clover 200 vérifié.
+- Dernier credential gate applicatif #156 échoué sur secret Coolify à l'époque; secret non relu directement; CD récents documentaires ignorent ce check.
+- Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, non synchronisé.
+
+Actions : admin secret Coolify scoped BMBD; mainteneur/Matt review PR #42; Matt choix menu Place Afrique; opérateur preuves apex/www + Clover + /terms; Matt/TAKATAK provisioning #34; Matt/Pierre compliance; administrateur intégrations réactive Drive. Aucun mail, merge, approbation, transaction, migration ou déploiement applicatif.

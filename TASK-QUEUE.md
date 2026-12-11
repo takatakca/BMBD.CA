@@ -326,3 +326,18 @@ Aucun email/draft, aucune approbation/review, aucun partage de données personne
 | P1 | Admin intégrations | Réactiver Google Drive. | Statut plus DISABLED_BY_ADMIN; ensuite sync et confirmer. |
 
 CI actuelle main #235 et PR #42 #236 : 2/2 verts. CD #165 documentation-only et #166 skipped; dernier CD applicatif #156 échoue sur secret manquant et ne certifie pas le SHA attendu. Public accueil = 192, menu = 17 catégories / 195. Healthz/Clover/terms et PlaceAfrique non lisibles actuellement. Drive non synchronisé. #36 : ne pas fusionner/ne pas déployer.
+
+
+## Queue — dernière réconciliation 11 décembre 2026, 18:12 UTC
+
+| Priorité | Responsable | Action | Fermeture attendue |
+|---|---|---|---|
+| P0 | Admin GitHub BMBD | Vérifier/créer BMBD_COOLIFY_API_TOKEN scoped uniquement à l’app Coolify BMBD td7hwku7bjyfq5gb82fotapc; aucun secret dans chat. Dernier échec connu #156, secret non relu depuis. | Credential gate d’un CD applicatif autorisé passe; token n’est jamais révélé. |
+| P0 | Matt + mainteneur BMBD | Revoir PR #42 head 9fb0d7e..., confirmer le sélecteur de cuisines par marque et enregistrer une review/décision. | Review humaine et décision Draft/merge. |
+| P0 | Matt — Place Afrique | Arbitrer le scope : PR #1 décrit 10 plats, le public affiche 17 catégories / 195 produits et des plats BMBD génériques; valider choix, IDs Clover/prix et liens commerciaux. | Décision écrite et catalogue vérifié avant tout changement. |
+| P0 | Opérateur release/Clover | Après autorisations, prouver apex/www healthz exact-SHA 200, pages/assets, Clover feed 200 + inventaire; tester CTA jusqu’avant soumission. | Rapport GET-only par domaine; aucune transaction. |
+| P1 | Matt / TAKATAK #34 | UUID maître, local_vendor_id bmbd, tenant PostgreSQL, source_merchants provisionné, clé BMBD read-only, config et fenêtre migrations 0001–0003. | Provisioning sécurisé et autorisé. |
+| P1 | Matt / Pierre | Délégation Loi 25, inventaire, EFVP, conditions FR/EN. | Pièces validées avant /terms. |
+| P1 | Admin intégrations | Réactiver Google Drive, actuellement DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. | Accès activé puis sync vérifiée. |
+
+Preuve positive limitée : Place Afrique alias GET 200 + TLS + health SHA 0079326 au run 48844390072 (#46). Pas de preuve apex/www BMBD ni Clover 200. BMBD main CI #239 et PR42 CI #240 verts 2/2; PR42 demeure DRAFT/no review. #36 no merge/no deploy.

@@ -332,3 +332,24 @@ Accueil `bmbd.ca` = 192 articles; `/menu` = 17 catégories / 195 produits. Les p
 7. Admin intégrations : Google Drive est encore `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune sync avant réactivation.
 
 Aucun email/draft, achat, paiement, commande, impression, review/approbation, partage de données, migration LIVE ou déploiement applicatif n’a été effectué. Verdict : pas 100 % LIVE.
+
+
+## Reprise opérateur — 11 décembre 2026, observation la plus récente 18:12 UTC
+
+### Etat actuel
+- Main BMBD c750af5742ebaf98b03e5cdb844414ac7ade6d36; dernier app SHA 007932617ff5f6e41cd911555f3f80ed35316796; les commits intermédiaires sont uniquement Markdown suivi.
+- CI main #239 48844081138 success 2/2. PR #42 OPEN/DRAFT, head 9fb0d7e3291d2664db59c151d3e1b0f8975b825b, behind 0, CI #240 48844707109 success 2/2, reviews 0, non fusionnée.
+- CD #169 documentation-only success; #170 skipped. Dernier CD applicatif #156 credential gate failure (secret absent au moment de cette exécution); pas de nouvelle vérification secrète, car le CD documentaire saute ces étapes.
+
+### Preuve Place Afrique — bornée à l'alias
+Run PlaceAfrique CI #46 48844390072, head PR#1 7fe112c95bc1e44696b473f8127886911b82c27f, succès 3/3. À 18:12:52 UTC : DNS 209.145.49.63, GET six chemins HTTP 200, TLS vérifié (tls_verify=0), certificat Let's Encrypt placeafrique.on2go.ca valide jusqu'au 11 mars 2027. /healthz = ok/bmbd/SHA 0079326... Pages /,/menu,/order,/rewards,/gift-cards HTTP 200 via navigateur GET-only. Menu affiche 195 produits/17 catégories, contrairement au scope 10 plats décrit dans PR#1; décision Matt requise. Cette preuve alias ne vaut pas health exact SHA sur bmbd.ca/www.
+
+### Actions suivantes, dans cet ordre
+1. Admin GitHub vérifie/configure le secret Coolify app-scoped BMBD; valeur secrète hors chat/notes.
+2. Matt/mainteneur examine PR BMBD #42 et décide explicitement du Draft/merge après review.
+3. Matt arbitre Place Afrique : 10 plats ou catalogue commun 195, puis valide mapping Clover/prix/liens de commande.
+4. Opérateur vérifie apex/www, Clover feed HTTP 200/parité, /terms et assets, après autorisation.
+5. Matt/TAKATAK fournit provisioning de #34; Matt/Pierre fournit validations légales.
+6. Admin des intégrations réactive Drive avant miroir.
+
+Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, non synchronisé. Aucun mail/draft, review/approbation, merge, commande, paiement, achat, migration ou déploiement applicatif n'a été effectué. Verdict BMBD/Place Afrique : non finalisé 100 %.

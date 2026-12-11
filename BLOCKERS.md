@@ -618,3 +618,29 @@ Aucun email/draft, aucune approbation/review, aucun partage de données personne
 - **Matt / Pierre** : B12/Loi 25/EFVP/conditions FR-EN, prix/horaires/succursales approuvés.
 - **Matt / TAKATAK** : provisioning #34 (UUID/vendor/tenant/source_merchants/key/window); PR #36 explicitement ne pas fusionner/déployer.
 - **Google Drive** : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; non synchronisé.
+
+
+## Recontrôle 11 décembre 2026 — CI BMBD #239/#240 et preuve Place Afrique #46 (18:12 UTC)
+
+### État vérifié
+- BMBD main c750af5742ebaf98b03e5cdb844414ac7ade6d36; CI #239 48844081138 success 2/2. Le dernier code applicatif fusionné reste 007932617ff5f6e41cd911555f3f80ed35316796; les sept commits depuis ce code ne changent que les six Markdown de suivi.
+- BMBD PR #42 OPEN/DRAFT, head 9fb0d7e3291d2664db59c151d3e1b0f8975b825b, base main c750af5, ahead 35 / behind 0, mergeable; CI #240 48844707109 success 2/2, aucune review. Bloqueur propriétaire : review du correctif cuisines/brand picker, validation du comportement par marque et décision explicite Draft/merge.
+- CD #169 48844221573 documentation-only success, toutes étapes Coolify/deploy/exact-LIVE skipped; CD #170 48844830443 skipped.
+- CD applicatif #156 48830291973 : credential gate échoué, message exact secret manquant lors de cette exécution; secret non inspecté directement depuis. Il faut que l'admin vérifie/crée BMBD_COOLIFY_API_TOKEN scoped à la seule application BMBD td7hwku7bjyfq5gb82fotapc.
+
+### Place Afrique — preuve positive mais périmètre strict
+- PR #1 dans takatakca/PLACEDAFRIQUE.CA reste OPEN/DRAFT, HEAD 7fe112c95bc1e44696b473f8127886911b82c27f, CI #46 48844390072 success 3/3.
+- Job public read-only du run #46 (2026-12-11 18:12:52 UTC) : DNS 209.145.49.63; GET /, /menu, /order, /robots.txt, /sitemap.xml, /healthz = HTTP 200; curl tls_verify=0; certificat Let's Encrypt YR2 CN/SAN placeafrique.on2go.ca valable 11 déc 2026–11 mars 2027. Health = ok / bmbd / 007932617ff5f6e41cd911555f3f80ed35316796. Prouve l'alias Place Afrique au SHA applicatif actuel, PAS bmbd.ca/www.
+- Pages /, /menu, /order, /rewards et /gift-cards s'affichent HTTP 200 en FR-CA; branding Place Afrique, pas de PPP Pizzeria/PPP Direct. Accueil 192, menu 17 catégories/195 produits; deux mentions BMBD (1 sur / et 1 sur /menu). Rewards non actifs; Gift Cards disponibilité/conditions non confirmées, aucun achat possible. Aucun href externe Clover/UberEats/DoorDash/Skip trouvé sur les pages testées; /order existe mais son checkout n'a pas été soumis.
+- Bloqueur propriétaire commercial : description PR #1 exige menu à 10 plats; le rendu live affiche 195 produits/17 catégories avec des entrées génériques BMBD (poulet frit, sous-marin Steak, poutine). Matt doit choisir 10 plats ou menu partagé, puis valider ID Clover/prix/canaux; aucune modification catalogue/prix sans décision.
+
+### Reste à prouver / actions
+1. Admin GitHub : vérifier/créer secret Coolify scoped BMBD; secret actuel non relu, dernier échec connu #156.
+2. Mainteneur/Matt : review PR #42, pas de merge sans décision.
+3. Matt : arbitrer le scope du menu Place Afrique et valider photos/prix/IDs et liens de commande.
+4. Opérateur : obtenir lectures directes apex/www de healthz exact SHA, Clover feed HTTP 200 + parité et /terms; l'environnement courant rencontre une erreur DNS (curl exit 6), sans statut HTTP.
+5. Matt/TAKATAK #34 : identifiants master UUID/vendor/tenant, source_merchants préprovisionné, clé read-only, config et fenêtre migrations 0001–0003; PR #36 reste NE PAS FUSIONNER/NE PAS DÉPLOYER.
+6. Matt/Pierre : délégation Loi 25, inventaire final, EFVP, conditions FR/EN.
+7. Admin intégrations : Drive toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, non synchronisé; réactiver avant miroir.
+
+**Pas 100 % LIVE** : Place Afrique alias prouvé au SHA applicatif, mais manque arbitrage menu, livraison de PR, apex/www, Clover, /terms et validations propriétaires.
