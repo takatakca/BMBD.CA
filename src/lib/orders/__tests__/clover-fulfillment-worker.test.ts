@@ -167,7 +167,7 @@ describe("Clover fulfillment batch (mocked DB and provider)", () => {
     });
     expect(titleCloverOrder).not.toHaveBeenCalled();
     expect(printCloverOrder).not.toHaveBeenCalled();
-    const finish = db.queries.find((q) => q.sql.includes("ppp.finish_fulfillment"));
+    const finish = db.queries.find((q) => q.sql.includes("SELECT ppp.finish_fulfillment("));
     expect(finish?.args[5]).toBe(true);
   });
 
@@ -229,7 +229,7 @@ describe("Clover fulfillment batch (mocked DB and provider)", () => {
     expect(orderForPayment).not.toHaveBeenCalled();
     expect(titleCloverOrder).not.toHaveBeenCalled();
     expect(printCloverOrder).not.toHaveBeenCalled();
-    expect(db.queries.some((q) => q.sql.includes("ppp.claim_due_fulfillment"))).toBe(false);
+    expect(db.queries.some((q) => q.sql.includes("SELECT * FROM ppp.claim_due_fulfillment"))).toBe(false);
   });
 
   it("counts expired print claims without automatically reprinting", async () => {
