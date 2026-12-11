@@ -112,7 +112,9 @@ export const v3Catalog: GeneratedItem[] = (() => {
         aliasesFr: base?.aliasesFr ?? [],
         price: v.price_store,
         compareAtPrice: null,
-        image: (clover && cloverPhotoUrl(clover.id)) || v.image || "",
+        image:
+          (clover && cloverPhotoUrl(clover.id)) ||
+          (v.image?.startsWith("https://cloverstatic.com/") ? v.image : ""),
         modifierGroups: clover ? siteModifierGroups(clover.id) : [],
       } satisfies GeneratedItem;
     });
