@@ -1,7 +1,7 @@
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
 import {
-  brandOrigin,
+  canonicalOriginForHost,
   getBrand,
   isPreviewHost,
   resolveBrandId,
@@ -34,17 +34,17 @@ export function currentBrand(): Brand {
 }
 
 /**
- * Absolute origin for canonical links, the sitemap and payment return links. Always the brand's own domain
- * (never the raw Host header), except on preview hosts, where links must stay on the preview.
+ * Absolute origin for canonical links, sitemap and same-site return links.
+ * Registered ON2GO aliases are canonical on themselves; never trust an arbitrary Host header.
+ * Preview hosts retain their existing preview behavior.
  */
 export function currentOrigin(): string {
   const host = currentHost();
-  const brand = getBrand(resolveBrandId(host));
   if (isPreviewHost(host) && host) {
     // preview.<domain> has a certificate; sslip.io and localhost previews are plain http.
     return `${host.startsWith("preview.") ? "https" : "http"}://${host}`;
   }
-  return brandOrigin(brand);
+  return canonicalOriginForHost(host);
 }
 
 export function currentIsPreview(): boolean {
