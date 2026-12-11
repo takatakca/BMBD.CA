@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { currentBrand } from "@/lib/brand/current";
+import { currentBrand, currentOrigin } from "@/lib/brand/current";
 import { hubLlmsTxt, llmsTxt } from "@/lib/brand/facts";
 
 /** https://llmstxt.org: plain facts for AI assistants (name, addresses, hours, phone, order links, dishes). */
@@ -9,7 +9,8 @@ export const Route = createFileRoute("/llms.txt")({
     handlers: {
       GET: async () => {
         const brand = currentBrand();
-        const body = brand.id === "bmbd" ? hubLlmsTxt() : llmsTxt(brand);
+        const body =
+          brand.id === "bmbd" ? hubLlmsTxt(currentOrigin()) : llmsTxt(brand, currentOrigin());
         return new Response(body, {
           headers: {
             "Content-Type": "text/plain; charset=utf-8",

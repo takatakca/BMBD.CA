@@ -1969,6 +1969,21 @@ export function brandOrigin(brand: Brand): string {
   return `https://${brand.domain}`;
 }
 
+/**
+ * Canonical origin of the *visited* public host. Matt's 2026-12-11 ON2GO decision
+ * supersedes the historical .ca domains for the 17 explicitly listed aliases.
+ * Do not use a raw Host/X-Forwarded-Host as a URL: only allowlisted aliases may
+ * select an ON2GO origin. Direct brand domains keep their existing canonical.
+ */
+export function canonicalOriginForHost(rawHost: string | null | undefined): string {
+  const host = (rawHost ?? "").trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
+  const alias = host.match(/^(?:www\.)?([a-z0-9-]+)\.on2go\.ca$/)?.[1];
+  if (alias && Object.prototype.hasOwnProperty.call(ON2GO_SUBDOMAIN_BRANDS, alias)) {
+    return `https://${alias}.on2go.ca`;
+  }
+  return brandOrigin(getBrand(resolveBrandId(host)));
+}
+
 export function brandPhone(brand: Brand): { display: string; e164: string } {
   return brand.phone ?? GROUP_PHONE;
 }

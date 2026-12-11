@@ -6,33 +6,41 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
+import { currentBrand } from "@/lib/brand/current";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/rewards")({
-  head: () => ({
-    meta: [
-      { title: "BMBD Rewards | Bin Molle & Bin Dure" },
-      {
-        name: "description",
-        content:
-          "Learn about BMBD Rewards. The loyalty program is being prepared and points are not active yet. Browse the real BMBD menu and current offers.",
-      },
-      { property: "og:title", content: "BMBD Rewards | Bin Molle & Bin Dure" },
-      {
-        property: "og:description",
-        content: "BMBD Rewards is being prepared; points and sign-up are not active yet.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/rewards") },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/rewards") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
+    const title = `${brandLabel} Rewards | ${brand.name}`;
+    return {
+      meta: [
+        { title },
+        {
+          name: "description",
+          content: `Learn about ${brandLabel} Rewards. The loyalty program is being prepared and points are not active yet. Browse the menu and current offers.`,
+        },
+        { property: "og:title", content: title },
+        {
+          property: "og:description",
+          content: `${brandLabel} Rewards is being prepared; points and sign-up are not active yet.`,
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/rewards") },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/rewards") }],
+    };
+  },
   component: RewardsPage,
 });
 
 function RewardsPage() {
   const { t } = usePPP();
+  const brand = useBrand();
+  const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
@@ -40,7 +48,7 @@ function RewardsPage() {
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <section className="max-w-4xl border border-border bg-card p-6 sm:p-10">
           <p className="font-display text-xs uppercase tracking-[0.3em] text-accent">
-            BMBD Rewards
+            {brandLabel} Rewards
           </p>
           <h1 className="mt-3 font-display text-5xl uppercase leading-[0.9] sm:text-7xl">
             {t(
@@ -51,9 +59,9 @@ function RewardsPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
             {t(
-              "BMBD's loyalty program is being prepared. Points are not being earned or tracked yet, and rewards registration is not available. We will explain the program here once it is ready.",
-              "Le programme de fidélité BMBD est en préparation. Aucun point n'est accumulé ni comptabilisé pour l'instant, et l'inscription aux récompenses n'est pas disponible. Nous présenterons le programme ici lorsqu'il sera prêt.",
-              "El programa de fidelidad BMBD está en preparación. Todavía no se acumulan ni registran puntos, y la inscripción no está disponible. Aquí explicaremos el programa cuando esté listo.",
+              `The ${brandLabel} loyalty program is being prepared. Points are not being earned or tracked yet, and rewards registration is not available. We will explain the program here once it is ready.`,
+              `Le programme de fidélité ${brandLabel} est en préparation. Aucun point n'est accumulé ni comptabilisé pour l'instant, et l'inscription aux récompenses n'est pas disponible. Nous présenterons le programme ici lorsqu'il sera prêt.`,
+              `El programa de fidelidad ${brandLabel} está en preparación. Todavía no se acumulan ni registran puntos, y la inscripción no está disponible. Aquí explicaremos el programa cuando esté listo.`,
             )}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">

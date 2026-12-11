@@ -1,4 +1,5 @@
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import { locationSocial } from "@/config/locations";
 import { getSocialPosts } from "@/config/social-feed";
 import { trackSocialLink } from "@/lib/analytics";
@@ -9,11 +10,15 @@ import { Reveal } from "@/components/motion/reveal";
 /** Compact homepage social band — curated posts + follow CTAs for the selected location. */
 export function FreshFromPPP() {
   const { t } = usePPP();
+  const brand = useBrand();
   const location = useSelectedRestaurantLocation();
   const social = locationSocial(location);
   const posts = getSocialPosts(location.id, 8);
 
   const socials = pppSocials.filter((s) => Object.values(social).includes(s.href));
+
+  // These posts and handles are BMBD-only. Do not present them as another brand’s feed.
+  if (brand.id !== "bmbd") return null;
 
   return (
     <section className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">

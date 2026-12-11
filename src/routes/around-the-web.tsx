@@ -19,47 +19,48 @@ import { getSummariesSync } from "@/lib/reputation/repositories";
 import { NDG_LOCATION_ID, restaurantLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 
-const CANONICAL = canonicalUrl("/around-the-web");
-
 export const Route = createFileRoute("/around-the-web")({
-  head: () => ({
-    meta: [
-      { title: "Talking About BMBD — Around the Web | Bin Molle & Bin Dure" },
-      {
-        name: "description",
-        content:
-          "Every place Bin Molle & Bin Dure shows up online: Google, review platforms, directories, social accounts, delivery marketplaces, and a history section for the original Montréal-Nord identity.",
-      },
-      { property: "og:title", content: "Talking About BMBD — Around the Web" },
-      {
-        property: "og:description",
-        content:
-          "A single directory of Bin Molle & Bin Dure's real online presence, current and historic.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: CANONICAL },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: CANONICAL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: canonicalUrl("/") },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Around the Web",
-              item: CANONICAL,
-            },
-          ],
-        }),
-      },
-    ],
-  }),
+  head: () => {
+    const canonical = canonicalUrl("/around-the-web");
+    return {
+      meta: [
+        { title: "Talking About BMBD — Around the Web | Bin Molle & Bin Dure" },
+        {
+          name: "description",
+          content:
+            "Every place Bin Molle & Bin Dure shows up online: Google, review platforms, directories, social accounts, delivery marketplaces, and a history section for the original Montréal-Nord identity.",
+        },
+        { property: "og:title", content: "Talking About BMBD — Around the Web" },
+        {
+          property: "og:description",
+          content:
+            "A single directory of Bin Molle & Bin Dure's real online presence, current and historic.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonical },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonical }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: canonicalUrl("/") },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Around the Web",
+                item: canonical,
+              },
+            ],
+          }),
+        },
+      ],
+    };
+  },
   component: AroundTheWebPage,
 });
 
