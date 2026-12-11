@@ -1938,9 +1938,9 @@ export function resolveBrandId(rawHost: string | null | undefined): BrandId {
   const exact = BRANDS.find((b) => b.domain === bare);
   if (exact) return exact.id;
 
-  const on2go = bare.match(/^([a-z0-9-]+)\.on2go\.ca$/);
-  if (on2go) {
-    const alias = ON2GO_SUBDOMAIN_BRANDS[on2go[1]];
+  const subdomain = bare.match(/^([a-z0-9-]+)\.on2go\.ca$/)?.[1];
+  if (subdomain) {
+    const alias = ON2GO_SUBDOMAIN_BRANDS[subdomain];
     if (alias) return alias;
   }
 
