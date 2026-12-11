@@ -113,3 +113,12 @@ undefined
 - CD #130 48817832009 : completed/success. Scope detection output deploy_required=false; log « Documentation/deploy-workflow regression-test changes only; no production deployment is required. » Credential, sync, queue, observe et live exact-SHA proof skipped; step documentation-only successful. Aucun appel API Coolify, aucun changement de configuration et aucun redéploiement.
 - Ce résultat certifie uniquement le chemin sans déploiement pour les commits documentation/workflow-tests. Tout changement app/assets reste strictement exact-SHA et bloqué tant que le secret d'Actions BMBD_COOLIFY_API_TOKEN n'est pas fourni par l'administrateur.
 - Drive toujours DISABLED_BY_ADMIN / NOT_AVAILABLE; aucune synchronisation. Aucun courriel, achat, commande, paiement, impression ou action Clover/DNS/production.
+
+
+## PR scheduler — test réparé, activation toujours bloquée — 11 décembre 2026, 10 h 52 HNE
+
+- PR #34 canonical branch changed only the test query selector to match SELECT ppp.finish_fulfillment(...). The safety assertions (args 3/5 false) were not weakened and the worker implementation was untouched.
+- CI #203 48818108427 on HEAD 99fefeb: completed/success 2/2; TypeScript, build, lint, behavior/security tests, offline Coolify safeguards, PostgreSQL tenant isolation, limited role, durable-order/courier and leasing checks all pass.
+- PR #34 remains draft/unmerged pending missing owner-provided master merchant UUID, BMBD local_vendor_id, approved tenant UUID, pre-provisioned source_merchants row for bmbd, read-only TAKATAK_BMBD_API_KEY, production Clover config, and authorized production migration window for PostgreSQL 0001–0003. Branch base a0d25e9 is behind current main; realign + rerun CI after owners supply config.
+- PR #36 remains draft with explicit no-merge/no-deploy, CI #188 green 2/2 on its old integration head; it does not authorize merging/deploying the scheduler.
+- No production migration, worker enablement, order, print or payment.
