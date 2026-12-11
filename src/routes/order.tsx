@@ -26,6 +26,7 @@ import { useVoiceSearch } from "@/hooks/use-voice-search";
 import type { MenuItem } from "@/data/menu";
 import { pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
+import { currentBrand } from "@/lib/brand/current";
 
 export const Route = createFileRoute("/order")({
   validateSearch: (
@@ -35,26 +36,23 @@ export const Route = createFileRoute("/order")({
       typeof search[key] === "string" && search[key] ? (search[key] as string) : undefined;
     return { category: pick("category"), item: pick("item"), q: pick("q") };
   },
-  head: () => ({
-    meta: [
-      { title: "Order Online | Bin Molle & Bin Dure NDG — Pickup & Delivery" },
-      {
-        name: "description",
-        content:
-          "Explore waffles, crêpes, cakes, slush and the full BMBD menu for pickup or delivery from 6280 Somerled Avenue in Notre-Dame-de-Grâce.",
-      },
-      { property: "og:title", content: "Order Online | Bin Molle & Bin Dure NDG" },
-      {
-        property: "og:description",
-        content:
-          "Find desserts, drinks and meals at BMBD NDG. Choose pickup or delivery and customize your order.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/order") },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/order") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const title = `Order online | ${brand.name} — Pickup & Delivery`;
+    const description = `Browse the ${brand.name} menu. Check the available kitchen and pickup or delivery options before ordering.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/order") },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/order") }],
+    };
+  },
   component: OrderPage,
 });
 
