@@ -48,7 +48,12 @@ export const Route = createFileRoute("/about")({
                 "@type": "BreadcrumbList",
                 itemListElement: [
                   { "@type": "ListItem", position: 1, name: "Home", item: canonicalUrl("/") },
-                  { "@type": "ListItem", position: 2, name: "Our Story", item: canonicalUrl("/about") },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Our Story",
+                    item: canonicalUrl("/about"),
+                  },
                 ],
               },
             ],
@@ -78,7 +83,9 @@ function AboutPage() {
               : details}
           </p>
           {paragraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-4 max-w-prose">{paragraph}</p>
+            <p key={paragraph} className="mt-4 max-w-prose">
+              {paragraph}
+            </p>
           ))}
           <Link
             to="/menu"
