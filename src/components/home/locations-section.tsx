@@ -15,6 +15,7 @@ import { pppBusiness } from "@/config/business";
 import { externalPresence } from "@/config/external-presence";
 import { canOrder } from "@/config/locations";
 import { Reveal } from "@/components/motion/reveal";
+import { useBrand } from "@/context/brand";
 
 const serviceIcons: Record<string, typeof Wifi> = {
   pickup: ShoppingBag,
@@ -30,15 +31,21 @@ const serviceIcons: Record<string, typeof Wifi> = {
  */
 export function LocationsSection() {
   const { t, lang, openOrderSheet } = usePPP();
+  const brand = useBrand();
   const store = useSelectedRestaurantLocation();
-  const { serviceOptions } = pppBusiness;
+  // A shared-kitchen listing does not establish another brand's amenities.
+  const serviceOptions = brand.id === "bmbd" ? pppBusiness.serviceOptions : [];
   const orderable = canOrder(store);
   const google = store.google;
   const googleProfile = {
-    rating: store.google.rating,
-    reviewCount: store.google.reviewCount,
-    lastSyncedAt: store.google.lastSyncedAt,
-    priceRange: store.id === "loc-ndg-somerled" ? pppBusiness.googleProfile.priceRange : null,
+    // Do not attribute BMBD listing reviews and price bands to another brand.
+    rating: brand.id === "bmbd" ? store.google.rating : null,
+    reviewCount: brand.id === "bmbd" ? store.google.reviewCount : null,
+    lastSyncedAt: brand.id === "bmbd" ? store.google.lastSyncedAt : null,
+    priceRange:
+      brand.id === "bmbd" && store.id === "loc-ndg-somerled"
+        ? pppBusiness.googleProfile.priceRange
+        : null,
   };
 
   return (
@@ -49,23 +56,20 @@ export function LocationsSection() {
           <div className="relative h-56 overflow-hidden lg:h-[22rem]">
             <img
               src={storefront}
-              alt={t(
-                "Bin Molle & Bin Dure on Avenue Somerled in Notre-Dame-de-Grâce at night",
-                "Bin Molle & Bin Dure sur l'avenue Somerled à Notre-Dame-de-Grâce, le soir",
-              )}
+              alt={`${brand.name} — ${store.neighborhood}`}
               loading="lazy"
               className="ken-burns h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/25 to-transparent" />
             <p className="absolute bottom-3 left-4 font-display text-4xl uppercase leading-[0.85] lg:text-6xl">
-              {t("Your BMBD", "Votre BMBD")}
+              {brand.name}
               <span className="block text-flame">{store.neighborhood}</span>
             </p>
           </div>
           {google.embedUrl && (
             <div className="relative hidden border-t border-border lg:block">
               <iframe
-                title={t("Map to BMBD NDG", "Carte vers BMBD NDG")}
+                title={`${t("Location map", "Carte de l'emplacement")} · ${store.neighborhood}`}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -84,7 +88,7 @@ export function LocationsSection() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 className="font-display text-3xl uppercase leading-none lg:text-5xl">
-                {t("Bin Molle & Bin Dure", "Bin Molle & Bin Dure")}
+                {brand.name}
               </h2>
               <p className="mt-1 font-display text-lg uppercase tracking-[0.2em] text-accent">
                 {store.neighborhood}
@@ -142,7 +146,10 @@ export function LocationsSection() {
           <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
             <Clock className="h-4 w-4 shrink-0 text-primary" />
             {store.statusNote
-              ? t(`Google listing: ${store.statusNote}`, "Fiche Google : fermé · ouvre à 16 h")
+              ? t(
+                  "Confirm current hours with the restaurant",
+                  "Confirmer les horaires actuels auprès du restaurant",
+                )
               : t("Hours available in the ordering experience", "Heures affichées à la commande")}
           </p>
           {googleProfile.priceRange && (
@@ -210,7 +217,7 @@ export function LocationsSection() {
                 {t("Show map", "Voir la carte")}
               </summary>
               <iframe
-                title={t("Map to BMBD NDG", "Carte vers BMBD NDG")}
+                title={`${t("Location map", "Carte de l'emplacement")} · ${store.neighborhood}`}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
