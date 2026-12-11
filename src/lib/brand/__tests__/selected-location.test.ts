@@ -1,13 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getBrand } from "@/config/brands";
-import {
-  NDG_LOCATION_ID,
-  SAINT_LEONARD_LOCATION_ID,
-} from "@/config/locations";
-import {
-  brandKitchenOptions,
-  selectedBrandLocationId,
-} from "@/lib/brand/selected-location";
+import { NDG_LOCATION_ID, SAINT_LEONARD_LOCATION_ID } from "@/config/locations";
+import { brandKitchenOptions, selectedBrandLocationId } from "@/lib/brand/selected-location";
 
 describe("franchise kitchen selector", () => {
   it("offers only kitchens declared for the selected brand, without BMBD store facts", () => {
@@ -33,12 +27,8 @@ describe("franchise kitchen selector", () => {
 
   it("defaults a single-kitchen franchise to its declared kitchen, not persisted BMBD NDG", () => {
     const poPoulet = getBrand("popoulet");
-    expect(brandKitchenOptions(poPoulet).map((option) => option.kitchen)).toEqual([
-      "st-leonard",
-    ]);
-    expect(selectedBrandLocationId(poPoulet, NDG_LOCATION_ID)).toBe(
-      SAINT_LEONARD_LOCATION_ID,
-    );
+    expect(brandKitchenOptions(poPoulet).map((option) => option.kitchen)).toEqual(["st-leonard"]);
+    expect(selectedBrandLocationId(poPoulet, NDG_LOCATION_ID)).toBe(SAINT_LEONARD_LOCATION_ID);
   });
 
   it("preserves a valid selected kitchen for a multi-kitchen franchise", () => {
@@ -51,9 +41,7 @@ describe("franchise kitchen selector", () => {
 
   it("fails back to the first declared kitchen when the stored location is unknown", () => {
     const placeAfrique = getBrand("placeafrique");
-    expect(selectedBrandLocationId(placeAfrique, "stale-location-id")).toBe(
-      NDG_LOCATION_ID,
-    );
+    expect(selectedBrandLocationId(placeAfrique, "stale-location-id")).toBe(NDG_LOCATION_ID);
   });
 
   it("does not rewrite BMBD's own selected location", () => {
