@@ -603,3 +603,18 @@ Aucun email/draft, aucune approbation/review, aucun partage de données personne
 - **Autres bloqueurs inchangés :** #34 exige master merchant UUID, `local_vendor_id` BMBD, tenant PostgreSQL autorisé, source_merchants préprovisionné, clé read-only dédiée et fenêtre de migrations 0001–0003; #36 demeure explicitement « NE PAS FUSIONNER / NE PAS DÉPLOYER »; Matt/Pierre doivent fournir délégation Loi 25, inventaire de données, EFVP et conditions FR/EN approuvées.
 
 **Ordre d’action :** 1) admin secret Coolify dédié; 2) propriétaire review #42; 3) opérateur valide variables runtime et état migrations, puis release autorisée sur SHA exact et preuves apex/www/Clover; 4) Matt complète provisioning #34; 5) validations Loi 25/termes; 6) admin réactive Drive. Aucun déploiement/migration/transaction sans autorisations préalables.
+
+
+## Snapshot owner/operator — 2026-12-11 18:04 UTC
+
+- **PR/CI** : BMBD main `1f05afc4d7d3496f5bbf385b4e123f6d247d0295`, CI `48843121395` success 2/2. PR #42 OPEN/DRAFT HEAD `3a5da0da00b42d8065e20c3119211cc44facbba8`, base main, compare 34 ahead/0 behind, CI `48843176615` success 2/2, aucune review.
+- **PR Place Afrique** : HEAD `5f38cbe78b804c70af4b0ef585b4090b67f2786d`, run #45 `48843802439` encore in_progress au dernier contrôle; ne pas prétendre CI verte sur ce head.
+- **CD** : `48843291095` completed/success mais documentation-only; toutes étapes Coolify et exact-LIVE skipped. `48843350126` skipped. Dernier CD applicatif connu `48830291973` bloqué à l'étape credential par secret manquant au moment de l'exécution; l'état actuel du secret n'a pas été relu.
+- **LIVE Place Afrique** : dernier contrôle terminé run #44; six routes GET HTTP 200, TLS validé, alias DNS 209.145.49.63, health service=bmbd SHA 007932617ff5f6e41cd911555f3f80ed35316796. Accueil 192 articles, menu 17 catégories/195 produits; une mention BMBD sur accueil/menu. Rewards/Gift Cards non prêts. Pas de Clover 200 établi.
+- **Décision Matt** : arbitrer scope dix plats vs menu partagé 195 et architecture alias avant changement.
+- **Matt + mainteneur** : actualiser description et reviewer PR #42; ne pas merger sans revue.
+- **Admin GitHub** : vérifier/créer secret Coolify à portée minimale app BMBD; ne jamais communiquer la valeur.
+- **Opérateur** : release autorisée ensuite seulement, exact SHA apex/www et alias, Clover feed 200/inventory, CTA sans soumission.
+- **Matt / Pierre** : B12/Loi 25/EFVP/conditions FR-EN, prix/horaires/succursales approuvés.
+- **Matt / TAKATAK** : provisioning #34 (UUID/vendor/tenant/source_merchants/key/window); PR #36 explicitement ne pas fusionner/déployer.
+- **Google Drive** : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; non synchronisé.

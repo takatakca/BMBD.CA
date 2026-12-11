@@ -364,3 +364,35 @@ Aucun email/draft, aucune approbation/review, aucun partage de données personne
 5. Lecture web publique : accueil 192 articles; menu 17 catégories / 195 produits; healthz, Clover feed, terms et Place Afrique non accessibles au lecteur. Aucune conclusion HTTP depuis ces échecs de lecture.
 6. Plugin Google Drive recontrôlé : disabled by admin, policy non disponible, non installé; pas de sync.
 7. Suivi GitHub actualisé; pas de commit applicatif, déploiement, migration, email, review/approbation, commande ou paiement.
+
+
+---
+
+## Reprise continue — 11 décembre 2026, snapshot 18:04 UTC
+
+### État PR / CI / CD
+
+- BMBD main = `1f05afc4d7d3496f5bbf385b4e123f6d247d0295`; CI main run `48843121395` completed/success 2/2.
+- BMBD PR #42 = OPEN / DRAFT / non fusionnée, current HEAD `3a5da0da00b42d8065e20c3119211cc44facbba8`, base = main, GitHub compare 34 ahead / 0 behind, mergeable; aucune review. CI du HEAD courant : run `48843176615` completed/success 2/2.
+- PR #42 demeure une modification de code à relire (sélecteur cuisine/brand picker pour franchises); l'exécution CI verte n'est pas une approbation humaine. Ne pas sortir Draft ni fusionner sans décision/revue du propriétaire/mainteneur.
+- Place Afrique PR #1 = OPEN / DRAFT, HEAD `5f38cbe78b804c70af4b0ef585b4090b67f2786d`. Son run #45 `48843802439` était encore `in_progress` au dernier contrôle; CI #44 `48840939333` success 3/3 sur le HEAD précédent. Le run #45 ne doit pas être noté vert tant que sa conclusion finale n'est pas `success`.
+- CD BMBD `48843291095` = completed/success, mais les étapes credential check, sync Coolify, queue, observation et preuve LIVE exact-SHA étaient toutes **skipped**; étape document-only réussie. CD `48843350126` = skipped. Aucun déploiement applicatif récent n'est démontré.
+
+### Dernière preuve publique disponible
+
+- La preuve publique Place Afrique la plus récente terminée dans le run #44 `48840939333`, à 17:54:15–22 UTC : DNS 209.145.49.63; six GET HTTP 200; certificat Let's Encrypt CN/SAN placeafrique.on2go.ca valide jusqu'au 11 mars 2027; validation TLS réussie; /healthz `status=ok service=bmbd commit=007932617ff5f6e41cd911555f3f80ed35316796`.
+- Rendu GET-only : accueil 192 articles et une mention BMBD; menu 17 catégories / 195 produits et une mention BMBD; Order 200 mais aucun lien externe de commande trouvé dans l'échantillon; Rewards en préparation; Gift Cards disponibilité/conditions non confirmées. Aucune commande ou transaction testée.
+- Cette mesure concerne l'alias Place Afrique. Aucun nouveau contrôle apex/www BMBD ou feed Clover 200 n'est inclus dans les runs CD documentaires.
+
+### Owners / prochaines actions
+
+1. **Matt** : arbitrer menu partagé 195 produits vs dix plats indiqués dans le descriptif Place Afrique, et confirmer modèle d'alias avant changement de configuration/menu/prix.
+2. **Mainteneur + Matt** : actualiser la description PR #42 (anciens SHAs/runs), revoir head `3a5da0d...` et enregistrer une review; décision explicite requise avant sortie Draft/merge.
+3. **Administrateur GitHub** : vérifier le secret de déploiement et, s'il manque, fournir `BMBD_COOLIFY_API_TOKEN` (ou alias accepté) scoped uniquement à l'app Coolify BMBD `td7hwku7bjyfq5gb82fotapc`. Dernière preuve CD applicative connue `48830291973` : credential gate a renvoyé le message de secret absent; l'état actuel du secret n'a pas été inspecté.
+4. **Opérateur Coolify** : après autorisation et CI applicative, lancer release contrôlée; comparer exact SHA apex/www et alias; inspecter routes/assets. Pas de changement DNS/proxy dans cette reprise.
+5. **Opérateur Clover** : GET-only /api/public/clover-menu; viser HTTP 200 et comparer l'inventaire approuvé; tester les CTA sans soumission de commande/paiement.
+6. **Matt / Pierre / conformité** : finaliser pièces B12/Loi 25, EFVP, conditions FR/EN, heures/prix et données de succursales.
+7. **Matt / TAKATAK** : #34 reste bloquée par master merchant UUID, local_vendor_id, tenant PostgreSQL approuvé, source_merchants pré-provisionné, clé read-only dédiée et fenêtre de migrations 0001–0003. PR #36 demeure marquée NE PAS FUSIONNER / NE PAS DÉPLOYER.
+8. **Administrateur d'intégrations** : Google Drive re-vérifié par recherche de plugin : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun accès Drive, aucune synchronisation.
+
+**Verdict : BMBD / Place Afrique pas finalisé à 100 %.** CI BMBD main et PR #42 sont vertes, mais PR #42 attend une revue, le CD est documentaire/skipped pour déploiement, l'exact-SHA apex/www et Clover ne sont pas certifiés, menu/brand scope et les dossiers conformité/provisioning restent ouverts. Aucun email/draft, review/approbation, partage de données, accès secret, déploiement applicatif, changement Coolify/DNS/Clover, migration LIVE, commande, achat ou paiement effectué.
