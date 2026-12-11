@@ -16,10 +16,7 @@ describe("BMBD TAKATAK merchant context", () => {
   it("fails closed when the authoritative tenant mapping is incomplete", async () => {
     const fetcher = vi.fn<typeof fetch>();
     await expect(
-      resolveBmbdMerchantContext(
-        { ...env, BMBD_TAKATAK_LOCAL_VENDOR_ID: "" },
-        fetcher,
-      ),
+      resolveBmbdMerchantContext({ ...env, BMBD_TAKATAK_LOCAL_VENDOR_ID: "" }, fetcher),
     ).rejects.toThrow("incomplete or conflicts");
     expect(fetcher).not.toHaveBeenCalled();
   });
