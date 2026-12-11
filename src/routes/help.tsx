@@ -29,12 +29,14 @@ import { brandPhone } from "@/config/brands";
 export const Route = createFileRoute("/help")({
   head: () => {
     const brand = currentBrand();
-    const title = brand.id === "bmbd"
-      ? "Bin Molle & Bin Dure Help Centre | Orders, Delivery & Account"
-      : `Help | ${brand.name} Montréal`;
-    const description = brand.id === "bmbd"
-      ? "Get help with a Bin Molle & Bin Dure order, delivery on Uber Eats, DoorDash or Skip, your BMBD account, and questions about the menu, hours and locations."
-      : `Contact ${brand.name} to confirm menu, location and ordering information. Marketplace and account support vary by provider.`;
+    const title =
+      brand.id === "bmbd"
+        ? "Bin Molle & Bin Dure Help Centre | Orders, Delivery & Account"
+        : `Help | ${brand.name} Montréal`;
+    const description =
+      brand.id === "bmbd"
+        ? "Get help with a Bin Molle & Bin Dure order, delivery on Uber Eats, DoorDash or Skip, your BMBD account, and questions about the menu, hours and locations."
+        : `Contact ${brand.name} to confirm menu, location and ordering information. Marketplace and account support vary by provider.`;
     return {
       meta: [
         { title },
@@ -80,9 +82,16 @@ function HelpPage() {
             href={`tel:${phone.e164}`}
             className="mt-6 inline-flex bg-primary px-5 py-3 font-display text-xl uppercase text-primary-foreground focus-ppp"
           >
-            {t(`Call ${brand.name}: ${phone.display}`, `Appeler ${brand.name} : ${phone.display}`, `Llamar a ${brand.name}: ${phone.display}`)}
+            {t(
+              `Call ${brand.name}: ${phone.display}`,
+              `Appeler ${brand.name} : ${phone.display}`,
+              `Llamar a ${brand.name}: ${phone.display}`,
+            )}
           </a>
-          <nav className="mt-8 flex flex-wrap gap-4 underline" aria-label={t("Help links", "Liens d'aide", "Enlaces de ayuda")}>
+          <nav
+            className="mt-8 flex flex-wrap gap-4 underline"
+            aria-label={t("Help links", "Liens d'aide", "Enlaces de ayuda")}
+          >
             <Link to="/menu">{t("Menu", "Menu", "Menú")}</Link>
             <Link to="/faq">{t("Questions", "Questions fréquentes", "Preguntas")}</Link>
             <Link to="/contact">{t("Contact", "Contact", "Contacto")}</Link>
