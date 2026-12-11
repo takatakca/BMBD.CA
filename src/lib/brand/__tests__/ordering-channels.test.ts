@@ -26,16 +26,16 @@ describe("marketplace links only use the selected kitchen", () => {
     const ndgLinks = orderingChannelsForSelectedLocation(ooeuf, "fr", ndg);
     expect(ndgLinks.map((link) => link.id).sort()).toEqual(["doordash", "uber_eats"]);
     expect(ndgLinks.map((link) => link.orderingUrl).sort()).toEqual(
-      liveLinks(ooeuf, "ndg").map((link) => orderLinkUrl(link, "fr")).sort(),
+      liveLinks(ooeuf, "ndg")
+        .map((link) => orderLinkUrl(link, "fr"))
+        .sort(),
     );
     expect(orderingChannelsForSelectedLocation(ooeuf, "fr", saintLeonard)).toEqual([]);
   });
 
   it("uses different live store URLs for the same platform in different kitchens", () => {
     const nutritionShake = getBrand("nutrishake");
-    const ndgUber = liveLinks(nutritionShake, "ndg").find(
-      (link) => link.platform === "ubereats",
-    );
+    const ndgUber = liveLinks(nutritionShake, "ndg").find((link) => link.platform === "ubereats");
     const saintUber = liveLinks(nutritionShake, "st-leonard").find(
       (link) => link.platform === "ubereats",
     );
@@ -43,11 +43,7 @@ describe("marketplace links only use the selected kitchen", () => {
     expect(saintUber).toBeDefined();
 
     const ndgLinks = orderingChannelsForSelectedLocation(nutritionShake, "fr", ndg);
-    const saintLinks = orderingChannelsForSelectedLocation(
-      nutritionShake,
-      "fr",
-      saintLeonard,
-    );
+    const saintLinks = orderingChannelsForSelectedLocation(nutritionShake, "fr", saintLeonard);
     const ndgUrl = ndgLinks.find((link) => link.id === "uber_eats")?.orderingUrl;
     const saintUrl = saintLinks.find((link) => link.id === "uber_eats")?.orderingUrl;
     expect(ndgUrl).toBe(orderLinkUrl(ndgUber!, "fr"));
@@ -74,9 +70,7 @@ describe("marketplace links only use the selected kitchen", () => {
     const ndgLinks = orderingChannelsForSelectedLocation(bmbd, "fr", ndg);
     const saintLinks = orderingChannelsForSelectedLocation(bmbd, "fr", saintLeonard);
     expect(ndgLinks.map((link) => link.orderingUrl)).toEqual([ndg.ordering.uberEats]);
-    expect(saintLinks.map((link) => link.orderingUrl)).toEqual([
-      saintLeonard.ordering.uberEats,
-    ]);
+    expect(saintLinks.map((link) => link.orderingUrl)).toEqual([saintLeonard.ordering.uberEats]);
     expect(ndgLinks[0]?.orderingUrl).not.toBe(saintLinks[0]?.orderingUrl);
   });
 });
