@@ -10,19 +10,30 @@ export function createFulfillmentScheduler(options: SchedulerOptions) {
   let active = false;
   let failures = 0;
   let lastSuccess: number | null = null;
+  let lastAttempt: number | null = null;
+  let completed = 0;
+  let failed = 0;
+  let inFlight: Promise<void> | undefined;
 
   function schedule(delay: number) {
-    if (active) timer = setTimeout(() => void tick(), delay);
+    if (active) {
+      timer = setTimeout(() => {
+        inFlight = tick();
+      }, delay);
+    }
   }
 
   async function tick() {
     if (!active || running) return;
     running = true;
+    lastAttempt = Date.now();
     try {
       await options.runBatch();
+      completed++;
       failures = 0;
       lastSuccess = Date.now();
     } catch {
+      failed++;
       failures = Math.min(failures + 1, 4);
     } finally {
       running = false;
@@ -37,12 +48,13 @@ export function createFulfillmentScheduler(options: SchedulerOptions) {
       schedule(0);
       return true;
     },
-    stop() {
+    async stop() {
       active = false;
       clearTimeout(timer);
+      await inFlight;
     },
     status() {
-      return { active, running, failures, lastSuccess };
+      return { active, running, failures, lastSuccess, lastAttempt, completed, failed };
     },
   };
 }
