@@ -70,7 +70,7 @@ class PublicProofFallback(unittest.TestCase):
     def test_public_proof_runs_even_when_deploy_is_blocked(self):
         marker = "      - name: Prove exact LIVE SHA, BMBD pages, assets and Clover inventory"
         section = WORKFLOW.split(marker, 1)[1].split("\n      - name: ", 1)[0]
-        self.assertIn("if: ${{ always() }}", section)
+        self.assertIn("if: ${{ always() && steps.source_scope.outputs.deploy_required == 'true' }}", section)
         self.assertIn("DEPLOYMENT_UUID: ${{ steps.queue.outputs.deployment_uuid }}", section)
         proof = step("Prove exact LIVE SHA")
         self.assertIn('attempts = 60 if os.environ.get("DEPLOYMENT_UUID") else 1', proof)
