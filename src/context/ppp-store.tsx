@@ -18,7 +18,6 @@ import {
   type CartLine,
   type LineSelections,
 } from "@/lib/cart";
-import { useBrand } from "@/context/brand";
 import { keepKnownSelections } from "@/lib/modifiers";
 import { menuRepository } from "@/lib/menu-repository";
 import { isLang } from "@/i18n/types";
@@ -100,8 +99,8 @@ interface Store extends Persisted {
   addFavourite: (itemId: string) => void;
   removeFavourite: (itemId: string) => void;
   isFavourite: (itemId: string) => boolean;
-  addSavedAddress: (address: Omit<SavedAddress, "id">) => void;
-  removeSavedAddress: (id: string) => void;
+  addSavedAddress: (address: Omit<SavedAddress, "id">) => boolean;
+  removeSavedAddress: (id: string) => boolean;
   /** Adds every reorderable line to the cart. Lines with unknown items are skipped. */
   reorderToCart: (
     lines: Array<{
@@ -129,11 +128,8 @@ const defaults: Persisted = {
 const PPPContext = createContext<Store | null>(null);
 
 export function PPPProvider({ children }: { children: ReactNode }) {
-  // Franchise domains start in French (Québec); PPP keeps English. A saved choice still wins.
-  const brand = useBrand();
-  const [state, setState] = useState<Persisted>(() =>
-    { ...defaults, lang: "fr" },
-  );
+  // Français par défaut partout (ordre Matt 2026-12-10). A saved choice still wins.
+  const [state, setState] = useState<Persisted>(() => ({ ...defaults, lang: "fr" }));
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchSeed, setSearchSeed] = useState("");
   const [locationSheetOpen, setLocationSheetOpen] = useState(false);
@@ -191,13 +187,15 @@ export function PPPProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const persist = useCallback((next: Persisted) => {
-    setState(next);
+  const persist = useCallback((next: Persisted, requireStorage = false) => {
     try {
       window.localStorage.setItem(KEY, JSON.stringify(next));
     } catch {
-      /* ignore */
+      // Keep checkout usable in memory, but never report a failed local save/removal as done.
+      if (requireStorage) return false;
     }
+    setState(next);
+    return true;
   }, []);
 
   const value = useMemo<Store>(() => {
@@ -295,15 +293,23 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       isFavourite: (itemId) => state.favourites.includes(itemId),
       addSavedAddress: (address) => {
         const id = `addr_${Date.now().toString(36)}`;
-        track("saved_address_added", { id });
-        persist({ ...state, savedAddresses: [...state.savedAddresses, { ...address, id }] });
+        const saved = persist(
+          { ...state, savedAddresses: [...state.savedAddresses, { ...address, id }] },
+          true,
+        );
+        if (saved) track("saved_address_added", { id });
+        return saved;
       },
       removeSavedAddress: (id) => {
-        track("saved_address_removed", { id });
-        persist({
-          ...state,
-          savedAddresses: state.savedAddresses.filter((a) => a.id !== id),
-        });
+        const removed = persist(
+          {
+            ...state,
+            savedAddresses: state.savedAddresses.filter((a) => a.id !== id),
+          },
+          true,
+        );
+        if (removed) track("saved_address_removed", { id });
+        return removed;
       },
       reorderToCart: (lines) => {
         const added: string[] = [];

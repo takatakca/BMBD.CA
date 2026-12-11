@@ -68,8 +68,9 @@ describe("brand registry", () => {
   });
 
   it("puts every brand in its kitchens (NDG et Saint-Léonard seulement, directive Matt 2026-12-05)", () => {
-    expect(brandsInKitchen("ndg").map((b) => b.id)).toEqual(["bmbd"]);
-    expect(brandsInKitchen("st-leonard").map((b) => b.id)).toEqual(["bmbd"]);
+    // Clone PPP partout (2026-12-10) : toutes les marques sont servies par ce site.
+    expect(brandsInKitchen("ndg").map((b) => b.id)).toContain("bmbd");
+    expect(brandsInKitchen("st-leonard").map((b) => b.id)).toContain("bmbd");
     expect(brandsInKitchen("ndg").some((b) => b.id === "popoulet")).toBe(false);
     const popoulet = GROUP_BRANDS.find((b) => b.id === "popoulet")!;
     expect(listKitchens(popoulet)).toEqual(["st-leonard"]);
