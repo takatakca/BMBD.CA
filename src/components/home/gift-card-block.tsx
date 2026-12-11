@@ -18,7 +18,11 @@ export function GiftCardBlock() {
       >
         <div>
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            {t(`${brandLabel} gift cards`, `Cartes-cadeaux ${brandLabel}`, `Tarjetas de regalo ${brandLabel}`)}
+            {t(
+              `${brandLabel} gift cards`,
+              `Cartes-cadeaux ${brandLabel}`,
+              `Tarjetas de regalo ${brandLabel}`,
+            )}
           </p>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
             {t(`Give ${brandLabel}.`, `Offrez ${brandLabel}.`, `Regala ${brandLabel}.`)}
