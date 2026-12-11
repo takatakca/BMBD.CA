@@ -58,7 +58,10 @@ function SupportIndexPage() {
         <a href={`tel:${phone.e164}`} className="mt-6 inline-block text-accent underline">
           {phone.display}
         </a>
-        <nav className="mt-8 flex gap-5 underline" aria-label={t("Support links", "Liens de soutien", "Enlaces de ayuda")}>
+        <nav
+          className="mt-8 flex gap-5 underline"
+          aria-label={t("Support links", "Liens de soutien", "Enlaces de ayuda")}
+        >
           <Link to="/help">{t("Help", "Aide", "Ayuda")}</Link>
           <Link to="/faq">{t("FAQ", "FAQ", "Preguntas")}</Link>
         </nav>
