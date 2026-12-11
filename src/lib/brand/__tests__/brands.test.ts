@@ -174,6 +174,24 @@ describe("domain → brand", () => {
     expect(resolveBrandId("ppp.on2go.ca.evil.example.com")).toBe("bmbd");
   });
 
+  it("resolves the 8 .ca alias domains (clones PPP, 2026-12-11)", () => {
+    const cases: Array<[string, string]> = [
+      ["boloncafe.ca", "bolon"],
+      ["nutritionshake.ca", "nutrishake"],
+      ["dejeunermontreal.ca", "dejeuner"],
+      ["pitalibanais.ca", "pitalibanais"],
+      ["mythosgo.ca", "mythos"],
+      ["pizzaalgerie.ca", "pizzaalgerie"],
+      ["pouletexpress.ca", "pouletpoulet"],
+      ["placeafrique.ca", "placeafrique"],
+    ];
+    for (const [host, id] of cases) {
+      expect(resolveBrandId(host), host).toBe(id);
+      expect(resolveBrandId(`www.${host}`), `www.${host}`).toBe(id);
+    }
+    expect(resolveBrandId("boloncafe.ca.evil.example.com")).toBe("bmbd");
+  });
+
   it("falls back to BMBD for any other host", () => {
     expect(resolveBrandId("")).toBe("bmbd");
     expect(resolveBrandId("evil.example.com")).toBe("bmbd");
