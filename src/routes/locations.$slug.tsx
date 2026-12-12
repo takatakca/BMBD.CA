@@ -7,6 +7,7 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand, orderingChannelsForSelectedLocation } from "@/context/brand";
 import {
   canOrder,
   dailySchedule,
@@ -14,23 +15,42 @@ import {
   locationSocial,
   restaurantLocations,
 } from "@/config/locations";
-import { orderingChannels } from "@/config/external-presence";
+import { currentBrand } from "@/lib/brand/current";
+import { brandKitchenOptions } from "@/lib/brand/selected-location";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/locations/$slug")({
   loader: ({ params }) => {
+    const brand = currentBrand();
+    const visibleLocationIds = new Set(
+      brandKitchenOptions(brand).map((option) => option.locationId),
+    );
     const loc = locationBySlug(params.slug);
-    if (!loc) throw notFound();
+    if (!loc || !visibleLocationIds.has(loc.id)) throw notFound();
     return loc;
   },
   head: ({ loaderData }) => {
+    const brand = currentBrand();
     const loc = loaderData ?? restaurantLocations[0]!;
+    const brandName = brand.id === "bmbd" ? "Bin Molle & Bin Dure" : brand.name;
+    const title = `${brandName} — ${loc.neighborhood} | Montréal`;
+    const description =
+      brand.id === "bmbd"
+        ? loc.seo.descriptionEn
+        : `${brand.description.en} ${loc.neighborhood}, Montréal.`;
+    const streetQuery = encodeURIComponent(
+      `${loc.address}, ${loc.city}, ${loc.province} ${loc.postalCode ?? ""}`,
+    );
+    const directionsUrl =
+      brand.id === "bmbd"
+        ? loc.google.directionsUrl
+        : `https://www.google.com/maps/dir/?api=1&destination=${streetQuery}`;
     return {
       meta: [
-        { title: loc.seo.titleEn },
-        { name: "description", content: loc.seo.descriptionEn },
-        { property: "og:title", content: loc.seo.titleEn },
-        { property: "og:description", content: loc.seo.descriptionEn },
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
         { property: "og:type", content: "restaurant.restaurant" },
         { property: "og:url", content: canonicalUrl(`/locations/${loc.slug}`) },
         { name: "twitter:card", content: "summary" },
@@ -44,7 +64,7 @@ export const Route = createFileRoute("/locations/$slug")({
                 children: JSON.stringify({
                   "@context": "https://schema.org",
                   "@type": "Restaurant",
-                  name: loc.displayName,
+                  name: `${brandName} — ${loc.neighborhood}`,
                   openingHours: dailySchedule(loc)?.schema,
                   telephone: loc.phone?.e164 ?? undefined,
                   address: {
@@ -55,7 +75,7 @@ export const Route = createFileRoute("/locations/$slug")({
                     postalCode: loc.postalCode ?? undefined,
                     addressCountry: "CA",
                   },
-                  hasMap: loc.google.listingUrl ?? loc.google.directionsUrl ?? undefined,
+                  hasMap: directionsUrl ?? undefined,
                 }),
               },
             ]
@@ -68,18 +88,30 @@ export const Route = createFileRoute("/locations/$slug")({
 function LocationDetailPage() {
   const loc = Route.useLoaderData();
   const { t, lang, setSelectedLocationId } = usePPP();
+  const brand = useBrand();
+  const brandName = brand.id === "bmbd" ? "Bin Molle & Bin Dure" : brand.name;
   const schedule = dailySchedule(loc);
-  const social = locationSocial(loc);
+  const social =
+    brand.id === "bmbd"
+      ? locationSocial(loc)
+      : { facebook: null, instagram: null, tiktok: null, x: null };
   const orderable = canOrder(loc);
   const isClosed = loc.lifecycleStatus === "closed" || loc.lifecycleStatus === "temporarily_closed";
   const isComingSoon = loc.lifecycleStatus === "coming_soon";
-  const marketplaces = [
-    { id: "uber_eats", url: loc.ordering.uberEats },
-    { id: "doordash", url: loc.ordering.doorDash },
-    { id: "skip", url: loc.ordering.skip },
-  ]
-    .map((m) => ({ ...m, meta: orderingChannels.find((c) => c.id === m.id) }))
-    .filter((m) => m.url);
+  const streetQuery = encodeURIComponent(
+    `${loc.address}, ${loc.city}, ${loc.province} ${loc.postalCode ?? ""}`,
+  );
+  const map =
+    brand.id === "bmbd"
+      ? loc.google
+      : {
+          ...loc.google,
+          listingUrl: null,
+          reviewsUrl: null,
+          directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${streetQuery}`,
+          embedUrl: `https://www.google.com/maps?q=${streetQuery}&output=embed`,
+        };
+  const marketplaces = orderingChannelsForSelectedLocation(brand, lang, loc);
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
@@ -98,7 +130,7 @@ function LocationDetailPage() {
               {loc.neighborhood}
             </h1>
             <p className="mt-1 font-display text-lg uppercase tracking-[0.2em] text-accent">
-              {loc.displayName}
+              {`${brandName} — ${loc.neighborhood}`}
             </p>
           </div>
           <span
@@ -139,7 +171,7 @@ function LocationDetailPage() {
               to="/locations"
               className="mt-4 inline-block bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
             >
-              {t("Find another BMBD location", "Trouver un autre emplacement BMBD")}
+              {t(`Find another ${brandName} location`, `Trouver un autre emplacement ${brandName}`)}
             </Link>
           </div>
         )}
@@ -214,9 +246,9 @@ function LocationDetailPage() {
                   {t("Order by phone", "Commander par téléphone", "Pedir por teléfono")}
                 </a>
               ) : null}
-              {(loc.google.directionsUrl ?? undefined) && (
+              {(map.directionsUrl ?? undefined) && (
                 <a
-                  href={loc.google.directionsUrl!}
+                  href={map.directionsUrl!}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-center gap-2 border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
@@ -229,7 +261,7 @@ function LocationDetailPage() {
 
             {orderable && marketplaces.length === 0 && (
               <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
-                {t("BMBD Direct only", "BMBD Direct seulement")}
+                {t(`${brandName} Direct only`, `${brandName} Direct seulement`)}
               </p>
             )}
 
@@ -238,12 +270,12 @@ function LocationDetailPage() {
                 {marketplaces.map((m) => (
                   <li key={m.id}>
                     <a
-                      href={m.url!}
+                      href={m.orderingUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="border border-border px-3 py-2 text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
                     >
-                      {m.meta?.name ?? m.id}
+                      {m.name}
                     </a>
                   </li>
                 ))}
@@ -305,10 +337,10 @@ function LocationDetailPage() {
           </div>
 
           <div className="border border-border">
-            {loc.google.embedUrl ? (
+            {map.embedUrl ? (
               <iframe
                 title={t(`Map to ${loc.neighborhood}`, `Carte vers ${loc.neighborhood}`)}
-                src={loc.google.embedUrl}
+                src={map.embedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer"
                 className="h-72 w-full grayscale-[0.35] contrast-[1.1] lg:h-full"

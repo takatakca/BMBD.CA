@@ -1,3 +1,15 @@
+## Po Poulet — résidu de marque sur l'alias partagé (2026-12-12)
+
+- [x] Identifier la vraie application servante : `takatakca/BMBD.CA`, Coolify app `td7hwku7bjyfq5gb82fotapc`; `POPOULET.CA` PR #2 est un candidat distinct et ne doit pas remplacer cette application sans décision de Matt.
+- [x] Re-vérifier main `e6af189d69385bc9b671c9ad243a45e4f9f13784` et sa CI push `49012534430` SUCCESS 2/2.
+- [ ] Valider la PR `taktak/popoulet-remaining-brand-residue-2026-12-12` : Po Poulet Saint-Léonard seulement, pas d'NDG, pas de fiche Google BMBD, pages de lieux/SEO par marque et routes de détail filtrées.
+- [ ] Après merge CI verte, surveiller CD; l'absence de `BMBD_COOLIFY_API_TOKEN` doit bloquer avant tout appel Coolify. Secret à saisir par Matt/admin uniquement.
+- [ ] Après déploiement autorisé, GET sur apex et www : `/healthz` HTTP 200 avec `service=bmbd` et SHA exact; `/`, `/locations`, accès refusé/404 pour `/locations/ndg`, `/locations/saint-leonard`, `/menu`, `/api/mobile/v1/catalog`; contrôler logo, avis, maps et compteurs.
+- [ ] Toujours ouvert : Clover feed 200 et inventaire live; checkout carte/MFA propriétaire; délégation Loi 25/EFVP/conditions FR-EN signées; preuve de paiement ou commande hors périmètre de cette session.
+- Google Drive reste désactivé par l'administrateur; aucun miroir ne peut être écrit depuis cette session.
+
+---
+
 # TASK QUEUE — BMBD.CA
 
 Dernière révision : 2026-12-10  

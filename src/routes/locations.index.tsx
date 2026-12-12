@@ -7,6 +7,7 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import {
   canOrder,
   dailySchedule,
@@ -15,32 +16,50 @@ import {
   pastLocations,
 } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
+import { currentBrand } from "@/lib/brand/current";
+import { brandKitchenOptions } from "@/lib/brand/selected-location";
 
 export const Route = createFileRoute("/locations/")({
-  head: () => ({
-    meta: [
-      { title: "Bin Molle & Bin Dure Locations | Montréal & Area" },
-      {
-        name: "description",
-        content:
-          "Every Bin Molle & Bin Dure location: open restaurants in Notre-Dame-de-Grâce and Saint-Léonard.",
-      },
-      { property: "og:title", content: "Bin Molle & Bin Dure Locations" },
-      {
-        property: "og:description",
-        content: "Find an open BMBD, see what's coming soon, and read our location history.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/locations") },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/locations") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const name = brand.id === "bmbd" ? "Bin Molle & Bin Dure" : brand.name;
+    const description =
+      brand.id === "bmbd"
+        ? "Every Bin Molle & Bin Dure location: open restaurants in Notre-Dame-de-Grâce and Saint-Léonard."
+        : `Find ${name} in Montréal: location details, hours and available ordering options.`;
+    return {
+      meta: [
+        { title: `${name} Locations | Montréal & Area` },
+        { name: "description", content: description },
+        { property: "og:title", content: `${name} Locations` },
+        {
+          property: "og:description",
+          content:
+            brand.id === "bmbd"
+              ? "Find an open BMBD, see what's coming soon, and read our location history."
+              : `Find an open ${name} location in Montréal.`,
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/locations") },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/locations") }],
+    };
+  },
   component: LocationsPage,
 });
 
 function LocationsPage() {
   const { t } = usePPP();
+  const brand = useBrand();
+  const visibleLocationIds = new Set(
+    brandKitchenOptions(brand).map((option) => option.locationId),
+  );
+  const brandOpenLocations = openLocations.filter((location) => visibleLocationIds.has(location.id));
+  const brandComingSoonLocations = comingSoonLocations.filter((location) =>
+    visibleLocationIds.has(location.id),
+  );
+  const brandPastLocations = pastLocations.filter((location) => visibleLocationIds.has(location.id));
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
@@ -59,17 +78,17 @@ function LocationsPage() {
 
         <Section
           title={t("Montréal locations", "Succursales à Montréal", "Sucursales en Montreal")}
-          locations={openLocations}
+          locations={brandOpenLocations}
           badgeClass="border-primary text-foreground"
         />
         <Section
           title={t("Coming soon", "Bientôt ouvert")}
-          locations={comingSoonLocations}
+          locations={brandComingSoonLocations}
           badgeClass="border-accent text-accent"
         />
         <Section
           title={t("Past locations", "Anciens emplacements")}
-          locations={pastLocations}
+          locations={brandPastLocations}
           badgeClass="border-border text-muted-foreground"
         />
       </main>
