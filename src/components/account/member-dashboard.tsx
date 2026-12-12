@@ -1,3 +1,4 @@
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Clock, Gift, Heart, LogOut, MapPin, Star, Trash2 } from "lucide-react";
@@ -51,16 +52,16 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
     <>
       <section className="border border-border bg-primary p-6 sm:p-10">
         <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-          BMBD {pppBusiness.shortLocationName}
+          {storefrontName()} {pppBusiness.shortLocationName}
         </p>
         <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-primary-foreground sm:text-7xl">
           {t("Hey", "Salut", "Hola")} {name}
         </h1>
         <p className="mt-3 max-w-xl text-sm text-primary-foreground/90">
           {t(
-            "Everything BMBD knows about how you like to order, in one place.",
-            "Tout ce que BMBD sait de vos habitudes de commande, au même endroit.",
-            "Todo lo que BMBD sabe sobre cómo te gusta pedir, en un solo lugar.",
+            `Everything ${storefrontName()} knows about how you like to order, in one place.`,
+            `Tout ce que ${storefrontName()} sait de vos habitudes de commande, au même endroit.`,
+            `Todo lo que ${storefrontName()} sabe sobre cómo te gusta pedir, en un solo lugar.`,
           )}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -83,7 +84,11 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
 
       <section className="mt-2 border border-border bg-card p-5">
         <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-          {t("BMBD Rewards", "Points BMBD", "Recompensas BMBD")}
+          {t(
+            `${storefrontName()} Rewards`,
+            `Points ${storefrontName()}`,
+            `Recompensas ${storefrontName()}`,
+          )}
         </p>
         <h2 className="mt-1 font-display text-3xl uppercase leading-none">
           {t("Your rewards progress", "Votre progression", "Tu progreso de recompensas")}
@@ -92,9 +97,9 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
           <Star className="h-8 w-8 shrink-0 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">
             {t(
-              "No points yet. Order directly from BMBD to start earning.",
-              "Aucun point pour l'instant. Commandez directement chez BMBD pour en gagner.",
-              "Aún no hay puntos. Pide directamente en BMBD para empezar a acumular.",
+              `No points yet. Order directly from ${storefrontName()} to start earning.`,
+              `Aucun point pour l'instant. Commandez directement chez ${storefrontName()} pour en gagner.`,
+              `Aún no hay puntos. Pide directamente en ${storefrontName()} para empezar a acumular.`,
             )}
           </p>
         </div>
@@ -275,8 +280,8 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
             <dd className="mt-1 font-display text-2xl uppercase">{name}</dd>
             <p className="mt-1 text-[0.7rem] text-muted-foreground">
               {t(
-                "Set once. Contact BMBD Help to change it.",
-                "Défini une seule fois. Contactez l'aide BMBD pour le modifier.",
+                `Set once. Contact ${storefrontName()} Help to change it.`,
+                `Défini une seule fois. Contactez l'aide ${storefrontName()} pour le modifier.`,
               )}
             </p>
           </div>

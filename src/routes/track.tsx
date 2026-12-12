@@ -1,3 +1,4 @@
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink, Phone } from "lucide-react";
@@ -18,13 +19,12 @@ import { listMyOrders, type OrderView } from "@/lib/orders/orders.functions";
 export const Route = createFileRoute("/track")({
   head: () => ({
     meta: [
-      { title: "Track your order | Bin Molle & Bin Dure" },
+      { title: `Track your order | ${storefrontName("Bin Molle & Bin Dure")}` },
       {
         name: "description",
-        content:
-          "Suivez une commande BMBD Direct, retrouvez une commande dans votre application de livraison ou appelez votre succursale.",
+        content: `Suivez une commande ${storefrontName()} Direct, retrouvez une commande dans votre application de livraison ou appelez votre succursale.`,
       },
-      { property: "og:title", content: "Track your BMBD order" },
+      { property: "og:title", content: `Track your ${storefrontName()} order` },
       {
         property: "og:description",
         content: "Pick the way you ordered to find the right place to check its status.",
@@ -116,7 +116,11 @@ function TrackPage() {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {(
               [
-                { key: "ppp_direct", en: "BMBD Direct", fr: "BMBD Direct" },
+                {
+                  key: "ppp_direct",
+                  en: `${storefrontName()} Direct`,
+                  fr: `${storefrontName()} Direct`,
+                },
                 { key: "phone", en: "Phone", fr: "Téléphone" },
                 ...trackingChannels.map(({ id, name }) => ({ key: id, en: name, fr: name })),
               ] as const
@@ -139,7 +143,10 @@ function TrackPage() {
           {provider === "ppp_direct" && (
             <div className="mt-8 border border-border p-5">
               <h2 className="font-display text-2xl uppercase leading-none">
-                {t("Live BMBD Direct tracking", "Suivi BMBD Direct en direct")}
+                {t(
+                  `Live ${storefrontName()} Direct tracking`,
+                  `Suivi ${storefrontName()} Direct en direct`,
+                )}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
@@ -209,7 +216,10 @@ function TrackPage() {
                   to="/order"
                   className="press-tap inline-flex items-center border border-border px-4 py-2.5 font-display text-sm uppercase leading-none hover:border-primary focus-ppp"
                 >
-                  {t("Place a BMBD Direct order", "Passer une commande BMBD Direct")}
+                  {t(
+                    `Place a ${storefrontName()} Direct order`,
+                    `Passer une commande ${storefrontName()} Direct`,
+                  )}
                 </Link>
                 <CallbackSheet defaultReason="order_issue" />
               </div>
@@ -223,8 +233,8 @@ function TrackPage() {
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
-                  "Phone orders are not stored in BMBD online yet. For a real-time answer, please call the location directly.",
-                  "Les commandes téléphoniques ne sont pas encore enregistrées en ligne chez BMBD. Pour une réponse en temps réel, veuillez appeler l'établissement directement.",
+                  `Phone orders are not stored in ${storefrontName()} online yet. For a real-time answer, please call the location directly.`,
+                  `Les commandes téléphoniques ne sont pas encore enregistrées en ligne chez ${storefrontName()}. Pour une réponse en temps réel, veuillez appeler l'établissement directement.`,
                 )}
               </p>
               {location.phone && (
@@ -233,7 +243,12 @@ function TrackPage() {
                   href={`tel:${location.phone.e164}`}
                 >
                   <Phone className="h-4 w-4" />
-                  {t("Call BMBD", "Appeler BMBD", "Llamar a BMBD")} {location.phone.display}
+                  {t(
+                    `Call ${storefrontName()}`,
+                    `Appeler ${storefrontName()}`,
+                    `Llamar a ${storefrontName()}`,
+                  )}{" "}
+                  {location.phone.display}
                 </a>
               )}
               <div className="mt-4 flex flex-wrap gap-2">
@@ -257,8 +272,8 @@ function TrackPage() {
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
-                  `Orders placed on ${marketplace.name} are tracked entirely in that app or on its website — BMBD does not have access to live status for marketplace orders.`,
-                  `Les commandes passées sur ${marketplace.name} sont suivies entièrement dans cette application ou sur son site — BMBD n'a pas accès à l'état en direct des commandes de plateformes tierces.`,
+                  `Orders placed on ${marketplace.name} are tracked entirely in that app or on its website — ${storefrontName()} does not have access to live status for marketplace orders.`,
+                  `Les commandes passées sur ${marketplace.name} sont suivies entièrement dans cette application ou sur son site — ${storefrontName()} n'a pas accès à l'état en direct des commandes de plateformes tierces.`,
                 )}
               </p>
               <a

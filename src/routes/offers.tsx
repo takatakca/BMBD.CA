@@ -1,3 +1,4 @@
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { PhonePickupOffers } from "@/components/menu/phone-pickup-offers";
 import { getPhonePickupOffers } from "@/data/phone-pickup-offers";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -17,16 +18,18 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/offers")({
   head: () => ({
     meta: [
-      { title: "Offres à emporter | Bin Molle & Bin Dure NDG Montréal" },
+      { title: `Offres à emporter | ${storefrontName("Bin Molle & Bin Dure")} NDG Montréal` },
       {
         name: "description",
-        content:
-          "Découvrez les offres de pizza et de repas familiaux à emporter chez BMBD NDG. Commandez par téléphone et confirmez le lieu de ramassage.",
+        content: `Découvrez les offres de pizza et de repas familiaux à emporter chez ${storefrontName()} NDG. Commandez par téléphone et confirmez le lieu de ramassage.`,
       },
-      { property: "og:title", content: "Offres à emporter | Bin Molle & Bin Dure NDG" },
+      {
+        property: "og:title",
+        content: `Offres à emporter | ${storefrontName("Bin Molle & Bin Dure")} NDG`,
+      },
       {
         property: "og:description",
-        content: "Consultez les promotions à emporter de BMBD Notre-Dame-de-Grâce.",
+        content: `Consultez les promotions à emporter de ${storefrontName()} Notre-Dame-de-Grâce.`,
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/offers") },
@@ -47,7 +50,11 @@ function OffersPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("BMBD offers", "Offres BMBD", "Ofertas BMBD")}
+          {t(
+            `${storefrontName()} offers`,
+            `Offres ${storefrontName()}`,
+            `Ofertas ${storefrontName()}`,
+          )}
         </h1>
         <PhonePickupOffers offers={phone} heading="h2" />
         {phone.length + deals.length === 0 && (
