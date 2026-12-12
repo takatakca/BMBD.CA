@@ -1,3 +1,4 @@
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { Bell, Mail, MessageSquare } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
@@ -62,7 +63,7 @@ export function MarketingPreferencesPanel({ className = "" }: { className?: stri
   return (
     <section className={`border border-border bg-card p-5 ${className}`}>
       <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-        {t("BMBD Member", "Membre BMBD")}
+        {t(`${storefrontName()} Member`, `Membre ${storefrontName()}`)}
       </p>
       <h2 className="mt-1 font-display text-3xl uppercase leading-none">
         {t("Communication preferences", "Préférences de communication")}

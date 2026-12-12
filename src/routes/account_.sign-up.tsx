@@ -1,3 +1,4 @@
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MailCheck } from "lucide-react";
@@ -20,16 +21,17 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/account_/sign-up")({
   head: () => ({
     meta: [
-      { title: "Create your BMBD account | Bin Molle & Bin Dure NDG" },
+      {
+        title: `Create your ${storefrontName()} account | ${storefrontName("Bin Molle & Bin Dure")} NDG`,
+      },
       {
         name: "description",
-        content:
-          "Create a BMBD account to order faster, save favourites, reorder past meals and keep your rewards at Bin Molle & Bin Dure in Notre-Dame-de-Grâce.",
+        content: `Create a ${storefrontName()} account to order faster, save favourites, reorder past meals and keep your rewards at ${storefrontName("Bin Molle & Bin Dure")} in Notre-Dame-de-Grâce.`,
       },
-      { property: "og:title", content: "Create your BMBD account" },
+      { property: "og:title", content: `Create your ${storefrontName()} account` },
       {
         property: "og:description",
-        content: "Order faster, save favourites and keep your BMBD rewards.",
+        content: `Order faster, save favourites and keep your ${storefrontName()} rewards.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -93,7 +95,7 @@ function SignUpPage() {
   if (!backendEnabled) {
     return (
       <AuthShell
-        eyebrow={t("BMBD customer account", "Compte client BMBD")}
+        eyebrow={t(`${storefrontName()} customer account`, `Compte client ${storefrontName()}`)}
         title={t("Accounts open soon", "Comptes bientôt ouverts")}
       >
         <div className="rise-in border border-border bg-card p-5">
@@ -133,12 +135,14 @@ function SignUpPage() {
 
   return (
     <AuthShell
-      eyebrow={t("BMBD customer account", "Compte client BMBD")}
+      eyebrow={t(`${storefrontName()} customer account`, `Compte client ${storefrontName()}`)}
       title={
         <>
           {t("Create your", "Créez votre")}
           <br />
-          <span className="text-flame">{t("BMBD account", "compte BMBD")}</span>
+          <span className="text-flame">
+            {t(`${storefrontName()} account`, `compte ${storefrontName()}`)}
+          </span>
         </>
       }
       intro={t(
@@ -229,7 +233,7 @@ function SignUpPage() {
           disabled={pending}
           className="press-tap mt-1 bg-primary py-3.5 font-display text-xl uppercase leading-none text-primary-foreground disabled:opacity-60 focus-ppp"
         >
-          {t("Create my BMBD account", "Créer mon compte BMBD")}
+          {t(`Create my ${storefrontName()} account`, `Créer mon compte ${storefrontName()}`)}
         </button>
 
         <p className="text-center text-[0.65rem] uppercase tracking-widest text-muted-foreground">

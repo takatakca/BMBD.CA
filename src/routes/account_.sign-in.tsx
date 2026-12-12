@@ -1,3 +1,4 @@
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AuthShell } from "@/components/account/auth-shell";
@@ -15,13 +16,16 @@ export const Route = createFileRoute("/account_/sign-in")({
   }),
   head: () => ({
     meta: [
-      { title: "Sign in to BMBD | Bin Molle & Bin Dure NDG" },
+      { title: `Sign in to ${storefrontName()} | ${storefrontName("Bin Molle & Bin Dure")} NDG` },
       {
         name: "description",
-        content: "Sign in to your BMBD account to reorder faster from Bin Molle & Bin Dure in NDG.",
+        content: `Sign in to your ${storefrontName()} account to reorder faster from ${storefrontName("Bin Molle & Bin Dure")} in NDG.`,
       },
-      { property: "og:title", content: "Sign in to BMBD" },
-      { property: "og:description", content: "Reorder faster with your BMBD account." },
+      { property: "og:title", content: `Sign in to ${storefrontName()}` },
+      {
+        property: "og:description",
+        content: `Reorder faster with your ${storefrontName()} account.`,
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -58,7 +62,7 @@ function SignInPage() {
   if (!backendEnabled) {
     return (
       <AuthShell
-        eyebrow={t("BMBD customer account", "Compte client BMBD")}
+        eyebrow={t(`${storefrontName()} customer account`, `Compte client ${storefrontName()}`)}
         title={t("Accounts open soon", "Comptes bientôt ouverts")}
       >
         <div className="rise-in border border-border bg-card p-5">
@@ -86,7 +90,7 @@ function SignInPage() {
         <>
           {t("Sign in to", "Connectez-vous à")}
           <br />
-          <span className="text-flame">BMBD</span>
+          <span className="text-flame">{storefrontName()}</span>
         </>
       }
       intro={t(

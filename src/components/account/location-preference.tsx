@@ -1,3 +1,4 @@
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { Check, MapPin } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
@@ -21,8 +22,8 @@ export function LocationPreference({ className = "" }: { className?: string }) {
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">
         {t(
-          "Pick the BMBD kitchen you order from most. You can switch any time.",
-          "Choisissez la cuisine BMBD où vous commandez le plus souvent. Vous pouvez changer en tout temps.",
+          `Pick the ${storefrontName()} kitchen you order from most. You can switch any time.`,
+          `Choisissez la cuisine ${storefrontName()} où vous commandez le plus souvent. Vous pouvez changer en tout temps.`,
         )}
       </p>
       <ul className="mt-3 grid gap-1.5">

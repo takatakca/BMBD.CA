@@ -1,3 +1,4 @@
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MailCheck } from "lucide-react";
@@ -11,12 +12,14 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/account_/forgot-password")({
   head: () => ({
     meta: [
-      { title: "Reset your BMBD password | Bin Molle & Bin Dure NDG" },
+      {
+        title: `Reset your ${storefrontName()} password | ${storefrontName("Bin Molle & Bin Dure")} NDG`,
+      },
       {
         name: "description",
-        content: "Request a secure password reset link for your BMBD customer account.",
+        content: `Request a secure password reset link for your ${storefrontName()} customer account.`,
       },
-      { property: "og:title", content: "Reset your BMBD password" },
+      { property: "og:title", content: `Reset your ${storefrontName()} password` },
       { property: "og:description", content: "Request a secure password reset link." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -52,8 +55,8 @@ function ForgotPasswordPage() {
       eyebrow={t("Account help", "Aide au compte")}
       title={t("Reset your password", "Réinitialiser le mot de passe")}
       intro={t(
-        "Enter the email on your BMBD account and we'll send a secure reset link.",
-        "Entrez le courriel de votre compte BMBD et nous enverrons un lien sécurisé.",
+        `Enter the email on your ${storefrontName()} account and we'll send a secure reset link.`,
+        `Entrez le courriel de votre compte ${storefrontName()} et nous enverrons un lien sécurisé.`,
       )}
     >
       {sentTo ? (

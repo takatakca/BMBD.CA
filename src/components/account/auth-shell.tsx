@@ -1,3 +1,4 @@
+import { storefrontName } from "@/lib/brand/storefront-name";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { usePPP } from "@/context/ppp-store";
@@ -42,10 +43,10 @@ export function AuthShell({
         {/* Desktop brand panel */}
         <aside className="relative hidden overflow-hidden bg-primary p-10 lg:block">
           <p className="font-display text-[0.65rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-            BMBD {pppBusiness.shortLocationName}
+            {storefrontName()} {pppBusiness.shortLocationName}
           </p>
           <h2 className="mt-2 font-display text-6xl uppercase leading-[0.85] text-primary-foreground">
-            {t("Your BMBD.", "Votre BMBD.")}
+            {t(`Your ${storefrontName()}.`, `Votre ${storefrontName()}.`)}
             <br />
             {t("Ready when you are.", "Prêt quand vous l'êtes.")}
           </h2>
@@ -83,7 +84,7 @@ export function AuthShell({
           <div className="mt-5 max-w-md">{children}</div>
           <p className="mt-6 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
             <Link to="/" className="focus-ppp underline">
-              {t("Back to BMBD", "Retour à BMBD")}
+              {t(`Back to ${storefrontName()}`, `Retour à ${storefrontName()}`)}
             </Link>
           </p>
         </section>

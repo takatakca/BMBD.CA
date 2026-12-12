@@ -1,3 +1,4 @@
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { createFileRoute } from "@tanstack/react-router";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -15,16 +16,16 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "My BMBD Account | Bin Molle & Bin Dure NDG" },
+      { title: `My ${storefrontName()} Account | ${storefrontName("Bin Molle & Bin Dure")} NDG` },
       { name: "robots", content: "noindex" },
       {
         name: "description",
-        content: "Access your BMBD account or browse the menu and find a restaurant as a guest.",
+        content: `Access your ${storefrontName()} account or browse the menu and find a restaurant as a guest.`,
       },
-      { property: "og:title", content: "My BMBD Account" },
+      { property: "og:title", content: `My ${storefrontName()} Account` },
       {
         property: "og:description",
-        content: "Account access, the BMBD menu and restaurant contact details.",
+        content: `Account access, the ${storefrontName()} menu and restaurant contact details.`,
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/account") },
