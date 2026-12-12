@@ -1,3 +1,19 @@
+## Gate de déploiement post-PR #51 — 2026-12-12
+
+- [x] PR #51 fusionnée : `018b120dbccfb715d2624807d9859f2361b704ff`.
+- [x] CI post-merge main run `49013699681` (#277) : SUCCESS 2/2, jobs qualité et PostgreSQL.
+- [x] Workflow Coolify `49013767695` a confirmé le SHA CI = HEAD main et reconnu le besoin de déploiement.
+- [x] Garde-fou actif : `BMBD_COOLIFY_API_TOKEN` manquant; synchronisation config, queue Coolify et observation SKIPPED. Aucun appel Coolify/deploy.
+- [x] Preuve LIVE : /healthz est HTTP 200 et `status=ok, service=bmbd`, mais le SHA servi reste `2d547be0f50e200a4da926d0d208ee5696ef772a`, pas `018b120...`. Production NON LIVE au commit fusionné.
+- [ ] Matt/admin saisit directement le secret repository Actions `BMBD_COOLIFY_API_TOKEN` (ou un alias reconnu par le workflow) dans GitHub. Ne jamais partager la valeur dans ChatGPT ou les notes.
+- [ ] Après ajout du secret, relancer le workflow et vérifier le déploiement exact-SHA, logs Coolify et retour arrière disponible.
+- [ ] Recette publique GET sur `bmbd.ca`, `popoulet.ca` et `www.popoulet.ca` : /healthz (200, status=ok, service=bmbd, SHA complet exact), /locations, interdiction de NDG pour Po Poulet, /locations/saint-leonard, /menu, /api/mobile/v1/catalog et actifs.
+- [ ] Clover feed 200 et 195 items snapshot concordants; aucune action MFA, paiement ou transaction sans Matt.
+- [ ] Loi 25 : délégation, EFVP et conditions FR/EN signées/validées restent des pièces propriétaire/juridique.
+- Google Drive demeure DISABLED_BY_ADMIN / NOT_AVAILABLE; miroir impossible dans cette session.
+
+---
+
 ## Po Poulet — résidu de marque sur l'alias partagé (2026-12-12)
 
 - [x] Identifier la vraie application servante : `takatakca/BMBD.CA`, Coolify app `td7hwku7bjyfq5gb82fotapc`; `POPOULET.CA` PR #2 est un candidat distinct et ne doit pas remplacer cette application sans décision de Matt.

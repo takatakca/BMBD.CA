@@ -1,3 +1,21 @@
+## Mise à jour post-fusion et gate LIVE — 2026-12-12 (ChatGPT)
+
+**Fusion :** PR #51 fusionnée, merge commit `018b120dbccfb715d2624807d9859f2361b704ff`; PR #51 fermée/merged=true. La CI post-fusion main run `49013699681` (#277) est COMPLETED/SUCCESS, 2/2 : qualité/build/typecheck/lint/tests/garde-fous Coolify hors ligne et PostgreSQL 16/migrations/isolation/commandes durables.
+
+**Déploiement : NON EFFECTUÉ.** Le workflow `Deploy BMBD to Coolify` run `49013767695` a vérifié que la CI correspondait au HEAD actuel et a détecté les changements applicatifs, mais le contrôle de secret `BMBD_COOLIFY_API_TOKEN` a échoué car aucun secret reconnu n'est disponible. Les étapes de synchronisation Coolify, de mise en file du déploiement et d'observation sont SKIPPED : aucun appel API Coolify, aucune mise à jour de configuration ni aucun déploiement.
+
+**Preuve LIVE exacte :** le GET public `/healthz` exécuté par le workflow a répondu avec `status=ok`, `service=bmbd`, mais le commit renvoyé reste `2d547be0f50e200a4da926d0d208ee5696ef772a`, différent du main fusionné `018b120dbccfb715d2624807d9859f2361b704ff`. Production reste donc NON LIVE au nouveau SHA. Le domaine vérifié dans le log de déploiement est `bmbd.ca`; la recette post-déploiement doit également contrôler explicitement `popoulet.ca` et `www.popoulet.ca`, avec /healthz exact-SHA, /locations et ses routes de détail, /menu et le catalogue mobile.
+
+**Action Matt/admin seulement :** provisionner directement dans GitHub Actions le repository secret `BMBD_COOLIFY_API_TOKEN` (ou un des noms alternatifs déjà reconnus par le workflow). Ne jamais copier la valeur dans ChatGPT, GitHub Worklog ou Drive. Après configuration par le propriétaire, relancer le workflow et contrôler la preuve exacte. Clover MFA, secrets marchands et paiements demeurent réservés à Matt.
+
+**Drive :** Google Drive est toujours `DISABLED_BY_ADMIN / NOT_AVAILABLE`; aucune lecture ou écriture Drive possible dans cette session, aucune synchronisation miroir n'est revendiquée.
+
+Aucun paiement, commande, achat, transaction, MFA Clover, secret, changement DNS, changement de compte/e-mail, reset, déconnexion ou courriel effectué.
+
+Signé : ChatGPT (assistant, session de projet déléguée) — 2026-12-12 EST.
+
+---
+
 ## CI corrective pass — PR #51
 
 CI pull-request run `49013444971` on `269cf639e0f449061fd897cb1491c2015dba96d7`: Nitro build and TypeScript passed; lint failed only on six Prettier formatting findings in the new alias-isolation test and `locations.index.tsx`. PostgreSQL migrations and tenant/integration steps showed no failures. A formatting-only follow-up commit is being prepared; no behavioral scope, migration, deployment or production operation added.
