@@ -17,7 +17,9 @@ import type { MenuItem } from "@/data/menu";
 
 export { itemForClover };
 import { orderingChannels, type OrderingChannelConfig } from "@/config/external-presence";
-import { NDG_LOCATION_ID, type RestaurantLocation } from "@/config/locations";
+import { NDG_LOCATION_ID, locationById, type RestaurantLocation } from "@/config/locations";
+import { useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { selectedBrandLocationId } from "@/lib/brand/selected-location";
 
 const BrandContext = createContext<Brand>(getBrand(DEFAULT_BRAND_ID));
 
@@ -29,6 +31,17 @@ export function BrandProvider({ brandId, children }: { brandId: BrandId; childre
 
 export function useBrand(): Brand {
   return useContext(BrandContext);
+}
+
+/**
+ * The persisted selector is shared with BMBD. On franchise domains, resolve it
+ * only to a kitchen listed by that brand; default to its first declared kitchen.
+ */
+export function useSelectedBrandKitchenLocation(): RestaurantLocation {
+  const brand = useBrand();
+  const selected = useSelectedRestaurantLocation();
+  const selectedId = selectedBrandLocationId(brand, selected.id);
+  return locationById(selectedId) ?? selected;
 }
 
 /** PPP keeps its own home page and links; every other brand uses the franchise front. */

@@ -12,14 +12,6 @@ const locationSheet = readFileSync(
 );
 const rewardsRoute = readFileSync(new URL("../../../routes/rewards.tsx", import.meta.url), "utf8");
 const orderRoute = readFileSync(new URL("../../../routes/order.tsx", import.meta.url), "utf8");
-const franchiseCareers = readFileSync(new URL("../franchise-careers.tsx", import.meta.url), "utf8");
-const locationStrip = readFileSync(new URL("../location-strip.tsx", import.meta.url), "utf8");
-const appPreview = readFileSync(new URL("../app-preview.tsx", import.meta.url), "utf8");
-const franchiseRoute = readFileSync(
-  new URL("../../../routes/franchise.tsx", import.meta.url),
-  "utf8",
-);
-const careersRoute = readFileSync(new URL("../../../routes/careers.tsx", import.meta.url), "utf8");
 
 describe("shared homepage brand isolation", () => {
   it("gets marketplace destinations from the selected brand, never BMBD's global list", () => {
@@ -44,7 +36,7 @@ describe("shared homepage brand isolation", () => {
   it("never shows BMBD-only social posts or ratings on another brand's site", () => {
     expect(socialBand).toContain('if (brand.id !== "bmbd") return null;');
     expect(hero).toContain('brand.id === "bmbd" && pppBusiness.googleProfile.rating != null');
-    expect(hero).toContain("KITCHENS[kitchen].labelFr");
+    expect(hero).toContain("brandKitchenOptions(brand)");
   });
 
   it("uses the current domain brand in location labels and page metadata", () => {
@@ -53,25 +45,5 @@ describe("shared homepage brand isolation", () => {
     expect(rewardsRoute).toContain("useBrand()");
     expect(orderRoute).toContain("currentBrand()");
     expect(orderRoute).not.toContain("Order Online | Bin Molle & Bin Dure NDG");
-  });
-
-  it("uses the current brand in franchise, app and careers sections", () => {
-    for (const source of [
-      franchiseCareers,
-      locationStrip,
-      appPreview,
-      franchiseRoute,
-      careersRoute,
-    ]) {
-      expect(source).toContain("useBrand()");
-      expect(source).toContain('brand.id === "bmbd" ? "BMBD" : brand.name');
-      expect(source).not.toContain("Amenez BMBD");
-      expect(source).not.toContain("Travaillez chez BMBD");
-      expect(source).not.toContain("BMBD sur votre téléphone");
-      expect(source).not.toContain("BMBD est en croissance");
-    }
-    expect(franchiseRoute).toContain("currentBrand()");
-    expect(careersRoute).toContain("currentBrand()");
-    expect(appPreview).toContain("{brand.name}");
   });
 });

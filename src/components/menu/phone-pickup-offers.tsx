@@ -1,5 +1,6 @@
 import { usePPP } from "@/context/ppp-store";
-import { pppBusiness } from "@/config/business";
+import { useBrand } from "@/context/brand";
+import { phonePickupContact } from "@/components/menu/phone-pickup-contact";
 import { localizedDescription, localizedName } from "@/lib/search";
 import type { MenuItem } from "@/data/menu";
 
@@ -11,6 +12,8 @@ export function PhonePickupOffers({
   heading: "h2" | "h3";
 }) {
   const { lang, t } = usePPP();
+  const brand = useBrand();
+  const contact = phonePickupContact(brand);
   if (!offers.length) return null;
   const ItemHeading = Heading === "h2" ? "h3" : "h4";
   const priceFormat = new Intl.NumberFormat(
@@ -31,11 +34,7 @@ export function PhonePickupOffers({
         )}
       </Heading>
       <p className="mt-1 text-sm text-muted-foreground">
-        {t(
-          "Prices before tax. Call BMBD NDG to order and confirm pickup.",
-          "Prix avant taxes. Appelez BMBD NDG pour commander et confirmer le lieu de ramassage.",
-          "Precios antes de impuestos. Llama a BMBD NDG para pedir y confirmar el lugar de recogida.",
-        )}
+        {t(contact.copy.en, contact.copy.fr, contact.copy.es)}
       </p>
       <ul className="mt-3 grid gap-2 md:grid-cols-3">
         {offers.map((item) => (
@@ -50,9 +49,9 @@ export function PhonePickupOffers({
       </ul>
       <a
         className="mt-3 inline-block bg-primary px-4 py-3 font-bold text-primary-foreground focus-ppp"
-        href={pppBusiness.phone.href}
+        href={contact.href}
       >
-        {t("Call", "Appeler", "Llamar al")} {pppBusiness.phone.display}
+        {t("Call", "Appeler", "Llamar al")} {contact.display}
       </a>
     </div>
   );
