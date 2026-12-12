@@ -33,15 +33,19 @@ describe("Po Poulet brand isolation on shared location surfaces", () => {
     expect(locationsIndex).toContain("openLocations.filter");
     expect(locationsIndex).toContain("comingSoonLocations.filter");
     expect(locationsIndex).toContain("pastLocations.filter");
-    expect(locationsIndex).toContain("const name = brand.id === \"bmbd\" ? \"Bin Molle & Bin Dure\" : brand.name;");
+    expect(locationsIndex).toContain(
+      'const name = brand.id === "bmbd" ? "Bin Molle & Bin Dure" : brand.name;',
+    );
   });
 
   it("rejects non-owned location URLs and renders brand-specific titles and ordering links", () => {
     expect(locationDetail).toContain("brandKitchenOptions(brand)");
-    expect(locationDetail).toContain("if (!loc || !visibleLocationIds.has(loc.id)) throw notFound();");
+    expect(locationDetail).toContain(
+      "if (!loc || !visibleLocationIds.has(loc.id)) throw notFound();",
+    );
     expect(locationDetail).toContain("${brandName} — ${loc.neighborhood}");
     expect(locationDetail).toContain("orderingChannelsForSelectedLocation(brand, lang, loc)");
-    expect(locationDetail).toContain("brand.id === \"bmbd\"");
+    expect(locationDetail).toContain('brand.id === "bmbd"');
     expect(locationDetail).toContain("listingUrl: null");
   });
 });

@@ -52,14 +52,16 @@ export const Route = createFileRoute("/locations/")({
 function LocationsPage() {
   const { t } = usePPP();
   const brand = useBrand();
-  const visibleLocationIds = new Set(
-    brandKitchenOptions(brand).map((option) => option.locationId),
+  const visibleLocationIds = new Set(brandKitchenOptions(brand).map((option) => option.locationId));
+  const brandOpenLocations = openLocations.filter((location) =>
+    visibleLocationIds.has(location.id),
   );
-  const brandOpenLocations = openLocations.filter((location) => visibleLocationIds.has(location.id));
   const brandComingSoonLocations = comingSoonLocations.filter((location) =>
     visibleLocationIds.has(location.id),
   );
-  const brandPastLocations = pastLocations.filter((location) => visibleLocationIds.has(location.id));
+  const brandPastLocations = pastLocations.filter((location) =>
+    visibleLocationIds.has(location.id),
+  );
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
