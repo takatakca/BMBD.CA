@@ -1,3 +1,4 @@
+import { useBrand } from "@/context/brand";
 import { usePPP } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
 import { localizedDescription, localizedName } from "@/lib/search";
@@ -11,6 +12,8 @@ export function PhonePickupOffers({
   heading: "h2" | "h3";
 }) {
   const { lang, t } = usePPP();
+  const brand = useBrand();
+  const label = brand.id === "bolon" ? brand.name : "BMBD";
   if (!offers.length) return null;
   const ItemHeading = Heading === "h2" ? "h3" : "h4";
   const priceFormat = new Intl.NumberFormat(
@@ -32,9 +35,9 @@ export function PhonePickupOffers({
       </Heading>
       <p className="mt-1 text-sm text-muted-foreground">
         {t(
-          "Prices before tax. Call BMBD NDG to order and confirm pickup.",
-          "Prix avant taxes. Appelez BMBD NDG pour commander et confirmer le lieu de ramassage.",
-          "Precios antes de impuestos. Llama a BMBD NDG para pedir y confirmar el lugar de recogida.",
+          `Prices before tax. Call ${label} NDG to order and confirm pickup.`,
+          `Prix avant taxes. Appelez ${label} NDG pour commander et confirmer le lieu de ramassage.`,
+          `Precios antes de impuestos. Llama a ${label} NDG para pedir y confirmar el lugar de recogida.`,
         )}
       </p>
       <ul className="mt-3 grid gap-2 md:grid-cols-3">

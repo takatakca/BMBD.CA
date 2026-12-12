@@ -1,3 +1,4 @@
+import { useBrand } from "@/context/brand";
 import { Link } from "@tanstack/react-router";
 import { LifeBuoy, MessageCircleQuestion, Phone } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
@@ -9,6 +10,8 @@ import { restaurantLocations } from "@/config/locations";
  */
 export function NeedHelp() {
   const { t } = usePPP();
+  const brand = useBrand();
+  const label = brand.id === "bolon" ? brand.name : "BMBD";
   const openLocation = restaurantLocations.find((l) => l.lifecycleStatus === "open");
 
   return (
@@ -44,7 +47,7 @@ export function NeedHelp() {
               className="press-tap inline-flex items-center gap-2 bg-primary px-4 py-2.5 font-display text-xs uppercase tracking-widest text-primary-foreground focus-ppp"
             >
               <Phone className="h-3.5 w-3.5" />
-              {t("Call BMBD", "Appeler BMBD")}
+              {t(`Call ${label}`, `Appeler ${label}`)}
             </a>
           )}
         </div>

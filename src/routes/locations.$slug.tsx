@@ -1,3 +1,4 @@
+import { currentBrand } from "@/lib/brand/current";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ExternalLink, MapPin, Phone } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
@@ -21,7 +22,20 @@ export const Route = createFileRoute("/locations/$slug")({
   loader: ({ params }) => {
     const loc = locationBySlug(params.slug);
     if (!loc) throw notFound();
-    return loc;
+    const brand = currentBrand();
+    if (brand.id !== "bolon") return loc;
+    const rename = (text: string) => text.replaceAll("Bin Molle & Bin Dure", brand.name);
+    return {
+      ...loc,
+      displayName: rename(loc.displayName),
+      seo: {
+        ...loc.seo,
+        titleEn: rename(loc.seo.titleEn),
+        titleFr: rename(loc.seo.titleFr),
+        descriptionEn: rename(loc.seo.descriptionEn),
+        descriptionFr: rename(loc.seo.descriptionFr),
+      },
+    };
   },
   head: ({ loaderData }) => {
     const loc = loaderData ?? restaurantLocations[0]!;
@@ -67,6 +81,8 @@ export const Route = createFileRoute("/locations/$slug")({
 
 function LocationDetailPage() {
   const loc = Route.useLoaderData();
+  const brand = currentBrand();
+  const label = brand.id === "bolon" ? brand.name : "BMBD";
   const { t, lang, setSelectedLocationId } = usePPP();
   const schedule = dailySchedule(loc);
   const social = locationSocial(loc);
@@ -139,7 +155,7 @@ function LocationDetailPage() {
               to="/locations"
               className="mt-4 inline-block bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
             >
-              {t("Find another BMBD location", "Trouver un autre emplacement BMBD")}
+              {t(`Find another ${label} location`, `Trouver un autre emplacement ${label}`)}
             </Link>
           </div>
         )}
@@ -229,7 +245,7 @@ function LocationDetailPage() {
 
             {orderable && marketplaces.length === 0 && (
               <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
-                {t("BMBD Direct only", "BMBD Direct seulement")}
+                {t(`${label} Direct only`, `${label} Direct seulement`)}
               </p>
             )}
 

@@ -1,3 +1,4 @@
+import { currentBrand } from "@/lib/brand/current";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
@@ -17,25 +18,28 @@ import {
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/locations/")({
-  head: () => ({
-    meta: [
-      { title: "Bin Molle & Bin Dure Locations | Montréal & Area" },
-      {
-        name: "description",
-        content:
-          "Every Bin Molle & Bin Dure location: open restaurants in Notre-Dame-de-Grâce and Saint-Léonard.",
-      },
-      { property: "og:title", content: "Bin Molle & Bin Dure Locations" },
-      {
-        property: "og:description",
-        content: "Find an open BMBD, see what's coming soon, and read our location history.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/locations") },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/locations") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const label = brand.id === "bolon" ? brand.name : "Bin Molle & Bin Dure";
+    return {
+      meta: [
+        { title: `${label} Locations | Montréal & Area` },
+        {
+          name: "description",
+          content: `Every ${label} location: open restaurants in Notre-Dame-de-Grâce and Saint-Léonard.`,
+        },
+        { property: "og:title", content: `${label} Locations` },
+        {
+          property: "og:description",
+          content: `Find an open ${brand.id === "bolon" ? label : "BMBD"}, see what's coming soon, and read our location history.`,
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/locations") },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/locations") }],
+    };
+  },
   component: LocationsPage,
 });
 
