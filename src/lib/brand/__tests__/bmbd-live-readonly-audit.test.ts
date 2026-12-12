@@ -84,30 +84,30 @@ async function probeEndpoint(target: (typeof endpoints)[number]) {
     if (target.kind === "health") {
       return {
         ...base,
-        statusField: data?.status ?? null,
-        service: data?.service ?? null,
-        commit: data?.commit ?? null,
+        statusField: data?.["status"] ?? null,
+        service: data?.["service"] ?? null,
+        commit: data?.["commit"] ?? null,
       };
     }
     if (target.kind === "catalog") {
-      const catalog = object(data?.catalog);
-      const checkout = object(data?.checkout);
+      const catalog = object(data?.["catalog"]);
+      const checkout = object(data?.["checkout"]);
       return {
         ...base,
-        itemCount: arrayLength(data?.items) ?? arrayLength(catalog?.items),
-        categoryCount: arrayLength(data?.categories) ?? arrayLength(catalog?.categories),
+        itemCount: arrayLength(data?.["items"]) ?? arrayLength(catalog?.["items"]),
+        categoryCount: arrayLength(data?.["categories"]) ?? arrayLength(catalog?.["categories"]),
         checkout: {
-          onlineOrdering: checkout?.onlineOrdering ?? null,
-          card: checkout?.card ?? null,
-          interac: checkout?.interac ?? null,
+          onlineOrdering: checkout?.["onlineOrdering"] ?? null,
+          card: checkout?.["card"] ?? null,
+          interac: checkout?.["interac"] ?? null,
         },
       };
     }
     return {
       ...base,
-      cloverItems: arrayLength(data?.items),
-      cloverCategories: arrayLength(data?.categories),
-      cloverModifierGroups: arrayLength(data?.modifierGroups),
+      cloverItems: arrayLength(data?.["items"]),
+      cloverCategories: arrayLength(data?.["categories"]),
+      cloverModifierGroups: arrayLength(data?.["modifierGroups"]),
       unavailable: response.status === 503,
     };
   } catch (error: unknown) {
