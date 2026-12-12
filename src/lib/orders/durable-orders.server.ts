@@ -187,6 +187,10 @@ export async function runCloverFulfillment(rounds = 3): Promise<CloverFulfillmen
     retry: 0,
     manualReview: 0,
     quarantinedPrints: 0,
+    queueDue: 0,
+    queueRunning: 0,
+    queueFailed: 0,
+    oldestDueAgeMs: 0,
   };
   for (let round = 0; round < rounds; round += 1) {
     const batch = await processPppCloverFulfillmentBatch(pool, pppTenantId());
@@ -195,6 +199,10 @@ export async function runCloverFulfillment(rounds = 3): Promise<CloverFulfillmen
     total.retry += batch.retry;
     total.manualReview += batch.manualReview;
     total.quarantinedPrints += batch.quarantinedPrints;
+    total.queueDue = batch.queueDue;
+    total.queueRunning = batch.queueRunning;
+    total.queueFailed = batch.queueFailed;
+    total.oldestDueAgeMs = batch.oldestDueAgeMs;
     if (batch.claimed === 0) break;
   }
   if (total.manualReview > 0 || total.quarantinedPrints > 0) {

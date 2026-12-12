@@ -8,10 +8,13 @@
  * Uncertain physical prints are NEVER retried automatically.
  */
 import type { InternalOrder } from "./types";
+import { resolveBmbdMerchantContext } from "./bmbd-merchant-context.server";
 import {
+  assertPppFulfillmentSchemaReady,
   claimFulfillmentWork,
   finishFulfillmentWork,
   quarantineExpiredPrintWork,
+  readFulfillmentQueueMetrics,
   withPppTenantTransaction,
   type ClaimedFulfillmentWork,
   type PppSqlPool,
@@ -168,6 +171,10 @@ export interface CloverFulfillmentBatchResult {
   retry: number;
   manualReview: number;
   quarantinedPrints: number;
+  queueDue: number;
+  queueRunning: number;
+  queueFailed: number;
+  oldestDueAgeMs: number;
 }
 
 /**
@@ -179,20 +186,31 @@ export async function processPppCloverFulfillmentBatch(
   verifiedServerTenantId: string,
   maxTasks = 10,
 ): Promise<CloverFulfillmentBatchResult> {
-  const quarantinedPrints = await quarantineExpiredPrintWork(pool, verifiedServerTenantId);
-  const claims = await claimFulfillmentWork(pool, verifiedServerTenantId, maxTasks);
+  // Resolve only the dedicated BMBD source scope; never borrow the Food Hub key.
+  const merchant = await resolveBmbdMerchantContext();
+  if (merchant.tenantId !== verifiedServerTenantId) {
+    throw new Error("Resolved BMBD tenant does not match the worker tenant");
+  }
+  // A PostgreSQL restart or incomplete migration must stop the batch before Clover is touched.
+  await assertPppFulfillmentSchemaReady(pool, merchant.tenantId);
+  const quarantinedPrints = await quarantineExpiredPrintWork(pool, merchant.tenantId);
+  const claims = await claimFulfillmentWork(pool, merchant.tenantId, maxTasks);
   const summary: CloverFulfillmentBatchResult = {
     claimed: claims.length,
     done: 0,
     retry: 0,
     manualReview: 0,
     quarantinedPrints,
+    queueDue: 0,
+    queueRunning: 0,
+    queueFailed: 0,
+    oldestDueAgeMs: 0,
   };
 
   for (const work of claims) {
     let outcome: WorkResult;
     try {
-      const order = await readPaidOrder(pool, verifiedServerTenantId, work);
+      const order = await readPaidOrder(pool, merchant.tenantId, work);
       outcome = await reconcileWork(work, order);
     } catch {
       // Remote exceptions may be ambiguous for physical printing; SQL's
@@ -205,7 +223,7 @@ export async function processPppCloverFulfillmentBatch(
       };
     }
 
-    const state = await finishFulfillmentWork(pool, verifiedServerTenantId, {
+    const state = await finishFulfillmentWork(pool, merchant.tenantId, {
       id: work.id,
       leaseToken: work.lease_token,
       success: outcome.success,
@@ -218,5 +236,10 @@ export async function processPppCloverFulfillmentBatch(
     else summary.manualReview++;
   }
 
+  const queue = await readFulfillmentQueueMetrics(pool, merchant.tenantId);
+  summary.queueDue = queue.due;
+  summary.queueRunning = queue.running;
+  summary.queueFailed = queue.failed;
+  summary.oldestDueAgeMs = queue.oldestDueAgeMs;
   return summary;
 }
