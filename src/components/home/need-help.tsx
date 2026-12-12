@@ -1,14 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { LifeBuoy, MessageCircleQuestion, Phone } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import { restaurantLocations } from "@/config/locations";
 
 /**
  * Compact "Need help?" band for the homepage — 3 quick routes into support.
- * Exported for use near the footer; NOT wired into src/routes/index.tsx here.
+ * Mounted near the homepage footer for every ON2GO alias.
  */
 export function NeedHelp() {
   const { t } = usePPP();
+  const brand = useBrand();
+  const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
   const openLocation = restaurantLocations.find((l) => l.lifecycleStatus === "open");
 
   return (
@@ -44,7 +47,7 @@ export function NeedHelp() {
               className="press-tap inline-flex items-center gap-2 bg-primary px-4 py-2.5 font-display text-xs uppercase tracking-widest text-primary-foreground focus-ppp"
             >
               <Phone className="h-3.5 w-3.5" />
-              {t("Call BMBD", "Appeler BMBD")}
+              {t(`Call ${brandLabel}`, `Appeler ${brandLabel}`)}
             </a>
           )}
         </div>
