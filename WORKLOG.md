@@ -1,3 +1,23 @@
+## CI corrective pass — PR #51
+
+CI pull-request run `49013444971` on `269cf639e0f449061fd897cb1491c2015dba96d7`: Nitro build and TypeScript passed; lint failed only on six Prettier formatting findings in the new alias-isolation test and `locations.index.tsx`. PostgreSQL migrations and tenant/integration steps showed no failures. A formatting-only follow-up commit is being prepared; no behavioral scope, migration, deployment or production operation added.
+
+Signed: ChatGPT (assistant, delegated project session) — 2026-12-12 EST.
+
+---
+
+## Po Poulet — correctif résidu de marque, 2026-12-12 (ChatGPT)
+
+Avant : main `e6af189d69385bc9b671c9ad243a45e4f9f13784`, CI push `49012534430` SUCCESS 2/2. PR #42/#45/#47 déjà fusionnées. La preuve de provenance consignée précédemment attribue `popoulet.ca` à l'app BMBD Coolify `td7hwku7bjyfq5gb82fotapc`, dernier SHA de santé observé `2d547be0f50e200a4da926d0d208ee5696ef772a`; PR #2 de POPOULET.CA est distincte et n'est pas la source servante. Le code propriétaire `src/config/brands.ts` limite Po Poulet à `st-leonard` et interdit toute mention NDG, mais plusieurs sections partagées utilisaient encore le registre global BMBD.
+
+Pendant : branche `taktak/popoulet-remaining-brand-residue-2026-12-12` créée depuis ce main. Correctifs proposés : sélection de la cuisine déclarée par marque, carte sans listing Google BMBD, avis Google BMBD masqués sur alias, index/détail `/locations` limités aux cuisines déclarées, titres de marque et marketplace links filtrés selon la marque. Tests de non-régression ajoutés.
+
+Aucune migration, écriture Clover, commande, paiement, achat, reset, changement DNS, secret, compte, déconnexion ni courriel. Le déploiement reste bloqué par le secret Actions `BMBD_COOLIFY_API_TOKEN` que Matt/admin doit saisir lui-même. Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE`; aucune écriture Drive possible, aucun miroir revendiqué. Après la CI, créer/relire PR, ne merger que si les checks sont verts, puis vérifier le CD (qui doit rester bloqué au secret s'il manque) et réactualiser la recette LIVE après déploiement autorisé.
+
+Signé : ChatGPT (assistant, session déléguée par Matt) — 2026-12-12 EST.
+
+---
+
 # WORKLOG — BMBD.CA
 
 Date : 2026-12-10  

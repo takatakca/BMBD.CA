@@ -10,12 +10,12 @@ import {
   Wifi,
 } from "lucide-react";
 const storefront = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
-import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { usePPP } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
 import { externalPresence } from "@/config/external-presence";
 import { canOrder } from "@/config/locations";
 import { Reveal } from "@/components/motion/reveal";
-import { useBrand } from "@/context/brand";
+import { useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
 
 const serviceIcons: Record<string, typeof Wifi> = {
   pickup: ShoppingBag,
@@ -32,11 +32,25 @@ const serviceIcons: Record<string, typeof Wifi> = {
 export function LocationsSection() {
   const { t, lang, openOrderSheet } = usePPP();
   const brand = useBrand();
-  const store = useSelectedRestaurantLocation();
+  const store = useSelectedBrandKitchenLocation();
   // A shared-kitchen listing does not establish another brand's amenities.
   const serviceOptions = brand.id === "bmbd" ? pppBusiness.serviceOptions : [];
   const orderable = canOrder(store);
-  const google = store.google;
+  // The saved Google entity is BMBD's. Franchise aliases may use the street address,
+  // but must not inherit BMBD's branded map listing or review destination.
+  const streetQuery = encodeURIComponent(
+    `${store.address}, ${store.city}, ${store.province} ${store.postalCode ?? ""}`,
+  );
+  const google =
+    brand.id === "bmbd"
+      ? store.google
+      : {
+          ...store.google,
+          listingUrl: null,
+          reviewsUrl: null,
+          directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${streetQuery}`,
+          embedUrl: `https://www.google.com/maps?q=${streetQuery}&output=embed`,
+        };
   const googleProfile = {
     // Do not attribute BMBD listing reviews and price bands to another brand.
     rating: brand.id === "bmbd" ? store.google.rating : null,

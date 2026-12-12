@@ -1,5 +1,6 @@
 import { Star, ArrowUpRight } from "lucide-react";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import { trackSocialLink } from "@/lib/analytics";
 import { GoogleGlyph } from "@/components/brand/social-icons";
 import { Reveal } from "@/components/motion/reveal";
@@ -11,9 +12,13 @@ import { Reveal } from "@/components/motion/reveal";
  */
 export function WhatPeopleSay() {
   const { t } = usePPP();
+  const brand = useBrand();
   const location = useSelectedRestaurantLocation();
   const { rating, reviewCount, listingUrl, reviewsUrl } = location.google;
   const link = reviewsUrl ?? listingUrl;
+
+  // The configured Google listing and reviews are BMBD-owned; never attribute them to aliases.
+  if (brand.id !== "bmbd") return null;
 
   return (
     <section className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">
