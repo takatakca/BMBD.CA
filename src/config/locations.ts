@@ -106,6 +106,7 @@ const emptyOrdering: LocationOrdering = {
 const emptySocial: LocationSocial = { facebook: null, instagram: null, tiktok: null, x: null };
 
 export const NDG_LOCATION_ID = "loc-ndg-somerled";
+export const SAINT_LEONARD_LOCATION_ID = "loc-saint-leonard";
 
 export const restaurantLocations: RestaurantLocation[] = [
   {
@@ -177,7 +178,7 @@ export const restaurantLocations: RestaurantLocation[] = [
     storyFr: null,
   },
   {
-    id: "loc-saint-leonard",
+    id: SAINT_LEONARD_LOCATION_ID,
     slug: "saint-leonard",
     displayName: "Bin Molle & Bin Dure — Saint-Léonard",
     neighborhood: "Saint-Léonard",

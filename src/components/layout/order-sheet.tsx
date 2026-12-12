@@ -2,9 +2,9 @@ import { useState } from "react";
 import { ArrowUpRight, Bike, MapPin, Phone, ShoppingBag, Sparkles, X } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { DeliveryAddressSheet } from "@/components/order/delivery-address-sheet";
-import { usePPP, useSelectedRestaurantLocation, useSelectedLocation } from "@/context/ppp-store";
+import { usePPP, useSelectedLocation } from "@/context/ppp-store";
 import { orderChannels } from "@/lib/channels";
-import { useBrand, useOrderingChannels } from "@/context/brand";
+import { useBrand, useOrderingChannels, useSelectedBrandKitchenLocation } from "@/context/brand";
 import { brandPhone } from "@/config/brands";
 import { trackExternalOrder } from "@/lib/analytics";
 import { startOrder } from "@/lib/order";
@@ -19,7 +19,7 @@ export function OrderSheet() {
   const brand = useBrand();
   const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
   // PPP's own store links on bmbd.ca; the brand's live store pages on a franchise domain.
-  const selected = useSelectedRestaurantLocation();
+  const selected = useSelectedBrandKitchenLocation();
   const orderingChannels = useOrderingChannels(lang, selected);
   const location = useSelectedLocation();
   const navigate = useNavigate();

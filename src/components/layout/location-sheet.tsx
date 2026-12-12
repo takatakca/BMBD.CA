@@ -2,8 +2,9 @@ import { useRef } from "react";
 import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
 import { ArrowUpRight, Bell, MapPin, Phone, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
-import { useBrand } from "@/context/brand";
+import { usePPP } from "@/context/ppp-store";
+import { useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
+import { brandKitchenOptions } from "@/lib/brand/selected-location";
 import {
   dailySchedule,
   canOrder,
@@ -19,8 +20,9 @@ import {
  */
 export function LocationSheet() {
   const { locationSheetOpen, closeLocationSheet, mode, setMode, t } = usePPP();
-  const selected = useSelectedRestaurantLocation();
+  const selected = useSelectedBrandKitchenLocation();
   const brand = useBrand();
+  const kitchenOptions = brandKitchenOptions(brand);
   const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -73,24 +75,30 @@ export function LocationSheet() {
           ))}
         </div>
 
-        <LocationGroup
-          label={t("Open locations", "Emplacements ouverts")}
-          badgeClass="border-primary text-foreground"
-          locations={openLocations}
-          selectedId={selected.id}
-        />
-        <LocationGroup
-          label={t("Coming soon", "Bientôt ouvert")}
-          badgeClass="border-accent text-accent"
-          locations={comingSoonLocations}
-          selectedId={selected.id}
-        />
-        <LocationGroup
-          label={t("Past locations", "Anciens emplacements")}
-          badgeClass="border-border text-muted-foreground"
-          locations={pastLocations}
-          selectedId={selected.id}
-        />
+        {brand.id === "bmbd" ? (
+          <>
+            <LocationGroup
+              label={t("Open locations", "Emplacements ouverts")}
+              badgeClass="border-primary text-foreground"
+              locations={openLocations}
+              selectedId={selected.id}
+            />
+            <LocationGroup
+              label={t("Coming soon", "Bientôt ouvert")}
+              badgeClass="border-accent text-accent"
+              locations={comingSoonLocations}
+              selectedId={selected.id}
+            />
+            <LocationGroup
+              label={t("Past locations", "Anciens emplacements")}
+              badgeClass="border-border text-muted-foreground"
+              locations={pastLocations}
+              selectedId={selected.id}
+            />
+          </>
+        ) : (
+          <BrandKitchenGroup options={kitchenOptions} selectedId={selected.id} />
+        )}
       </div>
     </div>
   );
@@ -230,6 +238,61 @@ function LocationRow({
           </>
         )}
       </div>
+    </div>
+  );
+}
+
+function BrandKitchenGroup({
+  options,
+  selectedId,
+}: {
+  options: ReturnType<typeof brandKitchenOptions>;
+  selectedId: string;
+}) {
+  const { t, lang, setSelectedLocationId, closeLocationSheet } = usePPP();
+  if (options.length === 0) {
+    return (
+      <p className="mt-6 border border-dashed border-border p-4 text-sm text-muted-foreground">
+        {t(
+          "No approved kitchen is listed for this brand yet.",
+          "Aucune cuisine approuvée n'est encore inscrite pour cette marque.",
+        )}
+      </p>
+    );
+  }
+
+  return (
+    <div className="mt-6">
+      <p className="text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+        {t("Kitchens for this brand", "Cuisines de cette marque")}
+      </p>
+      <ul className="mt-2 space-y-3">
+        {options.map((option) => {
+          const selected = option.locationId === selectedId;
+          const label = lang === "fr" ? option.labelFr : option.labelEn;
+          return (
+            <li key={option.kitchen}>
+              <button
+                type="button"
+                aria-pressed={selected}
+                onClick={() => {
+                  setSelectedLocationId(option.locationId);
+                  closeLocationSheet();
+                }}
+                className={
+                  "w-full rounded-2xl border p-4 text-left transition-colors focus-ppp " +
+                  (selected ? "border-primary bg-card" : "border-border bg-card")
+                }
+              >
+                <span className="block font-display text-xl uppercase">{label}</span>
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  {t("Kitchen serving this brand", "Cuisine desservant cette marque")}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

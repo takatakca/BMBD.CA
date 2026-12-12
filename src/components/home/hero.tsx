@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Bike, MapPin, Mic, Search, ShoppingBag, Star } from "lucide-react";
 import { usePPP, useSelectedLocation } from "@/context/ppp-store";
+import { useSelectedBrandKitchenLocation } from "@/context/brand";
+import { brandKitchenOptions } from "@/lib/brand/selected-location";
 import { menuRepository } from "@/lib/menu-repository";
 import { getDiscountedItems } from "@/lib/promotions";
 import { localizedName } from "@/lib/search";
@@ -8,7 +10,6 @@ import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { orderSearch } from "@/lib/order-links";
 import { track } from "@/lib/analytics";
 import { pppBusiness } from "@/config/business";
-import { KITCHENS } from "@/config/brands";
 import { usePointerDepth } from "@/components/motion/reveal";
 import { useBrand } from "@/context/brand";
 
@@ -25,8 +26,23 @@ export function Hero() {
   const { lang, mode, setMode, openSearch, openLocationSheet, locationId, t } = usePPP();
   const brand = useBrand();
   const brandShort = brand.id === "bmbd" ? "BMBD" : brand.name;
-  const kitchenLabels = brand.kitchens.map(({ kitchen }) => KITCHENS[kitchen].labelFr).join(" · ");
+  const kitchenOptions = brandKitchenOptions(brand);
+  const kitchenLabels = kitchenOptions
+    .map((option) => (lang === "fr" ? option.labelFr : option.labelEn))
+    .join(" · ");
   const location = useSelectedLocation();
+  const selectedBrandKitchen = useSelectedBrandKitchenLocation();
+  const selectedKitchen = kitchenOptions.find(
+    (option) => option.locationId === selectedBrandKitchen.id,
+  );
+  const locationButtonLabel =
+    brand.id === "bmbd"
+      ? (location?.name ?? t("Choose a location", "Choisir un emplacement"))
+      : selectedKitchen
+        ? lang === "fr"
+          ? selectedKitchen.labelFr
+          : selectedKitchen.labelEn
+        : t("Choose a kitchen", "Choisir une cuisine");
   const { containerRef, layer } = usePointerDepth(14);
   const showcase = menuRepository.getPopularItems(locationId, 3);
   const topDeal = getDiscountedItems(locationId, 1)[0];
@@ -155,8 +171,7 @@ export function Hero() {
                 >
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
                   <span className="truncate text-[0.65rem] font-bold uppercase tracking-widest">
-                    {location?.name.replace(/^BMBD/, brandShort) ??
-                      t("Choose a location", "Choisir un emplacement")}
+                    {locationButtonLabel}
                   </span>
                 </button>
               </div>
