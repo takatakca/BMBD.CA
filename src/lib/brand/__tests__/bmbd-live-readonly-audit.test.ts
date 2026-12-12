@@ -50,7 +50,9 @@ function arrayLength(value: unknown): number | null {
 }
 
 function safeError(error: unknown): string {
-  return error instanceof Error ? error.name : "request-failed";
+  if (!(error instanceof Error)) return "request-failed";
+  const code = "code" in error && typeof error.code === "string" ? error.code : null;
+  return code ? `${error.name}:${code}` : error.name;
 }
 
 async function probeEndpoint(target: (typeof endpoints)[number]) {
