@@ -58,13 +58,13 @@ function MenuPage() {
   const orderAlternative = canUseCart
     ? undefined
     : {
-          note: t(
-            `Online checkout is not connected for ${brand.name} yet. Call the restaurant or use a verified ordering app.`,
-            `Le paiement en ligne n'est pas relié pour ${brand.name}. Appelez le restaurant ou utilisez une application de commande confirmée.`,
-          ),
-          href: `tel:${phone.e164}`,
-          label: t("Call to order", "Appeler pour commander"),
-        };
+        note: t(
+          `Online checkout is not connected for ${brand.name} yet. Call the restaurant or use a verified ordering app.`,
+          `Le paiement en ligne n'est pas relié pour ${brand.name}. Appelez le restaurant ou utilisez une application de commande confirmée.`,
+        ),
+        href: `tel:${phone.e164}`,
+        label: t("Call to order", "Appeler pour commander"),
+      };
   const categories = orderCategories(locationId);
   const popular = menuRepository.getPopularItems(locationId, 14);
   const [active, setActive] = useState<MenuItem | null>(null);
