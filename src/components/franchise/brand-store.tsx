@@ -11,7 +11,11 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
-import { brandKitchens, railItems, useBrand } from "@/context/brand";
+import {
+  brandKitchens,
+  railItems,
+  useBrand,
+} from "@/context/brand";
 import {
   KITCHENS,
   defaultKitchen,
@@ -678,7 +682,7 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
           );
         })}
       </ul>
-      <CartBar />
+      {canUseCart && <CartBar />}
     </div>
   );
 }
