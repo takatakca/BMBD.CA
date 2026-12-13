@@ -65,7 +65,7 @@ export function OrderSheet() {
         </div>
 
         <div className="px-5 py-5">
-          {selected.ordering.direct ? (
+          {brand.id === "bmbd" && selected.ordering.direct ? (
             <>
               <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
                 {t(
@@ -175,11 +175,17 @@ export function OrderSheet() {
             <div>
               <p className="font-bold">{selected.neighborhood}</p>
               <p className="text-sm mt-2">
-                {t(
-                  "Order by phone or use the app below. The website cart is for NDG.",
-                  "Commandez par téléphone ou par l’application ci-dessous. Le panier du site est réservé à NDG.",
-                  "Pide por teléfono o en la aplicación. El carrito web es para NDG.",
-                )}
+                {brand.id === "bmbd"
+                  ? t(
+                      "Order by phone or use the app below. The website cart is for NDG.",
+                      "Commandez par téléphone ou par l’application ci-dessous. Le panier du site est réservé à NDG.",
+                      "Pide por teléfono o en la aplicación. El carrito web es para NDG.",
+                    )
+                  : t(
+                      `Order ${brand.name} by phone or use a verified app below. Online checkout is not connected on this site yet.`,
+                      `Commandez ${brand.name} par téléphone ou utilisez une application confirmée ci-dessous. Le paiement en ligne n'est pas relié à ce site pour le moment.`,
+                      `Pide ${brand.name} por teléfono o usa una aplicación verificada. El pago en línea todavía no está conectado en este sitio.`,
+                    )}
               </p>
               <button
                 onClick={() => {
