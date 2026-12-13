@@ -11,7 +11,7 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
-import { brandKitchens, railItems, useBrand } from "@/context/brand";
+import { brandKitchens, railItems, useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
 import {
   KITCHENS,
   defaultKitchen,
@@ -38,7 +38,6 @@ import { BMBD_LOGO_SRC, brandMarkSvg, hasLogoArtwork } from "@/components/brand/
 import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { ItemSheet } from "@/components/order/item-sheet";
 import { cartTotals } from "@/lib/cart";
-import { useSelectedBrandKitchenLocation } from "@/context/brand";
 import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 import { trackExternalOrder } from "@/lib/analytics";
 import type { MenuItem } from "@/data/menu";
