@@ -8,6 +8,12 @@ const faq = source("../faq.tsx");
 const support = source("../support.index.tsx");
 const contact = source("../contact.tsx");
 const orderSheet = source("../../components/layout/order-sheet.tsx");
+const locationStrip = source("../../components/home/location-strip.tsx");
+const offers = source("../offers.tsx");
+const menu = source("../menu.tsx");
+const hero = source("../../components/home/hero.tsx");
+const offersGrid = source("../../components/home/offers-grid.tsx");
+const checkout = source("../checkout.tsx");
 
 describe("franchise internal pages do not claim BMBD-specific facts", () => {
   it("uses the resolved brand for about SEO, schema and franchise description", () => {
@@ -51,6 +57,26 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
     expect(contact).toContain('if (brand.id !== "bmbd")');
     expect(contact).toContain("Other contact addresses, social accounts and forms");
     expect(contact).toContain("pppBusiness.email");
+  });
+
+  it("filters homepage location cards through the approved brand kitchen list", () => {
+    expect(locationStrip).toContain("locationsForBrand(brand, restaurantLocations)");
+    expect(locationStrip).toContain("visibleLocations.map((loc, i)");
+  });
+
+  it("keeps BMBD-only phone offers and discounts off franchise pages", () => {
+    expect(menu).toContain('brand.id === "bmbd" ? getPhonePickupOffers(locationId) : []');
+    expect(offers).toContain('brand.id === "bmbd" ? getPhonePickupOffers(locationId) : []');
+    expect(offers).toContain('brand.id === "bmbd" ? getDiscountedItems(locationId) : []');
+    expect(hero).toContain('brand.id === "bmbd" ? getDiscountedItems(locationId, 1)[0] : undefined');
+    expect(offersGrid).toContain('brand.id === "bmbd" ? getDiscountedItems(locationId) : []');
+  });
+
+  it("uses the resolved brand in offers and checkout metadata", () => {
+    expect(offers).toContain("const brand = currentBrand()");
+    expect(offers).toContain("${brand.name}");
+    expect(checkout).toContain("const brand = currentBrand()");
+    expect(checkout).toContain("${brand.name}");
   });
 
   it("uses neutral ordering copy on franchises without altering the existing checkout callback", () => {
