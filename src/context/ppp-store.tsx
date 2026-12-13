@@ -365,11 +365,11 @@ export function PPPProvider({ children }: { children: ReactNode }) {
                   setCartOpen(true);
                 }}
               >
-              {state.lang === "fr"
-                ? "Vérifier mon panier"
-                : state.lang === "es"
-                  ? "Revisar mi pedido"
-                  : "Review my cart"}
+                {state.lang === "fr"
+                  ? "Vérifier mon panier"
+                  : state.lang === "es"
+                    ? "Revisar mi pedido"
+                    : "Review my cart"}
               </button>
               <button
                 type="button"
