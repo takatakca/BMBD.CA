@@ -8,7 +8,9 @@ describe("checkout SEO isolation across shared brand hosts", () => {
     expect(meta.description).toBe(
       "Review your BMBD order, choose pickup or delivery and confirm your details before finishing your order with the Notre-Dame-de-Grâce kitchen.",
     );
-    expect(meta.ogDescription).toBe("Review your BMBD order and confirm pickup or delivery details.");
+    expect(meta.ogDescription).toBe(
+      "Review your BMBD order and confirm pickup or delivery details.",
+    );
   });
 
   it("identifies Pi Pita instead of BMBD in title and social metadata", () => {
