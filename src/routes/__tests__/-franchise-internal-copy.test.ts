@@ -144,12 +144,8 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
     expect(orderRoute).toContain("if (!canUseCart)");
     expect(orderRoute).toContain("verifiedOrderingChannels.map((channel)");
     expect(orderRoute).toContain("brandPhoneNumber.e164");
-    expect(orderFunctions).toContain(
-      "canUseIntegratedCart(currentBrandId(), data.locationId)",
-    );
-    expect(pppStore).toContain(
-      "canUseIntegratedCart(currentBrandId(), state.selectedLocationId)",
-    );
+    expect(orderFunctions).toContain("canUseIntegratedCart(currentBrandId(), data.locationId)");
+    expect(pppStore).toContain("canUseIntegratedCart(currentBrandId(), state.selectedLocationId)");
     expect(orderYourWay).toContain("Available order options for ${brandLabel}");
   });
 
