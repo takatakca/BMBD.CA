@@ -1,3 +1,4 @@
+import { bolonHeadingEs } from "@/lib/brand/bolon-headings";
 import { storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -98,7 +99,7 @@ function TrackPage() {
               {t("Order status", "État de la commande")}
             </p>
             <h1 className="mt-1 font-display text-4xl uppercase leading-none sm:text-7xl">
-              {t("Track your order", "Suivre votre commande")}
+              {t("Track your order", "Suivre votre commande", bolonHeadingEs("track"))}
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
               {t(

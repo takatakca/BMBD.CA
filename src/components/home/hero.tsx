@@ -1,3 +1,4 @@
+import { bolonHeadingEs } from "@/lib/brand/bolon-headings";
 import { Link } from "@tanstack/react-router";
 import { Bike, MapPin, Mic, Search, ShoppingBag, Star } from "lucide-react";
 import { usePPP, useSelectedLocation } from "@/context/ppp-store";
@@ -72,7 +73,7 @@ export function Hero() {
             </p>
             <h1 className="mt-1.5 font-display text-[2.9rem] uppercase leading-[0.8] sm:text-8xl lg:text-[7rem]">
               <span className="line-rise block" style={{ animationDelay: "60ms" }}>
-                {t("Craving", "Envie de")}
+                {t("Craving", "Envie de", bolonHeadingEs("craving"))}
               </span>
               <span className="line-rise block" style={{ animationDelay: "170ms" }}>
                 <span className="text-flame">{`${brandShort}?`}</span>

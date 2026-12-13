@@ -1,3 +1,4 @@
+import { bolonHeadingEs } from "@/lib/brand/bolon-headings";
 import { storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -53,7 +54,11 @@ function ForgotPasswordPage() {
   return (
     <AuthShell
       eyebrow={t("Account help", "Aide au compte")}
-      title={t("Reset your password", "Réinitialiser le mot de passe")}
+      title={t(
+        "Reset your password",
+        "Réinitialiser le mot de passe",
+        bolonHeadingEs("forgotPassword"),
+      )}
       intro={t(
         `Enter the email on your ${storefrontName()} account and we'll send a secure reset link.`,
         `Entrez le courriel de votre compte ${storefrontName()} et nous enverrons un lien sécurisé.`,

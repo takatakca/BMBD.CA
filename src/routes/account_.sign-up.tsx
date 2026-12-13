@@ -1,3 +1,4 @@
+import { bolonHeadingEs } from "@/lib/brand/bolon-headings";
 import { storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -96,7 +97,7 @@ function SignUpPage() {
     return (
       <AuthShell
         eyebrow={t(`${storefrontName()} customer account`, `Compte client ${storefrontName()}`)}
-        title={t("Accounts open soon", "Comptes bientôt ouverts")}
+        title={t("Accounts open soon", "Comptes bientôt ouverts", bolonHeadingEs("accountsSoon"))}
       >
         <div className="rise-in border border-border bg-card p-5">
           <p className="text-sm text-muted-foreground">
