@@ -598,3 +598,33 @@ Les pages ci-dessous ont été récupérées par le lecteur Web durant ce contr�
 - Le site public Po Poulet continue d'afficher des résidus NDG/BMBD malgré le correctif de séparation fusionné dans main; le SHA de production n'a pas été revérifié et aucun déploiement réel n'a été confirmé. Pas de certification 100 % LIVE.
 - Blocage opérateur exact : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` Matt/admin doit provisionner ce secret directement dans GitHub Actions. Ensuite : CD réel, healthz exact-SHA sur bmbd.ca / popoulet.ca / www.popoulet.ca, puis GET des routes, catalogue mobile et Clover. Secrets Clover/MFA et variables Coolify restent côté propriétaire/opérateur autorisé.
 - Aucun achat, paiement, commande réelle, modification Clover, accès secret, changement DNS, reset, courriel ou envoi externe effectué. Aucun test de bouton Ajouter/Commander/checkout n'a été déclenché.
+
+
+## Suivi CI et audit public — POPOULET.CA / BMBD.CA — 2026-12-13 18:06 EST (2026-12-13T23:06:05Z)
+
+### Code, CI et PR #55
+- `main` avant cette mise à jour reste `e4938d1511baf116acb8ac3f33691894d7e951ea` (CI main #300 / `49175870629` SUCCESS). Aucun correctif applicatif de cette passe n'est fusionné dans main.
+- PR brouillon #55 : https://github.com/takatakca/BMBD.CA/pull/55 — `fix(popoulet): isolate homepage locations and franchise offers`, branche `fix/popoulet-franchise-home-isolation-20261213`, HEAD `5a204ee48345ee2d52df45097e4128a6bf91a369`, base `e4938d1511baf116acb8ac3f33691894d7e951ea`, OPEN / DRAFT / non fusionnée / mergeable=true / aucune review enregistrée. 9 fichiers, 134 additions / 57 suppressions.
+- CI PR #302 / run `49176580122` : COMPLETED / SUCCESS 2/2 sur le HEAD `5a204ee...`. Build Nitro, TypeScript, lint, tests sécurité/commande/marque/intégration, safeguards Coolify hors ligne, PostgreSQL schema/migrations, tenant isolation, paiements simulés en DB de test, commandes Clover durables de test : réussis. CI #301 a échoué uniquement sur 2 règles Prettier; les deux formats ont été corrigés avant #302. La PR demeure volontairement en Draft, non fusionnée, non déployée.
+- Le correctif propose : filtrer le bandeau d'accueil sur les cuisines approuvées pour la marque; retirer des franchises les promotions téléphone et rabais catalogues exclusivement BMBD non confirmés par leur propre marque; rendre les métadonnées Offres/Checkout propres à la marque; ajouter des tests de non-régression. Aucun checkout client n'a été appelé.
+
+### Coolify et secret
+- Dernier run de déploiement consulté : #241 / `49176666551` = COMPLETED / SKIPPED (job `deploy` sauté). #240 `49176542710` = skipped. #239 `49176517114` = global success, mais documentaire uniquement : contrôle credential, synchronisation, queue Coolify, observation et preuve exact-SHA tous SKIPPED; seule l'étape d'enregistrement note-only a réussi. Aucun déploiement réel n'a réussi.
+- Dernière vérification active du credential : #230 / `49073132949`, échec exact : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` Les runs suivants ont sauté ce contrôle; présence actuelle du secret inconnue. Aucune valeur lue, demandée, saisie ou affichée.
+
+### Pages publiques relues (lecteur Web, métadonnée Crawled: yesterday)
+- `popoulet.ca/` : en-tête et présentation initiale corrects « Po Poulet · Saint-Léonard »; néanmoins le rendu contient encore le sélecteur `Po Poulet NDG` (lignes 19 et 125), le texte « cuisine NDG sur Somerled » (ligne 88), une carte Notre-Dame-de-Grâce / 6280 Av. Somerled, une liste de deux emplacements ouverts (NDG + Saint-Léonard) et le bouton d'aide « Appeler BMBD » (ligne 196). Accueil : 193 articles.
+- `popoulet.ca/menu` : 17 catégories / 196 produits; le bloc des promos téléphone dit encore exactement `Appelez BMBD NDG pour commander et confirmer le lieu de ramassage.`
+- `bmbd.ca/` : contenu BMBD cohérent, 193 articles, NDG/Saint-Léonard. `bmbd.ca/menu` : 17 catégories / 195 produits. Écart à garder visible : Po Poulet 193 homepage vs 196 menu; BMBD 193 homepage vs 195 menu. Cela ne prouve pas le nombre d'articles réellement commandables.
+- Citations Web de cette lecture : `turn105020view0` (Po Poulet accueil), `turn105020view1` (Po Poulet menu), `turn105020view2` (BMBD accueil), `turn105020view3` (BMBD menu), `turn716417view0` (tous résidus d'accueil Po Poulet), `turn716417view4` (copie téléphone BMBD NDG).
+
+### Endpoints LIVE et intégrations
+- Nouvelle ouverture Web de `https://bmbd.ca/healthz`, `https://popoulet.ca/healthz`, `https://www.popoulet.ca/healthz` : endpoints non accessibles par ce lecteur; aucun code HTTP ni SHA courant obtenu. Les tentatives curl runtime précédentes échouaient au DNS local avant HTTP. Ne pas présenter cela comme panne publique ni preuve d'un statut HTTP.
+- Dernière preuve de santé antérieure seulement : run #230, `bmbd.ca/healthz` renvoyait HTTP 200 / `status=ok` / SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`, différent du main applicatif. Pas de SHA live actuel certifié pour les trois hôtes.
+- Routes profondes, catalogue mobile et Clover feed non certifiés aujourd'hui. Dernière mesure historique #274 du 12 décembre : Clover feed 503; catalogue mobile 200 / 193 items / 17 catégories / flags checkout désactivés. Ne pas traiter cette mesure comme actuelle.
+- Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun connecteur exploitable, donc aucune note miroir Drive. Aucun connecteur Coolify ou Clover disponible dans la session.
+
+### Verdict / limites restantes
+- La CI du correctif est verte, mais le rendu public contient encore des résidus de marque et la PR #55 n'est pas fusionnée. La production ne sert pas un SHA exact vérifié; pas de certification 100 % LIVE.
+- Blocage opérateur exact inchangé : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` L'administrateur doit provisionner ce secret directement dans GitHub Actions; ensuite un opérateur autorisé doit lancer le véritable déploiement et prouver /healthz exact-SHA sur bmbd.ca, popoulet.ca et www.popoulet.ca. Après cela seulement : GET des routes, menu, catalogue mobile et Clover.
+- Aucun achat, paiement, commande, écriture Clover, signature, courriel, partage, changement DNS, reset ou accès à un secret effectué. Tests CI limités à des fixtures et une base PostgreSQL éphémère.
