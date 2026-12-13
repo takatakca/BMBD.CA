@@ -35,13 +35,20 @@ export function OrderYourWay() {
               {t("Straight from our kitchen", "Directement de notre cuisine")}
             </p>
             <h3 className="mt-1 font-display text-4xl uppercase leading-none sm:text-5xl">
-              {t(`Order direct with ${brandLabel}`, `Commander direct avec ${brandLabel}`)}
+              {brand.id === "bmbd"
+                ? t("Order direct with BMBD", "Commander direct avec BMBD")
+                : t(`Available order options for ${brandLabel}`, `Options de commande disponibles pour ${brandLabel}`)}
             </h3>
             <p className="mt-2 max-w-lg text-sm text-muted-foreground">
-              {t(
-                `Pickup or delivery straight from our ${selected.neighborhood} kitchen — full menu, every option.`,
-                `Cueillette ou livraison directement de notre cuisine de ${selected.neighborhood} — menu complet, toutes les options.`,
-              )}
+              {brand.id === "bmbd"
+                ? t(
+                    "Pickup or delivery straight from our NDG kitchen — full menu, every option.",
+                    "Cueillette ou livraison directement de notre cuisine NDG — menu complet, toutes les options.",
+                  )
+                : t(
+                    `See the verified pickup and delivery options for ${brand.name} at ${selected.neighborhood}. If no app is listed, call the restaurant.`,
+                    `Consultez les options confirmées de cueillette et de livraison pour ${brand.name} à ${selected.neighborhood}. Si aucune application n'est listée, appelez le restaurant.`,
+                  )}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -50,7 +57,9 @@ export function OrderYourWay() {
               className="press-tap cta-glow inline-flex items-center gap-2 bg-primary px-7 py-4 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
             >
               <Sparkles className="h-5 w-5" />
-              {t("Start order", "Commander")}
+              {brand.id === "bmbd"
+                ? t("Start order", "Commander")
+                : t("View order options", "Voir les options de commande")}
             </Link>
             <button
               onClick={openOrderSheet}
