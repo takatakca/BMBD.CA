@@ -39,8 +39,8 @@ export function OrderYourWay() {
             </h3>
             <p className="mt-2 max-w-lg text-sm text-muted-foreground">
               {t(
-                "Pickup or delivery straight from our NDG kitchen on Somerled — full menu, every option.",
-                "Cueillette ou livraison directement de notre cuisine NDG sur Somerled — menu complet, toutes les options.",
+                `Pickup or delivery straight from our ${selected.neighborhood} kitchen — full menu, every option.`,
+                `Cueillette ou livraison directement de notre cuisine de ${selected.neighborhood} — menu complet, toutes les options.`,
               )}
             </p>
           </div>
