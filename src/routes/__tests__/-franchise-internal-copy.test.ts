@@ -19,6 +19,10 @@ const appPreview = source("../../components/home/app-preview.tsx");
 const needHelp = source("../../components/home/need-help.tsx");
 const dealBanner = source("../../components/marketing/deal-banner.tsx");
 const promoTicker = source("../../components/marketing/promo-ticker.tsx");
+const track = source("../track.tsx");
+const supportOrder = source("../support.order.tsx");
+const account = source("../account.tsx");
+const aroundWeb = source("../around-the-web.tsx");
 
 describe("franchise internal pages do not claim BMBD-specific facts", () => {
   it("uses the resolved brand for about SEO, schema and franchise description", () => {
@@ -91,6 +95,21 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
   it("keeps the BMBD discount ticker and campaign banner on BMBD only", () => {
     expect(dealBanner).toContain('brand.id === "bmbd" ? getDiscountedItems(locationId, 3) : []');
     expect(promoTicker).toContain('brand.id === "bmbd" ? getDiscountedItems(locationId, 6) : []');
+  });
+
+  it("keeps order tracking and support lookup isolated from BMBD franchises", () => {
+    expect(track).toContain('if (brand.id !== "bmbd")');
+    expect(track).toContain("brandPhoneNumber.e164");
+    expect(track).not.toContain("Track your BMBD order");
+    expect(supportOrder).toContain('if (brand.id !== "bmbd")');
+    expect(supportOrder).toContain("brandPhoneNumber.e164");
+  });
+
+  it("does not reuse BMBD listings or account metadata on franchise routes", () => {
+    expect(account).toContain("const brand = currentBrand()");
+    expect(account).toContain("`My ${brand.name} Account`");
+    expect(aroundWeb).toContain('if (brand.id !== "bmbd")');
+    expect(aroundWeb).toContain("No BMBD listings are reused here.");
   });
 
   it("uses the resolved brand in offers and checkout metadata", () => {
