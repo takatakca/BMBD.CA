@@ -21,6 +21,8 @@ import { canonicalUrl } from "@/config/site";
 import { currentBrand } from "@/lib/brand/current";
 import { useBrand } from "@/context/brand";
 import { brandPhone } from "@/config/brands";
+import { useSelectedBrandKitchenLocation } from "@/context/brand";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 import { menuPageTitles } from "@/lib/brand/menu-seo";
 
 export const Route = createFileRoute("/menu")({
@@ -49,9 +51,12 @@ export const Route = createFileRoute("/menu")({
 function MenuPage() {
   const { lang, locationId, t, openSearch } = usePPP();
   const brand = useBrand();
+  const selectedKitchen = useSelectedBrandKitchenLocation();
+  const canUseCart =
+    canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
   const phone = brandPhone(brand);
   const orderAlternative =
-    brand.id === "bmbd"
+    canUseCart
       ? undefined
       : {
           note: t(
@@ -219,7 +224,7 @@ function MenuPage() {
                 index={i}
                 onOpen={setActive}
                 badge={t("Popular", "Populaire", "Popular")}
-                viewOnly={brand.id !== "bmbd"}
+                viewOnly={!canUseCart}
               />
             ))}
           </MenuRail>
@@ -263,7 +268,7 @@ function MenuPage() {
       <SearchOverlay />
       <LocationSheet />
       <OrderSheet />
-      {brand.id === "bmbd" && <CartPanel />}
+      {canUseCart && <CartPanel />}
       <ItemSheet
         item={active}
         onClose={() => setActive(null)}
