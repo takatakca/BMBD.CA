@@ -38,6 +38,8 @@ import { BMBD_LOGO_SRC, brandMarkSvg, hasLogoArtwork } from "@/components/brand/
 import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { ItemSheet } from "@/components/order/item-sheet";
 import { cartTotals } from "@/lib/cart";
+import { useSelectedBrandKitchenLocation } from "@/context/brand";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 import { trackExternalOrder } from "@/lib/analytics";
 import type { MenuItem } from "@/data/menu";
 
@@ -213,6 +215,9 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
   const banner = bannerItem(brand);
   const kitchens = brand.kitchens.map((k) => KITCHENS[k.kitchen]);
   const phone = brandPhone(brand);
+  const selectedKitchen = useSelectedBrandKitchenLocation();
+  const canUseCart =
+    canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
   const hasNdg = brand.kitchens.some((k) => k.kitchen === "ndg");
   const rails = brand.menu.map((rail, i) => ({
     rail,
@@ -438,7 +443,7 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
         item={active}
         onClose={() => setActive(null)}
         onSelectItem={setActive}
-        {...(hasNdg
+        {...(canUseCart
           ? {}
           : {
               orderAlternative: {
@@ -451,7 +456,7 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
               },
             })}
       />
-      <CartBar />
+      {canUseCart && <CartBar />}
     </div>
   );
 }
