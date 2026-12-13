@@ -135,7 +135,9 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
     expect(orderRoute).toContain('if (brand.id !== "bmbd")');
     expect(orderRoute).toContain("verifiedOrderingChannels.map((channel)");
     expect(orderRoute).toContain("brandPhoneNumber.e164");
-    expect(orderRoute).toContain("Online checkout for ${brand.name} is not connected on this site yet.");
+    expect(orderRoute).toContain(
+      "Online checkout for ${brand.name} is not connected on this site yet.",
+    );
     expect(orderYourWay).toContain("Available order options for ${brandLabel}");
   });
 });
