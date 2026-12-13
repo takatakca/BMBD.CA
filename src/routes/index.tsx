@@ -31,6 +31,8 @@ import { hasLogoArtwork } from "@/components/brand/brand-mark";
 import { itemForClover } from "@/lib/brand/facts";
 import { brandSeo } from "@/lib/brand/facts";
 import type { Brand } from "@/config/brands";
+import { useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 
 /** Home of a franchise domain: the brand's store page, its schema.org and its own canonical address. */
 function franchiseHomeHead(brand: Brand) {
@@ -67,6 +69,11 @@ function Index() {
 }
 
 function PPPIndex() {
+  const brand = useBrand();
+  const selectedKitchen = useSelectedBrandKitchenLocation();
+  const canUseCart =
+    canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
+
   return (
     <div id="top" className="min-h-screen bg-background pb-16 lg:pb-0">
       <PromoTicker />
@@ -95,7 +102,7 @@ function PPPIndex() {
       <SearchOverlay />
       <LocationSheet />
       <OrderSheet />
-      <CartPanel />
+      {canUseCart && <CartPanel />}
     </div>
   );
 }
