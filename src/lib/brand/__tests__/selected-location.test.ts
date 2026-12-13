@@ -52,6 +52,12 @@ describe("franchise kitchen selector", () => {
     expect(canUseIntegratedCart("popoulet", SAINT_LEONARD_LOCATION_ID)).toBe(false);
     expect(canUseIntegratedCart("popoulet", NDG_LOCATION_ID)).toBe(false);
     expect(canUseIntegratedCart("placeafrique", NDG_LOCATION_ID)).toBe(true);
+    // A stale persisted NDG value on a single-kitchen Po Poulet domain must resolve
+    // to its declared Saint-Léonard kitchen, never to the shared NDG cart.
+    expect(canUseIntegratedCart("popoulet", "stale-location-id")).toBe(false);
+    // Multi-kitchen brands can use the cart only when NDG is the resolved selection.
+    expect(canUseIntegratedCart("mythos", NDG_LOCATION_ID)).toBe(true);
+    expect(canUseIntegratedCart("mythos", SAINT_LEONARD_LOCATION_ID)).toBe(false);
   });
 
   it("preserves a valid selected kitchen for a multi-kitchen franchise", () => {
