@@ -628,3 +628,37 @@ Les pages ci-dessous ont été récupérées par le lecteur Web durant ce contr�
 - La CI du correctif est verte, mais le rendu public contient encore des résidus de marque et la PR #55 n'est pas fusionnée. La production ne sert pas un SHA exact vérifié; pas de certification 100 % LIVE.
 - Blocage opérateur exact inchangé : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` L'administrateur doit provisionner ce secret directement dans GitHub Actions; ensuite un opérateur autorisé doit lancer le véritable déploiement et prouver /healthz exact-SHA sur bmbd.ca, popoulet.ca et www.popoulet.ca. Après cela seulement : GET des routes, menu, catalogue mobile et Clover.
 - Aucun achat, paiement, commande, écriture Clover, signature, courriel, partage, changement DNS, reset ou accès à un secret effectué. Tests CI limités à des fixtures et une base PostgreSQL éphémère.
+
+
+## Reprise finale — audit public, correctif PR #55 et blocages LIVE — 2026-12-13 18:36 EST (2026-12-13T23:36Z)
+
+### Code et CI
+- Main confirmé : `43ad8e90dd8c56cdb047eb032bf07901ee58930b`. Le main est à 3 commits documentaires au-delà de la base PR `e4938d1511baf116acb8ac3f33691894d7e951ea` (WORKLOG.md, TASK-QUEUE.md, BLOCKERS.md seulement; aucun changement de code applicatif dans ces trois commits).
+- PR #55 : https://github.com/takatakca/BMBD.CA/pull/55 — branche `fix/popoulet-franchise-home-isolation-20261213`, HEAD `069c9c5af2e190d3f5720f72ee66a04c4bf26cf6`, base `e4938d1511baf116acb8ac3f33691894d7e951ea`, OPEN / DRAFT / merged=false / mergeable=true, 32 fichiers (820 ajouts / 205 suppressions), aucun merge/deploy.
+- CI #348 / run `49179571918` sur ce HEAD : COMPLETED / SUCCESS 2/2. Build Nitro, TypeScript, lint, tests sécurité/marque/commande/intégrations, safeguards Coolify offline, PostgreSQL migrations, tenant isolation, atomic payments en DB de test, durable Clover orders/courier dispatch en DB de test : tous verts.
+- La description de PR #55 est à jour et explique le scope, la CI verte et les étapes de fermeture. La branche demeure Draft et exige revue/autorisation humaines; aucune fusion n'a été faite.
+
+### Correctif préparé sur PR #55 (non publié)
+- Le strip d'emplacements de la page d'accueil suit maintenant les cuisines déclarées par la marque; Po Poulet n'expose que Saint-Léonard.
+- Home, menu, Hero, offres, bandeaux, app preview, support, suivi, compte, SEO et présence Web utilisent le contexte marque/cuisine au lieu des valeurs BMBD globales. Les promotions téléphoniques/rabais BMBD ne sont pas réutilisés par les franchises sans offre propre approuvée.
+- Le panier Clover partagé est éligible seulement si la marque déclare la cuisine NDG ET si NDG est la sélection résolue. La sélection persistée est normalisée via l'allowlist de la marque, de sorte qu'une ancienne valeur NDG ne donne pas un panier NDG à Po Poulet, qui n'a que Saint-Léonard. Les marques multi-cuisines autorisées conservent le panier à NDG seulement.
+- Lorsque le panier n'est pas disponible : cartes et feuilles produit en lecture seule/téléphone, pas de CartPanel/CartBar, aucune suggestion d'ajout. Les écritures `addToCart`/`reorderToCart`, la validation et `placeOrder` sont gardées côté serveur par le même helper. Routes `/order` et `/checkout` refusent le checkout intégré non supporté et proposent les canaux confirmés/le téléphone.
+- La copie du checkout intégré est également générique au nom du restaurant pour les marques NDG autorisées; elle ne présente plus les explications de paiement comme propres à BMBD.
+
+### Audit public GET-only (lecteur Web; instantanés « Crawled: yesterday »)
+- `popoulet.ca/` : le titre et le premier bloc indiquent Po Poulet / Saint-Léonard, mais l'instantané montre encore `Po Poulet NDG`, texte « cuisine NDG sur Somerled », carte NDG/6280 Av. Somerled, deux emplacements ouverts (NDG + Saint-Léonard), et CTA `Appeler BMBD`. Il annonce 193 articles.
+- `popoulet.ca/menu` : 17 catégories / 196 produits; le bloc promotions téléphone dit encore `Appelez BMBD NDG pour commander et confirmer le lieu de ramassage.` Les cartes produit affichent encore `Ajouter` dans cet instantané du rendu actuellement servi.
+- `bmbd.ca/` : contenu BMBD et deux lieux BMBD dans l'instantané; 193 articles. `bmbd.ca/menu` : 17 catégories / 195 produits. Les écarts homepage/menu sont consignés tels quels, sans conclure au nombre commandable réel.
+- Ces captures sont des snapshots du robot et non des réponses HTTP horodatées du moment. `www.popoulet.ca/`, `www.popoulet.ca/menu`, `www.bmbd.ca/` et `www.bmbd.ca/menu` n'ont pas pu être lus par le lecteur Web.
+- GET explicites de `/healthz` sur `bmbd.ca`, `www.bmbd.ca`, `popoulet.ca`, `www.popoulet.ca`, de `/api/mobile/v1/catalog`, `/api/public/clover-menu` sur les deux apex et `/terms` : lecteur non accessible; aucune réponse HTTP ni SHA courant obtenu. Les tentatives curl antérieures ont échoué avant HTTP avec `curl: (6) Could not resolve host`; ceci n'est pas une preuve de panne publique.
+- Dernière preuve positive historique de santé seulement : run #230, `bmbd.ca/healthz` renvoyait `status=ok`, `service=bmbd`, SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`, qui n'est pas le code main actuel. Dernière mesure Clover/catalogue historique #274 du 12 décembre : feed 503; catalogue mobile 200 / 193 articles /17 catégories / checkout flags faux. Ne pas traiter ces valeurs comme des mesures actuelles.
+
+### CD, secrets et Drive
+- Derniers Coolify workflows #285, #286 et #287 (`49179497139`, `49179589158`, `49179658211`) : completed/skipped. Les runs de documentation précédents sont également skipped ou documentaire-only. Aucun vrai déploiement Coolify réussi n'est établi depuis la reprise.
+- Le dernier contrôle de credential réellement exécuté reste #230 / `49073132949`, avec le message exact : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` Les runs suivants ont sauté ce contrôle; la présence actuelle du secret demeure inconnue. Aucune valeur lue, demandée, saisie ou affichée; l'administrateur doit le configurer directement dans GitHub Actions.
+- Google Drive est toujours `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun connecteur exploitable dans cette session et aucune note miroir écrite. Coolify et Clover connectors non disponibles.
+
+### Verdict
+- **Pas 100 % LIVE / pas de certification de production.** Le correctif PR #55 est CI-vert, mais reste non fusionné/non déployé; l'instantané public conserve les résidus NDG/BMBD et aucun SHA live actuel n'a pu être lu.
+- Fermeture requise : propriétaire/admin provisionne le secret directement dans GitHub Actions; revue/autorisation de PR #55 et merge contrôlé; opérateur autorisé fait le vrai CD; GET exact-SHA sur `bmbd.ca`, `popoulet.ca`, `www.popoulet.ca`; ensuite seulement GET de routes, menu/catalogue mobile et Clover, sans soumission de commande.
+- Aucun reset, achat, paiement, commande réelle, checkout, signature, email, partage, écriture Clover, DNS ou envoi externe effectué. Tous les tests de transactions/commandes de CI sont isolés dans la DB éphémère.
