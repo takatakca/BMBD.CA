@@ -101,7 +101,10 @@ function FranchiseCheckoutPage() {
       <PPPHeader />
       <main className="mx-auto max-w-3xl px-4 pt-24 pb-24 sm:px-6 lg:pt-32">
         <h1 className="font-display text-4xl uppercase leading-none sm:text-6xl">
-          {t(`Checkout unavailable — ${brand.name}`, `Paiement en ligne indisponible — ${brand.name}`)}
+          {t(
+            `Checkout unavailable — ${brand.name}`,
+            `Paiement en ligne indisponible — ${brand.name}`,
+          )}
         </h1>
         <p className="mt-5 max-w-2xl text-sm text-muted-foreground">
           {t(
@@ -116,7 +119,10 @@ function FranchiseCheckoutPage() {
           >
             {t("View ordering options", "Voir les options de commande")}
           </Link>
-          <a href={`tel:${phone.e164}`} className="border border-border px-5 py-3 font-display text-lg uppercase leading-none focus-ppp">
+          <a
+            href={`tel:${phone.e164}`}
+            className="border border-border px-5 py-3 font-display text-lg uppercase leading-none focus-ppp"
+          >
             {phone.display}
           </a>
         </div>
