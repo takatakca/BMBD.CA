@@ -11,7 +11,7 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
-import { brandKitchens, railItems, useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
+import { brandKitchens, railItems, useBrand } from "@/context/brand";
 import {
   KITCHENS,
   defaultKitchen,
@@ -39,6 +39,7 @@ import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { ItemSheet } from "@/components/order/item-sheet";
 import { cartTotals } from "@/lib/cart";
 import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
+import { selectedBrandLocationId } from "@/lib/brand/selected-location";
 import { trackExternalOrder } from "@/lib/analytics";
 import type { MenuItem } from "@/data/menu";
 
@@ -214,9 +215,9 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
   const banner = bannerItem(brand);
   const kitchens = brand.kitchens.map((k) => KITCHENS[k.kitchen]);
   const phone = brandPhone(brand);
-  const selectedKitchen = useSelectedBrandKitchenLocation();
-  const canUseCart =
-    canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
+  const selectedStore = useSelectedRestaurantLocation();
+  const brandLocationId = selectedBrandLocationId(brand, selectedStore.id);
+  const canUseCart = canUseIntegratedCart(brand.id, brandLocationId);
   const hasNdg = brand.kitchens.some((k) => k.kitchen === "ndg");
   const rails = brand.menu.map((rail, i) => ({
     rail,
