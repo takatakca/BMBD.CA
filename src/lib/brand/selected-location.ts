@@ -47,3 +47,17 @@ export function selectedBrandLocationId(
     selectedLocationId
   );
 }
+
+/**
+ * Public location cards must follow the same brand kitchen allowlist as the
+ * selector and /locations. BMBD/PPP retain the shared registry; franchises
+ * fail closed to only their explicitly declared kitchens.
+ */
+export function locationsForBrand<T extends { id: string }>(
+  brand: Pick<Brand, "id" | "kitchens">,
+  locations: readonly T[],
+): T[] {
+  if (brand.id === "bmbd" || brand.id === DEFAULT_BRAND_ID) return [...locations];
+  const allowed = new Set(brandKitchenOptions(brand).map((option) => option.locationId));
+  return locations.filter((location) => allowed.has(location.id));
+}
