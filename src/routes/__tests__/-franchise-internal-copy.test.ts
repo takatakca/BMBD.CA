@@ -68,7 +68,9 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
     expect(menu).toContain('brand.id === "bmbd" ? getPhonePickupOffers(locationId) : []');
     expect(offers).toContain('brand.id === "bmbd" ? getPhonePickupOffers(locationId) : []');
     expect(offers).toContain('brand.id === "bmbd" ? getDiscountedItems(locationId) : []');
-    expect(hero).toContain('brand.id === "bmbd" ? getDiscountedItems(locationId, 1)[0] : undefined');
+    expect(hero).toContain(
+      'brand.id === "bmbd" ? getDiscountedItems(locationId, 1)[0] : undefined',
+    );
     expect(offersGrid).toContain('brand.id === "bmbd" ? getDiscountedItems(locationId) : []');
   });
 
