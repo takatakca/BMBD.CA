@@ -45,7 +45,7 @@ export function Hero() {
         : t("Choose a kitchen", "Choisir une cuisine");
   const { containerRef, layer } = usePointerDepth(14);
   const showcase = menuRepository.getPopularItems(locationId, 3);
-  const topDeal = getDiscountedItems(locationId, 1)[0];
+  const topDeal = brand.id === "bmbd" ? getDiscountedItems(locationId, 1)[0] : undefined;
   const itemCount = menuRepository.getItems(locationId).length;
   const [starA, starB, starC] = showcase;
 
