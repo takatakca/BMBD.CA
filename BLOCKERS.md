@@ -772,3 +772,14 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 - Web reader signale Crawled yesterday. Les routes /healthz, /locations, /order, /api/mobile/v1/catalog, /api/public/clover-menu et www hosts sont inaccessibles au lecteur; curl runtime échoue avec `curl: (6) Could not resolve host` pour bmbd.ca, popoulet.ca, www.popoulet.ca. Ce n'est pas un code HTTP ni la preuve d'une panne publique; SHA LIVE actuel reste inconnu.
 - Dernières observations historiques seulement : bmbd.ca/healthz SHA `2d547be0f50e200a4da926d0d208ee5696ef772a` au run #230; Clover API 503 au run #274; catalogue mobile 200 / 193 articles / checkout false au run #274. Aucun de ces chiffres ne constitue une mesure actuelle.
 - Blocage P0 : l'administrateur propriétaire doit provisionner `BMBD_COOLIFY_API_TOKEN` dans GitHub Actions; l'opérateur autorisé doit ensuite publier la révision et prouver SHA exact sur bmbd.ca, popoulet.ca et www.popoulet.ca. Tant que cela n'est pas réalisé, pas de certification LIVE. Aucun secret, paiement, commande, email ni modification externe effectué.
+
+
+## Mise à jour blocage LIVE — 2026-12-13 18:06 EST (2026-12-13T23:06:05Z)
+
+- PR #55 CI #302 SUCCESS 2/2 sur `5a204ee48345ee2d52df45097e4128a6bf91a369`; OPEN / DRAFT / non fusionnée, aucune review. Main reste `e4938d1511baf116acb8ac3f33691894d7e951ea`; source candidate non publiée.
+- Coolify #241 = skipped; #239 success mais documentaire-only, credential / sync / queue / observe / exact SHA tous SKIPPED. Aucun déploiement applicatif confirmé.
+- Blocage exact de credential au dernier contrôle actif #230 : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` Présence actuelle inconnue car checks suivants skipped. Ne pas inspecter ni entrer la valeur.
+- Po Poulet root (snapshot Crawled yesterday) garde encore `Po Poulet NDG`, texte cuisine NDG/Somerled, carte 6280 Somerled, liste 2 emplacements ouverts et bouton `Appeler BMBD`; menu phone deals dit `Appelez BMBD NDG pour commander et confirmer le lieu de ramassage.` La tête page dit Saint-Léonard. Homepage 193 articles / menu 17 catégories 196 produits. Cela reste un constat public de résidus.
+- GET /healthz tenté sur bmbd.ca, popoulet.ca, www.popoulet.ca : lecteur non accessible; aucun HTTP status ou SHA courant obtenu. Ancienne preuve run #230 : bmbd.ca HTTP200 status ok SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`. Clover 503 / mobile 193 / 17 catégories sont des données historiques run #274, pas actuelles.
+- Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; pas de sync. Pas de certification 100 % LIVE tant que le propriétaire ne rétablit pas le secret, qu'un CD réel n'est pas confirmé et que les trois hôtes ne prouvent pas le SHA exact.
+- Aucun achat, paiement, commande, signature, email, partage, secret lu ou modifié, DNS, reset ou déploiement effectué.
