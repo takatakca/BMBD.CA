@@ -44,28 +44,33 @@ import { track } from "@/lib/analytics";
 import { orderError, type OrderError } from "@/lib/orders/errors";
 import { DEFAULT_TIP_PERCENT, checkoutTotals } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
+import { currentBrand } from "@/lib/brand/current";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({
-    meta: [
-      { title: "Checkout | Bin Molle & Bin Dure NDG" },
-      {
-        name: "description",
-        content:
-          "Review your BMBD order, choose pickup or delivery and confirm your details before finishing your order with the Notre-Dame-de-Grâce kitchen.",
-      },
-      { property: "og:title", content: "Checkout | Bin Molle & Bin Dure NDG" },
-      {
-        property: "og:description",
-        content: "Review your BMBD order and confirm pickup or delivery details.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "robots", content: "noindex" },
-      { property: "og:url", content: canonicalUrl("/checkout") },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/checkout") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const title =
+      brand.id === "bmbd"
+        ? "Checkout | Bin Molle & Bin Dure NDG"
+        : `Checkout | ${brand.name}`;
+    const description =
+      brand.id === "bmbd"
+        ? "Review your BMBD order, choose pickup or delivery and confirm your details before finishing your order with the Notre-Dame-de-Grâce kitchen."
+        : `Review your ${brand.name} order and confirm the available pickup or delivery options before continuing.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "robots", content: "noindex" },
+        { property: "og:url", content: canonicalUrl("/checkout") },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/checkout") }],
+    };
+  },
   component: CheckoutPage,
 });
 
