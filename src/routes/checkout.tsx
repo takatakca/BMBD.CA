@@ -94,7 +94,7 @@ function CheckoutPage() {
   const selectedKitchen = useSelectedBrandKitchenLocation();
   const canUseCart =
     canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
-  return canUseCart ? <BmbdCheckoutPage /> : <FranchiseCheckoutPage />;
+  return canUseCart ? <IntegratedCheckoutPage /> : <FranchiseCheckoutPage />;
 }
 
 function FranchiseCheckoutPage() {
@@ -141,7 +141,8 @@ function FranchiseCheckoutPage() {
   );
 }
 
-function BmbdCheckoutPage() {
+function IntegratedCheckoutPage() {
+  const brand = useBrand();
   const { cart, mode, setMode, lang, t, openLocationSheet, clearCart } = usePPP();
   const location = useSelectedLocation();
   const { accountsAvailable, customer } = useCustomerSession();
@@ -483,9 +484,9 @@ function BmbdCheckoutPage() {
                         "El pago en línea no está disponible. Llama para confirmar el pedido y la dirección de recogida. No se ha enviado tu carrito.",
                       )
                     : t(
-                        "The website cart is for NDG. To order here, call the restaurant or use its own Uber Eats page. Your cart has not been sent.",
-                        "Le panier du site est réservé à NDG. Pour commander ici, appelez la succursale ou ouvrez sa page Uber Eats. Votre panier n’a pas été transmis.",
-                        "El carrito web es para NDG. Para pedir aquí, llama o visita la página de Uber Eats de la sucursal. No se ha enviado tu carrito.",
+                        `Online checkout is not enabled for ${brand.name} at this kitchen. Your cart has not been sent. Call the restaurant or use a verified app.`,
+                        `La commande en ligne n'est pas activée pour ${brand.name} dans cette cuisine. Votre panier n'a pas été transmis. Appelez le restaurant ou utilisez une application confirmée.`,
+                        `El pago en línea no está habilitado para ${brand.name} en esta cocina. No se ha enviado el carrito. Llama al restaurante o usa una aplicación verificada.`,
                       )}
                 </p>
                 <ul className="my-4 space-y-1">
@@ -794,14 +795,14 @@ function BmbdCheckoutPage() {
                               <Lock className="mt-px h-3.5 w-3.5 shrink-0" />
                               {m === "card"
                                 ? t(
-                                    "On Clover's secure page, then you come back here. BMBD never sees your card.",
-                                    "Sur la page sécurisée de Clover, puis vous revenez ici. BMBD ne voit jamais votre carte.",
-                                    "En la página segura de Clover y vuelves aquí. BMBD nunca ve tu tarjeta.",
+                                    "On Clover's secure page, then you come back here. The restaurant never sees your card details.",
+                                    "Sur la page sécurisée de Clover, puis vous revenez ici. Le restaurant ne voit jamais les données de votre carte.",
+                                    "En la página segura de Clover y vuelves aquí. El restaurante nunca ve los datos de tu tarjeta.",
                                   )
                                 : t(
-                                    "BMBD sends you a money request by email for the exact total. Accept it in your bank app; we start your order when it's paid.",
-                                    "BMBD vous envoie une demande de paiement par courriel pour le total exact. Acceptez-la dans votre application bancaire; nous préparons la commande dès le paiement reçu.",
-                                    "BMBD te envía una solicitud de pago por correo por el total exacto. Acéptala en tu app bancaria; preparamos tu pedido al recibir el pago.",
+                                    `${brand.name} sends you a money request by email for the exact total. Accept it in your bank app; we start your order when it's paid.`,
+                                    `${brand.name} vous envoie une demande de paiement par courriel pour le total exact. Acceptez-la dans votre application bancaire; nous préparons la commande dès le paiement reçu.`,
+                                    `${brand.name} te envía una solicitud de pago por correo por el total exacto. Acéptala en tu app bancaria; preparamos tu pedido al recibir el pago.`,
                                   )}
                             </span>
                           </span>
