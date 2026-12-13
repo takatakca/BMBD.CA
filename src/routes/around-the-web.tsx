@@ -18,24 +18,28 @@ import {
 import { getSummariesSync } from "@/lib/reputation/repositories";
 import { NDG_LOCATION_ID, restaurantLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
+import { useBrand } from "@/context/brand";
+import { currentBrand } from "@/lib/brand/current";
+import { brandPhone } from "@/config/brands";
 
 export const Route = createFileRoute("/around-the-web")({
   head: () => {
+    const brand = currentBrand();
     const canonical = canonicalUrl("/around-the-web");
+    const title =
+      brand.id === "bmbd"
+        ? "Talking About BMBD — Around the Web | Bin Molle & Bin Dure"
+        : `${brand.name} online | Verified links`;
+    const description =
+      brand.id === "bmbd"
+        ? "Every place Bin Molle & Bin Dure shows up online: Google, review platforms, directories, social accounts, delivery marketplaces, and a history section for the original Montréal-Nord identity."
+        : `Verified online links for ${brand.name}. Listings and social accounts are shown only after they are confirmed for this brand.`;
     return {
       meta: [
-        { title: "Talking About BMBD — Around the Web | Bin Molle & Bin Dure" },
-        {
-          name: "description",
-          content:
-            "Every place Bin Molle & Bin Dure shows up online: Google, review platforms, directories, social accounts, delivery marketplaces, and a history section for the original Montréal-Nord identity.",
-        },
-        { property: "og:title", content: "Talking About BMBD — Around the Web" },
-        {
-          property: "og:description",
-          content:
-            "A single directory of Bin Molle & Bin Dure's real online presence, current and historic.",
-        },
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { property: "og:url", content: canonical },
         { name: "twitter:card", content: "summary" },
@@ -102,6 +106,37 @@ function PresenceBand({
 
 function AroundTheWebPage() {
   const { t } = usePPP();
+  const brand = useBrand();
+
+  if (brand.id !== "bmbd") {
+    const phone = brandPhone(brand);
+    return (
+      <div className="min-h-dvh bg-background pb-20 lg:pb-0">
+        <PPPHeader />
+        <main className="mx-auto max-w-3xl px-4 pt-24 pb-24 sm:px-6 lg:pt-32">
+          <h1 className="font-display text-4xl uppercase leading-none sm:text-6xl">
+            {t(`${brand.name} online`, `${brand.name} en ligne`)}
+          </h1>
+          <p className="mt-5 max-w-2xl text-sm text-muted-foreground">
+            {t(
+              `Social accounts, review listings and marketplace links for ${brand.name} are shown only after they are confirmed for this brand. No BMBD listings are reused here.`,
+              `Les comptes sociaux, avis et liens de plateformes de ${brand.name} seront affichés lorsqu'ils seront confirmés pour cette marque. Aucune fiche BMBD n'est réutilisée ici.`,
+            )}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-4">
+            <Link to="/menu" className="underline">{t("View menu", "Voir le menu")}</Link>
+            <Link to="/locations" className="underline">{t("Locations", "Emplacements")}</Link>
+            <a href={`tel:${phone.e164}`} className="underline">{phone.display}</a>
+          </div>
+        </main>
+        <PPPFooter />
+        <MobileOrderBar />
+        <OrderSheet />
+        <SearchOverlay />
+        <LocationSheet />
+      </div>
+    );
+  }
 
   const social = livePresence("social");
   const reviews = livePresence("review").filter((r) => r.iconKey !== "google");
