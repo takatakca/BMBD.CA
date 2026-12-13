@@ -80,7 +80,9 @@ function TrackPage() {
             {brandPhoneNumber.display}
           </a>
           <div className="mt-5">
-            <Link to="/menu" className="underline">{t("View the menu", "Voir le menu")}</Link>
+            <Link to="/menu" className="underline">
+              {t("View the menu", "Voir le menu")}
+            </Link>
           </div>
         </main>
         <PPPFooter />
