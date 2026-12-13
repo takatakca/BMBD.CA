@@ -6,6 +6,9 @@ import { localizedName } from "@/lib/search";
 import { ProductCard } from "@/components/menu/product-card";
 import { ItemSheet } from "@/components/order/item-sheet";
 import type { MenuItem } from "@/data/menu";
+import { useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
+import { brandPhone } from "@/config/brands";
 
 /**
  * Homepage catalog browser: category chips on one line, the selected category
@@ -13,6 +16,21 @@ import type { MenuItem } from "@/data/menu";
  */
 export function CategoryExplorer() {
   const { lang, locationId, t } = usePPP();
+  const brand = useBrand();
+  const selectedKitchen = useSelectedBrandKitchenLocation();
+  const canUseCart =
+    canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
+  const phone = brandPhone(brand);
+  const orderAlternative = canUseCart
+    ? undefined
+    : {
+        note: t(
+          `Online checkout is not available for ${brand.name} at ${selectedKitchen.neighborhood}. Call the restaurant or use a verified app.`,
+          `La commande en ligne n'est pas disponible pour ${brand.name} à ${selectedKitchen.neighborhood}. Appelez le restaurant ou utilisez une application confirmée.`,
+        ),
+        href: `tel:${phone.e164}`,
+        label: t("Call to order", "Appeler pour commander"),
+      };
   const categories = menuRepository.getCategories(locationId);
   const [catId, setCatId] = useState(categories[0]?.id ?? "");
   const [active, setActive] = useState<MenuItem | null>(null);
@@ -70,12 +88,24 @@ export function CategoryExplorer() {
         </div>
         <ul className="mt-2 grid grid-cols-2 gap-2 pb-2 pt-1 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {items.map((item, i) => (
-            <ProductCard key={item.id} item={item} index={i} onOpen={setActive} fluid />
+            <ProductCard
+              key={item.id}
+              item={item}
+              index={i}
+              onOpen={setActive}
+              fluid
+              viewOnly={!canUseCart}
+            />
           ))}
         </ul>
       </div>
 
-      <ItemSheet item={active} onClose={() => setActive(null)} onSelectItem={setActive} />
+      <ItemSheet
+        item={active}
+        onClose={() => setActive(null)}
+        onSelectItem={setActive}
+        {...(orderAlternative ? { orderAlternative } : {})}
+      />
     </section>
   );
 }
