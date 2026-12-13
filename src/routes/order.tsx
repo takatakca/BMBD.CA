@@ -190,7 +190,11 @@ function OrderPage() {
           {verifiedOrderingChannels.length > 0 ? (
             <section className="mt-10">
               <h2 className="font-display text-2xl uppercase leading-none">
-                {t("Verified ordering apps", "Applications de commande confirmées", "Aplicaciones de pedido verificadas")}
+                {t(
+                  "Verified ordering apps",
+                  "Applications de commande confirmées",
+                  "Aplicaciones de pedido verificadas",
+                )}
               </h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {verifiedOrderingChannels.map((channel) => (
