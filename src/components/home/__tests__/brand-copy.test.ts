@@ -12,6 +12,10 @@ const locationSheet = readFileSync(
 );
 const rewardsRoute = readFileSync(new URL("../../../routes/rewards.tsx", import.meta.url), "utf8");
 const orderRoute = readFileSync(new URL("../../../routes/order.tsx", import.meta.url), "utf8");
+const checkoutRoute = readFileSync(
+  new URL("../../../routes/checkout.tsx", import.meta.url),
+  "utf8",
+);
 
 describe("shared homepage brand isolation", () => {
   it("gets marketplace destinations from the selected brand, never BMBD's global list", () => {
@@ -39,6 +43,14 @@ describe("shared homepage brand isolation", () => {
     expect(socialBand).toContain('if (brand.id !== "bmbd") return null;');
     expect(hero).toContain('brand.id === "bmbd" && pppBusiness.googleProfile.rating != null');
     expect(hero).toContain("brandKitchenOptions(brand)");
+  });
+
+  it("keeps shared checkout copy scoped to the active restaurant brand", () => {
+    expect(checkoutRoute).toContain("function IntegratedCheckoutPage()");
+    expect(checkoutRoute).toContain("${brand.name} sends you a money request");
+    expect(checkoutRoute).toContain("The restaurant never sees your card details.");
+    expect(checkoutRoute).not.toContain("BMBD never sees your card");
+    expect(checkoutRoute).not.toContain("BMBD sends you a money request");
   });
 
   it("uses the current domain brand in location labels and page metadata", () => {
