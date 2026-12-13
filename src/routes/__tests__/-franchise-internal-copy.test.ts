@@ -30,6 +30,11 @@ const productCard = source("../../components/menu/product-card.tsx");
 const pppStore = source("../../context/ppp-store.tsx");
 const checkoutRoute = source("../checkout.tsx");
 const orderFunctions = source("../../lib/orders/orders.functions.ts");
+const mostOrdered = source("../../components/home/most-ordered.tsx");
+const categoryExplorer = source("../../components/home/category-explorer.tsx");
+const homeIndex = source("../index.tsx");
+const franchiseShell = source("../../components/franchise/franchise-shell.tsx");
+const brandStore = source("../../components/franchise/brand-store.tsx");
 
 describe("franchise internal pages do not claim BMBD-specific facts", () => {
   it("uses the resolved brand for about SEO, schema and franchise description", () => {
@@ -127,17 +132,37 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
     expect(checkout).toContain("${brand.name}");
   });
 
-  it("keeps the integrated cart on BMBD and fails closed on franchise order routes", () => {
-    expect(orderSheet).toContain("canUseIntegratedCart(brand.id, selected.id) && selected.ordering.direct");
-    expect(orderSheet).toContain("Online checkout is not available for ${brand.name} at ${selected.neighborhood}.");
+  it("keeps the shared cart limited to an approved NDG kitchen", () => {
+    expect(orderSheet).toContain(
+      "canUseIntegratedCart(brand.id, selected.id) && selected.ordering.direct",
+    );
+    expect(orderSheet).toContain(
+      "Online checkout is not available for ${brand.name} at ${selected.neighborhood}.",
+    );
     expect(orderSheet).toContain("orderingChannels.length > 0");
     expect(orderSheet).toContain('startOrder({ locationId, mode, channel: "direct" })');
     expect(orderRoute).toContain("if (!canUseCart)");
     expect(orderRoute).toContain("verifiedOrderingChannels.map((channel)");
     expect(orderRoute).toContain("brandPhoneNumber.e164");
-    expect(orderRoute).toContain(
-      "Online checkout for ${brand.name} is not connected on this site yet.",
+    expect(orderFunctions).toContain(
+      "canUseIntegratedCart(currentBrandId(), data.locationId)",
+    );
+    expect(pppStore).toContain(
+      "canUseIntegratedCart(currentBrandId(), state.selectedLocationId)",
     );
     expect(orderYourWay).toContain("Available order options for ${brandLabel}");
+  });
+
+  it("removes the shared add-to-cart affordances outside an enabled NDG kitchen", () => {
+    expect(menuPage).toContain("viewOnly={!canUseCart}");
+    expect(menuPage).toContain("canUseIntegratedCart(brand.id, selectedKitchen.id)");
+    expect(menuPage).toContain("{canUseCart && <CartPanel />}");
+    expect(mostOrdered).toContain("viewOnly={!canUseCart}");
+    expect(mostOrdered).toContain("orderAlternative ? { orderAlternative } : {}");
+    expect(categoryExplorer).toContain("viewOnly={!canUseCart}");
+    expect(categoryExplorer).toContain("orderAlternative ? { orderAlternative } : {}");
+    expect(homeIndex).toContain("{canUseCart && <CartPanel />}");
+    expect(franchiseShell).toContain("{canUseCart && <CartPanel />}");
+    expect(brandStore).toContain("{canUseCart && <CartBar />}");
   });
 });
