@@ -434,3 +434,12 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 - Accueil 193 articles; menu 17 catégories / 196 produits. Aucun href externe Clover/Uber Eats/DoorDash/Skip sur /order dans l'échantillon. Rewards encore « les récompenses s'en viennent »; disponibilité/conditions de cartes-cadeaux non confirmées.
 - Cette seconde mesure confirme #49 sans changement notable. Elle ne rend pas exact-SHA le déploiement, ne certifie pas `placeafrique.ca`, n'invalide pas le HTTP 503 Clover ni le `/terms` 404 observés par #274.
 - **Signature textuelle de suivi : Taktak — opérateur, contrôle technique assisté ChatGPT, autorité Matt déclarée par le demandeur; non cryptographique et sans prétention de signature personnelle de Matt.**
+
+
+## Recontrôle POPOULET.CA / BMBD.CA — 2026-12-13 11:17 EST (2026-12-13T16:17:51Z)
+
+- Main confirmé inchangé : `230531df132cf5aec0dad768a5dfc06f22b3b585` (compare avec `main` = identical).
+- Coolify : #232 / `49087488199` et #231 / `49080866672` = completed/skipped; dernier essai réel #230 / `49073132949` = failure au credential gate. Aucun déploiement confirmé.
+- Dernière evidence secret : #230 indique secrets Actions Coolify reconnus manquants (`BMBD_COOLIFY_API_TOKEN`, `COOLIFY_TOKEN`, `COOLIFY_API_TOKEN`); les deux runs suivants ont sauté le job et ne prouvent donc pas qu'un secret est maintenant présent. Ne jamais lire, demander ou consigner sa valeur; l'admin GitHub doit le configurer directement.
+- GET HTTPS récent de `bmbd.ca/healthz`, `popoulet.ca/healthz`, `www.popoulet.ca/healthz` impossible dans cet environnement : `Temporary failure in name resolution` pour chacun, avant HTTP. Dernier SHA antérieurement mesuré sur bmbd.ca : `2d547be0f50e200a4da926d0d208ee5696ef772a`, pas le main courant; SHA des trois hôtes aujourd'hui inconnu.
+- Prochaine fermeture P0 : provisionnement propriétaire du secret Actions, CD réel sur main approuvé, puis GET exact-SHA sur chaque domaine; seulement ensuite vérifier routes, menu, catalogue mobile et Clover en GET.
