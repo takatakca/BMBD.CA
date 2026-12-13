@@ -136,6 +136,11 @@ export function toView(order: InternalOrder): OrderView {
 export const checkOrder = createServerFn({ method: "POST" })
   .inputValidator((input: PlaceOrderInput) => input)
   .handler(async ({ data }): Promise<{ valid: boolean; errors: OrderError[] }> => {
+    const { orderError } = await import("./errors");
+    const { currentBrandId } = await import("@/lib/brand/current");
+    if (currentBrandId() !== "bmbd") {
+      return { valid: false, errors: [orderError("provider_unavailable")] };
+    }
     const { validateOrder } = await import("./order-service");
     return validateOrder(data);
   });
@@ -147,6 +152,12 @@ export const placeOrder = createServerFn({ method: "POST" })
     const { checkoutBrowserNonce, grantOrderAccess, orderAccessConfigured } =
       await import("@/lib/security/order-access.server");
     const { orderError } = await import("./errors");
+    const { currentBrandId } = await import("@/lib/brand/current");
+    // Server-side domain guard: franchises cannot create a BMBD/NDG cart order by
+    // calling this server function directly, even if the browser bypasses the UI.
+    if (currentBrandId() !== "bmbd") {
+      return { ok: false, order: null, error: orderError("provider_unavailable") };
+    }
     // Without a stable signing key the customer could pay but never read a protected receipt.
     if (!orderAccessConfigured()) {
       return { ok: false, order: null, error: orderError("provider_unavailable") };
