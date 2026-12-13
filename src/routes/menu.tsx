@@ -20,19 +20,21 @@ import type { MenuItem } from "@/data/menu";
 import { canonicalUrl } from "@/config/site";
 import { currentBrand } from "@/lib/brand/current";
 import { useBrand } from "@/context/brand";
+import { menuPageTitles } from "@/lib/brand/menu-seo";
 
 export const Route = createFileRoute("/menu")({
   head: () => {
     const brand = currentBrand();
+    const { title, openGraphTitle } = menuPageTitles(brand);
     const description =
       brand.id === "bmbd"
         ? "Explore waffles, crêpes, cheesecakes, slush and the full Bin Molle & Bin Dure menu in Notre-Dame-de-Grâce and Saint-Léonard."
         : brand.description.fr;
     return {
       meta: [
-        { title: `Full menu | ${brand.name} Montréal` },
+        { title },
         { name: "description", content: description },
-        { property: "og:title", content: `Full Menu — ${brand.name} Montréal` },
+        { property: "og:title", content: openGraphTitle },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
