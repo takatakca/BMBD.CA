@@ -7,6 +7,9 @@ import { MenuRail } from "@/components/menu/menu-rail";
 import { ProductCard } from "@/components/menu/product-card";
 import { ItemSheet } from "@/components/order/item-sheet";
 import type { MenuItem } from "@/data/menu";
+import { useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
+import { brandPhone } from "@/config/brands";
 
 /**
  * Ordering-first discovery built from the real "most ordered" placements.
@@ -15,6 +18,21 @@ import type { MenuItem } from "@/data/menu";
  */
 export function MostOrdered() {
   const { locationId, t } = usePPP();
+  const brand = useBrand();
+  const selectedKitchen = useSelectedBrandKitchenLocation();
+  const canUseCart =
+    canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
+  const phone = brandPhone(brand);
+  const orderAlternative = canUseCart
+    ? undefined
+    : {
+        note: t(
+          `Online checkout is not available for ${brand.name} at ${selectedKitchen.neighborhood}. Call the restaurant or use a verified app.`,
+          `La commande en ligne n'est pas disponible pour ${brand.name} à ${selectedKitchen.neighborhood}. Appelez le restaurant ou utilisez une application confirmée.`,
+        ),
+        href: `tel:${phone.e164}`,
+        label: t("Call to order", "Appeler pour commander"),
+      };
   const items = menuRepository.getPopularItems(locationId, 14);
   const [active, setActive] = useState<MenuItem | null>(null);
   if (items.length === 0) return null;
@@ -46,10 +64,16 @@ export function MostOrdered() {
             index={i}
             onOpen={setActive}
             badge={t("Popular", "Populaire")}
+            viewOnly={!canUseCart}
           />
         ))}
       </MenuRail>
-      <ItemSheet item={active} onClose={() => setActive(null)} onSelectItem={setActive} />
+      <ItemSheet
+        item={active}
+        onClose={() => setActive(null)}
+        onSelectItem={setActive}
+        {...(orderAlternative ? { orderAlternative } : {})}
+      />
     </div>
   );
 }
