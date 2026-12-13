@@ -128,11 +128,11 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
   });
 
   it("keeps the integrated cart on BMBD and fails closed on franchise order routes", () => {
-    expect(orderSheet).toContain('brand.id === "bmbd" && selected.ordering.direct');
-    expect(orderSheet).toContain("Online checkout is not connected on this site yet.");
+    expect(orderSheet).toContain("canUseIntegratedCart(brand.id, selected.id) && selected.ordering.direct");
+    expect(orderSheet).toContain("Online checkout is not available for ${brand.name} at ${selected.neighborhood}.");
     expect(orderSheet).toContain("orderingChannels.length > 0");
     expect(orderSheet).toContain('startOrder({ locationId, mode, channel: "direct" })');
-    expect(orderRoute).toContain('if (brand.id !== "bmbd")');
+    expect(orderRoute).toContain("if (!canUseCart)");
     expect(orderRoute).toContain("verifiedOrderingChannels.map((channel)");
     expect(orderRoute).toContain("brandPhoneNumber.e164");
     expect(orderRoute).toContain(
