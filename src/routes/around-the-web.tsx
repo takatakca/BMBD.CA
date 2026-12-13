@@ -124,9 +124,15 @@ function AroundTheWebPage() {
             )}
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
-            <Link to="/menu" className="underline">{t("View menu", "Voir le menu")}</Link>
-            <Link to="/locations" className="underline">{t("Locations", "Emplacements")}</Link>
-            <a href={`tel:${phone.e164}`} className="underline">{phone.display}</a>
+            <Link to="/menu" className="underline">
+              {t("View menu", "Voir le menu")}
+            </Link>
+            <Link to="/locations" className="underline">
+              {t("Locations", "Emplacements")}
+            </Link>
+            <a href={`tel:${phone.e164}`} className="underline">
+              {phone.display}
+            </a>
           </div>
         </main>
         <PPPFooter />
