@@ -463,3 +463,20 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 - Po Poulet public (lecteur Web, Crawled yesterday): encore `Po Poulet NDG`, « cuisine NDG sur Somerled », carte et liste lieux NDG 6280 Somerled, 2 emplacements ouverts, « Appeler BMBD »; /menu 17 catégories /196 produits et promo téléphone référence BMBD NDG. Header initial affiche Saint-Léonard. Homepage 193.
 - /healthz sur bmbd.ca, popoulet.ca, www.popoulet.ca non accessible au lecteur aujourd'hui; aucun statut HTTP/SHA live. Dernière preuve historique bmbd.ca SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`; Clover 503 et mobile catalog 193/17, checkout disabled au run #274 du 12 décembre seulement.
 - Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; mirror note non disponible. Prochaine fermeture : secret Actions administrateur → véritable CD → preuve SHA exacte par domaine → GET routes/menu/catalogue/Clover. Aucun test checkout.
+
+
+## File P0 — POPOULET.CA / BMBD.CA — 2026-12-13 18:36 EST (2026-12-13T23:36Z)
+
+| Priorité | Responsable | Action | Preuve requise |
+|---|---|---|---|
+| P0 | Admin GitHub / Matt | Provisionner directement le repository Actions secret Coolify après avoir validé sa portée; ne jamais le copier dans le chat ou les notes. | Le credential gate d'un CD autorisé passe; valeur jamais exposée. Dernier échec réel #230 : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` |
+| P0 | Matt / mainteneur | Revoir PR #55, HEAD `069c9c5af2e190d3f5720f72ee66a04c4bf26cf6`, CI #348 SUCCESS 2/2, actuellement OPEN/DRAFT/mergeable=true. | Review et autorisation écrite avant merge; ne pas publier la branche de façon automatique. |
+| P0 | Opérateur Coolify | Après merge/approbation et secret accessible au workflow, effectuer le vrai CD contrôlé sur le SHA approuvé. | Run Coolify avec sync, queue, observation et résultat déploiement réellement exécutés; pas un workflow documentation-only. |
+| P0 | Opérateur de vérification publique | GET exact-SHA /healthz sur bmbd.ca, popoulet.ca, www.popoulet.ca; ensuite GET routes, menu, mobile catalog et Clover feed. | Codes HTTP, SHA et JSON/inventaire capturés par hôte; aucun checkout ni POST. |
+
+- Correctif PR #55 : filtrage des lieux/home/SEO/support/track/offres par marque; promotions BMBD-only isolées; panier Clover partagé éligible seulement marque déclarant NDG + NDG sélectionné; Saint-Léonard lecture seule; aucune création de commande si le serveur rejette la cuisine sélectionnée. CI #348 `49179571918` SUCCESS 2/2; 32 fichiers, 820 additions / 205 deletions.
+- Main actuel lors de ce contrôle `43ad8e90dd8c56cdb047eb032bf07901ee58930b`, 3 commits doc au-dessus de la base PR `e4938d1511baf116acb8ac3f33691894d7e951ea`; aucun changement applicatif dans ces 3 commits. PR non mergée et non déployée.
+- Coolify latest #285/#286/#287 = completed/skipped; aucun vrai deploy confirmé. Le dernier contrôle actif de secret #230 a échoué avec le message ci-dessus; runs suivants skipped donc état du secret actuellement inconnu.
+- Capture publique récente (Crawled yesterday): popoulet.ca root garde Po Poulet NDG / NDG Somerled / carte et liste NDG / Appeler BMBD; menu 17 catégories /196 et promo BMBD NDG; home 193. bmbd root 193 et menu 17/195. Pas de SHA live récent obtenu; web reader n'accède pas à /healthz, www, routes, mobile API ou Clover API. Dernier SHA historique bmbd.ca = 2d547be0f50e200a4da926d0d208ee5696ef772a au run #230; Clover 503/catalogue 193/17 au run #274 seulement.
+- Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`, aucune note miroir possible. Pas de connecteur Coolify/Clover.
+- Aucune commande réelle, achat, paiement, signature, email, reset, DNS ni envoi externe. CI checkout/transactions uniquement fixtures et DB temporaire.
