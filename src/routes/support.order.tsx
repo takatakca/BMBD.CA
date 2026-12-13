@@ -5,37 +5,65 @@ import { usePPP } from "@/context/ppp-store";
 import { restaurantLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 import { listMyOrders, type OrderView } from "@/lib/orders/orders.functions";
+import { currentBrand } from "@/lib/brand/current";
+import { useBrand } from "@/context/brand";
+import { brandPhone } from "@/config/brands";
 
 export const Route = createFileRoute("/support/order")({
-  head: () => ({
-    meta: [
-      { title: "Order help | Bin Molle & Bin Dure" },
-      {
-        name: "description",
-        content:
-          "Look up a BMBD order with your phone number and order number, or reach the restaurant directly for immediate help.",
-      },
-      { property: "og:title", content: "BMBD order help" },
-      {
-        property: "og:description",
-        content: "Find your BMBD order or reach the restaurant directly.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/support/order") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const title = `Order help | ${brand.name}`;
+    const description =
+      brand.id === "bmbd"
+        ? "Look up a BMBD order with your phone number and order number, or reach the restaurant directly for immediate help."
+        : `Contact ${brand.name} directly for help with an order. Online order lookup is not connected for this brand yet.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/support/order") }],
+    };
+  },
   component: OrderSupportPage,
 });
 
 function OrderSupportPage() {
   const { t, lang } = usePPP();
+  const brand = useBrand();
+  const brandPhoneNumber = brandPhone(brand);
   const [phone, setPhone] = useState("");
   const [orderNumber, setOrderNumber] = useState("");
   const [found, setFound] = useState<OrderView | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [loading, setLoading] = useState(false);
   const store = restaurantLocations.find((l) => l.lifecycleStatus === "open");
+
+  if (brand.id !== "bmbd") {
+    return (
+      <main className="mx-auto max-w-3xl px-4 py-24 sm:px-6 lg:py-32">
+        <h1 className="font-display text-4xl uppercase leading-none sm:text-6xl">
+          {t(`Order help — ${brand.name}`, `Aide commande — ${brand.name}`)}
+        </h1>
+        <p className="mt-5 max-w-2xl text-sm text-muted-foreground">
+          {t(
+            `Online order lookup is not connected for ${brand.name} yet. Contact the restaurant or the delivery app where you placed your order.`,
+            `La recherche de commande en ligne n'est pas reliée pour ${brand.name}. Contactez le restaurant ou l'application où vous avez passé la commande.`,
+          )}
+        </p>
+        <a href={`tel:${brandPhoneNumber.e164}`} className="mt-6 inline-block text-accent underline">
+          {brandPhoneNumber.display}
+        </a>
+        <Link to="/menu" className="mt-6 ml-5 inline-block underline">
+          {t("View menu", "Voir le menu")}
+        </Link>
+      </main>
+    );
+  }
 
   const lookup = async () => {
     setLoading(true);
