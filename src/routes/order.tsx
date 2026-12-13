@@ -30,6 +30,7 @@ import { currentBrand } from "@/lib/brand/current";
 import { useBrand, useOrderingChannels, useSelectedBrandKitchenLocation } from "@/context/brand";
 import { brandPhone } from "@/config/brands";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 
 export const Route = createFileRoute("/order")({
   validateSearch: (
@@ -69,6 +70,8 @@ function OrderPage() {
   const selectedKitchen = useSelectedBrandKitchenLocation();
   const verifiedOrderingChannels = useOrderingChannels(lang, selectedKitchen);
   const brandPhoneNumber = brandPhone(brand);
+  const canUseCart =
+    canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
   const categories = useMemo(() => orderCategories(locationId), [locationId]);
   const { category, item, q } = search;
   const link = useMemo(
@@ -152,9 +155,8 @@ function OrderPage() {
     [lang],
   );
 
-  // The integrated cart is currently validated for BMBD's NDG storefront only.
-  // Franchises must not inherit that checkout or its persisted BMBD location.
-  if (brand.id !== "bmbd") {
+  // Only brands with NDG declared may use the shared Clover cart, and only at NDG.
+  if (!canUseCart) {
     return (
       <div className="min-h-dvh bg-background pb-20 lg:pb-0">
         <PPPHeader />
