@@ -15,7 +15,7 @@ import {
   Zap,
 } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
-import { useBrand } from "@/context/brand";
+import { useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
 import { backendEnabled } from "@/lib/customer/repositories";
 import { menuRepository } from "@/lib/menu-repository";
 import { localizedName } from "@/lib/search";
@@ -42,6 +42,7 @@ function PhoneChrome({
 }) {
   const { t } = usePPP();
   const brand = useBrand();
+  const selected = useSelectedBrandKitchenLocation();
   const tabs = [
     { id: "order", Icon: Home, label: t("Order", "Commander") },
     { id: "menu", Icon: MenuIcon, label: "Menu" },
@@ -56,7 +57,7 @@ function PhoneChrome({
           <PPPLogo variant="appIcon" className="h-6" />
           <span className="font-display text-[0.6rem] uppercase leading-none tracking-widest">
             {brand.name}
-            <span className="block text-[0.5rem] text-muted-foreground">NDG</span>
+            <span className="block text-[0.5rem] text-muted-foreground">{selected.neighborhood}</span>
           </span>
         </span>
         <span className="relative inline-flex items-center gap-1 bg-primary px-2 py-1 text-[0.5rem] font-bold uppercase tracking-widest text-primary-foreground">
