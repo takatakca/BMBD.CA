@@ -57,7 +57,9 @@ function PhoneChrome({
           <PPPLogo variant="appIcon" className="h-6" />
           <span className="font-display text-[0.6rem] uppercase leading-none tracking-widest">
             {brand.name}
-            <span className="block text-[0.5rem] text-muted-foreground">{selected.neighborhood}</span>
+            <span className="block text-[0.5rem] text-muted-foreground">
+              {selected.neighborhood}
+            </span>
           </span>
         </span>
         <span className="relative inline-flex items-center gap-1 bg-primary px-2 py-1 text-[0.5rem] font-bold uppercase tracking-widest text-primary-foreground">
