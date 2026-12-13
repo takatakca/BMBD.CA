@@ -37,7 +37,10 @@ export function OrderYourWay() {
             <h3 className="mt-1 font-display text-4xl uppercase leading-none sm:text-5xl">
               {brand.id === "bmbd"
                 ? t("Order direct with BMBD", "Commander direct avec BMBD")
-                : t(`Available order options for ${brandLabel}`, `Options de commande disponibles pour ${brandLabel}`)}
+                : t(
+                    `Available order options for ${brandLabel}`,
+                    `Options de commande disponibles pour ${brandLabel}`,
+                  )}
             </h3>
             <p className="mt-2 max-w-lg text-sm text-muted-foreground">
               {brand.id === "bmbd"
