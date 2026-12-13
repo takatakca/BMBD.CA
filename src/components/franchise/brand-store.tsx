@@ -568,6 +568,9 @@ export function CartBar() {
  */
 export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options: KitchenId[] }) {
   const { t, lang } = usePPP();
+  const site = useBrand();
+  const selectedStore = useSelectedRestaurantLocation();
+  const canUseCart = canUseIntegratedCart(site.id, selectedStore.id);
   const brands = brandsInKitchen(kitchen);
   const k = KITCHENS[kitchen];
   const l = lang === "fr" ? "fr" : "en";
