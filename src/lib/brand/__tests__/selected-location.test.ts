@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { getBrand } from "@/config/brands";
 import { NDG_LOCATION_ID, SAINT_LEONARD_LOCATION_ID } from "@/config/locations";
-import { brandKitchenOptions, selectedBrandLocationId } from "@/lib/brand/selected-location";
+import {
+  brandKitchenOptions,
+  locationsForBrand,
+  selectedBrandLocationId,
+} from "@/lib/brand/selected-location";
 
 describe("franchise kitchen selector", () => {
   it("offers only kitchens declared for the selected brand, without BMBD store facts", () => {
@@ -29,6 +33,16 @@ describe("franchise kitchen selector", () => {
     const poPoulet = getBrand("popoulet");
     expect(brandKitchenOptions(poPoulet).map((option) => option.kitchen)).toEqual(["st-leonard"]);
     expect(selectedBrandLocationId(poPoulet, NDG_LOCATION_ID)).toBe(SAINT_LEONARD_LOCATION_ID);
+  });
+
+  it("filters public homepage locations to only this brand's approved kitchens", () => {
+    const poPoulet = getBrand("popoulet");
+    const locations = [
+      { id: NDG_LOCATION_ID, neighborhood: "Notre-Dame-de-Grâce" },
+      { id: SAINT_LEONARD_LOCATION_ID, neighborhood: "Saint-Léonard" },
+    ];
+    expect(locationsForBrand(poPoulet, locations)).toEqual([locations[1]]);
+    expect(locationsForBrand(getBrand("bmbd"), locations)).toEqual(locations);
   });
 
   it("preserves a valid selected kitchen for a multi-kitchen franchise", () => {
