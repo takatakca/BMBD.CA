@@ -72,7 +72,10 @@ function TrackPage() {
               `Le suivi en ligne n'est pas encore relié pour ${brand.name}. Consultez l'application utilisée pour commander ou contactez directement le restaurant.`,
             )}
           </p>
-          <a href={`tel:${brandPhoneNumber.e164}`} className="mt-6 inline-flex items-center gap-2 bg-primary px-5 py-3 font-display text-lg uppercase text-primary-foreground">
+          <a
+            href={`tel:${brandPhoneNumber.e164}`}
+            className="mt-6 inline-flex items-center gap-2 bg-primary px-5 py-3 font-display text-lg uppercase text-primary-foreground"
+          >
             <Phone className="h-4 w-4" />
             {brandPhoneNumber.display}
           </a>
