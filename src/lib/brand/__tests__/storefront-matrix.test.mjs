@@ -26,28 +26,51 @@ const names = {
 };
 
 const storefronts = [
-  "bmbd", "ooeuf", "viennoise", "pipita", "popoulet",
-  "tacomontreal", "ocrepe", "nutrishake", "bolon",
+  "bmbd",
+  "ooeuf",
+  "viennoise",
+  "pipita",
+  "popoulet",
+  "tacomontreal",
+  "ocrepe",
+  "nutrishake",
+  "bolon",
 ];
 const aliases = [
-  "boloncafe", "nutritionshake", "dejeunermontreal", "pitalibanais",
-  "mythosgo", "pizzaalgerie", "pouletexpress", "placeafrique",
+  "boloncafe",
+  "nutritionshake",
+  "dejeunermontreal",
+  "pitalibanais",
+  "mythosgo",
+  "pizzaalgerie",
+  "pouletexpress",
+  "placeafrique",
 ];
 const both = (host) => [host, "www." + host];
 const targets = [
-  ...both("pppmtl.com").map(host => [host, "ppp"]),
-  ...storefronts.flatMap(brand => both(brand + ".ca").map(host => [host, brand])),
-  ...Object.keys(names).map(brand => [brand + ".on2go.ca", brand]),
+  ...both("pppmtl.com").map((host) => [host, "ppp"]),
+  ...storefronts.flatMap((brand) => both(brand + ".ca").map((host) => [host, brand])),
+  ...Object.keys(names).map((brand) => [brand + ".on2go.ca", brand]),
 ];
-const forDns = aliases.flatMap(name => both(name + ".ca"));
+const forDns = aliases.flatMap((name) => both(name + ".ca"));
 const publicPaths = ["/healthz", "/", "/menu", "/order", "/api/mobile/v1/catalog"];
 
-const clean = s => s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
-  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
-  .replace(/<[^>]*>/g, " ").replace(/&amp;|&#38;/gi,"&").replace(/\s+/g," ").trim();
-const key = s => s.normalize("NFKD").toLowerCase().replace(/œ/g,"oe").replace(/[^a-z0-9]/g,"");
-const size = a => Array.isArray(a) ? a.length : null;
-const bool = x => typeof x === "boolean" ? x : null;
+const clean = (s) =>
+  s
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&amp;|&#38;/gi, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+const key = (s) =>
+  s
+    .normalize("NFKD")
+    .toLowerCase()
+    .replace(/œ/g, "oe")
+    .replace(/[^a-z0-9]/g, "");
+const size = (a) => (Array.isArray(a) ? a.length : null);
+const bool = (x) => (typeof x === "boolean" ? x : null);
 
 async function get(host, path) {
   try {
@@ -73,18 +96,20 @@ async function get(host, path) {
 }
 
 async function observe([host, brand]) {
-  const row = {host, status: []};
+  const row = { host, status: [] };
   for (const path of publicPaths) {
     const [status, html, data] = await get(host, path);
     row.status.push(status);
     if (path === "/healthz") {
-      row.service = ["bmbd","pppmtl"].includes(data?.service) ? data.service : null;
+      row.service = ["bmbd", "pppmtl"].includes(data?.service) ? data.service : null;
       row.healthy = data?.status === "ok";
       row.sha = /^[a-f0-9]{40}$/.test(data?.commit) ? data.commit : null;
     } else if (path === "/api/mobile/v1/catalog") {
       row.items = size(data?.items);
       row.categories = size(data?.categories);
-      row.checkout = ["onlineOrdering","card","interac"].map(field => bool(data?.checkout?.[field]));
+      row.checkout = ["onlineOrdering", "card", "interac"].map((field) =>
+        bool(data?.checkout?.[field]),
+      );
     } else {
       const text = clean(html);
       if (path === "/") {
@@ -93,11 +118,12 @@ async function observe([host, brand]) {
       }
       if (path === "/menu") row.menuPrice = /434[.,]88/.test(text);
       if (brand !== "bmbd" && /\bBMBD\b/i.test(text)) (row.bmbdText ??= []).push(path);
-      if (brand !== "ppp" && /\bPPP (Pizzeria|Direct)\b/i.test(text)) (row.pppText ??= []).push(path);
+      if (brand !== "ppp" && /\bPPP (Pizzeria|Direct)\b/i.test(text))
+        (row.pppText ??= []).push(path);
     }
   }
   if (host === "pppmtl.com" || host === "www.pppmtl.com") {
-    const [code,,feed] = await get(host, "/api/public/clover-menu");
+    const [code, , feed] = await get(host, "/api/public/clover-menu");
     row.clover = [code, size(feed?.items), size(feed?.categories), size(feed?.modifierGroups)];
   }
   console.log("STORE_RESULT " + JSON.stringify(row));
@@ -108,12 +134,15 @@ it("observes every approved storefront and checks undelegated aliases via DNS on
   expect(new Set(forDns).size).toBe(16);
   console.log("STORE_START " + new Date().toISOString() + " " + publicPaths.join(" "));
   for (const host of forDns) {
-    const result = await resolve4(host).then(a => a.length).catch(e =>
-      ["ENOTFOUND","ENODATA","ESERVFAIL","ETIMEOUT"].includes(e.code) ? e.code : "unknown");
-    console.log("ALIAS_DNS " + JSON.stringify({host,result}));
+    const result = await resolve4(host)
+      .then((a) => a.length)
+      .catch((e) =>
+        ["ENOTFOUND", "ENODATA", "ESERVFAIL", "ETIMEOUT"].includes(e.code) ? e.code : "unknown",
+      );
+    console.log("ALIAS_DNS " + JSON.stringify({ host, result }));
   }
-  for (let i=0; i<targets.length; i+=3) {
-    await Promise.all(targets.slice(i,i+3).map(observe));
+  for (let i = 0; i < targets.length; i += 3) {
+    await Promise.all(targets.slice(i, i + 3).map(observe));
   }
   console.log("STORE_END " + new Date().toISOString());
 }, 180000);
