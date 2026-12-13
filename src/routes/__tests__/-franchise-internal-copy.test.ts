@@ -23,6 +23,7 @@ const track = source("../track.tsx");
 const supportOrder = source("../support.order.tsx");
 const account = source("../account.tsx");
 const aroundWeb = source("../around-the-web.tsx");
+const orderRoute = source("../order.tsx");
 
 describe("franchise internal pages do not claim BMBD-specific facts", () => {
   it("uses the resolved brand for about SEO, schema and franchise description", () => {
@@ -84,7 +85,8 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
   });
 
   it("uses the selected brand kitchen and phone in shared homepage sections", () => {
-    expect(orderYourWay).toContain("${selected.neighborhood} kitchen");
+    expect(orderYourWay).toContain('brand.id === "bmbd"');
+    expect(orderYourWay).toContain("See the verified pickup and delivery options");
     expect(orderYourWay).not.toContain("NDG kitchen on Somerled");
     expect(appPreview).toContain("useSelectedBrandKitchenLocation");
     expect(appPreview).toContain("{selected.neighborhood}");
@@ -119,11 +121,15 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
     expect(checkout).toContain("${brand.name}");
   });
 
-  it("uses neutral ordering copy on franchises without altering the existing checkout callback", () => {
-    expect(orderSheet).toContain('brand.id === "bmbd"');
-    expect(orderSheet).toContain("View online ordering options");
-    expect(orderSheet).toContain("Available ordering options appear in the online menu.");
+  it("keeps the integrated cart on BMBD and fails closed on franchise order routes", () => {
+    expect(orderSheet).toContain('brand.id === "bmbd" && selected.ordering.direct');
+    expect(orderSheet).toContain("Online checkout is not connected on this site yet.");
     expect(orderSheet).toContain("orderingChannels.length > 0");
     expect(orderSheet).toContain('startOrder({ locationId, mode, channel: "direct" })');
+    expect(orderRoute).toContain('if (brand.id !== "bmbd")');
+    expect(orderRoute).toContain("verifiedOrderingChannels.map((channel)");
+    expect(orderRoute).toContain("brandPhoneNumber.e164");
+    expect(orderRoute).toContain("Online checkout for ${brand.name} is not connected on this site yet.");
+    expect(orderYourWay).toContain("Available order options for ${brandLabel}");
   });
 });
