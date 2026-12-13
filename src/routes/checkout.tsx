@@ -48,6 +48,8 @@ import { currentBrand } from "@/lib/brand/current";
 import { useBrand } from "@/context/brand";
 import { brandPhone } from "@/config/brands";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
+import { useSelectedBrandKitchenLocation } from "@/context/brand";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 
 export const Route = createFileRoute("/checkout")({
   head: () => {
@@ -89,7 +91,10 @@ type Problem =
 
 function CheckoutPage() {
   const brand = useBrand();
-  return brand.id === "bmbd" ? <BmbdCheckoutPage /> : <FranchiseCheckoutPage />;
+  const selectedKitchen = useSelectedBrandKitchenLocation();
+  const canUseCart =
+    canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
+  return canUseCart ? <BmbdCheckoutPage /> : <FranchiseCheckoutPage />;
 }
 
 function FranchiseCheckoutPage() {
