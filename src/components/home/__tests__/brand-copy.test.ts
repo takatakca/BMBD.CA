@@ -27,7 +27,9 @@ describe("shared homepage brand isolation", () => {
       expect(source).toContain("useBrand()");
       expect(source).toContain('brand.id === "bmbd" ? "BMBD" : brand.name');
     }
-    expect(orderYourWay).not.toContain("Order direct with BMBD");
+    expect(orderYourWay).toContain('brand.id === "bmbd"');
+    expect(orderYourWay).toContain('t("Order direct with BMBD", "Commander direct avec BMBD")');
+    expect(orderYourWay).toContain("See the verified pickup and delivery options");
     expect(rewards).not.toContain("BMBD Rewards is in preparation");
     expect(giftCard).not.toContain("Give BMBD.");
     expect(giftCard).toContain("{brand.name} · Montréal");
