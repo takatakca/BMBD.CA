@@ -24,6 +24,12 @@ const supportOrder = source("../support.order.tsx");
 const account = source("../account.tsx");
 const aroundWeb = source("../around-the-web.tsx");
 const orderRoute = source("../order.tsx");
+const menuPage = source("../menu.tsx");
+const itemSheet = source("../../components/order/item-sheet.tsx");
+const productCard = source("../../components/menu/product-card.tsx");
+const pppStore = source("../../context/ppp-store.tsx");
+const checkoutRoute = source("../checkout.tsx");
+const orderFunctions = source("../../lib/orders/orders.functions.ts");
 
 describe("franchise internal pages do not claim BMBD-specific facts", () => {
   it("uses the resolved brand for about SEO, schema and franchise description", () => {
