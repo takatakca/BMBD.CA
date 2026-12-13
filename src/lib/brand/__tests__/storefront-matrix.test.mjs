@@ -80,7 +80,7 @@ async function get(host, path) {
       redirect: "manual",
       credentials: "omit",
       headers: { "Cache-Control": "no-cache", "User-Agent": "BMBD-storefront-verification/1.0" },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(path === "/api/public/clover-menu" ? 20000 : 8000),
     });
     if (!res.ok) {
       await res.body?.cancel();
@@ -91,7 +91,10 @@ async function get(host, path) {
       return [res.status, "", JSON.parse(raw)];
     }
     return [res.status, raw, null];
-  } catch {
+  } catch (error) {
+    const known = ["TimeoutError", "AbortError", "SyntaxError", "TypeError"];
+    const reason = known.includes(error?.name) ? error.name : "unknown";
+    console.log("STORE_ERROR " + JSON.stringify({ host, path, reason }));
     return [0, "", null];
   }
 }
@@ -128,6 +131,7 @@ async function observe([host, brand]) {
 
 // Sample apex and www serially, never sending cookies or invoking checkout.
 async function inventory(host, pass) {
+  const started = Date.now();
   const [http, , feed] = await get(host, "/api/public/clover-menu");
   const sections = [feed?.items, feed?.categories, feed?.modifierGroups];
   const counts = sections.map(size);
@@ -135,7 +139,8 @@ async function inventory(host, pass) {
     ? createHash("sha256").update(JSON.stringify(sections)).digest("hex")
     : null;
   const at = new Date().toISOString();
-  console.log("MENU_FEED " + JSON.stringify({ host, pass, at, http, counts, digest }));
+  const ms = Date.now() - started;
+  console.log("MENU_FEED " + JSON.stringify({ host, pass, at, ms, http, counts, digest }));
 }
 
 it("observes every approved storefront and checks undelegated aliases via DNS only", async () => {
