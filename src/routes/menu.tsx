@@ -268,7 +268,7 @@ function MenuPage() {
         item={active}
         onClose={() => setActive(null)}
         onSelectItem={setActive}
-        orderAlternative={orderAlternative}
+        {...(orderAlternative ? { orderAlternative } : {})}
       />
     </div>
   );
