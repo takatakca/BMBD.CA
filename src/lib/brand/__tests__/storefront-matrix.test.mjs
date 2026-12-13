@@ -3,6 +3,7 @@
  * approved brand list only. Never follow a redirect or read a private endpoint.
  * Read status fields and aggregate counts, never log bodies or request headers.
  */
+import { createHash } from "node:crypto";
 import { resolve4 } from "node:dns/promises";
 import { expect, it } from "vitest";
 
@@ -122,11 +123,19 @@ async function observe([host, brand]) {
         (row.pppText ??= []).push(path);
     }
   }
-  if (host === "pppmtl.com" || host === "www.pppmtl.com") {
-    const [code, , feed] = await get(host, "/api/public/clover-menu");
-    row.clover = [code, size(feed?.items), size(feed?.categories), size(feed?.modifierGroups)];
-  }
   console.log("STORE_RESULT " + JSON.stringify(row));
+}
+
+// Sample apex and www serially, never sending cookies or invoking checkout.
+async function inventory(host, pass) {
+  const [http, , feed] = await get(host, "/api/public/clover-menu");
+  const sections = [feed?.items, feed?.categories, feed?.modifierGroups];
+  const counts = sections.map(size);
+  const digest = sections.every(Array.isArray)
+    ? createHash("sha256").update(JSON.stringify(sections)).digest("hex")
+    : null;
+  const at = new Date().toISOString();
+  console.log("MENU_FEED " + JSON.stringify({ host, pass, at, http, counts, digest }));
 }
 
 it("observes every approved storefront and checks undelegated aliases via DNS only", async () => {
@@ -141,8 +150,11 @@ it("observes every approved storefront and checks undelegated aliases via DNS on
       );
     console.log("ALIAS_DNS " + JSON.stringify({ host, result }));
   }
+  const feeds = [...both("pppmtl.com"), ...both("bmbd.ca")];
+  for (const host of feeds) await inventory(host, 1);
   for (let i = 0; i < targets.length; i += 3) {
     await Promise.all(targets.slice(i, i + 3).map(observe));
   }
+  for (const host of feeds.reverse()) await inventory(host, 2);
   console.log("STORE_END " + new Date().toISOString());
 }, 180000);
