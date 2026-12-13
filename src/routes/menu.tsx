@@ -119,7 +119,8 @@ function MenuPage() {
     });
   };
 
-  const phoneOffers = getPhonePickupOffers(locationId);
+  // These phone-only promotions belong to BMBD's approved offer ledger only.
+  const phoneOffers = brand.id === "bmbd" ? getPhonePickupOffers(locationId) : [];
   const total = menuRepository.getItems(locationId).length + phoneOffers.length;
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
