@@ -22,6 +22,7 @@ import { keepKnownSelections } from "@/lib/modifiers";
 import { menuRepository } from "@/lib/menu-repository";
 import { isLang } from "@/i18n/types";
 import { translate, type TranslationKey } from "@/i18n";
+import { currentBrandId } from "@/lib/brand/current";
 
 const KEY = "ppp.session.v1";
 
@@ -234,6 +235,8 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       },
       clearRecentSearches: () => persist({ ...state, recentSearches: [] }),
       addToCart: (itemId, quantity, instructions, selections) => {
+        // The integrated cart/checkout currently belongs to BMBD's NDG storefront only.
+        if (currentBrandId() !== "bmbd") return;
         const item = menuRepository.getItem(itemId);
         if (!item || !canAddCartLine(item, quantity, selections ?? {}, state.locationId)) return;
         track("cart_item_added", { itemId, quantity });
@@ -312,6 +315,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         return removed;
       },
       reorderToCart: (lines) => {
+        if (currentBrandId() !== "bmbd") return;
         const added: string[] = [];
         const cart = [...state.cart];
         for (const line of lines) {
