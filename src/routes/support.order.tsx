@@ -55,7 +55,10 @@ function OrderSupportPage() {
             `La recherche de commande en ligne n'est pas reliée pour ${brand.name}. Contactez le restaurant ou l'application où vous avez passé la commande.`,
           )}
         </p>
-        <a href={`tel:${brandPhoneNumber.e164}`} className="mt-6 inline-block text-accent underline">
+        <a
+          href={`tel:${brandPhoneNumber.e164}`}
+          className="mt-6 inline-block text-accent underline"
+        >
           {brandPhoneNumber.display}
         </a>
         <Link to="/menu" className="mt-6 ml-5 inline-block underline">
