@@ -14,6 +14,11 @@ const menu = source("../menu.tsx");
 const hero = source("../../components/home/hero.tsx");
 const offersGrid = source("../../components/home/offers-grid.tsx");
 const checkout = source("../checkout.tsx");
+const orderYourWay = source("../../components/home/order-your-way.tsx");
+const appPreview = source("../../components/home/app-preview.tsx");
+const needHelp = source("../../components/home/need-help.tsx");
+const dealBanner = source("../../components/marketing/deal-banner.tsx");
+const promoTicker = source("../../components/marketing/promo-ticker.tsx");
 
 describe("franchise internal pages do not claim BMBD-specific facts", () => {
   it("uses the resolved brand for about SEO, schema and franchise description", () => {
@@ -72,6 +77,20 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
       'brand.id === "bmbd" ? getDiscountedItems(locationId, 1)[0] : undefined',
     );
     expect(offersGrid).toContain('brand.id === "bmbd" ? getDiscountedItems(locationId) : []');
+  });
+
+  it("uses the selected brand kitchen and phone in shared homepage sections", () => {
+    expect(orderYourWay).toContain("${selected.neighborhood} kitchen");
+    expect(orderYourWay).not.toContain("NDG kitchen on Somerled");
+    expect(appPreview).toContain("useSelectedBrandKitchenLocation");
+    expect(appPreview).toContain("{selected.neighborhood}");
+    expect(needHelp).toContain("const phone = brandPhone(brand)");
+    expect(needHelp).toContain("tel:${phone.e164}");
+  });
+
+  it("keeps the BMBD discount ticker and campaign banner on BMBD only", () => {
+    expect(dealBanner).toContain('brand.id === "bmbd" ? getDiscountedItems(locationId, 3) : []');
+    expect(promoTicker).toContain('brand.id === "bmbd" ? getDiscountedItems(locationId, 6) : []');
   });
 
   it("uses the resolved brand in offers and checkout metadata", () => {
