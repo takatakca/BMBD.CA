@@ -45,6 +45,9 @@ import { orderError, type OrderError } from "@/lib/orders/errors";
 import { DEFAULT_TIP_PERCENT, checkoutTotals } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import { currentBrand } from "@/lib/brand/current";
+import { useBrand } from "@/context/brand";
+import { brandPhone } from "@/config/brands";
+import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 
 export const Route = createFileRoute("/checkout")({
   head: () => {
@@ -85,6 +88,49 @@ type Problem =
   "delivery_closed" | "address" | "outside" | "name" | "phone" | "email" | "email_needed";
 
 function CheckoutPage() {
+  const brand = useBrand();
+  return brand.id === "bmbd" ? <BmbdCheckoutPage /> : <FranchiseCheckoutPage />;
+}
+
+function FranchiseCheckoutPage() {
+  const brand = useBrand();
+  const { t } = usePPP();
+  const phone = brandPhone(brand);
+  return (
+    <div className="min-h-dvh bg-background pb-20 lg:pb-0">
+      <PPPHeader />
+      <main className="mx-auto max-w-3xl px-4 pt-24 pb-24 sm:px-6 lg:pt-32">
+        <h1 className="font-display text-4xl uppercase leading-none sm:text-6xl">
+          {t(`Checkout unavailable — ${brand.name}`, `Paiement en ligne indisponible — ${brand.name}`)}
+        </h1>
+        <p className="mt-5 max-w-2xl text-sm text-muted-foreground">
+          {t(
+            `Online checkout for ${brand.name} is not connected on this site yet. No order has been placed. View the available ordering options or contact the restaurant directly.`,
+            `Le paiement en ligne de ${brand.name} n'est pas relié à ce site pour le moment. Aucune commande n'a été passée. Consultez les options de commande disponibles ou contactez directement le restaurant.`,
+          )}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            to="/order"
+            className="bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
+          >
+            {t("View ordering options", "Voir les options de commande")}
+          </Link>
+          <a href={`tel:${phone.e164}`} className="border border-border px-5 py-3 font-display text-lg uppercase leading-none focus-ppp">
+            {phone.display}
+          </a>
+        </div>
+      </main>
+      <PPPFooter />
+      <MobileOrderBar />
+      <SearchOverlay />
+      <LocationSheet />
+      <OrderSheet />
+    </div>
+  );
+}
+
+function BmbdCheckoutPage() {
   const { cart, mode, setMode, lang, t, openLocationSheet, clearCart } = usePPP();
   const location = useSelectedLocation();
   const { accountsAvailable, customer } = useCustomerSession();
