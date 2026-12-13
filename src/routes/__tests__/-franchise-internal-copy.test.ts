@@ -160,5 +160,7 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
     expect(homeIndex).toContain("{canUseCart && <CartPanel />}");
     expect(franchiseShell).toContain("{canUseCart && <CartPanel />}");
     expect(brandStore).toContain("{canUseCart && <CartBar />}");
+    expect(brandStore).toContain("const selectedStore = useSelectedRestaurantLocation()");
+    expect(brandStore).toContain("canUseIntegratedCart(site.id, selectedStore.id)");
   });
 });
