@@ -55,10 +55,9 @@ function MenuPage() {
   const canUseCart =
     canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
   const phone = brandPhone(brand);
-  const orderAlternative =
-    canUseCart
-      ? undefined
-      : {
+  const orderAlternative = canUseCart
+    ? undefined
+    : {
           note: t(
             `Online checkout is not connected for ${brand.name} yet. Call the restaurant or use a verified ordering app.`,
             `Le paiement en ligne n'est pas relié pour ${brand.name}. Appelez le restaurant ou utilisez une application de commande confirmée.`,
