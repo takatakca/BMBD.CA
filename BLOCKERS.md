@@ -752,3 +752,13 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 - Accueil 193 articles; menu 17 catégories / 196 produits. Aucun href externe Clover/Uber Eats/DoorDash/Skip sur /order dans l'échantillon. Rewards encore « les récompenses s'en viennent »; disponibilité/conditions de cartes-cadeaux non confirmées.
 - Cette seconde mesure confirme #49 sans changement notable. Elle ne rend pas exact-SHA le déploiement, ne certifie pas `placeafrique.ca`, n'invalide pas le HTTP 503 Clover ni le `/terms` 404 observés par #274.
 - **Signature textuelle de suivi : Taktak — opérateur, contrôle technique assisté ChatGPT, autorité Matt déclarée par le demandeur; non cryptographique et sans prétention de signature personnelle de Matt.**
+
+
+## Recontrôle POPOULET.CA / BMBD.CA — 2026-12-13 11:17 EST (2026-12-13T16:17:51Z)
+
+- Main : `230531df132cf5aec0dad768a5dfc06f22b3b585`, compare à `main` = identical.
+- Déploiements Coolify : run #232 `49087488199` et #231 `49080866672` = skipped; run #230 `49073132949` = échec au credential gate. Aucune publication applicative réussie depuis le contrôle précédent.
+- Secret : dernier test réellement exécuté, #230, échoue car les noms Actions reconnus `BMBD_COOLIFY_API_TOKEN`, `COOLIFY_TOKEN`, `COOLIFY_API_TOKEN` sont absents. Les exécutions #231/#232 n'ont pas testé le credential. État actuel inconnu; aucune valeur inspectée ou révélée.
+- Live : le dernier résultat connu de #230 pour `bmbd.ca/healthz` était HTTP 200 / `status=ok` / SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`, obsolète par rapport à main. Les GET HTTPS tentés dans cette passe vers bmbd.ca, popoulet.ca et www.popoulet.ca ont échoué sur la résolution DNS locale avant HTTP; leur SHA actuel n'est donc pas vérifié.
+- Routes/menu/catalogue/Clover non retestés car aucun déploiement n'est confirmé. Dernière photographie historique : Clover 503 et catalogue mobile 193 articles / 17 catégories au run #274 du 12 décembre; ne pas la présenter comme actuelle.
+- Blocage P0 : administrateur doit rétablir le secret Coolify dans GitHub Actions; après cela, CD réel puis preuve GET exacte sur les trois domaines. Aucune transaction, commande, email, accès secret ou modification opérationnelle n'a été effectuée.
