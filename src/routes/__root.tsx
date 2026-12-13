@@ -23,6 +23,7 @@ import {
   brandMarkDataUrl,
   hasLogoArtwork,
 } from "../components/brand/brand-mark";
+import { bolonTabTitle } from "../lib/brand/bolon-tab-title";
 import { brandSeo } from "../lib/brand/facts";
 import type { Brand, BrandId } from "../config/brands";
 
@@ -248,16 +249,27 @@ const LOCALIZED_TITLES: Record<string, Record<"en" | "fr" | "es", string>> = {
 function HtmlLangSync() {
   const { lang } = usePPP();
   const brand = useBrand();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Wait for the committed route head before localizing its title on client navigation.
+  const pathname = useRouterState({
+    select: (s) =>
+      brand.id === "bolon"
+        ? (s.matches.at(-1)?.pathname ?? s.location.pathname)
+        : s.location.pathname,
+  });
 
   // Le titre d'onglet suit la langue choisie (pages listées ci-dessus ; les autres gardent leur titre).
   useEffect(() => {
+    const bolonTitle = bolonTabTitle(brand, pathname, lang);
+    if (bolonTitle) {
+      document.title = bolonTitle;
+      return;
+    }
     const titles = LOCALIZED_TITLES[pathname.replace(/\/+$/, "") || "/"];
     // Franchise titles already use the resolved brand in their route head.
     // Never replace them with the BMBD-only localized title map after hydration.
     if (brand.id === "bmbd" && titles)
       document.title = titles[lang as "en" | "fr" | "es"] ?? titles.en;
-  }, [lang, pathname, brand.id]);
+  }, [lang, pathname, brand]);
 
   useEffect(() => {
     document.documentElement.lang = htmlLangFor(lang);
