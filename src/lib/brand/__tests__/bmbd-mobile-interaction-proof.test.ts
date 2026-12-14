@@ -298,11 +298,7 @@ async function waitForDocumentResponse(
   throw new Error("Timed out waiting for document response: " + path);
 }
 
-async function setInputValue(
-  client: CdpClient,
-  ariaLabel: string,
-  value: string,
-): Promise<void> {
+async function setInputValue(client: CdpClient, ariaLabel: string, value: string): Promise<void> {
   const expression =
     "(() => { const input = [...document.querySelectorAll('input')].find((node) => node.getAttribute('aria-label') === " +
     JSON.stringify(ariaLabel) +
