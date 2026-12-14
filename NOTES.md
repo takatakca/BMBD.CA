@@ -582,3 +582,9 @@ Le SHA `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27` est le dernier SHA applicatif 
 ### Résultat de cette passe
 - Travail applicatif limité à la branche Draft #61 et à des tests de régression offline; aucune fusion, dispatch workflow, mutation Coolify/Clover/DNS, migration, commande, achat, paiement, reset, lecture/modification de secret, courriel ou envoi externe.
 - Notes de suivi mises à jour. Verdict : BMBD NON CERTIFIÉ 100 % LIVE / NO-GO production. Les pages publiques consultables ne constituent pas une preuve de runtime exact-SHA, de feed Clover, de checkout ou de fonctionnement mobile réel.
+
+
+### Correctif de test PR #61 — 14 décembre 2026
+- La première CI après le hardening, run 49225708680, a échoué uniquement dans le test offline « test_restores_allowlisted_configuration_when_queue_was_not_attempted » : le mock de test ne simulait pas la nouvelle relecture GET de comparaison avant rollback. Les tests applicatifs (378 passés, 14 ignorés), lint, TypeScript et build étaient verts; le job PostgreSQL/isolation était vert.
+- Fixture corrigée dans le même brouillon PR #61, commit 2132d6558faf47ae9cc70dfe6673c74ecc5efe48 : le test fournit maintenant la configuration courante attendue et simule séparément GET puis PATCH.
+- La CI du commit correctif n'est pas encore visible au moment de cet addendum. Statut : EN ATTENTE, ne pas revendiquer succès.
