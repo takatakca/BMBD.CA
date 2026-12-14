@@ -78,6 +78,11 @@ class PublicProofFallback(unittest.TestCase):
         self.assertIn("DEPLOYMENT_UUID: ${{ steps.queue.outputs.deployment_uuid }}", section)
         proof = step("Prove exact LIVE SHA")
         self.assertIn('attempts = 60 if os.environ.get("DEPLOYMENT_UUID") else 1', proof)
+        self.assertIn("/api/mobile/v1/catalog", proof)
+        self.assertIn("/terms", proof)
+        self.assertIn("Apex and www LIVE Clover inventories are not identical.", proof)
+        self.assertIn('checkout.get("onlineOrdering") is not True', proof)
+        self.assertIn('checkout.get("card") is not True', proof)
 
 
 class DeploymentScope(unittest.TestCase):
@@ -113,6 +118,7 @@ git() {
                     env={
                         "PATH": os.environ["PATH"],
                         "VERIFIED_SHA": "2" * 40,
+                        "EVENT_NAME": "workflow_run",
                         "GITHUB_OUTPUT": str(output),
                         "MOCK_CHANGED_FILES": changed,
                     },
@@ -134,6 +140,145 @@ git() {
         )[1].split("\\n      - name: ", 1)[0]
         self.assertIn("always()", proof)
         self.assertIn("steps.source_scope.outputs.deploy_required == 'true'", proof)
+
+
+class ManualRecoveryRelease(unittest.TestCase):
+    def test_manual_dispatch_requires_exact_sha_preflight_and_typed_release_confirmation(self):
+        self.assertIn("workflow_dispatch:", WORKFLOW)
+        self.assertIn("release_sha:", WORKFLOW)
+        self.assertIn("coolify_preflight:", WORKFLOW)
+        self.assertIn("release_confirmation:", WORKFLOW)
+        self.assertIn("github.ref == 'refs/heads/main'", WORKFLOW)
+        verify = step("Confirm CI verified the current main commit")
+        self.assertIn("COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED", verify)
+        self.assertIn("DEPLOY BMBD TO PRODUCTION", verify)
+        self.assertIn("actions/runs?head_sha=", verify)
+        self.assertIn('run.get("conclusion") == "success"', verify)
+        self.assertIn('echo "verified_sha=${VERIFIED_SHA}"', verify)
+
+    def test_manual_recovery_release_verifies_main_sha_and_successful_push_ci(self):
+        script = step("Confirm CI verified the current main commit")
+        mock_curl = r"""
+curl() {
+  local url output body
+  while (( $# )); do
+    case "$1" in
+      --output) output="$2"; shift 2;;
+      http*) url="$1"; shift;;
+      *) shift;;
+    esac
+  done
+  case "${url}" in
+    */branches/main)
+      body="$(printf '{"commit":{"sha":"%s"}}' "${MAIN_SHA}")"
+      ;;
+    */actions/runs?head_sha=*)
+      if [[ "${CI_SUCCESS}" == "true" ]]; then
+        body="$(printf '{"workflow_runs":[{"name":"PPPMTL CI","head_sha":"%s","head_branch":"main","event":"push","status":"completed","conclusion":"success"}]}' "${CI_SHA}")"
+      else
+        body='{"workflow_runs":[]}'
+      fi
+      ;;
+    *) return 1;;
+  esac
+  if [[ -n "${output}" ]]; then printf '%s' "${body}" > "${output}"; else printf '%s' "${body}"; fi
+}
+"""
+        sha = "a" * 40
+
+        def run_case(main_sha, input_sha, ci_success, confirmation="DEPLOY BMBD TO PRODUCTION", requested_ref="refs/heads/main"):
+            with tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp) / "github-output"
+                result = subprocess.run(
+                    ["bash", "-c", mock_curl + script],
+                    capture_output=True,
+                    text=True,
+                    env={
+                        **os.environ,
+                        "PATH": os.environ["PATH"],
+                        "RUNNER_TEMP": tmp,
+                        "GITHUB_OUTPUT": str(output),
+                        "GH_TOKEN": "offline-read-only",
+                        "EVENT_NAME": "workflow_dispatch",
+                        "WORKFLOW_SHA": "",
+                        "INPUT_SHA": input_sha,
+                        "COOLIFY_PREFLIGHT": "COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED",
+                        "RELEASE_CONFIRMATION": confirmation,
+                        "REQUESTED_REF": requested_ref,
+                        "REPO": "takatakca/BMBD.CA",
+                        "MAIN_SHA": main_sha,
+                        "CI_SHA": main_sha,
+                        "CI_SUCCESS": "true" if ci_success else "false",
+                    },
+                )
+                return result, output.read_text() if output.exists() else ""
+
+        result, output = run_case(sha, sha, True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"verified_sha={sha}", output)
+
+        result, _ = run_case("b" * 40, sha, True)
+        self.assertNotEqual(result.returncode, 0)
+
+        result, _ = run_case(sha, sha, False)
+        self.assertNotEqual(result.returncode, 0)
+
+        result, _ = run_case(sha, sha, True, confirmation="yes")
+        self.assertNotEqual(result.returncode, 0)
+
+        result, _ = run_case(sha, sha, True, requested_ref="refs/heads/feature")
+        self.assertNotEqual(result.returncode, 0)
+
+    def test_manual_recovery_requires_live_clover_mobile_checkout_and_terms_before_coolify(self):
+        preflight = step("Require production readiness before manual recovery release")
+        for required in (
+            "/healthz",
+            "/api/public/clover-menu",
+            "/api/mobile/v1/catalog",
+            "/terms",
+            'checkout.get("onlineOrdering") is not True',
+            'checkout.get("card") is not True',
+            "This preflight sends GET requests only",
+        ):
+            self.assertIn(required, preflight)
+        self.assertLess(
+            WORKFLOW.index("Require production readiness before manual recovery release"),
+            WORKFLOW.index("Check Coolify deployment credential"),
+        )
+
+    def test_manual_dispatch_forces_recovery_deploy_even_when_main_head_is_docs_only(self):
+        script = step("Decide whether source changes require a production deployment")
+        mock_git = r"""
+git() {
+  if [[ "$1" == "rev-parse" ]]; then
+    printf '%s
+' "parent-sha"
+  elif [[ "$1" == "diff" ]]; then
+    printf '%s
+' "$MOCK_CHANGED_FILES"
+  else
+    return 1
+  fi
+}
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "github-output"
+            result = subprocess.run(
+                ["bash", "-c", mock_git + script],
+                capture_output=True,
+                text=True,
+                env={
+                    "PATH": os.environ["PATH"],
+                    "VERIFIED_SHA": "a" * 40,
+                    "EVENT_NAME": "workflow_dispatch",
+                    "GITHUB_OUTPUT": str(output),
+                    "MOCK_CHANGED_FILES": "BLOCKERS.md
+NOTES.md
+STATUS.md",
+                },
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("deploy_required=true", output.read_text())
 
 
 class MenuProof(unittest.TestCase):
