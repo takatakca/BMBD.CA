@@ -16,6 +16,10 @@ on:
         description: "Type exactly after verifying the existing Coolify app, PostgreSQL/migrations, backup, restore and rollback."
         required: true
         type: string
+      legal_preflight:
+        description: "Type exactly only after the owner/privacy officer approves FR/EN terms, Loi 25 delegation, data inventory and EFVP."
+        required: true
+        type: string
       release_confirmation:
         description: "Type exactly to authorize this manual BMBD production release."
         required: true
@@ -31,7 +35,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.coolify_preflight == 'COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED' && inputs.release_confirmation == 'DEPLOY BMBD TO PRODUCTION') }}
+    if: ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.coolify_preflight == 'COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED' && inputs.legal_preflight == 'LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED' && inputs.release_confirmation == 'DEPLOY BMBD TO PRODUCTION') }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -43,6 +47,7 @@ jobs:
           WORKFLOW_SHA: ${{ github.event.workflow_run.head_sha }}
           INPUT_SHA: ${{ inputs.release_sha }}
           COOLIFY_PREFLIGHT: ${{ inputs.coolify_preflight }}
+          LEGAL_PREFLIGHT: ${{ inputs.legal_preflight }}
           RELEASE_CONFIRMATION: ${{ inputs.release_confirmation }}
           REQUESTED_REF: ${{ github.ref }}
           REPO: ${{ github.repository }}
@@ -56,6 +61,10 @@ jobs:
             fi
             if [[ "${COOLIFY_PREFLIGHT}" != "COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED" ]]; then
               echo "::error::Coolify/PostgreSQL/backup/restore/rollback preflight confirmation is missing."
+              exit 1
+            fi
+            if [[ "${LEGAL_PREFLIGHT}" != "LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED" ]]; then
+              echo "::error::Owner/privacy legal preflight confirmation is missing."
               exit 1
             fi
             if [[ "${RELEASE_CONFIRMATION}" != "DEPLOY BMBD TO PRODUCTION" ]]; then
@@ -237,7 +246,7 @@ jobs:
 
               status, body = get(host, "/terms", "text/html")
               if status != 200 or len(body.strip()) < 100:
-                  raise SystemExit(f"{host} approved terms page is not publicly available; refusing to touch Coolify.")
+                  raise SystemExit(f"{host} terms page is not publicly available; refusing to touch Coolify.")
 
           print("Manual release preflight passed: apex/www health, complete Clover feed, online card checkout configuration and terms page.")
           print("This preflight sends GET requests only; it does not create an order or payment.")
