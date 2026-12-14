@@ -558,3 +558,44 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 ### P2 — après backend et validation
 8. Rewards/cartes-cadeaux/traiteur/ramassage planifié seulement après backend, règles, conditions, capacité et consentements approuvés.
 9. Domaine aliases .ca et fuites Place Afrique/Po Poulet restent tâches multi-marques séparées.
+
+
+## BMBD — file actualisée après contrôle public — 14 décembre 2026 (06:06–06:07 UTC)
+
+### P0 — publication / intégrations
+1. Main `de49859ff134013be00147c92ac01e9a49c52c7f` CI #396 SUCCESS; Deploy #49224487957 SKIPPED. Le SHA public apex + www est encore `2d547be0f50e200a4da926d0d208ee5696ef772a`, pas le dernier code applicatif fusionné `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`. Pas de certification LIVE.
+2. PR #61 reste Draft, 14 ahead / 3 behind, CI #398 SUCCESS. Faire la revue indépendante, synchroniser après décision, puis seulement envisager une release manuelle après attestations pré-vol; main conserve l'ancien workflow automatique. Aucun dispatch/merge/déploiement.
+3. Administrateur : provisionner un credential Coolify strictement limité à l'application BMBD `td7hwku7bjyfq5gb82fotapc`. Sa présence actuelle est inconnue; le dernier contrôle actif historique échouait au credential gate. Ne jamais lire, copier ou consigner la valeur.
+4. Opérateur : pré-vol read-only de l'application Coolify, image/digest, PostgreSQL, migrations, backup, restauration isolée et rollback. Aucun appel Coolify effectué dans la dernière passe.
+5. Marchand / administrateur Clover : rétablir `/api/public/clover-menu` (HTTP 503 observé) et obtenir items/categories/modifier_groups HTTP 200; valider IDs, prix, options obligatoires et parité complète. Ne pas créer de nouveaux articles ou groupes sans preuve marchande.
+6. Ne pas certifier le catalogue mobile à partir du JSON tronqué (1 000 000 / 1 162 594 caractères). Réconcilier 193 annoncés sur l'accueil, 196 sur /menu et le payload API complet; vérifier onlineOrdering/card/interac avant toute affirmation checkout.
+
+### P1 — légal / marque / parcours
+7. Obtenir conditions FR/EN approuvées, délégation Loi 25, inventaire des collectes/tiers et EFVP avant de publier `/terms` (HTTP 404).
+8. Vérifier les boutons EN/ES : les routes directes `/en` et `/es` sont 404, mais les boutons n'ont pas été testés.
+9. Arbitrer l'écart homepage : description SEO desserts vs hero visible poulet/pizza/poutine, alors que la fiche maître décrit BMBD comme crèmerie. Aucun changement visuel sans approbation par item.
+10. Rewards et achat/envoi de cartes-cadeaux restent désactivés; ne pas les activer avant backend, règles, conditions et paiements réellement prêts.
+11. Confirmer 6280 vs ancienne référence 6284 auprès du marchand avant toute modification d'adresse.
+
+### PR de métadonnées existantes — ne pas dupliquer
+- #62 menu/commande : Draft, CI #49223648740 SUCCESS.
+- #63 succursales/récompenses/cartes-cadeaux : Draft, CI #49224579883 SUCCESS.
+- Les deux sont des changements de métadonnées seulement, sans activation de fonctionnalités ni déploiement.
+
+
+## BMBD — actualisation de synchronisation après correction PR #61 — 14 décembre 2026 (06:19 UTC)
+
+- Main courant au contrôle : `4a907679c73756b6f61536e99386cced1af41ecf`. Ce commit modifie uniquement `NOTES.md`; dernier code applicatif fusionné toujours `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`.
+- CI main #? / run [49225926000](https://github.com/takatakca/BMBD.CA/actions/runs/49225926000) : SUCCESS. Deploy [49226027007](https://github.com/takatakca/BMBD.CA/actions/runs/49226027007) : SUCCESS documentaire seulement; `deploy_required=false`, credential, synchronisation, queue, observation Coolify et preuve LIVE SKIPPED. Aucun déploiement applicatif.
+- PR [#61](https://github.com/takatakca/BMBD.CA/pull/61) : OPEN / DRAFT / non fusionnée, HEAD `2132d6558faf47ae9cc70dfe6673c74ecc5efe48`, base `718baf0afe18f3f9d93be12ad70061378272fc2c`; comparaison avec main courant : 18 ahead / 7 behind. CI [49225900506](https://github.com/takatakca/BMBD.CA/actions/runs/49225900506) : SUCCESS 2/2 (qualité/build/tests + PostgreSQL/isolation). La branche candidate est manuelle seulement, n'accepte que `BMBD_COOLIFY_API_TOKEN` (pas de fallback générique), et le rollback revalide la configuration avant PATCH. Le paramètre `cancel_previous=queued` est absent de la branche candidate. Aucune review ni release.
+- PR [#62](https://github.com/takatakca/BMBD.CA/pull/62) : OPEN / DRAFT / non fusionnée, HEAD `acc9a65f93ddbdb692eab688faf0881e3b6753c5`, 4 ahead / 4 behind main courant; CI [49223648740](https://github.com/takatakca/BMBD.CA/actions/runs/49223648740) SUCCESS.
+- PR [#63](https://github.com/takatakca/BMBD.CA/pull/63) : OPEN / DRAFT / non fusionnée, HEAD `3ca5bb657ea7b3297c1445a90f6f5865441f97cb`, 6 ahead / 4 behind main courant; CI [49224579883](https://github.com/takatakca/BMBD.CA/actions/runs/49224579883) SUCCESS.
+- Les trois PR sont sans reviewer demandé. Les branches #62/#63 et #61 doivent être examinées/synchronisées avant toute fusion; aucune CI verte ne constitue une preuve de production.
+- Le contrôle public précédent (06:06 UTC) demeure la dernière preuve directe : health apex/www retourne l'ancien SHA `2d547be0...`; Clover 503; `/terms` 404; catalogue mobile tronqué. Aucun déploiement applicatif n'a eu lieu depuis ce contrôle.
+
+### Prochaines actions inchangées
+1. Revue indépendante des trois brouillons; synchroniser chaque branche avec main selon le diff réel et résoudre les conflits sans écraser le travail existant.
+2. Administrateur : provisionner le secret dédié à portée minimale; sa présence actuelle reste inconnue. Opérateur : pré-vol Coolify/PostgreSQL/migrations/backup/restore/rollback.
+3. Marchand/admin Clover : rétablir les GET items/categories/modifier_groups HTTP 200 et la parité complète; confirmer checkout sans commande ni paiement.
+4. Propriétaire/responsable vie privée : conditions FR/EN, délégation Loi 25, inventaire et EFVP approuvés; publier /terms seulement après.
+5. Recette mobile/langues, arbitrage du texte hero, puis release autorisée et preuve exacte-SHA apex/www.
