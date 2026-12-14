@@ -256,7 +256,7 @@ function OrderPage() {
                     if (m === "delivery") setAddressOpen(true);
                   }}
                   aria-pressed={mode === m}
-                  className={`press-tap inline-flex items-center justify-center gap-2 py-2 text-[0.65rem] font-bold uppercase tracking-widest transition-colors focus-ppp ${
+                  className={`press-tap inline-flex min-h-11 items-center justify-center gap-2 py-2 text-[0.65rem] font-bold uppercase tracking-widest transition-colors focus-ppp ${
                     mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground"
                   }`}
                 >
@@ -285,13 +285,13 @@ function OrderPage() {
                   "Chercher gaufres, gâteaux, boissons…",
                   "Buscar gofres, pasteles, bebidas…",
                 )}
-                className="h-12 min-w-0 flex-1 bg-transparent text-sm outline-none"
+                className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none sm:text-sm"
               />
               {query && (
                 <button
                   onClick={() => changeQuery("")}
                   aria-label={t("Clear search", "Effacer", "Borrar búsqueda")}
-                  className="p-1 focus-ppp"
+                  className="inline-flex h-11 w-11 items-center justify-center focus-ppp"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -300,7 +300,7 @@ function OrderPage() {
                 <button
                   onClick={listening ? voice.stop : voice.start}
                   aria-label={t("Search by voice", "Rechercher par la voix", "Buscar por voz")}
-                  className={`p-1.5 focus-ppp ${listening ? "listening-ring text-primary" : "text-primary"}`}
+                  className={`inline-flex h-11 w-11 items-center justify-center focus-ppp ${listening ? "listening-ring text-primary" : "text-primary"}`}
                 >
                   <Mic className="h-4 w-4" />
                 </button>
