@@ -111,9 +111,7 @@ class CdpClient {
       }
 
       if (message.method === "Fetch.requestPaused") {
-        const params = message.params as
-          | { requestId?: string; request?: { url?: string; method?: string } }
-          | undefined;
+        const params = message.params as { requestId?: string; request?: { url?: string; method?: string } } | undefined;
         const requestId = params?.requestId;
         const url = params?.request?.url ?? "";
         const method = (params?.request?.method ?? "GET").toUpperCase();
