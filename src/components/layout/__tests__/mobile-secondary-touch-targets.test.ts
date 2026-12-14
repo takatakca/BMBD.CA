@@ -44,5 +44,4 @@ describe("BMBD mobile secondary touch targets", () => {
       "pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden",
     );
   });
-
 });
