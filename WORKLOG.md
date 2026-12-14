@@ -943,3 +943,14 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Aucune action de production, commande, paiement, email/draft, reset, secret, DNS, déploiement, merge ou approbation.
 
 **Verdict : NO-GO / NON CERTIFIÉ 100 % LIVE.**
+
+
+## Cycle 4 — correction lint de la preuve test-only — 14 décembre 2026
+
+- PR #64 reste OPEN / DRAFT / TEST ONLY, branche `test/bmbd-checkout-public-proof-20261214`, base `dc89b6bf02964bba3ac8b2996655f9ee7452a839`. Le HEAD final de ce cycle est `bcbb0f066b6634a1555affb75dd641560545d1f1`.
+- CI #475 / `49243742370` a échoué sur deux problèmes Prettier du test `bmbd-mobile-catalog-proof.test.ts`. Le premier correctif `d2de5367d1ddae003625cd9cb3cd45da569fcd63` a retiré les parenthèses de `min > 0`, mais CI #480 / `49244169231` a encore échoué sur la mise en forme de `brand.rails.every`: Prettier demandait que `(rail) =>` suive `brand.rails.every(` et que l'expression reste sur la même ligne.
+- Correction strictement de formatage dans le même fichier, commit `bcbb0f066b6634a1555affb75dd641560545d1f1`; relire après écriture : le snippet correspond à la forme attendue, sans changement de logique applicative.
+- CI exacte #484 / run `49245104524`, HEAD `bcbb0f066b6634a1555affb75dd641560545d1f1` : COMPLETED / SUCCESS, 2/2. PostgreSQL schema/tenant isolation SUCCESS; build Nitro, TypeScript, lint, tests security/order/brand/integration et safeguards Coolify offline SUCCESS.
+- CI PR #61 #479 / `49244036881` sur HEAD `bdfd836f5eb27546ac65f075a209596e39174ccf` : COMPLETED / SUCCESS 2/2; ce résultat valide seulement le harnais et les tests offline.
+- Main au checkpoint : `1bbdfeb80c58bbd2bd4b9daf0b2ceafbc43a81e1`; CI #483 / `49245053465` SUCCESS 2/2. CD #422 / `49245071721` SKIPPED (job deploy sauté, zéro étape). Les CD #419–#421 sur des événements amont annulés ou non admissibles ont aussi été SKIPPED; aucun accès Coolify/secret, synchronisation, déploiement ou preuve LIVE.
+- PR #64 reste non fusionnée et test-only; sa CI verte ne certifie ni commande ni paiement, ni /terms, ni Clover, ni le SHA de production. Aucun merge, dispatch, commande, paiement, email, reset, secret, DNS ou changement production.
