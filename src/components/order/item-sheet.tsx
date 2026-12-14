@@ -98,7 +98,7 @@ export function ItemSheet({
                 if (favourited) removeFavourite(item.id);
                 else addFavourite(item.id);
               }}
-              className="flex h-9 w-9 items-center justify-center border border-border bg-background/85 backdrop-blur-sm focus-ppp hover:border-primary"
+              className="flex h-11 w-11 items-center justify-center border border-border bg-background/85 backdrop-blur-sm focus-ppp hover:border-primary"
             >
               <Heart
                 className={`h-4 w-4 transition-all duration-200 ${
@@ -110,7 +110,7 @@ export function ItemSheet({
               ref={closeButton}
               onClick={onClose}
               aria-label={t("Close", "Fermer")}
-              className="border border-border bg-background/85 p-2 focus-ppp"
+              className="inline-flex h-11 w-11 items-center justify-center border border-border bg-background/85 focus-ppp"
             >
               <X className="h-4 w-4" />
             </button>
@@ -298,7 +298,7 @@ export function ItemSheet({
               <button
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
                 aria-label={t("Decrease quantity", "Diminuer la quantité")}
-                className="p-3 focus-ppp"
+                className="flex h-11 w-11 items-center justify-center focus-ppp"
               >
                 <Minus className="h-4 w-4" />
               </button>
@@ -311,7 +311,7 @@ export function ItemSheet({
               <button
                 onClick={() => setQty((q) => Math.min(20, q + 1))}
                 aria-label={t("Increase quantity", "Augmenter la quantité")}
-                className="p-3 focus-ppp"
+                className="flex h-11 w-11 items-center justify-center focus-ppp"
               >
                 <Plus className="h-4 w-4" />
               </button>
