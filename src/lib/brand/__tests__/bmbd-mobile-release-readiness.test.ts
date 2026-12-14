@@ -36,9 +36,9 @@ function parseJson<T>(body: string): T {
 
 describe("BMBD mobile exact-SHA release-readiness probe", () => {
   it("collects anonymous GET-only evidence for apex and www", async () => {
-    const expectedSha = process.env.BMBD_EXPECTED_LIVE_SHA?.trim().toLowerCase() || null;
-    const requireClover = process.env.BMBD_REQUIRE_CLOVER === "1";
-    const requireTerms = process.env.BMBD_REQUIRE_TERMS === "1";
+    const expectedSha = process.env["BMBD_EXPECTED_LIVE_SHA"]?.trim().toLowerCase() || null;
+    const requireClover = process.env["BMBD_REQUIRE_CLOVER"] === "1";
+    const requireTerms = process.env["BMBD_REQUIRE_TERMS"] === "1";
     if (expectedSha) expect(expectedSha).toMatch(/^[a-f0-9]{40}$/);
 
     const hosts = ["bmbd.ca", "www.bmbd.ca"] as const;
