@@ -50,6 +50,11 @@ type CatalogObservation = {
   brandCount: number;
   orderableCount: number;
   orderableWithoutModifiers: number;
+  orderableWithoutModifierItems: Array<{
+    id: string;
+    categoryId: string;
+    name: { fr: string; en: string };
+  }>;
   checkout: MobileCatalog["checkout"];
   contract: unknown;
 };
@@ -166,6 +171,9 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
   };
   const contractSha256 = createHash("sha256").update(JSON.stringify(contract)).digest("hex");
   const orderableItems = catalog.items.filter((item) => item.orderable);
+  const orderableWithoutModifierItems = orderableItems
+    .filter((item) => item.modifierGroups.length === 0)
+    .map(({ id, categoryId, name }) => ({ id, categoryId, name }));
 
   return {
     host,
