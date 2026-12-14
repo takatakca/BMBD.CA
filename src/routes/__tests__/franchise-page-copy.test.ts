@@ -7,9 +7,7 @@ const giftCards = readFileSync(new URL("../gift-cards.tsx", import.meta.url), "u
 
 describe("franchise metadata and non-transactional offers", () => {
   it("does not overwrite franchise titles with BMBD titles during hydration", () => {
-    expect(root).toContain(
-      'const title = bmbdPageTitle(pathname, lang as "en" | "fr" | "es")',
-    );
+    expect(root).toContain('const title = bmbdPageTitle(pathname, lang as "en" | "fr" | "es")');
     expect(root).toContain('if (brand.id === "bmbd" && title) document.title = title;');
     expect(root).toContain("const brand = useBrand()");
   });
