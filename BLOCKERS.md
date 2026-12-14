@@ -1014,3 +1014,13 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Aucun courriel/draft, achat, paiement, commande, login, reset, merge, approbation, workflow_dispatch, déploiement, migration, secret lu/modifié, DNS/Coolify/Clover muté, ni action sur inntime.ca ou Délices d'Aden.
 
 **Verdict : NO-GO / NON CERTIFIÉ 100 % LIVE.** Les tests mobiles montrent un rendu sans overflow sur deux viewports simulés; ils ne réparent pas les défauts de checkout/Clover/terms et ne prouvent pas le candidat app LIVE.
+
+
+## Cycle 5 — revue exacte du diff PR #61 — 14 décembre 2026
+
+- Comparaison GitHub entre main `4b3e48f015e9364966d57a7170b029bbccb9a536` et HEAD PR #61 `bdfd836f5eb27546ac65f075a209596e39174ccf` : status `diverged`, 33 commits ahead / 6 behind, 5 fichiers changés, aucune possibilité de considérer la branche comme déjà synchronisée.
+- Diff exact sur `BLOCKERS.md` : 0 addition / 114 suppressions. Diff exact sur `HANDOFF.md` : 0 addition / 114 suppressions. Les deux fichiers perdent chacun le bloc « Reprise vérifiée — 14 décembre 2026 » (historique main, CI/CD, LIVE, conditions de vente/Loi 25, Drive, gouvernance et procédure de clôture). Le workflow manuel et tests offline ne remplacent pas ce contenu historique.
+- PR #61 reste OPEN / DRAFT / non fusionnée, sans review, `mergeable=false`. Les jobs CI #479 SUCCESS 2/2 prouvent uniquement le build et les garde-fous offline; ils ne réconcilient pas les suppressions de notes.
+- Action sûre réalisée : lecture complète du patch cumulatif et comparaison avec la tête main courante; aucun changement de branche, rebase, force-push, merge ou suppression de note. Conserver l'état de main comme référence.
+- Prochaine étape précise propriétaire/mainteneur : restaurer ou déplacer explicitement ces sections historiques dans la branche PR #61, comparer le diff final à main, puis demander une revue séparée. Aucun changement de workflow release ou approbation ne doit être accepté avant cela.
+- Main CI #486 / run `49245338527` sur SHA `4b3e48f015e9364966d57a7170b029bbccb9a536` : COMPLETED / SUCCESS 2/2. CD #425 / `49245363706` : COMPLETED / SKIPPED; aucun déploiement déclenché.
