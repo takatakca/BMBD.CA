@@ -130,16 +130,19 @@ Les composants courants présentent des indices positifs : en-tête avec aria-la
 - Secret Coolify actuel : statut inconnu; aucun secret ni valeur n'a été lu.
 - Aucune décision de Matt n'est présumée.
 
-## Deuxième passe — re-vérification fraîche après ce relevé
+## Deuxième passe — re-vérification fraîche après le premier commit de note
 
-Les contrôles suivants sont à relire après le commit de cette note et à consigner dans le commentaire terminal de continuité si une nouvelle exécution est produite :
-1. HEAD main et parent du commit doc.
-2. Read-back du présent fichier et du SHA du blob.
-3. CI push exacte associée au commit de note (ne pas présumer du résultat).
-4. CD associé : vérifier explicitement que credential, synchronisation, queue, observation et preuve LIVE sont SKIPPED si le changement reste doc-only.
-5. Liste des PR ouvertes et l'état de l'issue #20; ne pas toucher aux PR A/B.
-6. Relecture publique GET des pages principales; distinguer ce qui est lisible du lecteur des endpoints qui ne répondent pas au lecteur.
-7. Recontrôle du catalogue Google Drive; ne pas déclarer de sync si le statut reste désactivé.
+**Effectuée après le commit initial `c4d6434ab4f6230b24484f59809563aef453a1fc`, le 14 décembre 2026 :**
+
+1. HEAD main relu : `c4d6434ab4f6230b24484f59809563aef453a1fc`; le commit de note est la tête et porte uniquement ce rapport.
+2. Read-back de `PUBLIC-AUDIT-ANGLE-C-2026-12-14.md` : blob `3921bc1d043a5d618661ae375ec2922874c575ea`, 182 lignes; claim angle C présent et section de seconde passe présente.
+3. CI push #623 / run `49302370868`, SHA exact `c4d6434ab4f6230b24484f59809563aef453a1fc` : COMPLETED / SUCCESS, 2/2 jobs. PostgreSQL/isolation et qualité (build, TypeScript, lint, tests, garde-fous Coolify offline) SUCCESS.
+4. CD #563 / run `49302531985`, même SHA : workflow COMPLETED / SUCCESS documentaire seulement. « Check Coolify deployment credential », « Synchronize BMBD inline Dockerfile », « Queue forced BMBD deployment », « Observe Coolify deployment » et « Prove exact LIVE SHA... » sont tous SKIPPED; « Record documentation-only change without deploying production » est SUCCESS. **Aucun déploiement effectué.**
+5. File relue : 20 PR ouvertes / 20 Draft; #61–#63 et #73–#75 conservent leurs HEAD/base documentés. Issue #20 reste OPEN à 122 commentaires; aucun nouvel issue/commentaire n'a été créé pour angle C.
+6. GET public relu après écriture : `/` annonce 193 articles; `/menu` affiche 17 catégories / 196 produits; `/order` affiche 17 catégories / 16 desserts; `/locations` affiche NDG 6280 Somerled et Saint-Léonard 5839 Jean-Talon E, les deux avec horaires publiés 11 h–23 h. `/healthz`, `/api/public/clover-menu` et `/terms` demeurent inaccessibles au lecteur web; aucun statut HTTP nouveau n'est déduit.
+7. Google Drive reconsulté : `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; aucune sync/read-back possible.
+
+Aucun changement de production ou de PR n'a eu lieu entre les deux passes. Cette seconde passe vérifie le commit de rapport et le comportement du CD documentaire; elle ne prouve toujours pas le SHA servi en production.
 
 ## Queue décisionnelle / prochaine reprise
 
@@ -178,4 +181,4 @@ Les contrôles suivants sont à relire après le commit de cette note et à cons
 - Les résultats du présent audit ne donnent aucun pourcentage global pondéré; critères de pondération non établis.
 - Attribution de continuité : Taktak (texte, non signature cryptographique, non approbation Matt).
 
-**État à la fin de l'audit pré-écriture : NON FINALISÉ / NO-GO / 100 % LIVE NON CERTIFIÉ.**
+**État de décision après la seconde passe : NON FINALISÉ / NO-GO / 100 % LIVE NON CERTIFIÉ.**
