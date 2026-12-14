@@ -21,6 +21,7 @@ describe("BMBD mobile navigation stacking", () => {
     expect(header).toContain("aria-expanded={open}");
     expect(header).toContain('aria-controls="mobile-navigation"');
     expect(header).toContain('id="mobile-navigation"');
+    expect(header).toContain("hidden={!open}");
   });
 
   it("closes the mobile menu with Escape and restores toggle focus", () => {
