@@ -1091,3 +1091,11 @@ Verdict: NO-GO / NON CERTIFIÉ 100% LIVE. No weighted whole-project percentage i
 - **Accessibility/performance:** source positives documented, but no live WCAG/axe/screen-reader or Lighthouse/CrUX/Core Web Vitals results. Do not represent as passed.
 - **Content/provider reconciliation:** 193 home count vs 196 menu count; BMBD Direct CTA vs checkout fail-closed path/phone ordering; site hours/address vs Uber Eats listing; legal entity 5837 Jean-Talon vs Saint-Léonard store 5839; /support/ old crawler snapshot vs current /support page. Owner/provider review required.
 - Evidence and prioritized queue: `PUBLIC-AUDIT-ANGLE-B-2026-12-14.md`. No code/prod/edge/Coolify changes, no order/payment, no email. Drive unavailable.
+
+
+## Pointeur Cycle 10 / angle C — 14 décembre 2026
+- Rapport canonique : PUBLIC-AUDIT-ANGLE-C-2026-12-14.md (20 cycles + seconde passe). Ne pas créer un claim angle C duplicatif.
+- Main pré-pointeur 4a721eb8e683ec62bc5b5e6798c9f414d70c51fb; CI #624 49302663458 SUCCESS 2/2; CD #564 49302846771 SUCCESS doc-only, steps de credential/sync/queue/observe/exact-LIVE SKIPPED.
+- Release gate et secrets restent non résolus; le workflow garde des références génériques; PR #61 Draft, review/decision owner requise. Aucun secret lu.
+- Issue #20 OPEN; PR #73/#74/#75 Draft, sans revue, #75 test-only; Clover 503 et /terms 404 restent preuves historiques, non fraîches; Drive désactivé.
+- Verdict NON FINALISÉ / NO-GO 100 % LIVE.

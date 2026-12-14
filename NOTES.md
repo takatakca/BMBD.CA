@@ -737,3 +737,7 @@ Rapport complet : `PUBLIC-AUDIT-ANGLE-B-2026-12-14.md`.
 - A : PR #73/#74/#75, Draft et non modifiées. B ne duplique pas leur portée.
 - Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune synchronisation.
 - Site non certifié 100% LIVE; détails, URLs et limites exactes dans le rapport.
+
+
+## BMBD LIVE — Cycle 10 / angle C — rapport canonique — 14 décembre 2026
+Le claim existant et sa seconde passe sont consignés dans PUBLIC-AUDIT-ANGLE-C-2026-12-14.md (20 cycles indépendants). Main avant ce pointeur 4a721eb8e683ec62bc5b5e6798c9f414d70c51fb; CI #624 49302663458 SUCCESS 2/2; CD #564 49302846771 SUCCESS documentaire seulement, étapes Coolify et exact-SHA SKIPPED. P0 issue #20 OPEN; aucune décision de Matt supposée. Drive indisponible. NON FINALISÉ / NO-GO.

@@ -841,3 +841,13 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 8. **P3 accessibility:** after PR #74, full WCAG/axe, keyboard, reader, zoom and form/error-state audit; do not duplicate its mobile target/focus work.
 9. **P3 performance:** collect Lighthouse/CrUX/Core Web Vitals and mobile transfer budgets before optimization.
 10. Verify /support/ vs /support trailing-slash redirect/canonical and www vs apex via actual GET/HEAD. Audit report: `PUBLIC-AUDIT-ANGLE-B-2026-12-14.md`.
+
+
+## Continuité — Cycle 10 / angle C — pointeur — 14 décembre 2026
+1. Reprendre le rapport PUBLIC-AUDIT-ANGLE-C-2026-12-14.md comme source canonique; il contient déjà 20 cycles, la seconde passe, les limites et la queue P0–P3.
+2. P0: Matt / admin autorisé décide séparément du credential Coolify dédié et de l'autorisation de release; aucune décision ou valeur de secret présumée.
+3. P1: marchand/opérateur résout feed Clover 503, flags checkout, DB/backup/restore/rollback; garder fail-closed et aucun test de commande/paiement réel.
+4. P1: responsable corporatif/légal/privacy fournit délégation signée, inventaire final, EFVP et conditions FR/EN approuvées avant /terms.
+5. P2: revue humaine des PR #73/#74; #75 reste TEST ONLY; aucune fusion des drafts sans autorisation explicite.
+6. P2/P3: valider routes SEO/robots/sitemap et headers edge; audit WCAG et mesures Lighthouse/Core Web Vitals à effectuer uniquement avec accès autorisé.
+7. Admin: activer Drive avant sync/read-back.

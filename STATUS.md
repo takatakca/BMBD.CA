@@ -740,3 +740,10 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - Pages lues : /, /menu, /order, /offers, /locations, /about, /contact, /faq, /rewards, /gift-cards, /help, /support et /privacy.html. /robots.txt, /sitemap.xml et plusieurs endpoints n'ont pas été lisibles au lecteur public; ne pas en déduire 404.
 - B : sitemap source incomplet pour routes éditoriales candidates; métadonnées encore EN sur plusieurs pages FR; HSTS/Permissions-Policy absents du helper applicatif mais présence edge inconnue; performance réelle et audit WCAG restent non mesurés. Réconciliation des heures/adresse/availability Uber Eats, compteurs catalogue, copy checkout et adresse légale en attente.
 - Drive non disponible : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Aucun changement de code/prod, Coolify, DNS, paiement ou commande. NON FINALISÉ.
+
+
+## Cycle 10 / angle C — état canonique — 14 décembre 2026
+- Rapport de référence : PUBLIC-AUDIT-ANGLE-C-2026-12-14.md (20 contrôles indépendants, seconde passe, queue décisionnelle).
+- Main avant ce rattachement : 4a721eb8e683ec62bc5b5e6798c9f414d70c51fb; CI #624 / 49302663458 SUCCESS 2/2; CD #564 / 49302846771 SUCCESS documentaire, étapes Coolify et preuve LIVE SKIPPED.
+- Le claim angle C existe déjà dans le rapport; ne pas en créer un autre ni modifier les PR des angles précédents.
+- Issue #20 OPEN; Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. NON FINALISÉ / NO-GO.

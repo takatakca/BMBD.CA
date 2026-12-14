@@ -733,3 +733,12 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - Public content flags for owner review: 193 home vs 196 menu count; BMBD Direct CTA vs checkout fail-closed/phone ordering; Uber Eats listing's hours/address/availability differ from site data; legal address 5837 vs Saint-Léonard location 5839; /support/ stale crawler result vs current /support link. See report for exact URLs and careful qualifications.
 - Google Drive connector remains `DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`; no Drive read/write/read-back. No email, order, payment, reset, secret access, production mutation, Coolify action, deploy or restart.
 - Verdict: NON FINALISÉ / NO-GO 100% LIVE. Continue with angle-B queue in the audit report after authorized owner confirmation and after angle-A PR scope is resolved.
+
+
+## Cycle 10 / angle C — rapport canonique et reprise — 14 décembre 2026
+- Claim déjà enregistré sans doublon dans PUBLIC-AUDIT-ANGLE-C-2026-12-14.md (20 cycles indépendants + seconde passe); cette note est un pointeur de continuité, pas un second claim.
+- Main avant ce rattachement : 4a721eb8e683ec62bc5b5e6798c9f414d70c51fb. Le rapport a été créé sur c4d6434ab4f6230b24484f59809563aef453a1fc puis sa seconde passe consignée par 4a721eb8e683ec62bc5b5e6798c9f414d70c51fb.
+- CI #624 / run 49302663458 sur 4a721eb8e683ec62bc5b5e6798c9f414d70c51fb : SUCCESS 2/2. CD #564 / run 49302846771 : SUCCESS documentaire seulement; credential, sync, queue, observe et preuve LIVE SKIPPED. Aucun déploiement.
+- Issue #20 reste OPEN, 122 commentaires. PR #73/#74/#75 restent OPEN/DRAFT, sans review; PR #75 TEST ONLY / DO NOT MERGE OR DEPLOY. Aucun PR ni issue modifié.
+- Google Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune sync ni read-back.
+- Voir le rapport canonique pour les SHAs, PR, logs exacts, public routes, sécurité, SEO, accessibilité, performance, limitations, risques et queue. NON FINALISÉ / NO-GO.

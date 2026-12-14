@@ -1030,3 +1030,11 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - Provider/content cross-checks documented: counts 193 vs 196; Uber Eats hours/postal/delivery availability differ from site; legal address vs location address; current /support link versus stale /support/ crawler result. No correction assumed.
 - Parallel angle A only: Draft #73, #74, #75; left untouched. All production and commercial actions untouched. Drive remains disabled. No email, order/payment or deployment.
 - Verdict NON FINALISÉ. Follow-up queue appended to TASK-QUEUE.md.
+
+
+## Cycle 10 / angle C — rattachement du rapport — 14 décembre 2026
+- Claim canonique trouvé dans PUBLIC-AUDIT-ANGLE-C-2026-12-14.md; 20 cycles read-only et seconde passe déjà consignés. Aucun deuxième rapport ou PR n'a été créé.
+- Read-back rapport au SHA 4a721eb8e683ec62bc5b5e6798c9f414d70c51fb : blob 2af5ea1b127f0972feda86dca3fabf8c76e23d06, 185 lignes.
+- CI #624 / run 49302663458 : COMPLETED/SUCCESS 2/2. CD #564 / run 49302846771 : COMPLETED/SUCCESS mais documentation-only, tous les steps Coolify/deploy/observe/exact-SHA SKIPPED; log final confirme que production reste sur le dernier SHA applicatif vérifié.
+- Issue #20 OPEN / 122 commentaires; les 20 PR snapshot restent Draft; #73/#74/#75 non revues et intouchées. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false.
+- Aucun changement de code/PR, de workflow, de production, Coolify, DNS, DB, Clover, secret; aucun email, achat, commande, paiement, reset ou logout.
