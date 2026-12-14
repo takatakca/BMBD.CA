@@ -76,7 +76,7 @@ export function ItemSheet({
         role="dialog"
         aria-modal="true"
         aria-label={name}
-        className="flex max-h-[92dvh] w-full max-w-2xl flex-col border border-border bg-card promo-in"
+        className="flex max-h-[92dvh] w-full max-w-2xl flex-col border border-border bg-card pb-[env(safe-area-inset-bottom)] promo-in"
       >
         <div className="relative min-h-14">
           <MenuImage
