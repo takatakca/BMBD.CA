@@ -729,3 +729,66 @@ Les pages ci-dessous ont été récupérées par le lecteur Web durant ce contr�
 5. Contrôle de production #322 et #323 : les deux échouent au credential gate Coolify; aucun PATCH/POST Coolify, sync ou queue. #323 prouve aussi que le health public sert encore `2d547be0...`, pas `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`.
 6. Sonde publique GET-only #379 / 49210321320 : health apex/www 200, Clover 503, /terms 404, catalogue 193/17, flags checkout false, menu 17/196, deux gâteaux avec zéro groupe dans la projection publique. Aucune commande/paiement.
 7. Aucune correction autonome ne peut rendre le site LIVE sans provisioning admin Coolify et rétablissement Clover. Les prochains gestes sont listés dans TASK-QUEUE et HANDOFF.
+
+
+## BMBD — WORKLOG continuation / vérification PR #61 — 14 décembre 2026
+
+- Relu le journal Drive BMBD et le checkpoint GitHub issue #20 avant toute action; confirmé le dépôt `takatakca/BMBD.CA` et la branche `main`.
+- Vérifié main `718baf0afe18f3f9d93be12ad70061378272fc2c` (notes-only), CI push #386 SUCCESS 2/2, dernier code applicatif fusionné connu `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`. Deploy #330 / 49219737482 = SKIPPED; CD applicatif #323 / 49212454408 = FAILED au credential gate avec le message exact de secret Coolify manquant. Présence actuelle du secret non vérifiée.
+- Recontrôlé PR #61 : OPEN/DRAFT, non fusionnée, HEAD `3e8a8315ca657547cdb0cd913c681e565750d282`, base `718baf0...`, aucune review; CI #391 / 49219651878 SUCCESS 2/2. Le dernier commit ne modifie que le test de déploiement. Aucune approbation opérationnelle n'est apparue.
+- Lu le workflow de release manuel sur la branche PR #61 et la liste des routes : le workflow exige pré-vol Coolify/DB/backup/restore/rollback, documents légaux approuvés, Clover complet et checkout mobile actif avant toute écriture Coolify; il vérifie une route candidate `/terms`, absente de `src/routes` et de `src/routeTree.gen.ts`. Le workflow n'est pas sur main tant que la PR reste Draft/non fusionnée.
+- Contrôle public en lecture seule : accueil BMBD accessible (193 articles annoncés); `/menu` accessible (17 catégories / 196 produits). Rewards en préparation et achat en ligne des cartes-cadeaux indisponible. Ces lectures ne prouvent pas Clover/checkout.
+- Tentatives de lecture publique de `/healthz`, `/api/public/clover-menu` et `/terms` non concluantes dans cette passe : lecteur web inaccessible; curl runtime DNS exit 6 / HTTP 000. Dernière preuve HTTP brute antérieure au journal, 00 h 09 HNE : health 200 sur ancien SHA `2d547be0...`, Clover 503, `/terms` 404; état non remesuré.
+- Aucun changement applicatif, aucun merge/review, aucun dispatch, aucun déploiement, aucun rerun manuel, aucun secret lu/modifié, aucune migration, mutation DNS/Coolify/Clover, commande, achat, paiement, reset, courriel ou envoi externe. Aucune modification à d'autres projets.
+- Prochaine reprise : obtenir le secret app-scoped via administrateur, pré-vol Coolify/DB/backup/rollback, rétablir Clover et la parité, obtenir les textes et validations Loi 25/EFVP puis ajouter `/terms`, faire examiner PR #61, et seulement ensuite effectuer une release explicitement autorisée avec preuve exact-SHA apex/www et vérification sans soumission de commande.
+
+**Verdict de la phase : BMBD reste NON CERTIFIÉ 100 % LIVE / NO-GO production.**
+
+## BMBD — WORKLOG follow-up sécurité release — 14 décembre 2026
+
+- Repris la PR #61 existante, sans nouvelle PR ni duplication. Le contrôle a révélé que le workflow candidat permettait encore un déploiement automatique via `workflow_run`, en contournant les attestations de `workflow_dispatch`; le main actuel conserve cette ancienne voie jusqu'à revue/merge.
+- Modifié uniquement sur la branche Draft `codex/bmbd-manual-release-gate-20261214` : suppression du trigger `workflow_run`, release manuelle uniquement depuis main avec les trois confirmations exactes, deux recontrôles du SHA main (avant première mutation Coolify et avant queue), tests de régression correspondants.
+- Nouveau HEAD PR : `f0272045a86e483e72bcb0c7958727b7baa85909`. CI PR #393 / 49221312924 SUCCESS 2/2. PR demeure OPEN/DRAFT, sans review et non fusionnée. Aucun déploiement déclenché depuis cette PR.
+- Main `2b93fde0317be2035e8c00f66339a5bae2f6d29e`; CI #392 SUCCESS. Deploy #331 SUCCESS uniquement documentaire : credential/sync/queue/observe/preuve LIVE SKIPPED; aucun changement Coolify ni déploiement.
+- Le candidat ne contient toujours pas de route `/terms`; le pré-vol requiert Clover complet HTTP 200 et checkout mobile actif avant écriture Coolify. Les textes légaux et attestations Loi 25/EFVP manquent. Les dernières tentatives GET brutes consignées dans Drive à 00:31:36 HNE ont échoué DNS/timeout (HTTP 000); les anciens statuts bruts 00:09 restent health ancien SHA 200, Clover 503, terms 404.
+- Aucun review/merge, workflow_dispatch, déploiement, secret lu/modifié, migration, mutation DNS/Coolify/Clover, commande, achat, paiement, reset, courriel ou envoi externe. Aucun autre projet touché.
+
+**Résultat : hardening de la voie de release préparé et CI verte; BMBD reste NON CERTIFIÉ 100 % LIVE.**
+
+## BMBD — WORKLOG CI #394 / #395 et synchronisation finale — 14 décembre 2026
+
+- PR #61 a avancé de `f0272045a86e483e72bcb0c7958727b7baa85909` à `8726160afbe97bc3d08e319f2213325e9c41a9a1`; ajout de tests offline fail-closed pour dérive SHA, réponse GitHub malformée, SHA absent et erreur réseau avant mutation/queue. CI PR #394 / 49221622440 SUCCESS 2/2.
+- Vérification PR : toujours OPEN/DRAFT, non fusionnée, aucune review; workflow branch contient `workflow_dispatch` seulement, aucun `workflow_run`, et deux gardes SHA. Aucun run Deploy pour la tête PR.
+- Main notes-only `df298247a9a671473fa3f51daa2ae7271c51c156`; CI #395 / 49221717639 SUCCESS 2/2. Deploy #334 / 49221835143 SUCCESS documentaire, mais credential/sync/queue/observe/proof exact-LIVE SKIPPED. Aucun déploiement.
+- Main conserve l'ancien workflow automatique jusqu'à revue/merge de PR #61. La PR Draft ne peut pas être fusionnée ni mise en production sans décision/review propriétaire. Aucun avis opérationnel n'est apparu.
+- Live demeure non certifié : public accueil/menu lisibles seulement; API brutes non remesurées (dernière sonde 00:36:32 HNE DNS/timeout, HTTP 000); anciens statuts 00:09 health ancien SHA 200, Clover 503, terms 404. Route /terms absente; Clover, checkout, conformité et preuve exacte-SHA restent bloqués.
+- Aucune action de production, aucun secret lu/modifié, aucun email, envoi externe, commande, achat, paiement, reset ou intervention sur un autre projet.
+
+**Verdict : hardening et CI terminés sur la branche Draft; BMBD reste NON CERTIFIÉ 100 % LIVE.**
+
+## BMBD — contrôle indépendant LIVE et benchmark concurrent — 14 décembre 2026 (observations 06:06–06:07 UTC)
+
+### État GitHub exact
+- Main observé : `de49859ff134013be00147c92ac01e9a49c52c7f`. Dernier commit applicatif fusionné consigné : `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`.
+- CI main #396 / run [49221947406](https://github.com/takatakca/BMBD.CA/actions/runs/49221947406) : SUCCESS 2/2.
+- Dernier workflow Deploy #? / run [49224487957](https://github.com/takatakca/BMBD.CA/actions/runs/49224487957) : COMPLETED / SKIPPED, aucun job de déploiement exécuté. Le précédent run [49222029018](https://github.com/takatakca/BMBD.CA/actions/runs/49222029018) était documentaire seulement. Aucun déploiement applicatif n'est prouvé.
+- PR [#61](https://github.com/takatakca/BMBD.CA/pull/61) : OPEN / DRAFT / non fusionnée, HEAD `defd8f95212d0d1231fc061dfaad83f0ca01cb3b`, 14 commits ahead / 3 behind main, CI [49222991783](https://github.com/takatakca/BMBD.CA/actions/runs/49222991783) SUCCESS 2/2. Le candidat contient un workflow de release manuelle avec attestations et rollback compensatoire; main conserve encore l'ancien `workflow_run`. Aucun dispatch ni review.
+- PR [#62](https://github.com/takatakca/BMBD.CA/pull/62) : OPEN / DRAFT / non fusionnée, HEAD `acc9a65f93ddbdb692eab688faf0881e3b6753c5`, 4 ahead / 0 behind, CI [49223648740](https://github.com/takatakca/BMBD.CA/actions/runs/49223648740) SUCCESS 2/2.
+- PR [#63](https://github.com/takatakca/BMBD.CA/pull/63) : OPEN / DRAFT / non fusionnée, HEAD `3ca5bb657ea7b3297c1445a90f6f5865441f97cb`, 6 ahead / 0 behind, CI [49224579883](https://github.com/takatakca/BMBD.CA/actions/runs/49224579883) SUCCESS. Métadonnées françaises des pages succursales, récompenses et cartes-cadeaux seulement. Aucun changement visuel ou activation.
+- Ne pas fusionner ces brouillons ni déployer sur la seule base d'une CI verte. #61 doit être revue et synchronisée (3 commits derrière); #62/#63 restent indépendantes.
+
+### Vérification publique indépendante, GET seulement
+- `https://bmbd.ca/healthz` et `https://www.bmbd.ca/healthz` ont retourné le JSON `status=ok`, `service=bmbd`, SHA servi `2d547be0f50e200a4da926d0d208ee5696ef772a` sur les deux hôtes. Ce SHA est différent du dernier commit applicatif fusionné `c392a781...`.
+- `/api/public/clover-menu` : HTTP 503. `/terms` : HTTP 404.
+- `/api/mobile/v1/catalog` : JSON reçu, `generatedAt=2026-12-14T06:06:40.890Z`; extraction coupée à 1 000 000 sur 1 162 594 caractères. Ne pas certifier le compte total, les drapeaux checkout ou la parité à partir de ce payload tronqué.
+- Pages publiques consultées : accueil = 193 articles annoncés; `/menu` = 17 catégories / 196 produits; `/order` = 16 desserts en premier. L'accueil a une description SEO « desserts » mais le texte visible du hero dit « poulet · pizza · poutine »; la fiche maître Drive définit BMBD comme une crèmerie. Écart de marque/contenu à arbitrer, sans changement visuel dans cette passe.
+- `/privacy.html`, `/data-deletion.html`, `/offers`, `/rewards`, `/gift-cards`, `/locations` accessibles. Rewards n'est pas actif; l'achat/envoi web des cartes-cadeaux n'est pas actif. Les routes directes `/en` et `/es` retournent 404; les boutons de langue n'ont pas été cliqués, leur fonctionnement reste à vérifier.
+- Les adresses publiques sont NDG 6280 av. Somerled et Saint-Léonard 5839 rue Jean-Talon E. Une ancienne référence 6284 reste non résolue; aucune adresse modifiée.
+
+### Concurrent direct — La Diperie
+- Recontrôle du site officiel français et de son menu : [site](https://ladiperie.com/fr/) · [menu](https://ladiperie.com/fr/menu/). La marque met de l'avant la personnalisation base / trempage / garnitures, les crèmes glacées et sorbets, gaufres, desserts, options végétaliennes, traiteur, commande en ligne avec ramassage planifié, cartes-cadeaux et programme de loyauté.
+- Les conditions officielles du programme décrivent le partenariat Paystone / DATACANDY et une récompense liée aux achats ([conditions FR](https://ladiperie.com/wp-content/uploads/2025/12/2025-05-08-LOYALTY-TCs-REWARDS-La-Diperie-FR.pdf)). BMBD a déjà 16 desserts en tête du parcours `/order`, mais Rewards, cartes-cadeaux, traiteur et les options produits ne sont pas tous certifiés en production. Le feed Clover 503 empêche la validation des options/modificateurs réels; aucune allégation alimentaire ne doit être ajoutée sans matrice approuvée.
+
+### Actions et verdict
+- Aucun appel Coolify, lecture/écriture de secret, mutation Clover/DNS, merge, dispatch, déploiement, login, commande, achat, paiement, courriel ou envoi externe effectué.
+- **BMBD reste NON CERTIFIÉ 100 % LIVE / NO-GO production.** Prochaines étapes : review et synchronisation contrôlée de #61; credential Coolify app-scoped provisionné par administrateur (présence actuelle inconnue); pré-vol Coolify/PostgreSQL/migrations/backup/restore/rollback; Clover GET 200 + parité complète; conditions FR/EN, délégation Loi 25, inventaire et EFVP approuvés avant `/terms`; test mobile/langues et preuve exact-SHA apex/www après release autorisée.
