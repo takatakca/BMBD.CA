@@ -12,7 +12,10 @@ if (!sourceCommit || !/^[0-9a-f]{40}$/.test(sourceCommit)) {
 }
 
 const routeSource = await readFile(new URL("../src/routes/menu.tsx", import.meta.url), "utf8");
-const storeSource = await readFile(new URL("../src/context/ppp-store.tsx", import.meta.url), "utf8");
+const storeSource = await readFile(
+  new URL("../src/context/ppp-store.tsx", import.meta.url),
+  "utf8",
+);
 const routeContract = [
   "`The full ${brand.name} menu`",
   "`Le menu ${brand.name} complet`",
