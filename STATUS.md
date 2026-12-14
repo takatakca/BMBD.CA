@@ -416,3 +416,12 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 - Accueil 193 articles; menu 17 catégories / 196 produits. Aucun href externe Clover/Uber Eats/DoorDash/Skip sur /order dans l'échantillon. Rewards encore « les récompenses s'en viennent »; disponibilité/conditions de cartes-cadeaux non confirmées.
 - Cette seconde mesure confirme #49 sans changement notable. Elle ne rend pas exact-SHA le déploiement, ne certifie pas `placeafrique.ca`, n'invalide pas le HTTP 503 Clover ni le `/terms` 404 observés par #274.
 - **Signature textuelle de suivi : Taktak — opérateur, contrôle technique assisté ChatGPT, autorité Matt déclarée par le demandeur; non cryptographique et sans prétention de signature personnelle de Matt.**
+
+
+## Mise à jour de continuité — 2026-12-13 20:26 HNE
+
+**Verdict : NON CERTIFIÉ 100 % LIVE.** Main `8f7a3d00afcfb8d229b58c8eaabd339fa252972e`; dernier commit applicatif `230531df132cf5aec0dad768a5dfc06f22b3b585`. CI #353 / run `49191594444` SUCCESS 2/2. Deploy #292 / run `49191681584` SUCCESS documentaire seulement; `deploy_required=false`, tous les gestes de production SKIPPED. PR #55 OPEN/DRAFT, CI #348 vert, revue/autorisation requises.
+
+Accueil public (crawl « today ») : 193 articles, deux lieux. Menu (crawl « 2 days ago ») : 17 catégories / 195 produits. Rewards en préparation, achat de cartes-cadeaux indisponible. Le lecteur web ne permet pas de lire /healthz, Clover API, catalogue mobile, /terms ni /order; aucune réponse HTTP/SHA actuelle n'est revendiquée. Dernière preuve directe historique 03:42 HNE : SHA 2d547be0, feed Clover 503, checkout flags false.
+
+Dockerfile exact-SHA déjà correct; runbook corrigé et test de régression ajouté. Concurrent La Diperie documenté dans COMPETITOR.md. Restent le secret Coolify admin, la revue PR #55, CD réel, preuve exact-SHA, Clover/checkout, textes légaux/Loi 25/EFVP, Rewards/cartes-cadeaux et confirmation adresse 6280/6284. Journal Drive synchronisé et relu (révision AIABs58Cbi6J1Ec6jYlHLL2O5JChPWKKuMzMOZFLJrMSiBtM8Xk1VN9iQDbaLp3ptmdNswBTQ1S9hxtcIXRLbjthWjZyvxo92PWDDm9Eegs).

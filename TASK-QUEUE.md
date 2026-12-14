@@ -480,3 +480,21 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 - Capture publique récente (Crawled yesterday): popoulet.ca root garde Po Poulet NDG / NDG Somerled / carte et liste NDG / Appeler BMBD; menu 17 catégories /196 et promo BMBD NDG; home 193. bmbd root 193 et menu 17/195. Pas de SHA live récent obtenu; web reader n'accède pas à /healthz, www, routes, mobile API ou Clover API. Dernier SHA historique bmbd.ca = 2d547be0f50e200a4da926d0d208ee5696ef772a au run #230; Clover 503/catalogue 193/17 au run #274 seulement.
 - Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`, aucune note miroir possible. Pas de connecteur Coolify/Clover.
 - Aucune commande réelle, achat, paiement, signature, email, reset, DNS ni envoi externe. CI checkout/transactions uniquement fixtures et DB temporaire.
+
+
+## File P0 — BMBD — 2026-12-13 20:26 HNE
+
+- [x] Relire les notes GitHub + Drive avant intervention et reprendre l'état existant.
+- [x] Actualiser l'analyse du concurrent direct La Diperie dans COMPETITOR.md.
+- [x] Corriger l'ancienne description du pinning SHA dans COOLIFY-RUNBOOK.md.
+- [x] Ajouter le test offline qui protège le checkout exact-SHA et le passage de SOURCE_COMMIT.
+- [x] CI #353 / 49191594444 : SUCCESS 2/2.
+- [x] Deploy #292 / 49191681584 : SUCCESS documentaire seulement, deploy_required=false; toutes étapes production SKIPPED.
+- [ ] Admin GitHub provisionne directement le secret BMBD_COOLIFY_API_TOKEN à portée minimale; ne jamais l'exposer au chat.
+- [ ] Revue et autorisation humaines de PR #55 avant merge; ne pas contourner le brouillon.
+- [ ] CD réel contrôlé et preuve GET exact-SHA sur bmbd.ca + www.
+- [ ] Variables Clover/Hosted Checkout/DB et feed public HTTP 200; vérifier checkout sans commande/paiement.
+- [ ] Fournir textes légaux FR/EN, délégation Loi 25 et EFVP approuvée; seulement ensuite publier /terms.
+- [ ] Activer Rewards et cartes-cadeaux uniquement quand backend, règles et paiements sont réellement prêts.
+- [ ] Confirmer l'adresse Clover (6284 ancienne note vs 6280 site) avant toute modification.
+- [ ] Refaire un GET exact live pour /healthz, /api/public/clover-menu et /api/mobile/v1/catalog; le dernier contrôle direct 03:42 HNE est historique.

@@ -662,3 +662,17 @@ Les pages ci-dessous ont été récupérées par le lecteur Web durant ce contr�
 - **Pas 100 % LIVE / pas de certification de production.** Le correctif PR #55 est CI-vert, mais reste non fusionné/non déployé; l'instantané public conserve les résidus NDG/BMBD et aucun SHA live actuel n'a pu être lu.
 - Fermeture requise : propriétaire/admin provisionne le secret directement dans GitHub Actions; revue/autorisation de PR #55 et merge contrôlé; opérateur autorisé fait le vrai CD; GET exact-SHA sur `bmbd.ca`, `popoulet.ca`, `www.popoulet.ca`; ensuite seulement GET de routes, menu/catalogue mobile et Clover, sans soumission de commande.
 - Aucun reset, achat, paiement, commande réelle, checkout, signature, email, partage, écriture Clover, DNS ou envoi externe effectué. Tous les tests de transactions/commandes de CI sont isolés dans la DB éphémère.
+
+
+## Journal de reprise BMBD — 2026-12-13 20:26 HNE
+
+- Reprise à partir des notes existantes GitHub + Drive; aucun redémarrage du projet.
+- Lecture des notes de continuité, instructions Matt, état, queue, runbook, compétiteur, issue #20, PR #55 et documents Drive BMBD. Journal Drive mis à jour/relu (ID 1NuVxwERIRRAWxpj2Zw8crCdr0KJtVW2wcsg2UT3mQV0, révision AIABs58Cbi6J1Ec6jYlHLL2O5JChPWKKuMzMOZFLJrMSiBtM8Xk1VN9iQDbaLp3ptmdNswBTQ1S9hxtcIXRLbjthWjZyvxo92PWDDm9Eegs).
+- Vérification publique du contenu : accueil crawl « today » (193 articles, 2 lieux); menu crawl « 2 days ago » (17 catégories/195 produits); récompenses en préparation, cartes-cadeaux non achetables. Pas de statut HTTP/SHA actuel déduit de ces instantanés.
+- Analyse officielle La Diperie consignée dans COMPETITOR.md.
+- Relecture Dockerfile : le pinning exact-SHA était déjà implémenté; correction du runbook obsolète et ajout d'un test de régression offline.
+- Commit documentation/compétiteur/runbook : dfeaa2d7346881dc269e56b6225f00b18fc7b0c4. CI #352 a révélé une syntaxe invalide dans le test ajouté; corrigée dans 8f7a3d00afcfb8d229b58c8eaabd339fa252972e. CI #353 (49191594444) SUCCESS 2/2.
+- Deploy #292 (49191681584) SUCCESS documentation-only, deploy_required=false; tous les gestes de production SKIPPED. Aucun CD réel.
+- PR #55 reste OPEN/DRAFT, review/autorisation requises. Secret Coolify : dernier test actif #230 en échec; présence actuelle inconnue car les workflows suivants ont sauté ce gate.
+- Reste : secret Coolify admin, revue PR #55, CD réel, exact-SHA live, feed Clover 200 et checkout sans transaction, /terms + Loi 25/EFVP, Rewards/gift cards, confirmation adresse Clover 6280/6284.
+- Aucun courriel, paiement, commande, achat, envoi externe, reset, secret lu, changement DNS/Coolify/Clover, merge ou modification visuelle.

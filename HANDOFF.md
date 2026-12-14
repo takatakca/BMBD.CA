@@ -429,3 +429,14 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 - Accueil 193 articles; menu 17 catégories / 196 produits. Aucun href externe Clover/Uber Eats/DoorDash/Skip sur /order dans l'échantillon. Rewards encore « les récompenses s'en viennent »; disponibilité/conditions de cartes-cadeaux non confirmées.
 - Cette seconde mesure confirme #49 sans changement notable. Elle ne rend pas exact-SHA le déploiement, ne certifie pas `placeafrique.ca`, n'invalide pas le HTTP 503 Clover ni le `/terms` 404 observés par #274.
 - **Signature textuelle de suivi : Taktak — opérateur, contrôle technique assisté ChatGPT, autorité Matt déclarée par le demandeur; non cryptographique et sans prétention de signature personnelle de Matt.**
+
+
+## Relève exacte — BMBD — 2026-12-13 20:26 HNE
+
+Lire d'abord le dernier addendum de BLOCKERS.md, WORKLOG.md, TASK-QUEUE.md et STATUS.md, ainsi que le journal Drive BMBD (ID 1NuVxwERIRRAWxpj2Zw8crCdr0KJtVW2wcsg2UT3mQV0, révision AIABs58Cbi6J1Ec6jYlHLL2O5JChPWKKuMzMOZFLJrMSiBtM8Xk1VN9iQDbaLp3ptmdNswBTQ1S9hxtcIXRLbjthWjZyvxo92PWDDm9Eegs). Ne pas recommencer de zéro.
+
+Main actuel au moment de la relève : `8f7a3d00afcfb8d229b58c8eaabd339fa252972e`. Dernier commit applicatif `230531df132cf5aec0dad768a5dfc06f22b3b585`; commits suivants docs/tests seulement. CI #353 run `49191594444` SUCCESS 2/2. Deploy #292 run `49191681584` SUCCESS mais documentaire seulement (`deploy_required=false`, production SKIPPED). Le run #352 a échoué à cause d'une syntaxe de test ajoutée dans cette passe; correction faite dans le commit actuel, #353 confirme le succès.
+
+Ne pas merger PR #55 : OPEN/DRAFT, tête `069c9c5af2e190d3f5720f72ee66a04c4bf26cf6`, review/autorisation humaines requises. Ne pas prétendre que le site sert le SHA main : dernière preuve directe historique = SHA `2d547be0f50e200a4da926d0d208ee5696ef772a` vers 03:42 HNE; aucun exact-SHA actuel obtenu. Le lecteur web n'accède pas à /healthz, Clover API, catalogue mobile, /terms ou /order.
+
+Prochaines actions : obtenir le secret Coolify directement de l'admin dans GitHub Actions; après revue PR #55 et disponibilité du secret, CD contrôlé; GET exact-SHA sur bmbd.ca/www; rétablir et vérifier Clover feed/checkout sans transaction; obtenir textes légaux FR/EN, délégation Loi 25 et EFVP; rendre Rewards/cartes-cadeaux opérationnels; confirmer 6280 vs 6284 avant correction. Aucun courriel, achat, paiement, commande, envoi externe, reset, changement DNS/Coolify/Clover ou modification visuelle sans autorisation.

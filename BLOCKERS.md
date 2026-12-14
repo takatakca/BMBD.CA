@@ -794,3 +794,43 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 - GET /healthz sur bmbd.ca, www.bmbd.ca, popoulet.ca, www.popoulet.ca; GET /api/mobile/v1/catalog et /api/public/clover-menu sur les apex; /terms; et root/menu www : lecteur web non accessible, aucun statut HTTP/SHA récent. Les tentatives curl ont aussi échoué avant HTTP par résolution locale; ne pas appeler cela une panne publique. Ancien run #230 : bmbd.ca /healthz HTTP200/ok SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`, pas main actuel. Ancien run #274 : Clover feed 503 / mobile catalog 193 /17 et checkout off; données historiques uniquement.
 - Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune écriture miroir possible. Aucun connecteur Coolify/Clover.
 - Bloqueurs pour certification 100 % LIVE : credential Coolify configuré par l'admin; review/autorisation et merge contrôlé de PR #55; vrai CD; preuve GET exact-SHA sur trois domaines; preuve routes/menu/catalogue/Clover. Aucun email, achat, paiement, commande réelle, signature, reset, changement DNS, secret ou envoi externe effectué.
+
+
+## BMBD — reprise de finalisation — 2026-12-13 20:26 HNE
+
+### Sources et continuité
+Notes GitHub relues avant intervention : HANDOFF.md, NOTES.md, STATUS.md, WORKLOG.md, TASK-QUEUE.md, BLOCKERS.md, COOLIFY-RUNBOOK.md, COMPETITOR.md, docs/INSTRUCTIONS-MATT.md, ON2GO-SOUS-DOMAINES-2026-12-11.md, ON2GO-CANONICALS-2026-12-11.md, issue #20 et PR #55. Notes Drive relues : journal BMBD, notes de finalisation, état vérifié du 11 décembre, certification LIVE du 11 décembre, fiche maître et instructions Matt. Le connecteur Google Drive est accessible dans cette session; les anciennes mentions DISABLED_BY_ADMIN sont historiques. Le journal Drive a été mis à jour et relu : document 1NuVxwERIRRAWxpj2Zw8crCdr0KJtVW2wcsg2UT3mQV0, révision AIABs58Cbi6J1Ec6jYlHLL2O5JChPWKKuMzMOZFLJrMSiBtM8Xk1VN9iQDbaLp3ptmdNswBTQ1S9hxtcIXRLbjthWjZyvxo92PWDDm9Eegs.
+
+### Main, CI et CD
+- Main courant : `8f7a3d00afcfb8d229b58c8eaabd339fa252972e`. Dernier commit applicatif : `230531df132cf5aec0dad768a5dfc06f22b3b585`; les commits ultérieurs de cette passe portent sur documentation/tests, pas sur le code servi.
+- CI #352 / run `49191402209` : échec du test de garde-fou nouvellement ajouté (syntaxe invalide dans une assertion). Corrigé dans le commit `8f7a3d00`.
+- CI #353 / run `49191594444` : SUCCESS 2/2; PostgreSQL/isolation et typecheck/lint/tests/build + test Coolify hors ligne réussis.
+- Deploy #292 / run `49191681584` : SUCCESS comme changement documentation/tests uniquement. Log : `deploy_required=false`; credential, synchronisation Coolify, queue, observation et preuve exact-SHA SKIPPED. Aucun déploiement applicatif.
+- Deploy #291 / run `49191493210` : SKIPPED. Les anciens #289/#290 étaient aussi des contrôles documentaires/skipped; aucun n'est un CD applicatif.
+- PR #55 demeure OPEN/DRAFT, tête `069c9c5af2e190d3f5720f72ee66a04c4bf26cf6`, CI #348 SUCCESS 2/2. La PR exige une revue et une autorisation humaines avant merge; aucun merge n'a été effectué.
+
+### Vérification publique et limites
+- Le lecteur web a récupéré l'accueil bmbd.ca (crawl indiqué « today ») : 193 articles annoncés et deux emplacements. Le menu bmbd.ca/menu (crawl indiqué « 2 days ago ») : 17 catégories / 195 produits. Les récompenses sont encore annoncées « en préparation »; l'achat web de cartes-cadeaux n'est pas disponible. La page confidentialité a un crawl de trois jours.
+- Ce sont des instantanés de contenu, pas des réponses HTTP horodatées. Le lecteur web n'a pas pu ouvrir /healthz, /api/public/clover-menu, /api/mobile/v1/catalog, /terms, /order, /offers, /rewards, /locations, /checkout, /data-deletion.html ni les actifs de logo. Une erreur du lecteur ne vaut pas HTTP 404/503. Le parcours /order et le panier n'ont pas été certifiés; le portail Clover hébergé charge seulement son enveloppe JavaScript.
+- Dernière preuve directe historique, non renouvelée dans cette passe : 13 décembre vers 03 h 42 HNE, 170 GET sur 34 hôtes / cinq chemins, tous HTTP 200 avec SHA servi `2d547be0f50e200a4da926d0d208ee5696ef772a`; catalogue mobile 193 articles / 17 catégories, indicateurs onlineOrdering/card/interac désactivés; quatre lectures du feed Clover bmbd.ca et www ont répondu HTTP 503. Ne pas traiter ces valeurs comme actuelles. SHA exact actuellement servi inconnu.
+- Dernier contrôle actif du secret Coolify (#230) : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` Les workflows suivants ont sauté le credential gate; présence actuelle du secret inconnue. Ne jamais lire/copier un secret dans le chat ou les notes.
+- Les 19 références Clover déjà cartographiées existent dans l'inventaire historique et sont raccordées au code; ne pas les recréer. Feed public non certifiable, dernier GET direct 503. Variables marchand/Hosted Checkout/DB et checkout restent à provisionner/valider directement par l'administrateur. Aucune commande ni paiement effectué.
+- Divergence à confirmer avant toute correction : ancienne certification Clover indique 6284 av. Somerled; l'accueil BMBD actuel affiche 6280. Aucune adresse marchande n'a été modifiée.
+- /terms : dernier GET direct historique 404; aucun texte FR/EN, délégation Loi 25 ni EFVP approuvée n'a été fourni. Les récompenses et cartes-cadeaux restent incomplètes.
+
+### Protection source et concurrent
+- Le Dockerfile main (blob `f91b98fac04dd2c31af333a67721faedc3bb9f1d`) applique déjà un checkout détaché du `SOURCE_COMMIT`, valide le SHA 40 caractères et compare le vrai HEAD. Le runbook COOLIFY-RUNBOOK.md a été corrigé; test de régression ajouté dans scripts/test_bmbd_deploy.py et vérifié par CI #353. Ceci prouve le garde-fou source, pas un build/deploy LIVE.
+- COMPETITOR.md actualisé avec la page officielle La Diperie : personnalisation base/enrobage/garnitures, options végétaliennes/sans lactose, nutrition, traiteur, ramassage planifié, programme de loyauté et cartes-cadeaux. Recommandations BMBD limitées aux modificateurs Clover vérifiés, matrice ingrédients/allergènes approuvée, règles de fidélité et textes légaux. Aucun changement visuel du site vivant.
+
+### Gates P0/P1 restant
+1. Admin provisionne le secret Coolify directement dans GitHub Actions, à portée minimale.
+2. Revue/autorisation PR #55.
+3. CD applicatif contrôlé, puis GET exact-SHA sur bmbd.ca et www.bmbd.ca.
+4. Variables Clover/DB et feed 200; vérifier catalogue et checkout sans soumettre de commande ni paiement.
+5. Fournir textes FR/EN, délégation Loi 25 et EFVP approuvée avant d'activer /terms.
+6. Rendre réellement opérationnels récompenses et cartes-cadeaux.
+7. Vérifier le parcours Clover et confirmer l'adresse du marchand (6280 vs 6284) avant toute correction.
+
+**VERDICT : BMBD NON FINALISÉ 100 % LIVE.** Aucun changement applicatif/production démontré dans cette passe. Aucun courriel, achat, paiement, commande, envoi externe, reset, changement DNS, modification Coolify, mutation Clover, consultation de secret, merge PR #55 ou changement visuel n'a été effectué.
+
+Signé pour le suivi technique — ChatGPT pour Taktak. Aucune signature au nom de Matt.
