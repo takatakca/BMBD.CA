@@ -550,3 +550,35 @@ Signature de suivi technique : ChatGPT pour Taktak; aucune signature personnelle
 
 ## Correction de référence GitHub — après miroir des notes
 Le SHA `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27` est le dernier SHA applicatif fusionné et testé par le CD #323; il demeure le candidat applicatif non déployé. Le commit `bfbb6a1cb9a03b4452616ba97f11e3cec0b93ed1` est un commit documentation-only de miroir des notes sur main, sans changement applicatif ni déploiement. Ne pas interpréter c392a comme la tête Git main après le commit documentaire.
+
+
+## BMBD mobile / sécurité — relève du 14 décembre 2026
+
+### Contrôle public GET-only (instantané du lecteur web, 14 décembre)
+- https://bmbd.ca/ est consultable; page d'accueil en français, 193 articles annoncés, succursales NDG et Saint-Léonard. Rewards indique explicitement que les points ne sont pas actifs; l'achat de cartes-cadeaux en ligne n'est pas disponible.
+- https://bmbd.ca/menu est consultable; 17 catégories / 196 produits. Le titre public retourné reste « Full menu | Bin Molle & Bin Dure Montréal » alors que le H1 est français.
+- https://bmbd.ca/order est consultable; 16 desserts sont affichés en premier, mais le titre public reste « Order online | Bin Molle & Bin Dure — Pickup & Delivery ».
+- Le lecteur web ne peut pas ouvrir /healthz, /api/public/clover-menu, /api/mobile/v1/catalog ou /terms. Ce résultat est une limite du lecteur, pas un statut HTTP. Les dernières mesures HTTP brutes conservées dans le journal restent historiques : health 200 sur l'ancien SHA 2d547be0f50e200a4da926d0d208ee5696ef772a, Clover 503 et /terms 404 à 00:09 HNE; les tentatives suivantes ont échoué en DNS/timeout (HTTP 000). Aucun statut serveur frais ni SHA exact LIVE n'est revendiqué.
+- Les lectures publiques n'ont pas exécuté d'interaction panier, de commande ou de paiement; aucun appareil mobile réel n'a été testé dans cette passe.
+
+### Correctifs de travail — branche Draft existante
+- PR #61 https://github.com/takatakca/BMBD.CA/pull/61 demeure OPEN / DRAFT / non fusionnée. Le hardening de cette passe avance sa tête à 011f2363bdb7eb760b62265e26e38cce1ebd65be.
+- Nouveau garde-fou de rollback compensatoire : avant de restaurer la configuration Coolify allowlistée, le workflow relit la configuration actuelle et compare les champs contrôlés à la charge PATCH attendue. Si un changement externe est intervenu, il refuse d'écraser cet état et demande une réconciliation opérateur.
+- Le paramètre cancel_previous=queued a été retiré de l'appel de mise en file afin de ne pas annuler une autre release déjà en attente.
+- Tests offline ajoutés pour vérifier le refus d'écraser une modification concurrente et l'absence d'annulation des déploiements déjà en file. Fichiers modifiés uniquement : .github/workflows/deploy-bmbd-coolify.yml et scripts/test_bmbd_deploy.py.
+- CI PR #61 sur le nouveau HEAD : run 49225708680, IN_PROGRESS au moment de cette note. Ne pas annoncer succès avant résultat final.
+- PR #62 https://github.com/takatakca/BMBD.CA/pull/62 : OPEN / DRAFT, HEAD acc9a65f93ddbdb692eab688faf0881e3b6753c5; CI 49223648740 SUCCESS. Métadonnées françaises ciblées menu/commande.
+- PR #63 https://github.com/takatakca/BMBD.CA/pull/63 : OPEN / DRAFT, HEAD 3ca5bb657ea7b3297c1445a90f6f5865441f97cb; CI 49224579883 SUCCESS. Métadonnées françaises ciblées emplacements/récompenses/cartes-cadeaux.
+- Les PR #62/#63 ne modifient pas les fonctionnalités de commande ni l'activation des services; elles ne sont pas déployées. Aucun changement de code n'a été poussé sur main.
+
+### Blocages LIVE et sécurité
+1. Secret Actions dédié BMBD_COOLIFY_API_TOKEN : présence/portée effective inconnue; le dernier échec applicatif historique indiquait exactement « Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. » Ne jamais lire ni exposer la valeur.
+2. Feed Clover items/categories/modifierGroups HTTP 200 + parité complète non prouvés; dernière mesure historique HTTP 503.
+3. Checkout mobile onlineOrdering/card actifs non prouvés; le dernier relevé historique indiquait false/false.
+4. /terms HTTP 200 et contenu FR/EN approuvé non prouvés; dernier code historique 404. Délégation Loi 25, inventaire de collecte/tiers/durées et EFVP approuvée restent exigés.
+5. Exact SHA LIVE apex + www, sauvegarde/restauration/rollback et recette sur appareil mobile réel restent non certifiés.
+6. Revue propriétaire indépendante et synchronisation PR #61 avec main requises avant toute fusion; aucune release manuelle n'a été lancée.
+
+### Résultat de cette passe
+- Travail applicatif limité à la branche Draft #61 et à des tests de régression offline; aucune fusion, dispatch workflow, mutation Coolify/Clover/DNS, migration, commande, achat, paiement, reset, lecture/modification de secret, courriel ou envoi externe.
+- Notes de suivi mises à jour. Verdict : BMBD NON CERTIFIÉ 100 % LIVE / NO-GO production. Les pages publiques consultables ne constituent pas une preuve de runtime exact-SHA, de feed Clover, de checkout ou de fonctionnement mobile réel.
