@@ -511,7 +511,7 @@ curl() {
     def test_manual_release_verifies_exact_approved_fr_en_terms_hashes_before_coolify(self):
         verify = step("Verify exact approved BMBD FR/EN terms manifest")
         self.assertIn("bun run scripts/verify_bmbd_terms.ts", verify)
-        self.assertIn("github.event_name == 'workflow_dispatch'", verify)
+        self.assertIn("if: ${{ github.event_name == 'workflow_dispatch' }}", WORKFLOW)
         self.assertLess(
             WORKFLOW.index("Verify exact approved BMBD FR/EN terms manifest"),
             WORKFLOW.index("Check Coolify deployment credential"),
