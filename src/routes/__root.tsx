@@ -15,6 +15,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PPPProvider, usePPP } from "../context/ppp-store";
 import { CustomerSessionProvider } from "../lib/customer/session";
 import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
+import { PoPouletFraudAlert } from "../components/security/po-poulet-fraud-alert";
+import { isPoPouletSensitivePath } from "../lib/security/po-poulet-sensitive-path";
 import { htmlLangFor } from "../i18n/types";
 import { BrandProvider, useBrand } from "../context/brand";
 import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
@@ -215,6 +217,13 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function BrandSecurityAlerts() {
+  const brand = useBrand();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  if (brand.id !== "popoulet" || !isPoPouletSensitivePath(pathname)) return null;
+  return <PoPouletFraudAlert />;
+}
+
 function RootComponent() {
   const { queryClient, brandId } = Route.useRouteContext();
 
@@ -226,6 +235,7 @@ function RootComponent() {
             <HtmlLangSync />
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
+            <BrandSecurityAlerts />
             {/* BMBD sign-up popup (trilingue, sans montant de rabais : aucun montant canonique trouvé). */}
             {(brandId ?? "bmbd") === "bmbd" && <AcquisitionPopup />}
           </CustomerSessionProvider>
