@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.coolify_preflight == 'COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED' && inputs.legal_preflight == 'LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED' && inputs.release_confirmation == 'DEPLOY BMBD TO PRODUCTION' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && inputs.coolify_preflight == 'COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED' && inputs.legal_preflight == 'LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED' && inputs.release_confirmation == 'DEPLOY BMBD TO PRODUCTION' }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -47,6 +47,8 @@ jobs:
           LEGAL_PREFLIGHT: ${{ inputs.legal_preflight }}
           RELEASE_CONFIRMATION: ${{ inputs.release_confirmation }}
           REQUESTED_REF: ${{ github.ref }}
+          REQUESTED_ACTOR: ${{ github.actor }}
+          REPO_OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.repository }}
         shell: bash
         run: |
@@ -57,6 +59,10 @@ jobs:
           fi
           if [[ "${REQUESTED_REF}" != "refs/heads/main" ]]; then
             echo "::error::Manual BMBD recovery releases are allowed from main only."
+            exit 1
+          fi
+          if [[ "${REQUESTED_ACTOR}" != "${REPO_OWNER}" ]]; then
+            echo "::error::Only the repository owner may dispatch a BMBD production release."
             exit 1
           fi
           if [[ "${COOLIFY_PREFLIGHT}" != "COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED" ]]; then
@@ -288,6 +294,7 @@ jobs:
 
       - name: Synchronize BMBD inline Dockerfile and exact source revision
         if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
+        id: sync
         env:
           BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
           GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
@@ -299,9 +306,61 @@ jobs:
           TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN:-${GENERIC_API_TOKEN}}}"
           API_ORIGIN="https://coolify.takatak.ca"
           APP_UUID="td7hwku7bjyfq5gb82fotapc"
+          CURRENT_CONFIG="${RUNNER_TEMP}/bmbd-app-current.json"
+          RESTORE_CONFIG="${RUNNER_TEMP}/bmbd-app-restore.json"
+          PATCH_ATTEMPTED="${RUNNER_TEMP}/bmbd-app-patch-attempted"
+
+          # Read only the application fields this workflow may change. Never print or
+          # persist the full Coolify response; discard it immediately after allowlisting.
+          config_code="$(curl --fail --silent --show-error --connect-timeout 10 --max-time 60 --output "${CURRENT_CONFIG}" --write-out '%{http_code}' --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" "${API_ORIGIN}/api/v1/applications/${APP_UUID}")"
+          if [[ "${config_code}" != "200" ]]; then
+            echo "::error::Could not read the current BMBD Coolify application configuration (HTTP ${config_code}); no write attempted."
+            exit 1
+          fi
+          python3 - "${CURRENT_CONFIG}" "${RESTORE_CONFIG}" "${APP_UUID}" <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          current_path, restore_path, expected_uuid = sys.argv[1:]
+          data = json.loads(Path(current_path).read_text(encoding="utf-8"))
+          if not isinstance(data, dict) or data.get("uuid") != expected_uuid:
+              raise SystemExit("Coolify returned an unexpected BMBD application identity.")
+          if data.get("build_pack") != "dockerfile" or data.get("dockerfile_location") != "/Dockerfile":
+              raise SystemExit("BMBD Coolify build configuration differs from the documented Dockerfile baseline; refusing mutation.")
+          if not isinstance(data.get("dockerfile"), str):
+              raise SystemExit("Coolify did not return the current inline Dockerfile; safe rollback cannot be prepared.")
+          previous_sha = data.get("git_commit_sha")
+          if previous_sha is not None and (
+              not isinstance(previous_sha, str) or re.fullmatch(r"[0-9a-f]{40}", previous_sha) is None
+          ):
+              raise SystemExit("Coolify returned an unrecognized prior git_commit_sha; safe rollback cannot be prepared.")
+          settings = data.get("settings")
+          required_flags = (
+              "include_source_commit_in_build",
+              "inject_build_args_to_dockerfile",
+              "disable_build_cache",
+          )
+          if not isinstance(settings, dict) or any(type(settings.get(key)) is not bool for key in required_flags):
+              raise SystemExit("Coolify did not return all prior build flags; safe rollback cannot be prepared.")
+          restore = {
+              "build_pack": data["build_pack"],
+              "dockerfile": data["dockerfile"],
+              "dockerfile_location": data["dockerfile_location"],
+              "git_commit_sha": previous_sha,
+              "include_source_commit_in_build": settings["include_source_commit_in_build"],
+              "inject_build_args_to_dockerfile": settings["inject_build_args_to_dockerfile"],
+              "disable_build_cache": settings["disable_build_cache"],
+          }
+          Path(restore_path).write_text(json.dumps(restore, separators=(",", ":")) + "\n", encoding="utf-8")
+          PY
+          rm -f "${CURRENT_CONFIG}"
 
           VERIFIED_SHA="${VERIFIED_SHA}" python3 - <<'PY' > "${RUNNER_TEMP}/bmbd-app-patch.json"
-          import base64, json, os
+          import base64
+          import json
+          import os
           from pathlib import Path
           payload = {
               "build_pack": "dockerfile",
@@ -315,54 +374,14 @@ jobs:
           print(json.dumps(payload))
           PY
 
+          # Mark before the request so even an ambiguous PATCH failure can be compensated.
+          : > "${PATCH_ATTEMPTED}"
           app_code="$(curl --silent --show-error --connect-timeout 10 --max-time 60 --output "${RUNNER_TEMP}/bmbd-app-patch-response.json" --write-out '%{http_code}' --request PATCH --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RUNNER_TEMP}/bmbd-app-patch.json" "${API_ORIGIN}/api/v1/applications/${APP_UUID}")"
           if [[ "${app_code}" != 2?? ]]; then
-            echo "::error::Could not update BMBD Dockerfile in Coolify (HTTP ${app_code})."
+            echo "::error::Could not update BMBD Dockerfile in Coolify (HTTP ${app_code}); rollback will be attempted."
             exit 1
           fi
-
-          VERIFIED_SHA="${VERIFIED_SHA}" python3 - <<'PY' > "${RUNNER_TEMP}/bmbd-source-env.json"
-          import json, os
-          print(json.dumps({
-              "key": "SOURCE_COMMIT",
-              "value": os.environ["VERIFIED_SHA"],
-              "is_preview": False,
-              "is_literal": True,
-              "is_multiline": False,
-              "is_shown_once": False,
-              "is_runtime": True,
-              "is_buildtime": True,
-          }))
-          PY
-
-          update_source_commit() {
-            curl --silent --show-error --connect-timeout 10 --max-time 60 \
-              --output "${RUNNER_TEMP}/bmbd-env-response.json" --write-out '%{http_code}' \
-              --request "$1" --header "Authorization: Bearer ${TOKEN}" \
-              --header "Accept: application/json" --header "Content-Type: application/json" \
-              --data-binary @"${RUNNER_TEMP}/bmbd-source-env.json" "${API_ORIGIN}/api/v1/applications/${APP_UUID}/envs"
-          }
-          env_code="$(update_source_commit PATCH)"
-          # A 404 may also mean the application itself was not found. Never retry
-          # a failed or ambiguous PATCH as a create operation.
-          if [ "${env_code}" = "404" ]; then
-            python3 - "${RUNNER_TEMP}/bmbd-env-response.json" <<'PY'
-          import json, sys
-          from pathlib import Path
-          try:
-              response = json.loads(Path(sys.argv[1]).read_bytes())
-          except (OSError, ValueError):
-              response = None
-          if not isinstance(response, dict) or response.get("message") != "Environment variable not found.":
-              raise SystemExit("Coolify 404 did not confirm a missing SOURCE_COMMIT variable.")
-          PY
-            env_code="$(update_source_commit POST)"
-          fi
-          if [ "${env_code}" != "200" ] && [ "${env_code}" != "201" ]; then
-            echo "::error::Could not pin BMBD SOURCE_COMMIT in Coolify (HTTP ${env_code})."
-            exit 1
-          fi
-          echo "Coolify BMBD configuration synchronized to the CI-verified source revision."
+          echo "Coolify BMBD build configuration synchronized to the CI-verified source revision. Runtime environment variables were not read or changed; the Dockerfile embeds the checked-out commit during build."
 
       - name: Reconfirm exact main SHA before queueing Coolify deployment
         if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
@@ -393,6 +412,7 @@ jobs:
           TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN:-${GENERIC_API_TOKEN}}}"
           APP_UUID="td7hwku7bjyfq5gb82fotapc"
           RESPONSE="${RUNNER_TEMP}/bmbd-coolify-response.json"
+          : > "${RUNNER_TEMP}/bmbd-deploy-request-attempted"
           curl --fail-with-body --silent --show-error --connect-timeout 10 --max-time 60 --request POST --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --output "${RESPONSE}" "https://coolify.takatak.ca/api/v1/deploy?uuid=${APP_UUID}&force=true&cancel_previous=queued"
           RESPONSE="${RESPONSE}" APP_UUID="${APP_UUID}" python3 - <<'PY'
           import json, os
@@ -421,6 +441,41 @@ jobs:
               out.write(f"deployment_uuid={deployment}\n")
           print(f"Coolify accepted the BMBD deployment request: {message}")
           PY
+
+      - name: Restore BMBD Coolify configuration when release is not queued
+        if: ${{ failure() && steps.source_scope.outputs.deploy_required == 'true' && steps.queue.outcome != 'success' }}
+        env:
+          BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
+          GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          GENERIC_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          PATCH_ATTEMPTED="${RUNNER_TEMP}/bmbd-app-patch-attempted"
+          QUEUE_ATTEMPTED="${RUNNER_TEMP}/bmbd-deploy-request-attempted"
+          RESTORE_CONFIG="${RUNNER_TEMP}/bmbd-app-restore.json"
+          if [[ -f "${QUEUE_ATTEMPTED}" ]]; then
+            echo "::warning::Coolify deployment POST was attempted and its acceptance may be ambiguous. No automatic configuration rollback; reconcile the queue in Coolify before retrying."
+            exit 0
+          fi
+          if [[ ! -f "${PATCH_ATTEMPTED}" ]]; then
+            echo "No Coolify application PATCH was attempted; no rollback is necessary."
+            exit 0
+          fi
+          if [[ ! -s "${RESTORE_CONFIG}" ]]; then
+            echo "::error::Coolify was patched but the allowlisted rollback snapshot is missing; operator recovery is required."
+            exit 1
+          fi
+          TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN:-${GENERIC_API_TOKEN}}}"
+          API_ORIGIN="https://coolify.takatak.ca"
+          APP_UUID="td7hwku7bjyfq5gb82fotapc"
+          rollback_code="$(curl --silent --show-error --connect-timeout 10 --max-time 60 --output "${RUNNER_TEMP}/bmbd-app-rollback-response.json" --write-out '%{http_code}' --request PATCH --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RESTORE_CONFIG}" "${API_ORIGIN}/api/v1/applications/${APP_UUID}" || true)"
+          if [[ "${rollback_code}" != 2?? ]]; then
+            echo "::error::Could not restore the previous BMBD Coolify build configuration (HTTP ${rollback_code:-unknown}); operator recovery is required."
+            exit 1
+          fi
+          rm -f "${PATCH_ATTEMPTED}" "${RESTORE_CONFIG}"
+          echo "Previous BMBD Coolify build configuration restored. No deployment request was attempted."
 
       - name: Observe Coolify deployment when token has read permission
         if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
