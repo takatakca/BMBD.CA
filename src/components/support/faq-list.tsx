@@ -28,7 +28,7 @@ export function FaqList() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("Search the FAQ", "Recherchez dans la FAQ")}
-          className="w-full bg-transparent text-sm outline-none"
+          className="w-full bg-transparent text-base outline-none sm:text-sm"
           aria-label={t("Search FAQ", "Rechercher dans la FAQ")}
         />
       </label>
