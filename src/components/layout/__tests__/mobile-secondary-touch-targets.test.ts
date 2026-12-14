@@ -6,6 +6,16 @@ const locationSheet = readFileSync(new URL("../location-sheet.tsx", import.meta.
 const itemSheet = readFileSync(new URL("../../order/item-sheet.tsx", import.meta.url), "utf8");
 const menu = readFileSync(new URL("../../../routes/menu.tsx", import.meta.url), "utf8");
 const checkout = readFileSync(new URL("../../../routes/checkout.tsx", import.meta.url), "utf8");
+const orderSheet = readFileSync(new URL("../order-sheet.tsx", import.meta.url), "utf8");
+const cartPanel = readFileSync(new URL("../../order/cart-panel.tsx", import.meta.url), "utf8");
+const categoriesSheet = readFileSync(
+  new URL("../../order/all-categories-sheet.tsx", import.meta.url),
+  "utf8",
+);
+const deliverySheet = readFileSync(
+  new URL("../../order/delivery-address-sheet.tsx", import.meta.url),
+  "utf8",
+);
 
 describe("BMBD mobile secondary touch targets", () => {
   it("keeps search controls and recent-search actions at least 44px high", () => {
@@ -44,4 +54,22 @@ describe("BMBD mobile secondary touch targets", () => {
       "pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden",
     );
   });
+  it("keeps order, cart, category and delivery overlay controls at least 44px", () => {
+    expect(orderSheet).toContain("inline-flex h-11 w-11 items-center justify-center");
+    expect(orderSheet).toContain("mt-2 flex min-h-11 w-full items-center");
+    expect(orderSheet).toContain("mt-3 inline-flex min-h-11 items-center underline");
+
+    expect(cartPanel).toContain("inline-flex h-11 w-11 items-center justify-center");
+    expect(cartPanel).toContain("flex h-11 w-11 items-center justify-center focus-ppp");
+    expect(cartPanel).toContain("inline-flex min-h-11 items-center gap-1.5 px-2");
+    expect(cartPanel).toContain("flex min-h-11 items-center justify-center border border-border");
+    expect(cartPanel).toContain("mt-3 min-h-11 w-full");
+
+    expect(itemSheet).toContain("flex min-h-11 w-full items-center gap-3 px-3 py-2.5");
+    expect(itemSheet).toContain("press-tap flex min-h-11 w-full items-center justify-center");
+
+    expect(categoriesSheet).toContain("inline-flex h-11 w-11 items-center justify-center");
+    expect(deliverySheet).toContain("inline-flex h-11 w-11 items-center justify-center");
+  });
+
 });
