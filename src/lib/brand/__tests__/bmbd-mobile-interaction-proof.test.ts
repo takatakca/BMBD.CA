@@ -707,9 +707,15 @@ describe("BMBD public mobile interaction proof", () => {
       }>(
         client,
         "(() => { const input = document.querySelector('input'); const itemNames = [...document.querySelectorAll('ul.mt-3.grid button.food-motion')].map((button) => button.textContent?.trim() ?? ''); const emptyText = [...document.querySelectorAll('main p')].map((node) => node.textContent?.trim() ?? '').find((value) => value.includes('Aucun résultat')) ?? ''; const count = [...document.querySelectorAll('main [role]')].find((node) => node.getAttribute('role') === 'status')?.textContent?.trim() ?? ''; return { query: input?.value ?? '', countText: count, itemNames, emptyText }; })()",
-        (state) => state.query === "Pepsi" && state.itemNames.some((name) => name.includes("Pepsi") && !name.includes("Diet Pepsi")),
+        (state) =>
+          state.query === "Pepsi" &&
+          state.itemNames.some((name) => name.includes("Pepsi") && !name.includes("Diet Pepsi")),
       );
-      expect(pepsiSearchState.itemNames.some((name) => name.includes("Pepsi") && !name.includes("Diet Pepsi"))).toBe(true);
+      expect(
+        pepsiSearchState.itemNames.some(
+          (name) => name.includes("Pepsi") && !name.includes("Diet Pepsi"),
+        ),
+      ).toBe(true);
 
       const searchFocusedAgain = await evaluateValue<boolean>(
         client,
