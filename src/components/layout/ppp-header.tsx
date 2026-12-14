@@ -132,7 +132,7 @@ export function PPPHeader() {
         <div className="mx-auto grid h-14 max-w-[110rem] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:px-6 lg:h-16 lg:gap-4">
           <Link
             to="/"
-            className="flex shrink-0 items-center gap-2 focus-ppp"
+            className="flex min-h-11 min-w-11 shrink-0 items-center gap-2 focus-ppp"
             aria-label={brand.name}
           >
             <PPPLogo variant="header" />
