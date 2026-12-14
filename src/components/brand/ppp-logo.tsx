@@ -1,9 +1,9 @@
 import { useBrand } from "@/context/brand";
-import { BMBD_LOGO_SRC, brandMarkSvg, hasLogoArtwork } from "@/components/brand/brand-mark";
+import { brandLogoSrc, brandMarkSvg } from "@/components/brand/brand-mark";
 
 /**
- * The brand mark of the site being visited. Bin Molle & Bin Dure shows its official logo (BMBD_LOGO_SRC, see
- * brand-mark.ts); the other franchise brands picked by the domain (src/config/brands.ts) show their text-logo mark.
+ * The brand mark of the site being visited. BMBD and Po Poulet show their approved artwork;
+ * other franchise brands show their text-logo mark until their own artwork is approved.
  */
 
 export type PPPLogoVariant = "header" | "footer" | "appIcon" | "promo" | "account";
@@ -26,12 +26,12 @@ export function PPPLogo({
   withWordmark?: boolean;
 }) {
   const brand = useBrand();
-  // Logo officiel BMBD (Drive « TAKATAK — Logos et images officiels / Logos », voir BLOCKERS.md).
+  const logoSrc = brandLogoSrc(brand);
   return (
     <span className="flex items-center gap-2">
-      {hasLogoArtwork(brand) ? (
+      {logoSrc ? (
         <img
-          src={BMBD_LOGO_SRC}
+          src={logoSrc}
           alt={brand.name}
           width={256}
           height={256}

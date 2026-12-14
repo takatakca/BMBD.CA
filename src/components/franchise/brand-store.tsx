@@ -34,7 +34,7 @@ import {
   kitchenNames,
   primaryOrderUrl,
 } from "@/lib/brand/facts";
-import { BMBD_LOGO_SRC, brandMarkSvg, hasLogoArtwork } from "@/components/brand/brand-mark";
+import { brandLogoSrc, brandMarkSvg } from "@/components/brand/brand-mark";
 import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { ItemSheet } from "@/components/order/item-sheet";
 import { cartTotals } from "@/lib/cart";
@@ -47,10 +47,11 @@ const CHANNEL_ID = { ubereats: "uber_eats", doordash: "doordash", skip: "skip" }
 
 /** Square brand mark (the logo) of any brand, not only the site's own. */
 export function BrandMark({ brand, className = "" }: { brand: Brand; className?: string }) {
-  if (hasLogoArtwork(brand)) {
+  const logoSrc = brandLogoSrc(brand);
+  if (logoSrc) {
     return (
       <img
-        src={BMBD_LOGO_SRC}
+        src={logoSrc}
         alt={brand.name}
         width={256}
         height={256}

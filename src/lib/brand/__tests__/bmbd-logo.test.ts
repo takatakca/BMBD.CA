@@ -5,14 +5,25 @@ import {
   BMBD_LOGO_ORIGINAL,
   BMBD_LOGO_PNG,
   BMBD_LOGO_SRC,
+  POPOULET_LOGO_PNG,
+  POPOULET_LOGO_SRC,
+  POPOULET_OG_IMAGE,
+  brandLogoSrc,
+  brandLogoPngSrc,
+  brandOgImageSrc,
   hasLogoArtwork,
 } from "@/components/brand/brand-mark";
 
 const publicFile = (p: string) => resolve(__dirname, "../../../../public", p.replace(/^\//, ""));
 
-describe("Logo officiel BMBD", () => {
-  it("est utilisé pour BMBD seulement", () => {
+describe("Logos officiels par marque", () => {
+  it("associe chaque artwork à la bonne marque", () => {
     expect(hasLogoArtwork({ id: "bmbd" })).toBe(true);
+    expect(brandLogoSrc({ id: "bmbd" })).toBe(BMBD_LOGO_SRC);
+    expect(brandLogoSrc({ id: "popoulet" })).toBe(POPOULET_LOGO_SRC);
+    expect(brandLogoPngSrc({ id: "popoulet" })).toBe(POPOULET_LOGO_PNG);
+    expect(brandOgImageSrc({ id: "popoulet" })).toBe(POPOULET_OG_IMAGE);
+    expect(hasLogoArtwork({ id: "popoulet" })).toBe(true);
     expect(hasLogoArtwork({ id: "ppp" })).toBe(false);
   });
 
@@ -21,6 +32,9 @@ describe("Logo officiel BMBD", () => {
       BMBD_LOGO_SRC,
       BMBD_LOGO_PNG,
       BMBD_LOGO_ORIGINAL,
+      POPOULET_LOGO_SRC,
+      POPOULET_LOGO_PNG,
+      POPOULET_OG_IMAGE,
       "/favicon.png",
       "/brand/apple-touch-icon.png",
       "/brand/icon-192.png",
