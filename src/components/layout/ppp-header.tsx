@@ -242,93 +242,93 @@ export function PPPHeader() {
         hidden={!open}
         className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 pt-4 lg:hidden"
       >
-          <button
-            onClick={() => {
-              setOpen(false);
-              openOrderSheet();
-            }}
-            className="w-full bg-primary py-3.5 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
+        <button
+          onClick={() => {
+            setOpen(false);
+            openOrderSheet();
+          }}
+          className="w-full bg-primary py-3.5 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
+        >
+          {tr("navigation.orderNow")}
+        </button>
+        <div className="mt-4 divide-y divide-border border-y border-border">
+          <Link
+            to={isPPP && !location.ordering.direct ? "/locations" : "/order"}
+            onClick={() => setOpen(false)}
+            className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
           >
-            {tr("navigation.orderNow")}
-          </button>
-          <div className="mt-4 divide-y divide-border border-y border-border">
-            <Link
-              to={isPPP && !location.ordering.direct ? "/locations" : "/order"}
-              onClick={() => setOpen(false)}
-              className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
-            >
-              {t("Order online", "Commander en ligne", "Pedir en línea")}
-            </Link>
-            {mobileRoutes.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setOpen(false)}
-                className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
-              >
-                {tr(item.key)}
-              </Link>
-            ))}
-            <Link
-              to="/marques"
-              onClick={() => setOpen(false)}
-              className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
-            >
-              {t("Our restaurants", "Nos restaurants", "Restaurantes")}
-            </Link>
-            {(isPPP ? mobileLinks : []).map((item) => (
-              <a
-                key={item.key + item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
-              >
-                {tr(item.key)}
-              </a>
-            ))}
-          </div>
-          <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
             {t("Order online", "Commander en ligne", "Pedir en línea")}
+          </Link>
+          {mobileRoutes.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={() => setOpen(false)}
+              className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
+            >
+              {tr(item.key)}
+            </Link>
+          ))}
+          <Link
+            to="/marques"
+            onClick={() => setOpen(false)}
+            className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
+          >
+            {t("Our restaurants", "Nos restaurants", "Restaurantes")}
+          </Link>
+          {(isPPP ? mobileLinks : []).map((item) => (
+            <a
+              key={item.key + item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
+            >
+              {tr(item.key)}
+            </a>
+          ))}
+        </div>
+        <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+          {t("Order online", "Commander en ligne", "Pedir en línea")}
+        </p>
+        <ul className="mt-2 grid grid-cols-3 gap-2">
+          {orderingChannels.map((c) => (
+            <li key={c.id}>
+              <a
+                href={c.orderingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackExternalOrder(c.id)}
+                aria-label={c.labelEn}
+                className="flex h-full items-center justify-center border border-border p-2 focus-ppp"
+              >
+                <img src={c.logo ?? ""} alt={c.name} className="h-6 w-auto" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        {isPPP && (
+          <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+            {t("Follow", "Suivre", "Síguenos")}
           </p>
-          <ul className="mt-2 grid grid-cols-3 gap-2">
-            {orderingChannels.map((c) => (
-              <li key={c.id}>
-                <a
-                  href={c.orderingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackExternalOrder(c.id)}
-                  aria-label={c.labelEn}
-                  className="flex h-full items-center justify-center border border-border p-2 focus-ppp"
-                >
-                  <img src={c.logo ?? ""} alt={c.name} className="h-6 w-auto" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          {isPPP && (
-            <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-              {t("Follow", "Suivre", "Síguenos")}
-            </p>
-          )}
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {(isPPP ? pppSocials : []).map((s) => (
-              <li key={s.id}>
-                <a
-                  href={s.href ?? undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackSocialLink(s.id)}
-                  aria-label={`Visit Bin Molle & Bin Dure on ${s.name}`}
-                  className="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
-                >
-                  <s.Icon className="h-3.5 w-3.5 text-primary" />
-                  {s.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <LanguageSwitcher variant="menu" className="mt-5" />
+        )}
+        <ul className="mt-2 flex flex-wrap gap-2">
+          {(isPPP ? pppSocials : []).map((s) => (
+            <li key={s.id}>
+              <a
+                href={s.href ?? undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackSocialLink(s.id)}
+                aria-label={`Visit Bin Molle & Bin Dure on ${s.name}`}
+                className="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
+              >
+                <s.Icon className="h-3.5 w-3.5 text-primary" />
+                {s.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <LanguageSwitcher variant="menu" className="mt-5" />
       </nav>
     </header>
   );
