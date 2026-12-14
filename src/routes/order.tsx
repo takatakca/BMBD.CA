@@ -28,6 +28,7 @@ import { pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
 import { currentBrand } from "@/lib/brand/current";
 import { useBrand } from "@/context/brand";
+import { orderPageMeta } from "@/lib/brand/menu-seo";
 
 export const Route = createFileRoute("/order")({
   validateSearch: (
@@ -39,8 +40,7 @@ export const Route = createFileRoute("/order")({
   },
   head: () => {
     const brand = currentBrand();
-    const title = `Order online | ${brand.name} — Pickup & Delivery`;
-    const description = `Browse the ${brand.name} menu. Check the available kitchen and pickup or delivery options before ordering.`;
+    const { title, description } = orderPageMeta(brand);
     return {
       meta: [
         { title },
