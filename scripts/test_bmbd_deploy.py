@@ -71,6 +71,12 @@ curl() {
 
 
 class PublicProofFallback(unittest.TestCase):
+    def test_public_proof_covers_po_poulet_domains_and_location_page(self):
+        self.assertIn('"popoulet.ca", "www.popoulet.ca"', WORKFLOW)
+        self.assertIn('get(f"https://{host}/locations", "text/html")', WORKFLOW)
+        self.assertIn("po poulet ndg", WORKFLOW.lower())
+        self.assertIn("5839 rue jean-talon e", WORKFLOW.lower())
+
     def test_public_proof_runs_even_when_deploy_is_blocked(self):
         marker = "      - name: Prove exact LIVE SHA, BMBD pages, assets and Clover inventory"
         section = WORKFLOW.split(marker, 1)[1].split("\n      - name: ", 1)[0]
