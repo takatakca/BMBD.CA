@@ -9,9 +9,9 @@ const languageSwitcher = readFileSync(
 
 describe("BMBD mobile footer touch targets", () => {
   it("gives footer navigation, phone and social links 44px minimum targets", () => {
-    expect(footer.match(/inline-flex min-h-11 items-center text-sm/g)?.length).toBeGreaterThanOrEqual(
-      5,
-    );
+    expect(
+      footer.match(/inline-flex min-h-11 items-center text-sm/g)?.length,
+    ).toBeGreaterThanOrEqual(5);
     expect(footer).toContain("flex min-h-11 items-center gap-2");
     expect(footer).toContain("inline-flex min-h-11 items-center gap-1.5");
   });
