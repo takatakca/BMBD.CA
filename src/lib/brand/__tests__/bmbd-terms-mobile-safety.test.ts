@@ -9,6 +9,11 @@ describe("BMBD terms draft and mobile safety contracts", () => {
     expect(terms).toContain('createFileRoute("/terms")');
     expect(terms).toContain("BMBD_TERMS_MANIFEST");
     expect(terms).toContain("isBmbdTermsManifestStructurallyApproved");
+    expect(terms).toContain("verifyBmbdTermsManifest");
+    expect(terms).toContain("loader: async");
+    expect(terms).toContain("Route.useLoaderData()");
+    expect(terms).toContain("const verified = await verifyBmbdTermsManifest(BMBD_TERMS_MANIFEST)");
+    expect(terms).toContain("approvedTerms: verified ? BMBD_TERMS_MANIFEST : null");
     expect(terms).toContain("manifest.content.frCA.text");
     expect(terms).toContain("manifest.content.enCA.text");
     expect(terms).toContain('{ name: "robots", content: "noindex, nofollow" }');
