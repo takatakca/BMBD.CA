@@ -162,7 +162,7 @@ class ManualRecoveryRelease(unittest.TestCase):
         script = step("Confirm CI verified the current main commit")
         mock_curl = r"""
 curl() {
-  local url output body
+  local url='' output='' body=''
   while (( $# )); do
     case "$1" in
       --output) output="$2"; shift 2;;
