@@ -596,20 +596,25 @@ describe("BMBD public mobile interaction proof", () => {
         "); if (matches.length !== 1) return null; matches[0].scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = matches[0].getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
 
       await tap(client, languageButtonPoint("English"));
-      await waitForValue(
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      const englishState = await evaluateValue<{
+        lang: string;
+        searchLabel: string;
+        menuExpanded: string | null;
+        selectedLanguage: string;
+        languageButtons: Array<{ label: string; pressed: string | null }>;
+      }>(
         client,
-        "document.documentElement.lang === 'en-CA' && Boolean(document.querySelector('input[aria-label=\\\"Search the menu\\\"]'))",
-        (ready) => ready === true,
+        "(() => { const buttons = [...document.querySelectorAll('header nav button')].filter((button) => ['English', 'Français', 'Español'].includes(button.textContent?.trim() ?? '')); const selected = buttons.find((button) => button.getAttribute('aria-pressed') === 'true'); return { lang: document.documentElement.lang, searchLabel: document.querySelector('input')?.getAttribute('aria-label') ?? '', menuExpanded: document.querySelector('header button[aria-expanded]')?.getAttribute('aria-expanded') ?? null, selectedLanguage: selected?.textContent?.trim() ?? '', languageButtons: buttons.map((button) => ({ label: button.textContent?.trim() ?? '', pressed: button.getAttribute('aria-pressed') })) }; })()",
       );
-      const englishState = await evaluateValue<{ lang: string; searchLabel: string }>(
-        client,
-        "(() => ({ lang: document.documentElement.lang, searchLabel: document.querySelector('input')?.getAttribute('aria-label') ?? '' }))()",
-      );
+      console.log("BMBD_MOBILE_LANGUAGE_ENGLISH_DIAGNOSTIC", JSON.stringify(englishState));
+      expect(englishState.lang).toBe("en-CA");
+      expect(englishState.searchLabel).toBe("Search the menu");
 
       await tap(client, languageButtonPoint("Español"));
       await waitForValue(
         client,
-        "document.documentElement.lang === 'es' && Boolean(document.querySelector('input[aria-label=\\\"Buscar en el menú\\\"]'))",
+        "document.documentElement.lang === 'es'",
         (ready) => ready === true,
       );
       const spanishState = await evaluateValue<{ lang: string; searchLabel: string }>(
@@ -620,7 +625,7 @@ describe("BMBD public mobile interaction proof", () => {
       await tap(client, languageButtonPoint("Français"));
       await waitForValue(
         client,
-        "document.documentElement.lang === 'fr-CA' && Boolean(document.querySelector('input[aria-label=\\\"Rechercher au menu\\\"]'))",
+        "document.documentElement.lang === 'fr-CA'",
         (ready) => ready === true,
       );
       const frenchState = await evaluateValue<{ lang: string; searchLabel: string }>(
