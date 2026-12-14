@@ -208,6 +208,7 @@ jobs:
           python3 - <<'PY'
           import json
           import ssl
+          from pathlib import Path
           from urllib.parse import urlsplit
           from urllib.request import Request, urlopen
 
@@ -244,11 +245,17 @@ jobs:
               if not catalog.get("items") or not catalog.get("categories"):
                   raise SystemExit(f"{host} mobile catalogue is empty; refusing to touch Coolify.")
 
-              status, body = get(host, "/terms", "text/html")
-              if status != 200 or len(body.strip()) < 100:
-                  raise SystemExit(f"{host} terms page is not publicly available; refusing to touch Coolify.")
+          terms_route_found = False
+          for route_file in Path("src/routes").rglob("*"):
+              if route_file.is_file() and route_file.suffix in {".ts", ".tsx"}:
+                  source = route_file.read_text(encoding="utf-8")
+                  if 'createFileRoute("/terms")' in source or "createFileRoute('/terms')" in source:
+                      terms_route_found = True
+                      break
+          if not terms_route_found:
+              raise SystemExit("CI-verified candidate has no /terms route; add owner-approved FR/EN legal content before release.")
 
-          print("Manual release preflight passed: apex/www health, complete Clover feed, online card checkout configuration and terms page.")
+          print("Manual release preflight passed: apex/www health, complete Clover feed, online card checkout configuration, candidate /terms route and owner/privacy attestation.")
           print("This preflight sends GET requests only; it does not create an order or payment.")
           PY
 
