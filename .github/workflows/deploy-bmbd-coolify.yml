@@ -207,6 +207,13 @@ jobs:
           )
           PY
 
+      - name: Verify exact approved BMBD FR/EN terms manifest
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun run scripts/verify_bmbd_terms.ts
+
       - name: Require production readiness before manual recovery release
         if: ${{ github.event_name == 'workflow_dispatch' }}
         shell: bash

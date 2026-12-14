@@ -508,6 +508,15 @@ curl() {
         self.assertIn('run.get("conclusion") == "success"', verify)
         self.assertIn('echo "verified_sha=${VERIFIED_SHA}"', verify)
 
+    def test_manual_release_verifies_exact_approved_fr_en_terms_hashes_before_coolify(self):
+        verify = step("Verify exact approved BMBD FR/EN terms manifest")
+        self.assertIn("bun run scripts/verify_bmbd_terms.ts", verify)
+        self.assertIn("github.event_name == 'workflow_dispatch'", verify)
+        self.assertLess(
+            WORKFLOW.index("Verify exact approved BMBD FR/EN terms manifest"),
+            WORKFLOW.index("Check Coolify deployment credential"),
+        )
+
     def test_manual_recovery_release_verifies_main_sha_and_successful_push_ci(self):
         script = step("Confirm CI verified the current main commit")
         mock_curl = r"""
