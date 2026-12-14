@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const source = (path: string) =>
-  readFileSync(new URL(path, import.meta.url), "utf8");
+const source = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 
 describe("BMBD terms draft and mobile safety contracts", () => {
   it("keeps /terms visibly non-operative and out of search indexes", () => {
@@ -18,7 +17,7 @@ describe("BMBD terms draft and mobile safety contracts", () => {
     expect(terms).toContain('href="/privacy.html"');
     expect(terms).toContain('href="/data-deletion.html"');
     expect(terms).not.toContain("placeOrder");
-    expect(terms).not.toContain("type=\"checkbox\"");
+    expect(terms).not.toContain('type="checkbox"');
   });
 
   it("preserves the mobile navigation safe-area and minimum tap target", () => {

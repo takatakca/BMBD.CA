@@ -61,8 +61,8 @@ function TermsPage() {
           </p>
           <p className="mt-2 text-sm">
             Cette page est un canevas de rédaction. Elle ne constitue pas des conditions
-            applicables, ne crée aucune obligation contractuelle et ne doit pas être utilisée
-            comme avis juridique ou comme preuve de consentement.
+            applicables, ne crée aucune obligation contractuelle et ne doit pas être utilisée comme
+            avis juridique ou comme preuve de consentement.
           </p>
           <p className="mt-2 text-sm" lang="en">
             INTERNAL DRAFT — NOT APPROVED — NOT FOR CUSTOMER RELIANCE.
@@ -72,10 +72,19 @@ function TermsPage() {
           </p>
         </div>
 
-        <nav aria-label="Langues / Languages / Idiomas" className="mb-8 flex flex-wrap gap-4 text-sm">
-          <a className="underline underline-offset-4" href="#fr">Français</a>
-          <a className="underline underline-offset-4" href="#en">English</a>
-          <a className="underline underline-offset-4" href="#es">Español</a>
+        <nav
+          aria-label="Langues / Languages / Idiomas"
+          className="mb-8 flex flex-wrap gap-4 text-sm"
+        >
+          <a className="underline underline-offset-4" href="#fr">
+            Français
+          </a>
+          <a className="underline underline-offset-4" href="#en">
+            English
+          </a>
+          <a className="underline underline-offset-4" href="#es">
+            Español
+          </a>
         </nav>
 
         <section id="fr" lang="fr-CA" aria-labelledby="terms-fr-title" className="space-y-5">
@@ -86,8 +95,8 @@ function TermsPage() {
             Conditions d’utilisation — Bin Molle &amp; Bin Dure
           </h1>
           <p className="text-sm text-muted-foreground">
-            Exploitant, identité juridique, adresse de notification et représentant autorisé :
-            à confirmer par les documents corporatifs à jour.
+            Exploitant, identité juridique, adresse de notification et représentant autorisé : à
+            confirmer par les documents corporatifs à jour.
           </p>
 
           <DraftSection title="1. Portée et admissibilité">
@@ -95,8 +104,8 @@ function TermsPage() {
             confirmer par le responsable juridique.
           </DraftSection>
           <DraftSection title="2. Menu, produits, prix et disponibilité">
-            Source de vérité des produits, taxes, frais, substitutions, disponibilité, erreurs
-            de prix et moment où un prix devient définitif : à confirmer avec le marchand.
+            Source de vérité des produits, taxes, frais, substitutions, disponibilité, erreurs de
+            prix et moment où un prix devient définitif : à confirmer avec le marchand.
           </DraftSection>
           <DraftSection title="3. Panier, commande et acceptation">
             Étapes de validation, moment exact de l’acceptation par le restaurant, confirmation,
@@ -105,8 +114,8 @@ function TermsPage() {
           </DraftSection>
           <DraftSection title="4. Paiement, cueillette et livraison">
             Moyens de paiement réellement activés, fournisseur de paiement, autorisation,
-            remboursement, délais, zones et frais de livraison : à confirmer; ne pas présumer
-            qu’un canal est disponible.
+            remboursement, délais, zones et frais de livraison : à confirmer; ne pas présumer qu’un
+            canal est disponible.
           </DraftSection>
           <DraftSection title="5. Annulation, modification et remboursement">
             Règles approuvées par le marchand, délais, exceptions, commandes déjà préparées et
@@ -123,9 +132,14 @@ function TermsPage() {
           <DraftSection title="8. Renseignements personnels">
             Cette section doit correspondre à la politique de confidentialité approuvée, à
             l’inventaire des traitements, aux fournisseurs et à l’EFVP finale. Voir la{" "}
-            <a className="underline" href="/privacy.html">politique de confidentialité</a> et
-            la <a className="underline" href="/data-deletion.html">page de suppression des données</a>;
-            leur exactitude et leur approbation doivent aussi être confirmées.
+            <a className="underline" href="/privacy.html">
+              politique de confidentialité
+            </a>{" "}
+            et la{" "}
+            <a className="underline" href="/data-deletion.html">
+              page de suppression des données
+            </a>
+            ; leur exactitude et leur approbation doivent aussi être confirmées.
           </DraftSection>
           <DraftSection title="9. Propriété intellectuelle et usage acceptable">
             Titulaire des droits, licences, restrictions et mécanisme de signalement : à faire
@@ -136,8 +150,8 @@ function TermsPage() {
             rédaction et approbation par un conseiller juridique au Québec requises.
           </DraftSection>
           <DraftSection title="11. Modifications et coordonnées">
-            Version, date d’entrée en vigueur, historique des changements et coordonnées
-            officielles : à compléter après approbation et vérification de l’autorité.
+            Version, date d’entrée en vigueur, historique des changements et coordonnées officielles
+            : à compléter après approbation et vérification de l’autorité.
           </DraftSection>
         </section>
 
@@ -177,14 +191,20 @@ function TermsPage() {
             food-operator approval.
           </DraftSection>
           <DraftSection title="7. Accounts, security and service availability">
-            Account features, security responsibilities, incident reporting and service limits
-            must match the released product.
+            Account features, security responsibilities, incident reporting and service limits must
+            match the released product.
           </DraftSection>
           <DraftSection title="8. Personal information">
-            Must match the approved privacy policy, processing inventory, vendors and final
-            privacy impact assessment. See the <a className="underline" href="/privacy.html">privacy policy</a>
-            and <a className="underline" href="/data-deletion.html">data deletion page</a>; both
-            also require verification and approval.
+            Must match the approved privacy policy, processing inventory, vendors and final privacy
+            impact assessment. See the{" "}
+            <a className="underline" href="/privacy.html">
+              privacy policy
+            </a>{" "}
+            and the{" "}
+            <a className="underline" href="/data-deletion.html">
+              data deletion page
+            </a>
+            ; both also require verification and approval.
           </DraftSection>
           <DraftSection title="9. Intellectual property and acceptable use">
             Rights holder, licences, restrictions and reporting process require confirmation.
@@ -193,8 +213,8 @@ function TermsPage() {
             Counsel-approved wording and Québec-law review are required.
           </DraftSection>
           <DraftSection title="11. Changes and contact">
-            Version number, effective date, change history and official contact details remain
-            blank until approval.
+            Version number, effective date, change history and official contact details remain blank
+            until approval.
           </DraftSection>
         </section>
 
@@ -215,12 +235,12 @@ function TermsPage() {
             Territorio del servicio, usuarios elegibles y edad mínima requieren revisión legal.
           </DraftSection>
           <DraftSection title="2. Menú, productos, precios y disponibilidad">
-            La fuente de productos aprobada por el comercio, impuestos, cargos, sustituciones
-            y disponibilidad deben confirmarse.
+            La fuente de productos aprobada por el comercio, impuestos, cargos, sustituciones y
+            disponibilidad deben confirmarse.
           </DraftSection>
           <DraftSection title="3. Carrito, pedidos y aceptación">
-            Debe definirse cuándo el restaurante acepta el pedido, las confirmaciones, rechazos
-            y la versión de condiciones presentada. Este borrador no recoge consentimiento.
+            Debe definirse cuándo el restaurante acepta el pedido, las confirmaciones, rechazos y la
+            versión de condiciones presentada. Este borrador no recoge consentimiento.
           </DraftSection>
           <DraftSection title="4. Pago, recogida y entrega">
             Solo pueden describirse los métodos de pago, zonas, tarifas y proveedores confirmados
@@ -238,9 +258,14 @@ function TermsPage() {
           <DraftSection title="8. Datos personales">
             Debe coincidir con la política de privacidad aprobada, el inventario de tratamientos,
             los proveedores y la evaluación de impacto final. Consulte la{" "}
-            <a className="underline" href="/privacy.html">política de privacidad</a> y la{" "}
-            <a className="underline" href="/data-deletion.html">página de eliminación de datos</a>;
-            ambas también requieren verificación y aprobación.
+            <a className="underline" href="/privacy.html">
+              política de privacidad
+            </a>{" "}
+            y la{" "}
+            <a className="underline" href="/data-deletion.html">
+              página de eliminación de datos
+            </a>
+            ; ambas también requieren verificación y aprobación.
           </DraftSection>
           <DraftSection title="9. Propiedad intelectual y uso aceptable">
             Titular de derechos, licencias, restricciones y proceso de notificación: por confirmar.
