@@ -70,13 +70,34 @@ curl() {
     if [[ "$GET_COUNT" -le 2 ]]; then
       printf '%s' "$APP_RESPONSE" > "$output"
     else
-      printf '%s' "$POSTPATCH_RESPONSE" > "$output"
+      cat "$RUNNER_TEMP/postpatch-response.json" > "$output"
     fi
     printf '200'
     return 0
   fi
   if [[ "$url" == */applications/* && "$method" == "PATCH" ]]; then
     cp "$data_file" "$RUNNER_TEMP/app-patch.json"
+    python3 - "$data_file" "$RUNNER_TEMP/postpatch-response.json" <<'PY'
+import base64
+import json
+import sys
+from pathlib import Path
+
+patch = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+response = {
+    "uuid": "td7hwku7bjyfq5gb82fotapc",
+    "build_pack": patch.get("build_pack"),
+    "dockerfile": base64.b64decode(patch["dockerfile"], validate=True).decode("utf-8"),
+    "dockerfile_location": patch.get("dockerfile_location"),
+    "git_commit_sha": patch.get("git_commit_sha"),
+    "settings": {
+        "include_source_commit_in_build": patch.get("include_source_commit_in_build"),
+        "inject_build_args_to_dockerfile": patch.get("inject_build_args_to_dockerfile"),
+        "disable_build_cache": patch.get("disable_build_cache"),
+    },
+}
+Path(sys.argv[2]).write_text(json.dumps(response), encoding="utf-8")
+PY
     printf '{}' > "$output"
     printf '200'
     return 0
@@ -100,18 +121,6 @@ curl() {
             "http_basic_auth_password": "must-not-be-snapshotted",
             "manual_webhook_secret_github": "must-not-be-snapshotted",
         })
-        patched_response = json.dumps({
-            "uuid": "td7hwku7bjyfq5gb82fotapc",
-            "build_pack": "dockerfile",
-            "dockerfile": (ROOT / "Dockerfile").read_text(encoding="utf-8"),
-            "dockerfile_location": "/Dockerfile",
-            "git_commit_sha": sha,
-            "settings": {
-                "include_source_commit_in_build": True,
-                "inject_build_args_to_dockerfile": True,
-                "disable_build_cache": True,
-            },
-        })
         script = mock + step("Synchronize BMBD inline Dockerfile")
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(
@@ -122,7 +131,6 @@ curl() {
                     "BMBD_TOKEN": "offline",
                     "VERIFIED_SHA": sha,
                     "APP_RESPONSE": response,
-                    "POSTPATCH_RESPONSE": patched_response,
                 },
             )
             self.assertEqual(result.returncode, 0, result.stderr)
