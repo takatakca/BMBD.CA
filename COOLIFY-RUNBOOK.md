@@ -17,27 +17,23 @@ Port : 3000
 - Dernier SHA de production rapporté : d4425854a90098404fbb2e2410c26c8d35b3dc89. Le commentaire PR #10 rapporte /healthz=d4425854, logo 404, API menu Clover 503, job de reconstruction en file et erreur DNS coolify-redis : https://github.com/takatakca/BMBD.CA/pull/10#issuecomment-7602657891.
 - Le site public sert toujours le H1 PPP et 173 produits; aucun commit récent n'a été certifié en production.
 
-## 2. Défaut de vérification SHA dans le Dockerfile actuel
+## 2. Vérification du SHA source — corrigée dans le Dockerfile actuel
 
-Le Dockerfile actuel reçoit ARG SOURCE_COMMIT, clone la branche main et affiche la valeur de SOURCE_COMMIT, sans faire checkout du SHA ni comparer git rev-parse HEAD. Vite privilégie ensuite SOURCE_COMMIT pour compiler l'identifiant exposé par /healthz.
+L'ancien diagnostic de cette section (« clone de main sans checkout exact ») est **supersédé** par le Dockerfile présent sur main, blob `f91b98fac04dd2c31af333a67721faedc3bb9f1d`.
 
-Conséquence : un endpoint peut afficher le SHA fourni même si le clone/build n'est pas garanti à ce commit. Le champ de /healthz n'est pas à lui seul une preuve de code publié.
+Le Dockerfile actuel applique déjà une sélection fail-closed de la révision :
+- `ARG SOURCE_COMMIT` reçoit la révision complète attendue;
+- si elle est fournie, la valeur doit être un SHA hexadécimal de 40 caractères;
+- le build exécute `git fetch --depth=1 origin "$ref"`, puis `git checkout --detach FETCH_HEAD`;
+- il compare le vrai `git rev-parse --verify HEAD` à `SOURCE_COMMIT` et fait échouer le build si les deux diffèrent;
+- la compilation réutilise le SHA réellement checkouté.
 
-Avant tout release, pinner le clone sur le SHA exact et faire échouer le build si le HEAD réel diffère. Logique proposée (à implémenter/tester dans le Dockerfile avant déploiement) :
+Le workflow `Deploy BMBD to Coolify` construit le payload à partir de `VERIFIED_SHA`, transmet ce SHA comme `git_commit_sha` et comme variable build-time `SOURCE_COMMIT`, et désactive le cache de build.
 
-~~~sh
-test -n "$SOURCE_COMMIT"
-git init .
-git remote add origin https://github.com/takatakca/BMBD.CA.git
-git fetch --depth 1 origin "$SOURCE_COMMIT"
-git checkout --detach FETCH_HEAD
-test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
-~~~
+Un test de régression hors ligne est ajouté dans `scripts/test_bmbd_deploy.py` pour protéger le checkout détaché, la comparaison du SHA et le passage de la valeur par le workflow. Il doit réussir dans la CI main avant toute certification.
 
-Ensuite, transmettre le même SHA complet à la compilation, vérifier les logs de clone/build, et confirmer que /healthz renvoie le même commit. Si la plateforme n'envoie pas SOURCE_COMMIT, le fixer explicitement dans la configuration de build; ne pas certifier null ni une valeur déclarée sans preuve du checkout.
-
-L'image actuelle installe curl pour le healthcheck et lance node .output/server/index.mjs en CMD JSON. Ne pas revenir à Nixpacks : les notes historiques documentent l'échec de la commande de démarrage multi-mots.
-
+**Limite :** cette vérification de source dans le code ne prouve pas qu'un build Coolify a été exécuté ni que la production sert ce SHA. Le dernier contrôle de credential demeure bloqué; le CD réel et la preuve HTTPS exacte restent requis.
+ 
 ## 3. Diagnostic Coolify / coolify-redis
 
 Le commentaire PR #10 rapporte une erreur de résolution DNS de coolify-redis et un déploiement en file; ce point n'a pas été reproduit depuis un panneau Coolify par cette session.

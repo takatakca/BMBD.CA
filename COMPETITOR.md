@@ -34,3 +34,26 @@ Site trilingue FR/EN/ES, pages /offers et /rewards en direct (HTTP 200), 2 succu
 ### Écart utile à combler (sans rien inventer)
 - Menu végétarien/végane visible : Atlas le met en avant en page d'accueil. Le menu BMBD contient des articles végétariens (ex. Sous-marin Végétarienne) mais aucun filtre/étiquette alimentaire n'a été trouvé dans le code ; à ajouter seulement avec la liste d'articles confirmée par Matt (allergènes/ingrédients — ne pas deviner).
 - Visibilité des promotions : Atlas annonce ses rabais sur la page d'accueil ; vérifier que les offres BMBD (/offers) sont liées depuis l'accueil.
+
+
+## Relevé concurrentiel actualisé — 2026-12-13 20 h 13 HNE
+
+Source officielle consultée : [La Diperie — site français](https://ladiperie.com/fr/) (lecture publique du 13 décembre; le lecteur indique un crawl de trois jours). La page expose clairement les menus, succursales, commande en ligne, promotions, cartes-cadeaux, programme de loyauté, informations nutritionnelles et traiteur. Le menu présente notamment les garnitures et trempages, crèmes glacées molles et dures, laits frappés, beignes, gâteaux, gaufres, desserts, pâte à biscuit, options végétaliennes et breuvages. La FAQ confirme livraison par ses canaux et plateformes partenaires, personnalisation base/enrobage/garnitures, alternatives végétaliennes/sans lactose, service traiteur et ramassage planifié à une heure choisie.
+
+### État public BMBD comparé
+
+- [Accueil BMBD](https://bmbd.ca/) : instantané du lecteur web indiqué « Crawled: today »; 193 articles annoncés, NDG sélectionné, deux emplacements listés, commande directe et Uber Eats. La page précise que les récompenses sont en préparation et qu'aucun point n'est comptabilisé; l'achat web de cartes-cadeaux n'est pas disponible.
+- [Menu BMBD](https://bmbd.ca/menu) : instantané indiqué « Crawled: 2 days ago »; 17 catégories et 195 produits. Desserts et breuvages apparaissent juste après les choix populaires dans le menu complet.
+- Sur l'accueil, les catégories salées précèdent encore les desserts et breuvages. Le parcours public `/order` n'a pas pu être lu par le lecteur web; la page hébergée Clover ne révèle que son enveloppe JavaScript, sans valider le panier ou la commande.
+- Ces observations sont des instantanés de contenu public, pas une preuve HTTP horodatée, de disponibilité Clover, de paiement, ni du SHA servi.
+
+### Fonctionnalités utiles à considérer — sans inventer de données
+
+1. Rendre les desserts et breuvages plus visibles depuis l'accueil, sans déplacer les catégories avant validation de Matt puisqu'il s'agit d'un changement visuel sur le site vivant.
+2. Étudier un parcours de personnalisation dessert (base, options, suppléments) seulement à partir des groupes de modificateurs réellement présents dans Clover et confirmés par le marchand.
+3. Ajouter des filtres ou badges végétarien/végétalien/sans lactose et les informations nutritionnelles uniquement après réception d'une matrice ingrédients/allergènes validée. Ne jamais déduire ces attributs du seul nom d'un produit.
+4. Ne pas annoncer un programme de fidélité actif ou des cartes-cadeaux achetables avant que le registre de points, les règles, les conditions et le paiement soient opérationnels et vérifiés.
+5. Préparer un parcours traiteur dédié seulement après validation par le propriétaire des offres, prix, capacités et conditions; le concurrent en fait un point de conversion visible.
+6. Vérifier le choix d'une heure de ramassage seulement après que le parcours Clover réel soit accessible et confirme cette capacité.
+
+**Priorité recommandée :** visibilité des desserts + personnalisation appuyée sur Clover, puis informations nutritionnelles vérifiées; fidélité, cartes-cadeaux et traiteur restent des chantiers séparés qui exigent des prérequis commerciaux/légaux.

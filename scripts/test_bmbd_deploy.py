@@ -160,5 +160,31 @@ class MenuProof(unittest.TestCase):
                     self.assertTrue(valid)
 
 
+
+DOCKERFILE = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+
+
+class DockerfileSourcePinning(unittest.TestCase):
+    def test_requested_source_commit_is_fetched_and_verified(self):
+        # The Coolify workflow supplies the full CI-verified main SHA as SOURCE_COMMIT.
+        # Fail closed if the inline Dockerfile ever drifts back to an unpinned main clone.
+        self.assertIn("ARG SOURCE_COMMIT", DOCKERFILE)
+        self.assertIn('ref="${SOURCE_COMMIT:-main}"', DOCKERFILE)
+        self.assertIn("grep -Eq '^[0-9a-f]{40}
+    unittest.main()
+", DOCKERFILE)
+        self.assertIn('git fetch --depth=1 origin "$ref"', DOCKERFILE)
+        self.assertIn("git checkout -q --detach FETCH_HEAD", DOCKERFILE)
+        self.assertIn('actual="$(git rev-parse --verify HEAD)"', DOCKERFILE)
+        self.assertIn('test "$actual" = "$SOURCE_COMMIT"', DOCKERFILE)
+        self.assertIn('RUN SOURCE_COMMIT="$(git rev-parse --verify HEAD)" bun run build', DOCKERFILE)
+
+    def test_coolify_workflow_passes_the_verified_sha_as_build_source(self):
+        self.assertIn('"git_commit_sha": os.environ["VERIFIED_SHA"]', WORKFLOW)
+        self.assertIn('"key": "SOURCE_COMMIT"', WORKFLOW)
+        self.assertIn('"value": os.environ["VERIFIED_SHA"]', WORKFLOW)
+        self.assertIn('"disable_build_cache": True', WORKFLOW)
+
+
 if __name__ == "__main__":
     unittest.main()
