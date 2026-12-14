@@ -111,29 +111,25 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
     computedCounts.set(item.categoryId, (computedCounts.get(item.categoryId) ?? 0) + 1);
   }
   expect(
-    catalog.categories.every(
-      (category) => category.count === computedCounts.get(category.id),
-    ),
+    catalog.categories.every((category) => category.count === computedCounts.get(category.id)),
   ).toBe(true);
-  expect(
-    catalog.categories.reduce((sum, category) => sum + category.count, 0),
-  ).toBe(catalog.items.length);
+  expect(catalog.categories.reduce((sum, category) => sum + category.count, 0)).toBe(
+    catalog.items.length,
+  );
   expect(catalog.popularItemIds.every((id) => itemIds.includes(id))).toBe(true);
 
   // Compare customer-visible menu and checkout contracts across apex/www while
   // excluding origin-specific absolute URLs and generatedAt timestamps.
   const contract = {
     version: catalog.version,
-    categories: catalog.categories.map(
-      ({ id, slug, name, description, sortOrder, count }) => ({
-        id,
-        slug,
-        name,
-        description,
-        sortOrder,
-        count,
-      }),
-    ),
+    categories: catalog.categories.map(({ id, slug, name, description, sortOrder, count }) => ({
+      id,
+      slug,
+      name,
+      description,
+      sortOrder,
+      count,
+    })),
     items: catalog.items.map(
       ({
         id,
@@ -168,9 +164,7 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
     })),
     checkout: catalog.checkout,
   };
-  const contractSha256 = createHash("sha256")
-    .update(JSON.stringify(contract))
-    .digest("hex");
+  const contractSha256 = createHash("sha256").update(JSON.stringify(contract)).digest("hex");
   const orderableItems = catalog.items.filter((item) => item.orderable);
 
   return {
@@ -183,9 +177,8 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
     categoryCount: catalog.categories.length,
     brandCount: catalog.brands.length,
     orderableCount: orderableItems.length,
-    orderableWithoutModifiers: orderableItems.filter(
-      (item) => item.modifierGroups.length === 0,
-    ).length,
+    orderableWithoutModifiers: orderableItems.filter((item) => item.modifierGroups.length === 0)
+      .length,
     checkout: catalog.checkout,
     contract,
   };
