@@ -595,6 +595,32 @@ describe("BMBD public mobile interaction proof", () => {
         JSON.stringify(label) +
         "); if (matches.length !== 1) return null; matches[0].scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = matches[0].getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
 
+      const englishPoint = await evaluateValue<ClickPoint>(
+        client,
+        languageButtonPoint("English"),
+      );
+      expect(englishPoint).not.toBeNull();
+      if (!englishPoint) throw new Error("English language button point missing");
+      const englishHitTest = await evaluateValue<{
+        targetTag: string;
+        targetText: string;
+        targetClass: string;
+        isLanguageButton: boolean;
+        headerZIndex: string;
+        targetZIndex: string;
+      }>(
+        client,
+        "(() => { const target = document.elementFromPoint(" +
+          englishPoint.x +
+          ", " +
+          englishPoint.y +
+          "); const button = [...document.querySelectorAll('header nav button')].find((node) => node.textContent?.trim() === 'English'); return { targetTag: target?.tagName ?? '', targetText: target?.textContent?.trim().slice(0, 100) ?? '', targetClass: typeof target?.className === 'string' ? target.className : '', isLanguageButton: Boolean(button && (target === button || button.contains(target))), headerZIndex: getComputedStyle(document.querySelector('header')).zIndex, targetZIndex: target ? getComputedStyle(target).zIndex : '' }; })()",
+      );
+      console.log(
+        "BMBD_MOBILE_LANGUAGE_HIT_TEST",
+        JSON.stringify({ englishPoint, englishHitTest }),
+      );
+
       await tap(client, languageButtonPoint("English"));
       await new Promise((resolve) => setTimeout(resolve, 500));
       const englishState = await evaluateValue<{
