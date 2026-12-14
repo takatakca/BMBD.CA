@@ -407,7 +407,7 @@ jobs:
           APP_UUID="td7hwku7bjyfq5gb82fotapc"
           RESPONSE="${RUNNER_TEMP}/bmbd-coolify-response.json"
           : > "${RUNNER_TEMP}/bmbd-deploy-request-attempted"
-          curl --fail-with-body --silent --show-error --connect-timeout 10 --max-time 60 --request POST --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --output "${RESPONSE}" "https://coolify.takatak.ca/api/v1/deploy?uuid=${APP_UUID}&force=true&cancel_previous=queued"
+          curl --fail-with-body --silent --show-error --connect-timeout 10 --max-time 60 --request POST --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --output "${RESPONSE}" "https://coolify.takatak.ca/api/v1/deploy?uuid=${APP_UUID}&force=true"
           RESPONSE="${RESPONSE}" APP_UUID="${APP_UUID}" python3 - <<'PY'
           import json, os
           from pathlib import Path
@@ -458,6 +458,38 @@ jobs:
             echo "::error::Coolify was patched but the allowlisted rollback snapshot is missing; operator recovery is required."
             exit 1
           fi
+
+          # Compare before compensating: never overwrite a concurrent external change.
+          CURRENT_CONFIG="${RUNNER_TEMP}/bmbd-app-before-rollback.json"
+          EXPECTED_PATCH="${RUNNER_TEMP}/bmbd-app-patch.json"
+          current_code="$(curl --silent --show-error --connect-timeout 10 --max-time 60 --output "${CURRENT_CONFIG}" --write-out '%{http_code}' --header "Authorization: Bearer ${BMBD_TOKEN}" --header "Accept: application/json" "https://coolify.takatak.ca/api/v1/applications/td7hwku7bjyfq5gb82fotapc" || true)"
+          if [[ "${current_code}" != "200" ]]; then
+            echo "::error::Could not re-read BMBD Coolify configuration before rollback (HTTP ${current_code:-unknown}); refusing to overwrite an unverified state."
+            exit 1
+          fi
+          python3 - "${CURRENT_CONFIG}" "${EXPECTED_PATCH}" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          current = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          expected = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+          settings = current.get("settings")
+          if not isinstance(settings, dict):
+              raise SystemExit("Coolify settings are unavailable before rollback; refusing to overwrite an unverified state.")
+          observed = {
+              "build_pack": current.get("build_pack"),
+              "dockerfile": current.get("dockerfile"),
+              "dockerfile_location": current.get("dockerfile_location"),
+              "git_commit_sha": current.get("git_commit_sha"),
+              "include_source_commit_in_build": settings.get("include_source_commit_in_build"),
+              "inject_build_args_to_dockerfile": settings.get("inject_build_args_to_dockerfile"),
+              "disable_build_cache": settings.get("disable_build_cache"),
+          }
+          if observed != expected:
+              raise SystemExit("BMBD Coolify build configuration changed after this workflow PATCH; refusing to overwrite the concurrent change.")
+          PY
+          rm -f "${CURRENT_CONFIG}"
           TOKEN="${BMBD_TOKEN}"
           API_ORIGIN="https://coolify.takatak.ca"
           APP_UUID="td7hwku7bjyfq5gb82fotapc"
