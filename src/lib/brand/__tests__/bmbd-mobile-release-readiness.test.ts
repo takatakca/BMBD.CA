@@ -14,7 +14,11 @@ type CloverFeed = {
   message?: string;
 };
 
-async function getAnonymous(host: string, path: string, accept = "application/json, text/html;q=0.9") {
+async function getAnonymous(
+  host: string,
+  path: string,
+  accept = "application/json, text/html;q=0.9",
+) {
   const response = await fetch(`https://${host}${path}`, {
     method: "GET",
     redirect: "manual",
