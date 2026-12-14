@@ -139,7 +139,7 @@ class MenuProof(unittest.TestCase):
         # Execute the actual source-derived menu predicate without issuing network requests.
         predicate = proof[proof.index("brand_source = "):proof.index("for path in (")]
         return compile(
-            "import json\\nimport re\\nfrom pathlib import Path\\n" + predicate,
+            "import json\nimport re\nfrom pathlib import Path\n" + predicate,
             "BMBD source-derived menu verifier",
             "exec",
         )
