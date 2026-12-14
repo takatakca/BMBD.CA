@@ -187,6 +187,7 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
     orderableCount: orderableItems.length,
     orderableWithoutModifiers: orderableItems.filter((item) => item.modifierGroups.length === 0)
       .length,
+    orderableWithoutModifierItems,
     checkout: catalog.checkout,
     contract,
   };
