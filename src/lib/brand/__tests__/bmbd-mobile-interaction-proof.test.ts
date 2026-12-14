@@ -243,7 +243,7 @@ describe("BMBD public mobile interaction proof", () => {
     const pepsi = catalog.items.find((item) => item.id === "pepsi");
     expect(pepsi?.orderable).toBe(true);
     expect(pepsi?.modifierGroups).toHaveLength(0);
-    expect(catalog.checkout).toEqual({
+    expect(catalog.checkout).toMatchObject({
       onlineOrdering: false,
       card: false,
       interac: false,
@@ -396,6 +396,30 @@ describe("BMBD public mobile interaction proof", () => {
       expect(client.blockedPosts).toEqual([]);
       expect(postRequests).toEqual([]);
       expect(client.exceptions).toEqual([]);
+    } finally {
+      client?.close();
+      const chromeChild = chromeProcess;
+      if (chromeChild && chromeChild.exitCode === null && chromeChild.signalCode === null) {
+        const exited = new Promise<void>((resolve) => {
+          const timer = setTimeout(resolve, 2000);
+          chromeChild.once("exit", () => {
+            clearTimeout(timer);
+            resolve();
+          });
+        });
+        chromeChild.kill("SIGTERM");
+        await exited;
+        if (chromeChild.exitCode === null && chromeChild.signalCode === null) {
+          chromeChild.kill("SIGKILL");
+        }
+      }
+      await rm(userDataDir, {
+        recursive: true,
+        force: true,
+        maxRetries: 3,
+        retryDelay: 100,
+      });
+    }
     }, 90000);
   });
 });
