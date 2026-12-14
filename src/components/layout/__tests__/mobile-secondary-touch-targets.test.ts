@@ -83,13 +83,22 @@ describe("BMBD mobile secondary touch targets", () => {
   });
 
   it("keeps order search, home categories, FAQ filters and map disclosure at least 44px", () => {
-    expect(orderRoute).toContain("press-tap inline-flex min-h-11 items-center justify-center");
-    expect(orderRoute).toContain("inline-flex h-11 w-11 items-center justify-center focus-ppp");
+    expect(orderRoute).toContain(
+      "press-tap inline-flex min-h-11 items-center justify-center",
+    );
+    expect(orderRoute).toContain(
+      "inline-flex h-11 w-11 items-center justify-center focus-ppp",
+    );
     expect(categoryExplorer).toContain("inline-flex min-h-11 shrink-0 items-center");
-    expect(categoryExplorer).toContain("press-tap inline-flex min-h-11 shrink-0 items-center");
-    expect(faqList).toContain("flex min-h-11 items-center gap-2 border border-border");
+    expect(categoryExplorer).toContain(
+      "press-tap inline-flex min-h-11 shrink-0 items-center",
+    );
+    expect(faqList).toContain(
+      "flex min-h-11 items-center gap-2 border border-border",
+    );
     expect(faqList).toContain("press-tap inline-flex min-h-11 items-center border");
-    expect(locationsSection).toContain("flex min-h-11 cursor-pointer list-none items-center");
+    expect(locationsSection).toContain(
+      "flex min-h-11 cursor-pointer list-none items-center",
+    );
   });
-
 });
