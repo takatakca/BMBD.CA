@@ -699,3 +699,8 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - LIVE non certifié : pas d’exact-SHA fresh, Clover #379 HTTP 503 et /terms #440 HTTP 404 uniquement historiques; Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false.
 
 **Statut : NO-GO / NON CERTIFIÉ 100 % LIVE.**
+
+## BMBD — current status — 2026-12-14 07:41 EST / 12:41:09Z (test run #558; current follow-up checkpoint 07:45 EST)
+
+**Verdict: NO-GO / NOT 100% LIVE.** Main is `240dcb32b4be4fa8e0647c3677d8e38b7ad3116d` with push CI #490 SUCCESS, but production apex/www health still reports old SHA `2d547be0f50e200a4da926d0d208ee5696ef772a` (fresh GET-only CI #558, PR #70, 12:41:09Z). Clover feed is 503; mobile catalog 193/17/18 with online/card/Interac all false; /terms is 404. Main push did not deploy; workflow runs #491–#506 are skipped. Drive remains admin-disabled. Next release gates: Coolify credential via authorized admin, Clover live feed/option mapping, approved terms/Loi 25/EFVP, durable DB plus backup/restore/rollback, then exact-SHA proof. PR #70 is test-only, do not merge/deploy. No transaction, email, purchase, reset, sign-out, secret read or production mutation occurred.
+
