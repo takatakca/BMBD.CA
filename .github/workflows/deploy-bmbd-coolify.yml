@@ -6,9 +6,24 @@ on:
   workflow_run:
     workflows: ["PPPMTL CI"]
     types: [completed]
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: "Exact 40-character SHA of the current main commit with a successful push CI run."
+        required: true
+        type: string
+      coolify_preflight:
+        description: "Type exactly after verifying the existing Coolify app, PostgreSQL/migrations, backup, restore and rollback."
+        required: true
+        type: string
+      release_confirmation:
+        description: "Type exactly to authorize this manual BMBD production release."
+        required: true
+        type: string
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: bmbd-production-deploy
@@ -16,67 +31,129 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push' }}
+    if: ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.coolify_preflight == 'COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED' && inputs.release_confirmation == 'DEPLOY BMBD TO PRODUCTION') }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
       - name: Confirm CI verified the current main commit
+        id: verify
         env:
           GH_TOKEN: ${{ github.token }}
-          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          WORKFLOW_SHA: ${{ github.event.workflow_run.head_sha }}
+          INPUT_SHA: ${{ inputs.release_sha }}
+          COOLIFY_PREFLIGHT: ${{ inputs.coolify_preflight }}
+          RELEASE_CONFIRMATION: ${{ inputs.release_confirmation }}
+          REQUESTED_REF: ${{ github.ref }}
           REPO: ${{ github.repository }}
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "${EVENT_NAME}" == "workflow_dispatch" ]]; then
+            if [[ "${REQUESTED_REF}" != "refs/heads/main" ]]; then
+              echo "::error::Manual BMBD recovery releases are allowed from main only."
+              exit 1
+            fi
+            if [[ "${COOLIFY_PREFLIGHT}" != "COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED" ]]; then
+              echo "::error::Coolify/PostgreSQL/backup/restore/rollback preflight confirmation is missing."
+              exit 1
+            fi
+            if [[ "${RELEASE_CONFIRMATION}" != "DEPLOY BMBD TO PRODUCTION" ]]; then
+              echo "::error::Explicit BMBD production release confirmation is missing."
+              exit 1
+            fi
+            if [[ ! "${INPUT_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::Manual release SHA must be a full 40-character lowercase commit SHA."
+              exit 1
+            fi
+            VERIFIED_SHA="${INPUT_SHA}"
+          else
+            VERIFIED_SHA="${WORKFLOW_SHA}"
+          fi
+
           MAIN_SHA="$(curl --fail --silent --show-error --header "Authorization: Bearer ${GH_TOKEN}" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/branches/main" | python3 -c 'import sys,json; print(json.load(sys.stdin)["commit"]["sha"])')"
           if [ "${VERIFIED_SHA}" != "${MAIN_SHA}" ]; then
-            echo "::error::Successful CI is for an outdated main commit; refusing BMBD deployment."
+            echo "::error::Requested/CI-verified SHA is not the current main commit; refusing BMBD deployment."
             exit 1
           fi
+
+          CI_RUNS_FILE="${RUNNER_TEMP}/bmbd-ci-runs.json"
+          curl --fail --silent --show-error --header "Authorization: Bearer ${GH_TOKEN}" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/actions/runs?head_sha=${VERIFIED_SHA}&event=push&per_page=100" --output "${CI_RUNS_FILE}"
+          python3 - "${VERIFIED_SHA}" "${CI_RUNS_FILE}" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          expected = sys.argv[1]
+          data = json.loads(Path(sys.argv[2]).read_text())
+          runs = data.get("workflow_runs", [])
+          matching = [
+              run for run in runs
+              if run.get("name") == "PPPMTL CI"
+              and run.get("head_sha") == expected
+              and run.get("head_branch") == "main"
+              and run.get("event") == "push"
+              and run.get("status") == "completed"
+              and run.get("conclusion") == "success"
+          ]
+          if not matching:
+              raise SystemExit("No successful PPPMTL CI push run exists for the exact requested main SHA.")
+          print(f"Verified successful main CI run for exact SHA {expected}.")
+          PY
+          echo "verified_sha=${VERIFIED_SHA}" >> "${GITHUB_OUTPUT}"
 
       - name: Checkout the verified BMBD source
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ steps.verify.outputs.verified_sha }}
           fetch-depth: 0
 
       - name: Decide whether source changes require a production deployment
         id: source_scope
         env:
-          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          VERIFIED_SHA: ${{ steps.verify.outputs.verified_sha }}
         shell: bash
         run: |
           set -euo pipefail
-          parent="$(git rev-parse "${VERIFIED_SHA}^1")"
-          changed_files="$(git diff --name-only "${parent}" "${VERIFIED_SHA}")"
-          if [ -z "${changed_files}" ]; then
-            echo "::error::Could not determine files changed by the verified main commit."
-            exit 1
-          fi
+          if [[ "${EVENT_NAME}" == "workflow_dispatch" ]]; then
+            # A manual recovery release deliberately deploys the exact current main
+            # even when the latest main commit contains only notes. This recovers an
+            # earlier application commit whose automatic CD was blocked.
+            deploy_required=true
+            echo "Explicit manual recovery release requested for the CI-verified current main SHA."
+          else
+            parent="$(git rev-parse "${VERIFIED_SHA}^1")"
+            changed_files="$(git diff --name-only "${parent}" "${VERIFIED_SHA}")"
+            if [ -z "${changed_files}" ]; then
+              echo "::error::Could not determine files changed by the verified main commit."
+              exit 1
+            fi
 
-          deploy_required=false
-          while IFS= read -r path; do
-            case "${path}" in
-              *.md)
-                # Only root-level Markdown is guaranteed to be notes; nested Markdown
-                # may be rendered as application content and must trigger deployment.
-                if [[ "${path}" == */* ]]; then
+            deploy_required=false
+            while IFS= read -r path; do
+              case "${path}" in
+                *.md)
+                  # Only root-level Markdown is guaranteed to be notes; nested Markdown
+                  # may be rendered as application content and must trigger deployment.
+                  if [[ "${path}" == */* ]]; then
+                    deploy_required=true
+                    break
+                  fi
+                  ;;
+                .github/workflows/deploy-bmbd-coolify.yml|scripts/test_bmbd_deploy.py|scripts/bmbd-menu-proof.ts|scripts/bmbd_menu_verifier.py)
+                  ;;
+                *)
                   deploy_required=true
                   break
-                fi
-                ;;
-              .github/workflows/deploy-bmbd-coolify.yml|scripts/test_bmbd_deploy.py|scripts/bmbd-menu-proof.ts|scripts/bmbd_menu_verifier.py)
-                ;;
-              *)
-                deploy_required=true
-                break
-                ;;
-            esac
-          done <<< "${changed_files}"
+                  ;;
+              esac
+            done <<< "${changed_files}"
+          fi
 
           echo "deploy_required=${deploy_required}" >> "${GITHUB_OUTPUT}"
           if [ "${deploy_required}" = "true" ]; then
-            echo "Application or production asset changes detected; deployment and exact-SHA proof are required."
+            echo "Application or explicitly authorized manual recovery release requires deployment and exact-SHA proof."
           else
             echo "Documentation/deploy-workflow regression-test changes only; no production deployment is required."
           fi
@@ -94,7 +171,7 @@ jobs:
       - name: Derive BMBD menu proof from the verified source SHA
         if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
         env:
-          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+          VERIFIED_SHA: ${{ steps.verify.outputs.verified_sha }}
         run: |
           set -euo pipefail
           bun scripts/bmbd-menu-proof.ts > "${RUNNER_TEMP}/bmbd-menu-proof.json"
@@ -112,6 +189,58 @@ jobs:
               f"{proof['categoryCount']} categories, {proof['productCount']} products "
               f"({proof['availableItemCount']} available + {proof['phoneOfferCount']} phone offers)."
           )
+          PY
+
+      - name: Require production readiness before manual recovery release
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import ssl
+          from urllib.parse import urlsplit
+          from urllib.request import Request, urlopen
+
+          headers = {
+              "Accept": "application/json",
+              "Accept-Language": "fr-CA",
+              "User-Agent": "BMBD-manual-release-preflight/1.0",
+          }
+
+          def get(host, path, accept="application/json"):
+              request = Request(f"https://{host}{path}", headers={**headers, "Accept": accept})
+              with urlopen(request, timeout=20, context=ssl.create_default_context()) as response:
+                  final = urlsplit(response.geturl())
+                  if final.scheme != "https" or final.netloc != host or final.path.rstrip("/") != path.rstrip("/"):
+                      raise SystemExit(f"Unexpected redirect while checking {host}{path}")
+                  return response.status, response.read()
+
+          for host in ("bmbd.ca", "www.bmbd.ca"):
+              status, body = get(host, "/healthz")
+              health = json.loads(body)
+              if status != 200 or health.get("status") != "ok" or health.get("service") != "bmbd":
+                  raise SystemExit(f"{host} health is not ready; refusing to touch Coolify.")
+
+              status, body = get(host, "/api/public/clover-menu")
+              inventory = json.loads(body)
+              if status != 200 or not all(isinstance(inventory.get(key), list) and inventory[key] for key in ("items", "categories", "modifierGroups")):
+                  raise SystemExit(f"{host} Clover feed is not complete/HTTP 200; refusing to touch Coolify.")
+
+              status, body = get(host, "/api/mobile/v1/catalog")
+              catalog = json.loads(body)
+              checkout = catalog.get("checkout") or {}
+              if status != 200 or checkout.get("onlineOrdering") is not True or checkout.get("card") is not True:
+                  raise SystemExit(f"{host} mobile checkout/card configuration is not ready; refusing to touch Coolify.")
+              if not catalog.get("items") or not catalog.get("categories"):
+                  raise SystemExit(f"{host} mobile catalogue is empty; refusing to touch Coolify.")
+
+              status, body = get(host, "/terms", "text/html")
+              if status != 200 or len(body.strip()) < 100:
+                  raise SystemExit(f"{host} approved terms page is not publicly available; refusing to touch Coolify.")
+
+          print("Manual release preflight passed: apex/www health, complete Clover feed, online card checkout configuration and terms page.")
+          print("This preflight sends GET requests only; it does not create an order or payment.")
           PY
 
       - name: Check Coolify deployment credential
@@ -134,7 +263,7 @@ jobs:
           BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
           GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
           GENERIC_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
-          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+          VERIFIED_SHA: ${{ steps.verify.outputs.verified_sha }}
         shell: bash
         run: |
           set -euo pipefail
@@ -280,7 +409,7 @@ jobs:
       - name: Prove exact LIVE SHA, BMBD pages, assets and Clover inventory
         if: ${{ always() && steps.source_scope.outputs.deploy_required == 'true' }}
         env:
-          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+          VERIFIED_SHA: ${{ steps.verify.outputs.verified_sha }}
           DEPLOYMENT_UUID: ${{ steps.queue.outputs.deployment_uuid }}
           MENU_PROOF_FILE: ${{ runner.temp }}/bmbd-menu-proof.json
         shell: bash
@@ -385,10 +514,28 @@ jobs:
               elif body != (Path("public") / path.lstrip("/")).read_bytes():
                   raise SystemExit(f"Public resource differs from the verified BMBD revision: {path}")
 
-          status, _, live_bytes = get("https://bmbd.ca/api/public/clover-menu")
-          if status != 200:
-              raise SystemExit("LIVE Clover menu endpoint is not HTTP 200.")
-          live = json.loads(live_bytes)
+          # Exact-SHA release proof includes the public mobile app contract and the
+          # approved legal terms route, not just a successful HTML response.
+          for host in ("bmbd.ca", "www.bmbd.ca"):
+              status, _, catalog_bytes = get(f"https://{host}/api/mobile/v1/catalog")
+              catalog = json.loads(catalog_bytes)
+              checkout = catalog.get("checkout") or {}
+              if status != 200 or checkout.get("onlineOrdering") is not True or checkout.get("card") is not True:
+                  raise SystemExit(f"{host} mobile online/card checkout is not enabled.")
+              if not catalog.get("items") or not catalog.get("categories"):
+                  raise SystemExit(f"{host} mobile catalogue is empty.")
+
+              status, _, terms_bytes = get(f"https://{host}/terms", "text/html")
+              if status != 200 or len(terms_bytes.strip()) < 100:
+                  raise SystemExit(f"{host} terms page is missing or empty.")
+
+          live_by_host = {}
+          for host in ("bmbd.ca", "www.bmbd.ca"):
+              status, _, live_bytes = get(f"https://{host}/api/public/clover-menu")
+              if status != 200:
+                  raise SystemExit(f"{host} LIVE Clover menu endpoint is not HTTP 200.")
+              live_by_host[host] = json.loads(live_bytes)
+          live = live_by_host["bmbd.ca"]
           committed = json.loads(Path("src/data/clover/inventory.snapshot.json").read_text())
 
           def normalise(value):
@@ -402,6 +549,9 @@ jobs:
                       return sorted(vals)
                   return vals
               return value
+
+          if normalise(live_by_host["bmbd.ca"]) != normalise(live_by_host["www.bmbd.ca"]):
+              raise SystemExit("Apex and www LIVE Clover inventories are not identical.")
 
           # The committed snapshot deliberately retains two Clover items that
           # disappeared from the live merchant feed as unavailable/sold out.
@@ -450,6 +600,7 @@ jobs:
               f"{expected_live_count} live Clover items match the committed snapshot "
               "(2 known retired unavailable references excluded)."
           )
+          print("Apex/www Clover inventories match; mobile online/card checkout and terms page are publicly ready.")
           print("Checkout page was fetched only; no order or payment was submitted.")
 
           PY
