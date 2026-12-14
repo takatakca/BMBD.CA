@@ -750,3 +750,14 @@ Le claim existant et sa seconde passe sont consignés dans PUBLIC-AUDIT-ANGLE-C-
 - PR #75 Draft branch current head 5a8827ec contient marker fix; aucune CI fraîche attachée à ce nouveau head, mergeable=false/dirty. #61/#70 Draft, leurs anciennes checks CI vertes ne valent pas revue/autorisation de production.
 - Coolify exact error historique #552 : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` L'étape actuelle a été ignorée par CD #574, donc secret actuel non revalidé.
 - Clover internal readiness inaccessible; public 503 only. Legal /terms 404; checkout disabled. **NO-GO.**
+
+## Cycle 13 — clôture CI/CD et read-back — 14 décembre 2026, 17 h 52 HNE
+
+- Main Cycle 13 notes commit `7bf9119ece7696638c4f4b04e1c6239ff55dc490` successfully read back from all six files (HANDOFF, STATUS, BLOCKERS, TASK-QUEUE, WORKLOG, NOTES).
+- CI #635 / [49413197601](https://github.com/takatakca/BMBD.CA/actions/runs/49413197601), exact SHA `7bf9119ece7696638c4f4b04e1c6239ff55dc490`: COMPLETED / SUCCESS, 2/2. Quality job and PostgreSQL schema/tenant isolation both success; offline Coolify safeguard tests success.
+- CD #576 / [49413344739](https://github.com/takatakca/BMBD.CA/actions/runs/49413344739), same SHA: COMPLETED / SUCCESS documentary-only. Coolify credential check, sync, deploy queue, observation and exact LIVE proof all SKIPPED; documentation-only record succeeded. No production deployment.
+- Latest production probe remains the single GET-only attempt #605 attempt 2 at `2026-12-14T22:50:25.7768600Z` (details immediately above). Exact-SHA LIVE remains NO-GO.
+- Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; no read/write sync/read-back. Coolify/Clover internal read-only access unavailable; current secret status not checked. Exact historical credential error from #552 retained verbatim above.
+- No merge, deployment, checkout enablement, order, payment, email, external send, purchase, reset, logout, secret read, or production mutation.
+
+**Final status: NON FINALISÉ / NO-GO / 100 % LIVE non certifié.**
