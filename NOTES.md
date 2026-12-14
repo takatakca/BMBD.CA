@@ -641,3 +641,29 @@ Le SHA `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27` est le dernier SHA applicatif 
 - PR #63 : head 0aaebf75e6b19250abdd963ae3820ae35c7b747c, base 6c302094bfcfa409ac63fbcca647eb9ba1253074, CI #421 / run 49233235133 SUCCESS 2/2.
 - Les trois PR restent OPEN/DRAFT/non fusionnées, zéro review; mergeable=true lors de la vérification immédiatement après la synchronisation.
 - Aucune action ultérieure n'a modifié les branches applicatives. Le rapport de release principal et la conclusion NO-GO restent inchangés.
+
+
+## BMBD mobile / conditions — checkpoint superviseur 14 décembre 2026
+
+### CI et exact-SHA
+- PR Draft #61 : le run demandé 49225900506 sur le commit 2132d6558faf47ae9cc70dfe6673c74ecc5efe48 est COMPLETED / SUCCESS, 2/2 jobs : Typecheck/lint/tests/build et PostgreSQL schema/tenant isolation.
+- La tête actuelle de #61 a avancé à 48b9376787852685722077f5619ebc1c12ee29cb; CI 49233223470 est aussi COMPLETED / SUCCESS, 2/2. PR reste OPEN / DRAFT / non fusionnée.
+- PR test-only #64, SHA 6f4e40ed7b620052a41d3b445472205e9a5023f0, run 49232691162 SUCCESS 2/2. Logs exacts : GET anonyme, redirect=manual, credentials=omit, apex et www. /checkout HTTP 200 sur les deux; /terms HTTP 404 sur les deux. Aucune soumission de panier, commande ou paiement.
+- Le titre de /checkout observé : « Checkout | Bin Molle &amp; Bin Dure NDG ». Le 200 n'atteste ni la disponibilité du checkout ni un achat. /terms 404 confirme l'absence de page publique sur les deux hôtes au moment du test.
+
+### Travail de cette passe — PR Draft #65
+- PR https://github.com/takatakca/BMBD.CA/pull/65, branche draft/bmbd-terms-mobile-safety-20261214, tête exacte a0c7f7f5558f134480abcda2ce8fbfd902f4b75c, base 73b44464d2e5a891d2cbeee2ab9f9cc307f7074a. OPEN / DRAFT / mergeable=true à la dernière lecture.
+- Route de travail src/routes/terms.tsx, blob 4180962863a383acb7a7ebb89a04dc68523ca817. Ajoute un canevas FR/EN/ES visible et explicitement « BROUILLON INTERNE — NON APPROUVÉ — NE PAS PUBLIER », robots noindex,nofollow. Les sections exploitant, admissibilité, prix/catalogue, acceptation commande, paiement/livraison, annulation/remboursement, allergènes, comptes/sécurité, vie privée, propriété intellectuelle, responsabilité/droit applicable et coordonnées restent en attente de validations; aucun terme juridique factuel ou date d'entrée en vigueur n'est inventé.
+- Test src/lib/brand/__tests__/bmbd-terms-mobile-safety.test.ts, blob 6b1cc04c3981c2599c129cdaee9f41b7eef7faff. Contrats source-level : avertissement non opérant et trois langues, absence de consentement/commande, liens privacy/data deletion, dock mobile accessible avec safe-area et min-h-11, checkout noindex, soumission uniquement via action explicite, viewport responsive.
+- CI PR #65 : run 49233673882 QUEUED au moment de la note. Aucun résultat de test encore revendiqué. Les tests sont statiques/source-level; aucun vrai appareil mobile, navigateur mobile ou test de débordement runtime n'est revendiqué.
+- La route est seulement dans une branche/PR Draft; aucun changement de route LIVE, aucun lien client et aucun mécanisme de consentement n'est activé.
+
+### Revue sécurité / points encore ouverts
+- Le garde-fou rollback de #61 (relecture + comparaison avant PATCH) reste non atomique : une mutation externe peut survenir entre GET et PATCH. Exiger verrou opérateur exclusif ou mécanisme conditionnel/ETag prouvé côté Coolify avant usage réel.
+- Ne pas appeler placeOrder pour tester. Le code serveur crée et soumet une commande; le test public ne fait que GET anonyme et aucun redirect.
+- Les pages privacy/data-deletion contiennent une divergence d'identité de dirigeant et l'adresse 5837 vs l'adresse de succursale 5839; identité légale, adresse de notification et autorité signataire doivent être prouvées avant de remplir les conditions.
+- Les sections de conditions restent à valider par représentant corporatif autorisé, marchand et responsable vie privée/conseiller juridique; EFVP finale, inventaire des traitements, fournisseurs, rétention et politique FR/EN cohérente non certifiés.
+- La recette responsive réelle aux largeurs mobiles, orientation, safe-area, zoom, clavier et débordements demeure à exécuter dans un navigateur/appareil mobile réel.
+
+### Sécurité des actions
+Aucun secret lu ou modifié, aucune fusion, aucun déploiement, aucun workflow de release lancé, aucune commande, aucun paiement, aucun achat, aucun reset, aucun changement DNS/Coolify/Clover, aucun courriel ni message externe. Verdict : NON CERTIFIÉ 100 % LIVE / NO-GO production.
