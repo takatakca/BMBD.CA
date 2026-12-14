@@ -31,6 +31,7 @@ import { useBrand, useOrderingChannels, useSelectedBrandKitchenLocation } from "
 import { brandPhone } from "@/config/brands";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
+import { orderPageMeta } from "@/lib/brand/menu-seo";
 
 export const Route = createFileRoute("/order")({
   validateSearch: (
@@ -42,8 +43,7 @@ export const Route = createFileRoute("/order")({
   },
   head: () => {
     const brand = currentBrand();
-    const title = `Order online | ${brand.name} — Pickup & Delivery`;
-    const description = `Browse the ${brand.name} menu. Check the available kitchen and pickup or delivery options before ordering.`;
+    const { title, description } = orderPageMeta(brand);
     return {
       meta: [
         { title },
