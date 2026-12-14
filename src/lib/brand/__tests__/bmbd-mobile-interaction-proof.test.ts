@@ -1,5 +1,5 @@
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -203,6 +203,37 @@ async function waitForValue<T>(
   throw new Error("Timed out waiting for page state: " + JSON.stringify(lastValue));
 }
 
+async function waitForDevToolsPort(
+  userDataDir: string,
+  chromeProcess: ChildProcess,
+  timeoutMs = 20000,
+): Promise<number> {
+  const portFile = join(userDataDir, "DevToolsActivePort");
+  const deadline = Date.now() + timeoutMs;
+  let lastError: unknown;
+  while (Date.now() < deadline) {
+    try {
+      const contents = await readFile(portFile, "utf8");
+      const port = Number(contents.split(/\\r?\\n/)[0]);
+      if (Number.isInteger(port) && port > 0) return port;
+    } catch (error) {
+      lastError = error;
+    }
+    if (chromeProcess.exitCode !== null || chromeProcess.signalCode !== null) {
+      throw new Error(
+        "Chrome exited before DevTools startup: code=" +
+          String(chromeProcess.exitCode) +
+          " signal=" +
+          String(chromeProcess.signalCode) +
+          " last=" +
+          String(lastError),
+      );
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error("Chrome DevTools port file missing: " + String(lastError ?? "timeout"));
+}
+
 async function waitForDocumentReady(client: CdpClient, timeoutMs = 15000): Promise<void> {
   await waitForValue(client, "document.readyState", (value) => value === "complete", timeoutMs);
 }
@@ -255,7 +286,7 @@ describe("BMBD public mobile interaction proof", () => {
     if (!chrome) throw new Error("Chrome binary not present on runner");
 
     const userDataDir = await mkdtemp(join(tmpdir(), "bmbd-mobile-interaction-"));
-    const port = 9222;
+    let chromeStderr = "";
     let chromeProcess: ChildProcess | null = null;
     let client: CdpClient | null = null;
 
@@ -268,16 +299,25 @@ describe("BMBD public mobile interaction proof", () => {
           "--disable-gpu",
           "--remote-allow-origins=*",
           "--disable-dev-shm-usage",
-          "--remote-debugging-port=" + port,
+          "--remote-debugging-port=0",
           "--user-data-dir=" + userDataDir,
           "about:blank",
         ],
-        { stdio: "ignore" },
+        { stdio: ["ignore", "ignore", "pipe"] },
       );
+      chromeProcess.stderr?.setEncoding("utf8");
+      chromeProcess.stderr?.on("data", (chunk: string) => {
+        chromeStderr += chunk;
+      });
 
-      await waitForJson<{ webSocketDebuggerUrl?: string }>(
-        "http://127.0.0.1:" + port + "/json/version",
-      );
+      const port = await waitForDevToolsPort(userDataDir, chromeProcess);
+      try {
+        await waitForJson<{ webSocketDebuggerUrl?: string }>(
+          "http://127.0.0.1:" + port + "/json/version",
+        );
+      } catch (error) {
+        throw new Error(String(error) + "; chrome stderr=" + chromeStderr.slice(-4000));
+      }
       const targetResponse = await fetch("http://127.0.0.1:" + port + "/json/new?about:blank", {
         method: "PUT",
         signal: AbortSignal.timeout(3000),
