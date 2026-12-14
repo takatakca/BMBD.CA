@@ -851,3 +851,15 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 5. P2: revue humaine des PR #73/#74; #75 reste TEST ONLY; aucune fusion des drafts sans autorisation explicite.
 6. P2/P3: valider routes SEO/robots/sitemap et headers edge; audit WCAG et mesures Lighthouse/Core Web Vitals à effectuer uniquement avec accès autorisé.
 7. Admin: activer Drive avant sync/read-back.
+
+## Cycle 11 — BMBD Deployment Recovery — 14 décembre 2026, 12 h 46 HNE
+
+1. [P0] **Runner réseau / preuve fraîche :** réexécuter GET-only healthz, catalogue mobile, Clover feed et /terms sur bmbd.ca + www avec horodatage; noter le SHA exact servi. Échec DNS du lecteur local n'est pas une réponse HTTP de production.
+2. [P0] **Autorisation/credential Coolify :** administrateur autorisé doit confirmer/provisionner lui-même un credential app-scoped minimum. Le statut courant est inconnu : le CD #565 doc-only a sauté son contrôle; ne jamais lire/copier le secret dans Chat ou les notes.
+3. [P0] **Clover :** après accès app autorisé, consulter seulement présence non secrète merchant/token et événements sanitized; puis GET items, modifier_groups, categories. Résoudre 503 et parité avant d'activer checkout.
+4. [P0] **Release :** uniquement après décision/approbation requise, exécuter la voie de déploiement approuvée; vérifier health exact-SHA apex/www, Clover 200 + parity, catalogue et /terms. Un CI vert ou un CD doc-only vert n'est pas une preuve LIVE.
+5. [P0] **Légal/checkout/DB :** owner/privacy approbation des Conditions FR/EN et disclosures; maintenir flags fermés tant que Clover, Hosted Checkout/webhook, mapping, stockage PostgreSQL durable, backups/restore et rollback ne sont pas prouvés.
+6. [P0] **Google Drive :** administrateur d'espace réactive/autorise le connecteur; ensuite sync et read-back des notes canoniques. Aucun substitut Box/Dropbox choisi.
+7. [P1] Réconcilier contenu/comptes 193 vs 196, NAP/heures, pages et métadonnées après validation propriétaire; ne pas modifier tarifs/articles légalement sans validation.
+
+État final de ce cycle : NON FINALISÉ / NO-GO / 100 % LIVE non certifié. Aucun email, achat, paiement, commande, reset, déconnexion, secret consulté ou mutation de production.
