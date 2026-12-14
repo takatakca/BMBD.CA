@@ -167,6 +167,52 @@ class ManualRecoveryRelease(unittest.TestCase):
             WORKFLOW.index("Reconfirm exact main SHA before queueing Coolify deployment"),
             WORKFLOW.index("Queue forced BMBD deployment"),
         )
+
+    def test_rechecks_fail_closed_on_sha_drift_and_github_errors(self):
+        # Execute the actual two workflow guard scripts with a local curl mock.
+        # Neither GitHub nor Coolify is contacted by this regression test.
+        mock = r"""
+curl() {
+  case "$*" in
+    *"/branches/main"*) ;;
+    *) return 97 ;;
+  esac
+  case "$MOCK_MODE" in
+    match) printf '{"commit":{"sha":"%s"}}' "$VERIFIED_SHA" ;;
+    drift) printf '{"commit":{"sha":"%s"}}' "$OTHER_SHA" ;;
+    bad_json) printf 'not-json' ;;
+    missing_sha) printf '{"commit":{}}' ;;
+    network_failure) return 22 ;;
+    *) return 99 ;;
+  esac
+}
+"""
+        stages = (
+            ("Reconfirm exact main SHA before Coolify mutation", "refusing the first Coolify mutation"),
+            ("Reconfirm exact main SHA before queueing Coolify deployment", "refusing to queue a stale deployment"),
+        )
+        modes = ("match", "drift", "bad_json", "missing_sha", "network_failure")
+        for name, drift_message in stages:
+            for mode in modes:
+                with self.subTest(stage=name, response=mode):
+                    result = subprocess.run(
+                        ["bash", "-c", mock + step(name)],
+                        capture_output=True,
+                        text=True,
+                        timeout=10,
+                        env={
+                            "PATH": os.environ["PATH"],
+                            "GH_TOKEN": "offline-read-only",
+                            "REPO": "takatakca/BMBD.CA",
+                            "VERIFIED_SHA": "a" * 40,
+                            "OTHER_SHA": "b" * 40,
+                            "MOCK_MODE": mode,
+                        },
+                    )
+                    self.assertEqual(result.returncode == 0, mode == "match", result.stderr)
+                    if mode == "drift":
+                        self.assertIn(drift_message, result.stdout + result.stderr)
+
     def test_manual_dispatch_requires_exact_sha_preflight_and_typed_release_confirmation(self):
         self.assertIn("workflow_dispatch:", WORKFLOW)
         self.assertIn("release_sha:", WORKFLOW)
