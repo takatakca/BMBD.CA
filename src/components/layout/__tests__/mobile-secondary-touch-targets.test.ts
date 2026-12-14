@@ -16,6 +16,16 @@ const deliverySheet = readFileSync(
   new URL("../../order/delivery-address-sheet.tsx", import.meta.url),
   "utf8",
 );
+const orderRoute = readFileSync(new URL("../../../routes/order.tsx", import.meta.url), "utf8");
+const categoryExplorer = readFileSync(
+  new URL("../../home/category-explorer.tsx", import.meta.url),
+  "utf8",
+);
+const faqList = readFileSync(new URL("../../support/faq-list.tsx", import.meta.url), "utf8");
+const locationsSection = readFileSync(
+  new URL("../../home/locations-section.tsx", import.meta.url),
+  "utf8",
+);
 
 describe("BMBD mobile secondary touch targets", () => {
   it("keeps search controls and recent-search actions at least 44px high", () => {
@@ -70,6 +80,16 @@ describe("BMBD mobile secondary touch targets", () => {
 
     expect(categoriesSheet).toContain("inline-flex h-11 w-11 items-center justify-center");
     expect(deliverySheet).toContain("inline-flex h-11 w-11 items-center justify-center");
+  });
+
+  it("keeps order search, home categories, FAQ filters and map disclosure at least 44px", () => {
+    expect(orderRoute).toContain("press-tap inline-flex min-h-11 items-center justify-center");
+    expect(orderRoute).toContain("inline-flex h-11 w-11 items-center justify-center focus-ppp");
+    expect(categoryExplorer).toContain("inline-flex min-h-11 shrink-0 items-center");
+    expect(categoryExplorer).toContain("press-tap inline-flex min-h-11 shrink-0 items-center");
+    expect(faqList).toContain("flex min-h-11 items-center gap-2 border border-border");
+    expect(faqList).toContain("press-tap inline-flex min-h-11 items-center border");
+    expect(locationsSection).toContain("flex min-h-11 cursor-pointer list-none items-center");
   });
 
 });
