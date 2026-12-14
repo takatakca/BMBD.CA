@@ -29,10 +29,7 @@ type Observation = {
   languageControls: string[];
   exceptions: string[];
 };
-type PageMetrics = Omit<
-  Observation,
-  "path" | "viewport" | "status" | "exceptions"
->;
+type PageMetrics = Omit<Observation, "path" | "viewport" | "status" | "exceptions">;
 
 const routes = ["/", "/menu", "/order", "/checkout"] as const;
 const viewports: Viewport[] = [
@@ -41,12 +38,7 @@ const viewports: Viewport[] = [
 ];
 
 function findChrome(): string | null {
-  const candidates = [
-    "google-chrome",
-    "google-chrome-stable",
-    "chromium",
-    "chromium-browser",
-  ];
+  const candidates = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"];
   for (const candidate of candidates) {
     const result = spawnSync("which", [candidate], { encoding: "utf8" });
     if (result.status === 0 && result.stdout.trim()) return result.stdout.trim();
@@ -68,9 +60,7 @@ async function waitForJson<T>(url: string, timeoutMs = 8000): Promise<T> {
     }
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
-  throw new Error(
-    `Chrome DevTools did not become ready: ${String(lastError ?? "timeout")}`,
-  );
+  throw new Error(`Chrome DevTools did not become ready: ${String(lastError ?? "timeout")}`);
 }
 
 class CdpClient {
@@ -95,17 +85,13 @@ class CdpClient {
       }
 
       if (message.method === "Runtime.exceptionThrown") {
-        const params = message.params as
-          | { exceptionDetails?: { text?: string } }
-          | undefined;
+        const params = message.params as { exceptionDetails?: { text?: string } } | undefined;
         const text = params?.exceptionDetails?.text;
         if (text) this.exceptions.push(text);
       }
 
       if (message.method === "Network.responseReceived") {
-        const params = message.params as
-          | { type?: string; response?: { url?: string; status?: number } }
-          | undefined;
+        const params = message.params as { type?: string; response?: { url?: string; status?: number } } | undefined;
         const url = params?.response?.url;
         const status = params?.response?.status;
         if (url && typeof status === "number") {
@@ -118,10 +104,7 @@ class CdpClient {
   static async connect(url: string): Promise<CdpClient> {
     const ws = new WebSocket(url);
     await new Promise<void>((resolve, reject) => {
-      const timeout = setTimeout(
-        () => reject(new Error("CDP websocket timeout")),
-        5000,
-      );
+      const timeout = setTimeout(() => reject(new Error("CDP websocket timeout")), 5000);
       ws.onopen = () => {
         clearTimeout(timeout);
         resolve();
@@ -134,10 +117,7 @@ class CdpClient {
     return new CdpClient(ws);
   }
 
-  async send(
-    method: string,
-    params: Record<string, unknown> = {},
-  ): Promise<unknown> {
+  async send(method: string, params: Record<string, unknown> = {}): Promise<unknown> {
     const id = ++this.seq;
     const promise = new Promise<unknown>((resolve, reject) => {
       this.pending.set(id, { resolve, reject });
@@ -151,10 +131,7 @@ class CdpClient {
   }
 }
 
-async function waitForDocumentReady(
-  client: CdpClient,
-  timeoutMs = 12000,
-): Promise<void> {
+async function waitForDocumentReady(client: CdpClient, timeoutMs = 12000): Promise<void> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     const result = (await client.send("Runtime.evaluate", {
@@ -233,10 +210,7 @@ async function observeRoute(
 
     const documentResponse = [...client.responses]
       .reverse()
-      .find(
-        (response) =>
-          response.type === "Document" && response.url.startsWith(targetUrl),
-      );
+      .find((response) => response.type === "Document" && response.url.startsWith(targetUrl));
 
     return {
       path,
@@ -282,9 +256,7 @@ describe("BMBD public mobile viewport observation", () => {
         { stdio: "ignore" },
       );
 
-      await waitForJson<{ webSocketDebuggerUrl?: string }>(
-        `http://127.0.0.1:${port}/json/version`,
-      );
+      await waitForJson<{ webSocketDebuggerUrl?: string }>(`http://127.0.0.1:${port}/json/version`);
 
       const observations: Observation[] = [];
       for (const viewport of viewports) {
@@ -293,10 +265,7 @@ describe("BMBD public mobile viewport observation", () => {
         }
       }
 
-      console.log(
-        "BMBD_MOBILE_PUBLIC_PROOF",
-        JSON.stringify({ available: true, observations }),
-      );
+      console.log("BMBD_MOBILE_PUBLIC_PROOF", JSON.stringify({ available: true, observations }));
 
       expect(observations).toHaveLength(viewports.length * routes.length);
       for (const observation of observations) {
@@ -307,9 +276,7 @@ describe("BMBD public mobile viewport observation", () => {
         expect(observation.title).toMatch(/Bin Molle|BMBD/i);
         expect(observation.exceptions).toEqual([]);
         if (observation.path !== "/checkout") {
-          expect(observation.languageControls).toEqual(
-            expect.arrayContaining(["FR", "EN", "ES"]),
-          );
+          expect(observation.languageControls).toEqual(expect.arrayContaining(["FR", "EN", "ES"]));
         }
       }
     } finally {
