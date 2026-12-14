@@ -188,10 +188,19 @@ curl() {
       *) shift;;
     esac
   done
-  printf '%s %s\n' "$method" "$url" >> "$RUNNER_TEMP/requests"
-  cp "$data_file" "$RUNNER_TEMP/rollback.json"
-  printf '{}' > "$output"
-  printf '200'
+  printf '%s %s\\n' "$method" "$url" >> "$RUNNER_TEMP/requests"
+  if [[ "$method" == "GET" ]]; then
+    printf '%s' "$CURRENT_RESPONSE" > "$output"
+    printf '200'
+    return 0
+  fi
+  if [[ "$method" == "PATCH" ]]; then
+    cp "$data_file" "$RUNNER_TEMP/rollback.json"
+    printf '{}' > "$output"
+    printf '200'
+    return 0
+  fi
+  return 97
 }
 """
         snapshot = {
@@ -203,13 +212,35 @@ curl() {
             "inject_build_args_to_dockerfile": True,
             "disable_build_cache": False,
         }
+        expected_patch = {
+            "build_pack": "dockerfile",
+            "dockerfile": "PATCHED_INLINE_DOCKERFILE",
+            "dockerfile_location": "/Dockerfile",
+            "git_commit_sha": "1" * 40,
+            "include_source_commit_in_build": True,
+            "inject_build_args_to_dockerfile": True,
+            "disable_build_cache": True,
+        }
+        current_response = {
+            "build_pack": "dockerfile",
+            "dockerfile": "PATCHED_INLINE_DOCKERFILE",
+            "dockerfile_location": "/Dockerfile",
+            "git_commit_sha": "1" * 40,
+            "settings": {
+                "include_source_commit_in_build": True,
+                "inject_build_args_to_dockerfile": True,
+                "disable_build_cache": True,
+            },
+        }
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "bmbd-app-restore.json").write_text(json.dumps(snapshot))
+            Path(tmp, "bmbd-app-patch.json").write_text(json.dumps(expected_patch))
             Path(tmp, "bmbd-app-patch-attempted").write_text("attempted")
             result = subprocess.run(
                 ["bash", "-c", mock + step("Restore BMBD Coolify configuration when release is not queued")],
                 cwd=ROOT, capture_output=True, text=True,
-                env={"PATH": os.environ["PATH"], "RUNNER_TEMP": tmp, "BMBD_TOKEN": "offline"},
+                env={"PATH": os.environ["PATH"], "RUNNER_TEMP": tmp, "BMBD_TOKEN": "offline",
+                     "CURRENT_RESPONSE": json.dumps(current_response)},
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(Path(tmp, "rollback.json").read_text()), snapshot)
