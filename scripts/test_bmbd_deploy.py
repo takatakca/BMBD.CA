@@ -124,9 +124,78 @@ curl() {
                              (ROOT / "Dockerfile").read_bytes())
             self.assertNotIn("/envs", script)
             requests = (Path(tmp) / "requests").read_text().splitlines()
-            self.assertEqual(len(requests), 2)
+            self.assertEqual(len(requests), 3)
             self.assertTrue(requests[0].startswith("GET https://coolify.takatak.ca/api/v1/applications/"))
-            self.assertTrue(requests[1].startswith("PATCH https://coolify.takatak.ca/api/v1/applications/"))
+            self.assertTrue(requests[1].startswith("GET https://coolify.takatak.ca/api/v1/applications/"))
+            self.assertTrue(requests[2].startswith("PATCH https://coolify.takatak.ca/api/v1/applications/"))
+
+
+    def test_sync_refuses_first_patch_when_coolify_changes_after_initial_snapshot(self):
+        mock = r"""
+curl() {
+  local method="GET" output="" url=""
+  while (($#)); do
+    case "$1" in
+      --request) method="$2"; shift 2;;
+      --output) output="$2"; shift 2;;
+      --write-out|--header|--connect-timeout|--max-time) shift 2;;
+      --fail|--silent|--show-error) shift;;
+      https://*) url="$1"; shift;;
+      *) shift;;
+    esac
+  done
+  printf '%s %s\n' "$method" "$url" >> "$RUNNER_TEMP/requests"
+  if [[ "$method" == "GET" ]]; then
+    get_count="$(grep -c '^GET ' "$RUNNER_TEMP/requests")"
+    if [[ "$get_count" == "1" ]]; then
+      printf '%s' "$APP_RESPONSE" > "$output"
+    else
+      printf '%s' "$PREPATCH_RESPONSE" > "$output"
+    fi
+    printf '200'
+    return 0
+  fi
+  if [[ "$method" == "PATCH" ]]; then
+    printf '{}' > "$output"
+    printf '200'
+    return 0
+  fi
+  return 97
+}
+"""
+        base = {
+            "uuid": "td7hwku7bjyfq5gb82fotapc",
+            "build_pack": "dockerfile",
+            "dockerfile": "PREVIOUS_INLINE_DOCKERFILE",
+            "dockerfile_location": "/Dockerfile",
+            "git_commit_sha": "2d547be0f50e200a4da926d0d208ee5696ef772a",
+            "settings": {
+                "include_source_commit_in_build": True,
+                "inject_build_args_to_dockerfile": True,
+                "disable_build_cache": False,
+            },
+        }
+        changed = {**base, "dockerfile": "CHANGED_BY_ANOTHER_OPERATOR"}
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                ["bash", "-c", mock + step("Synchronize BMBD inline Dockerfile")],
+                cwd=ROOT, capture_output=True, text=True,
+                env={
+                    "PATH": os.environ["PATH"],
+                    "RUNNER_TEMP": tmp,
+                    "BMBD_TOKEN": "offline",
+                    "VERIFIED_SHA": "1" * 40,
+                    "APP_RESPONSE": json.dumps(base),
+                    "PREPATCH_RESPONSE": json.dumps(changed),
+                },
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("changed since the initial snapshot", result.stderr + result.stdout)
+            requests = Path(tmp, "requests").read_text().splitlines()
+            self.assertEqual(len(requests), 2)
+            self.assertTrue(all(row.startswith("GET ") for row in requests))
+            self.assertFalse((Path(tmp) / "bmbd-app-patch-attempted").exists())
+            self.assertFalse((Path(tmp) / "app-patch.json").exists())
 
     def test_sync_refuses_unrecognized_coolify_baseline_before_patch(self):
         mock = r"""
@@ -422,6 +491,9 @@ curl() {
         self.assertIn("workflow_dispatch:", WORKFLOW)
         self.assertIn("release_sha:", WORKFLOW)
         self.assertIn("coolify_preflight:", WORKFLOW)
+        self.assertIn("coolify_exclusive_lock:", WORKFLOW)
+        self.assertIn("EXCLUSIVE BMBD COOLIFY CONFIGURATION LOCK HELD", WORKFLOW)
+        self.assertIn("inputs.coolify_exclusive_lock == 'EXCLUSIVE BMBD COOLIFY CONFIGURATION LOCK HELD'", WORKFLOW)
         self.assertIn("legal_preflight:", WORKFLOW)
         self.assertIn("release_confirmation:", WORKFLOW)
         self.assertIn("github.ref == 'refs/heads/main'", WORKFLOW)
