@@ -507,3 +507,15 @@ Le SHA `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27` est le dernier SHA applicatif 
 6. Rewards, cartes-cadeaux, checkout/paiement et validation mobile réelle restent non certifiés.
 
 Aucun merge/fermeture/review, déploiement, rerun manuel, migration, lecture/modification de secret, mutation DNS/Coolify/Clover, commande, achat, paiement, reset, courriel ou envoi externe effectué dans cette continuation. Les seules écritures de cette passe sont les notes GitHub et Drive.
+
+## BMBD — PR #61 hardening follow-up — 14 décembre 2026
+
+- PR [#61](https://github.com/takatakca/BMBD.CA/pull/61) reste OPEN / DRAFT / non fusionnée, sans review; HEAD `f0272045a86e483e72bcb0c7958727b7baa85909`. CI #393 / run [49221312924](https://github.com/takatakca/BMBD.CA/actions/runs/49221312924) : SUCCESS, 2/2 jobs. Aucun Deploy run n'est associé à ce HEAD PR.
+- Sur la branche Draft existante, le workflow a été durci : suppression du déclencheur automatique `workflow_run`; release uniquement par `workflow_dispatch` sur main avec les trois confirmations exactes; relecture du SHA main immédiatement avant la première mutation Coolify et une seconde fois avant la mise en file du déploiement. Tests de régression ajoutés pour l'absence de déclencheur automatique et les deux gardes SHA. Aucun merge ni déploiement.
+- Vérification du workflow sur le candidat : `workflow_run:` absent, `workflow_dispatch:` présent, deux gardes SHA présentes. Les tests CI du candidat sont verts.
+- Main reste `2b93fde0317be2035e8c00f66339a5bae2f6d29e`; CI #392 / run `49220528560` SUCCESS. Le workflow actuellement sur main conserve encore l'ancien déclencheur `workflow_run` jusqu'à revue/merge de PR #61. Deploy #331 / run `49220629145` est SUCCESS documentaire seulement : les étapes credential Coolify, sync, queue, observation et preuve LIVE sont toutes SKIPPED. Aucun déploiement.
+- PR #61 ne crée toujours pas la route `/terms`; le candidat en est dépourvu. Le pré-vol exige encore un feed Clover complet HTTP 200 et le checkout mobile `onlineOrdering=true` / `card=true` avant toute écriture Coolify. Les conditions FR/EN approuvées, délégation Loi 25, inventaire et EFVP restent requis.
+- Dernier relevé direct consigné dans le journal Drive à 00 h 31 min 36 HNE : les GET bruts apex/www (`/healthz`, Clover, catalogue mobile, `/terms`) et l'accès Coolify ont échoué par DNS/timeout (curl exit 6 ou 28, HTTP 000, qui n'est pas un statut serveur). Derniers codes HTTP bruts antérieurs encore disponibles : à 00 h 09, health 200 sur ancien SHA `2d547be0...`, Clover 503, `/terms` 404. Aucun statut serveur frais certifié.
+- Aucun avis opérationnel n'est apparu : aucune review PR #61; pas d'autorisation de release; PR toujours Draft. Le main reste sur l'ancien workflow jusqu'à décision propriétaire.
+
+**VERDICT : NON CERTIFIÉ 100 % LIVE / NO-GO production.** Blocages inchangés : review/autorisation propriétaire, secret Coolify app-scoped et accès opérateur, rétablissement Clover/parité, documents juridiques approuvés et route /terms, puis preuve exact-SHA apex/www. Aucune commande, achat, paiement, reset, courriel, envoi externe ou mutation de production.

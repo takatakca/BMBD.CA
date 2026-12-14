@@ -743,3 +743,14 @@ Les pages ci-dessous ont été récupérées par le lecteur Web durant ce contr�
 - Prochaine reprise : obtenir le secret app-scoped via administrateur, pré-vol Coolify/DB/backup/rollback, rétablir Clover et la parité, obtenir les textes et validations Loi 25/EFVP puis ajouter `/terms`, faire examiner PR #61, et seulement ensuite effectuer une release explicitement autorisée avec preuve exact-SHA apex/www et vérification sans soumission de commande.
 
 **Verdict de la phase : BMBD reste NON CERTIFIÉ 100 % LIVE / NO-GO production.**
+
+## BMBD — WORKLOG follow-up sécurité release — 14 décembre 2026
+
+- Repris la PR #61 existante, sans nouvelle PR ni duplication. Le contrôle a révélé que le workflow candidat permettait encore un déploiement automatique via `workflow_run`, en contournant les attestations de `workflow_dispatch`; le main actuel conserve cette ancienne voie jusqu'à revue/merge.
+- Modifié uniquement sur la branche Draft `codex/bmbd-manual-release-gate-20261214` : suppression du trigger `workflow_run`, release manuelle uniquement depuis main avec les trois confirmations exactes, deux recontrôles du SHA main (avant première mutation Coolify et avant queue), tests de régression correspondants.
+- Nouveau HEAD PR : `f0272045a86e483e72bcb0c7958727b7baa85909`. CI PR #393 / 49221312924 SUCCESS 2/2. PR demeure OPEN/DRAFT, sans review et non fusionnée. Aucun déploiement déclenché depuis cette PR.
+- Main `2b93fde0317be2035e8c00f66339a5bae2f6d29e`; CI #392 SUCCESS. Deploy #331 SUCCESS uniquement documentaire : credential/sync/queue/observe/preuve LIVE SKIPPED; aucun changement Coolify ni déploiement.
+- Le candidat ne contient toujours pas de route `/terms`; le pré-vol requiert Clover complet HTTP 200 et checkout mobile actif avant écriture Coolify. Les textes légaux et attestations Loi 25/EFVP manquent. Les dernières tentatives GET brutes consignées dans Drive à 00:31:36 HNE ont échoué DNS/timeout (HTTP 000); les anciens statuts bruts 00:09 restent health ancien SHA 200, Clover 503, terms 404.
+- Aucun review/merge, workflow_dispatch, déploiement, secret lu/modifié, migration, mutation DNS/Coolify/Clover, commande, achat, paiement, reset, courriel ou envoi externe. Aucun autre projet touché.
+
+**Résultat : hardening de la voie de release préparé et CI verte; BMBD reste NON CERTIFIÉ 100 % LIVE.**
