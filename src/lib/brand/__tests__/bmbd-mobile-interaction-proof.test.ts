@@ -735,10 +735,10 @@ describe("BMBD public mobile interaction proof", () => {
         "(() => { const input = document.querySelector('input'); const itemNames = [...document.querySelectorAll('ul.mt-3.grid button.food-motion')].map((button) => button.textContent?.trim() ?? ''); const emptyText = [...document.querySelectorAll('main p')].map((node) => node.textContent?.trim() ?? '').find((value) => value.includes('Aucun résultat')) ?? ''; const count = [...document.querySelectorAll('main [role]')].find((node) => node.getAttribute('role') === 'status')?.textContent?.trim() ?? ''; return { query: input?.value ?? '', countText: count, itemNames, emptyText }; })()",
         (state) =>
           state.query === "Pepsi" &&
-          state.itemNames.length < 10 &&
+          state.itemNames.length > 0 &&
           state.itemNames.every((name) => name.includes("Pepsi")),
       );
-      expect(pepsiSearchState.itemNames.length).toBeLessThan(10);
+      expect(pepsiSearchState.itemNames.length).toBeGreaterThan(0);
       expect(pepsiSearchState.itemNames.every((name) => name.includes("Pepsi"))).toBe(true);
 
       const clearSearchPoint =
@@ -755,7 +755,7 @@ describe("BMBD public mobile interaction proof", () => {
         "(() => { const input = [...document.querySelectorAll('input')].find((node) => node.getAttribute('aria-label') === 'Rechercher au menu'); if (!input) return false; input.focus(); return document.activeElement === input; })()",
       );
       expect(searchFocusedAgain).toBe(true);
-      await setInputValue(client, "Rechercher au menu", "mobile-no-match-xyz");
+      await setInputValue(client, "Rechercher au menu", "zzqxvquux");
       const emptySearchState = await waitForValue<{
         query: string;
         itemCount: number;
@@ -763,14 +763,14 @@ describe("BMBD public mobile interaction proof", () => {
       }>(
         client,
         "(() => { const input = [...document.querySelectorAll('input')].find((node) => node.getAttribute('aria-label') === 'Rechercher au menu'); const main = document.querySelector('main'); return { query: input?.value ?? '', itemCount: document.querySelectorAll('ul.mt-3.grid button.food-motion').length, hasEmptyMessage: main?.innerText.includes('Aucun résultat.') ?? false }; })()",
-        (state) => state.query === "mobile-no-match-xyz" && state.itemCount === 0,
+        (state) => state.query === "zzqxvquux" && state.itemCount === 0,
       );
       expect(emptySearchState.hasEmptyMessage).toBe(true);
 
       await tap(client, clearSearchPoint);
       const clearedSearchState = await waitForValue(
         client,
-        "(() => { const input = document.querySelector('input'); const results = document.querySelectorAll('ul.mt-3.grid button.food-motion'); return Boolean(input && input.value === '' && results.length > 0); })()",
+        "(() => { const input = [...document.querySelectorAll('input')].find((node) => node.getAttribute('aria-label') === 'Rechercher au menu'); const results = document.querySelectorAll('ul.mt-3.grid button.food-motion'); return Boolean(input && input.value === '' && results.length > 0); })()",
         (cleared) => cleared === true,
       );
       console.log(
