@@ -22,7 +22,7 @@ export function FaqList() {
 
   return (
     <div>
-      <label className="flex items-center gap-2 border border-border bg-card px-3 py-2.5 focus-within:border-primary">
+      <label className="flex min-h-11 items-center gap-2 border border-border bg-card px-3 py-2.5 focus-within:border-primary">
         <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
         <input
           value={query}
@@ -37,7 +37,7 @@ export function FaqList() {
         <button
           type="button"
           onClick={() => setCategory("all")}
-          className={`press-tap border px-3 py-1.5 font-display text-xs uppercase leading-none focus-ppp ${
+          className={`press-tap inline-flex min-h-11 items-center border px-3 py-1.5 font-display text-xs uppercase leading-none focus-ppp ${
             category === "all"
               ? "border-primary bg-primary text-primary-foreground"
               : "border-border text-muted-foreground hover:text-foreground"
@@ -50,7 +50,7 @@ export function FaqList() {
             key={c.id}
             type="button"
             onClick={() => setCategory(c.id)}
-            className={`press-tap border px-3 py-1.5 font-display text-xs uppercase leading-none focus-ppp ${
+            className={`press-tap inline-flex min-h-11 items-center border px-3 py-1.5 font-display text-xs uppercase leading-none focus-ppp ${
               category === c.id
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border text-muted-foreground hover:text-foreground"
@@ -91,7 +91,7 @@ export function FaqList() {
                     <a
                       href={f.ctaHref}
                       rel={f.ctaExternal ? "noreferrer" : undefined}
-                      className="mt-2 block text-foreground underline focus-ppp"
+                      className="mt-2 inline-flex min-h-11 items-center text-foreground underline focus-ppp"
                     >
                       {lang === "fr" ? f.ctaFr : f.ctaEn}
                     </a>
