@@ -1018,3 +1018,15 @@ Aucun code applicatif, workflow, secret, PR, production, DNS, Coolify ou Clover 
 
 ## Précision de périmètre — supersession des PR mobiles — 2026-12-14
 Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, #69, #70, #71 et #72 comme « superseded ». Il n'inclut pas la PR #67; ne pas la regrouper avec cette liste sans autre preuve. Cette précision prévaut sur toute formulation abrégée « #66–#72 » dans les entrées précédentes.
+
+ 
+## Cycle 9 — audit public angle B — 14 December 2026
+- Read-only audit, ten independent cycles, recorded in `PUBLIC-AUDIT-ANGLE-B-2026-12-14.md`.
+- Starting application main SHA `187046c6c61ef1856f1e21f04b423d5f8f4ef0e0`; CI #612 `49297102635` success 2/2. Deploy #552 `49297518670` failed before deployment at exact credential guard `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.`
+- #552 public GET healthz found status=ok/service=bmbd but old commit `2d547be0f50e200a4da926d0d208ee5696ef772a`; exact-current-SHA proof failed. No secret values were queried and no Coolify call made.
+- Public crawl read BMBD pages /, /menu, /order, /offers, /locations, /about, /contact, /faq, /rewards, /gift-cards, /help, /support and /privacy.html; exact destination verified for BMBD Direct (/order) and Uber Eats. Web reader could not provide raw HTTP statuses/headers for most pages or read robots/sitemap; this remains explicit uncertainty.
+- Current source review: canonical URLs derive from allowlisted host origin; robots handler disallows /dev/, /account, /admin; sitemap omits /offers, /rewards, /faq, /help; language metadata mismatch persists on several routes; server header helper emits CSP frame-ancestors, XFO, nosniff, Referrer-Policy and appropriate no-store/noindex but not HSTS/Permissions-Policy. Edge state unverified.
+- Accessibility positives source-level (labels, alt, semantic landmarks, focus class); no complete WCAG/axe/screen-reader run. Performance source has lazy/responsive images and async decoding; no real Lighthouse/CrUX/Core Web Vitals measurement.
+- Provider/content cross-checks documented: counts 193 vs 196; Uber Eats hours/postal/delivery availability differ from site; legal address vs location address; current /support link versus stale /support/ crawler result. No correction assumed.
+- Parallel angle A only: Draft #73, #74, #75; left untouched. All production and commercial actions untouched. Drive remains disabled. No email, order/payment or deployment.
+- Verdict NON FINALISÉ. Follow-up queue appended to TASK-QUEUE.md.
