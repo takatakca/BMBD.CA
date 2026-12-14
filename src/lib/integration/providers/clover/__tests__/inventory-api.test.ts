@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { recentIntegrationEvents, resetIntegrationLogForTests } from "@/lib/integration/core/logging";
+import {
+  recentIntegrationEvents,
+  resetIntegrationLogForTests,
+} from "@/lib/integration/core/logging";
 import { fetchLiveInventory, resetCloverCachesForTests } from "../api.server";
 
 const now = 1_000_000;
@@ -24,9 +27,7 @@ function json(status: number, body: unknown) {
   });
 }
 
-function mockInventory(
-  override?: (resource: string, offset: number) => Response | undefined,
-) {
+function mockInventory(override?: (resource: string, offset: number) => Response | undefined) {
   const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
     expect(init?.method).toBe("GET");
     expect(init?.body).toBeUndefined();
@@ -73,22 +74,25 @@ describe("Clover live inventory completeness and safe failure diagnostics", () =
     ["items", "missing_elements"],
     ["modifier_groups", "invalid_elements"],
     ["categories", "malformed_json"],
-  ] as const)("rejects %s with %s instead of caching a partial inventory", async (resource, kind) => {
-    let broken = true;
-    const fetchMock = mockInventory((path) => {
-      if (path !== resource || !broken) return undefined;
-      if (kind === "malformed_json") return new Response("not-json", { status: 200 });
-      return json(200, kind === "missing_elements" ? {} : { elements: "invalid" });
-    });
+  ] as const)(
+    "rejects %s with %s instead of caching a partial inventory",
+    async (resource, kind) => {
+      let broken = true;
+      const fetchMock = mockInventory((path) => {
+        if (path !== resource || !broken) return undefined;
+        if (kind === "malformed_json") return new Response("not-json", { status: 200 });
+        return json(200, kind === "missing_elements" ? {} : { elements: "invalid" });
+      });
 
-    expect(await fetchLiveInventory(now)).toBeNull();
-    expect(recentIntegrationEvents()[0]?.eventType).toBe(
-      `inventory_read_${resource}_invalid_payload_200`,
-    );
-    broken = false;
-    expect((await fetchLiveInventory(now + 1))?.items).toHaveLength(1);
-    expect(fetchMock).toHaveBeenCalledTimes(6);
-  });
+      expect(await fetchLiveInventory(now)).toBeNull();
+      expect(recentIntegrationEvents()[0]?.eventType).toBe(
+        `inventory_read_${resource}_invalid_payload_200`,
+      );
+      broken = false;
+      expect((await fetchLiveInventory(now + 1))?.items).toHaveLength(1);
+      expect(fetchMock).toHaveBeenCalledTimes(6);
+    },
+  );
 
   it("records an HTTP refusal without exposing body, credentials or merchant ID", async () => {
     mockInventory((resource) =>
@@ -113,9 +117,7 @@ describe("Clover live inventory completeness and safe failure diagnostics", () =
     const fetchMock = mockInventory();
     expect(await fetchLiveInventory(now)).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
-    expect(recentIntegrationEvents()[0]?.eventType).toBe(
-      "inventory_read_config_missing_config_0",
-    );
+    expect(recentIntegrationEvents()[0]?.eventType).toBe("inventory_read_config_missing_config_0");
   });
 
   it("distinguishes network failure from HTTP refusal", async () => {
