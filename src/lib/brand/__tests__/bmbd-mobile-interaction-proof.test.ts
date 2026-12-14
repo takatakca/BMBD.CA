@@ -48,6 +48,26 @@ type CheckoutState = {
   scrollWidth: number;
 };
 type NetworkEntry = { url: string; method: string };
+type NetworkResponse = { url: string; status: number; type: string };
+type DialogKeyboardState = {
+  ariaModal: string | null;
+  activeInside: boolean;
+  bodyOverflow: string;
+  focusableCount: number;
+};
+type MobileLayoutObservation = {
+  path: string;
+  expectedWidth: number;
+  expectedHeight: number;
+  status: number;
+  width: number;
+  height: number;
+  scrollWidth: number;
+  bodyScrollWidth: number;
+  visualViewportWidth: number | null;
+  viewportMeta: string;
+  lang: string;
+};
 
 function findChrome(): string | null {
   for (const candidate of [
@@ -82,6 +102,7 @@ class CdpClient {
   private readonly pending = new Map<number, PendingRequest>();
   readonly exceptions: string[] = [];
   readonly requests: NetworkEntry[] = [];
+  readonly responses: NetworkResponse[] = [];
   readonly blockedPosts: NetworkEntry[] = [];
 
   private constructor(private readonly ws: WebSocket) {
@@ -112,6 +133,20 @@ class CdpClient {
         const url = params?.request?.url;
         const method = params?.request?.method ?? "GET";
         if (url) this.requests.push({ url, method });
+      }
+
+      if (message.method === "Network.responseReceived") {
+        const params = message.params as
+          | {
+              type?: string;
+              response?: { url?: string; status?: number };
+            }
+          | undefined;
+        const url = params?.response?.url;
+        const status = params?.response?.status;
+        if (url && typeof status === "number") {
+          this.responses.push({ url, status, type: params?.type ?? "" });
+        }
       }
 
       if (message.method === "Fetch.requestPaused") {
@@ -238,6 +273,130 @@ async function waitForDocumentReady(client: CdpClient, timeoutMs = 15000): Promi
   await waitForValue(client, "document.readyState", (value) => value === "complete", timeoutMs);
 }
 
+async function waitForDocumentResponse(
+  client: CdpClient,
+  path: string,
+  startIndex: number,
+  timeoutMs = 15000,
+): Promise<NetworkResponse> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const response = client.responses
+      .slice(startIndex)
+      .reverse()
+      .find((entry) => {
+        if (entry.type !== "Document") return false;
+        try {
+          return new URL(entry.url).pathname === path;
+        } catch {
+          return false;
+        }
+      });
+    if (response) return response;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error("Timed out waiting for document response: " + path);
+}
+
+async function pressKey(
+  client: CdpClient,
+  key: "Escape" | "Tab",
+  shiftKey = false,
+): Promise<void> {
+  const keyCode = key === "Escape" ? 27 : 9;
+  const params = {
+    key,
+    code: key,
+    windowsVirtualKeyCode: keyCode,
+    nativeVirtualKeyCode: keyCode,
+    modifiers: shiftKey ? 8 : 0,
+  };
+  await client.send("Input.dispatchKeyEvent", { type: "keyDown", ...params });
+  await client.send("Input.dispatchKeyEvent", { type: "keyUp", ...params });
+}
+
+async function verifyDialogKeyboard(client: CdpClient, label: string): Promise<void> {
+  const labelLiteral = JSON.stringify(label);
+  const focusableSelector =
+    'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const dialogStateExpression = \`(() => {
+    const dialog = [...document.querySelectorAll('[role="dialog"]')].find(
+      (node) => node.getAttribute("aria-label") === \${labelLiteral},
+    );
+    if (!dialog) return null;
+    const nodes = [...dialog.querySelectorAll(\${JSON.stringify(focusableSelector)})].filter(
+      (element) => !element.closest("[hidden], [inert]") && element.getAttribute("aria-hidden") !== "true",
+    );
+    return {
+      ariaModal: dialog.getAttribute("aria-modal"),
+      activeInside: dialog.contains(document.activeElement),
+      bodyOverflow: document.body.style.overflow,
+      focusableCount: nodes.length,
+    };
+  })()\`;
+  const state = await waitForValue<DialogKeyboardState | null>(
+    client,
+    dialogStateExpression,
+    (value) => Boolean(value),
+  );
+  expect(state).not.toBeNull();
+  if (!state) throw new Error("Dialog did not open: " + label);
+  expect(state.ariaModal).toBe("true");
+  expect(state.activeInside).toBe(true);
+  expect(state.bodyOverflow).toBe("hidden");
+  expect(state.focusableCount).toBeGreaterThan(1);
+
+  const focusLastExpression = \`(() => {
+    const dialog = [...document.querySelectorAll('[role="dialog"]')].find(
+      (node) => node.getAttribute("aria-label") === \${labelLiteral},
+    );
+    if (!dialog) return false;
+    const nodes = [...dialog.querySelectorAll(\${JSON.stringify(focusableSelector)})].filter(
+      (element) => !element.closest("[hidden], [inert]") && element.getAttribute("aria-hidden") !== "true",
+    );
+    if (nodes.length < 2) return false;
+    nodes[nodes.length - 1].focus();
+    return document.activeElement === nodes[nodes.length - 1];
+  })()\`;
+  expect(await evaluateValue<boolean>(client, focusLastExpression)).toBe(true);
+  await pressKey(client, "Tab");
+  const firstFocusedExpression = \`(() => {
+    const dialog = [...document.querySelectorAll('[role="dialog"]')].find(
+      (node) => node.getAttribute("aria-label") === \${labelLiteral},
+    );
+    if (!dialog) return false;
+    const nodes = [...dialog.querySelectorAll(\${JSON.stringify(focusableSelector)})].filter(
+      (element) => !element.closest("[hidden], [inert]") && element.getAttribute("aria-hidden") !== "true",
+    );
+    return nodes.length > 1 && document.activeElement === nodes[0];
+  })()\`;
+  await waitForValue(client, firstFocusedExpression, (value) => value === true);
+
+  await pressKey(client, "Tab", true);
+  const lastFocusedExpression = \`(() => {
+    const dialog = [...document.querySelectorAll('[role="dialog"]')].find(
+      (node) => node.getAttribute("aria-label") === \${labelLiteral},
+    );
+    if (!dialog) return false;
+    const nodes = [...dialog.querySelectorAll(\${JSON.stringify(focusableSelector)})].filter(
+      (element) => !element.closest("[hidden], [inert]") && element.getAttribute("aria-hidden") !== "true",
+    );
+    return nodes.length > 1 && document.activeElement === nodes[nodes.length - 1];
+  })()\`;
+  await waitForValue(client, lastFocusedExpression, (value) => value === true);
+
+  await pressKey(client, "Escape");
+  const closedExpression = \`!([...document.querySelectorAll('[role="dialog"]')].some(
+    (node) => node.getAttribute("aria-label") === \${labelLiteral},
+  ))\`;
+  await waitForValue(client, closedExpression, (value) => value === true);
+  const restoredOverflow = await evaluateValue<string>(
+    client,
+    "document.body.style.overflow",
+  );
+  expect(restoredOverflow).not.toBe("hidden");
+}
+
 async function tap(client: CdpClient, expression: string): Promise<void> {
   const point = await evaluateValue<ClickPoint>(client, expression);
   expect(point).not.toBeNull();
@@ -331,6 +490,7 @@ describe("BMBD public mobile interaction proof", () => {
       await client.send("Page.enable");
       await client.send("Runtime.enable");
       await client.send("Network.enable");
+      await client.send("Network.setCacheDisabled", { cacheDisabled: true });
       await client.send("Fetch.enable", {
         patterns: [{ urlPattern: "*", requestStage: "Request" }],
       });
@@ -352,6 +512,75 @@ describe("BMBD public mobile interaction proof", () => {
           "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0 Mobile Safari/537.36",
         acceptLanguage: "fr-CA,fr;q=0.9,en;q=0.8",
         platform: "Android",
+      });
+      const viewportMatrix = [
+        { width: 320, height: 568, label: "320x568 portrait" },
+        { width: 430, height: 932, label: "430x932 portrait" },
+        { width: 844, height: 390, label: "844x390 landscape" },
+      ];
+      const mobileRoutes = ["/", "/menu", "/order", "/checkout"];
+      const layoutObservations: MobileLayoutObservation[] = [];
+
+      for (const viewport of viewportMatrix) {
+        await client.send("Emulation.setDeviceMetricsOverride", {
+          width: viewport.width,
+          height: viewport.height,
+          deviceScaleFactor: 1,
+          mobile: true,
+          screenWidth: viewport.width,
+          screenHeight: viewport.height,
+        });
+
+        for (const path of mobileRoutes) {
+          const responseStart = client.responses.length;
+          await client.send("Page.navigate", { url: "https://bmbd.ca" + path });
+          await waitForDocumentReady(client);
+          await waitForValue(
+            client,
+            "Boolean(document.body && document.body.innerText.trim().length > 40)",
+            (ready) => ready === true,
+            20000,
+          );
+          const response = await waitForDocumentResponse(client, path, responseStart);
+          const layout = await evaluateValue<
+            Omit<
+              MobileLayoutObservation,
+              "path" | "expectedWidth" | "expectedHeight" | "status"
+            >
+          >(
+            client,
+            "(() => ({ width: window.innerWidth, height: window.innerHeight, scrollWidth: document.documentElement.scrollWidth, bodyScrollWidth: document.body.scrollWidth, visualViewportWidth: window.visualViewport?.width ?? null, viewportMeta: document.querySelector('meta[name=\"viewport\"]')?.getAttribute('content') ?? '', lang: document.documentElement.lang }))()",
+          );
+          layoutObservations.push({
+            path,
+            expectedWidth: viewport.width,
+            expectedHeight: viewport.height,
+            status: response.status,
+            ...layout,
+          });
+        }
+      }
+
+      console.log("BMBD_MOBILE_VIEWPORT_MATRIX_PROOF", JSON.stringify(layoutObservations));
+      expect(layoutObservations).toHaveLength(viewportMatrix.length * mobileRoutes.length);
+      for (const observation of layoutObservations) {
+        expect(observation.status).toBe(200);
+        expect(observation.width).toBe(observation.expectedWidth);
+        expect(observation.height).toBe(observation.expectedHeight);
+        expect(observation.scrollWidth).toBeLessThanOrEqual(observation.expectedWidth + 1);
+        expect(observation.bodyScrollWidth).toBeLessThanOrEqual(observation.expectedWidth + 1);
+        expect(observation.visualViewportWidth).not.toBeNull();
+        expect(observation.viewportMeta).toMatch(/width=device-width/i);
+        expect(observation.lang).toBe("fr-CA");
+      }
+
+      await client.send("Emulation.setDeviceMetricsOverride", {
+        width: 390,
+        height: 844,
+        deviceScaleFactor: 1,
+        mobile: true,
+        screenWidth: 390,
+        screenHeight: 844,
       });
       await client.send("Page.navigate", { url: "https://bmbd.ca/order" });
       await waitForDocumentReady(client);
@@ -379,6 +608,15 @@ describe("BMBD public mobile interaction proof", () => {
         (opened) => opened === true,
       );
 
+      await verifyDialogKeyboard(client, "Pepsi");
+
+      await tap(client, productPoint);
+      await waitForValue(
+        client,
+        "Boolean([...document.querySelectorAll('[role=\"dialog\"]')].find((dialog) => dialog.getAttribute('aria-label') === 'Pepsi'))",
+        (opened) => opened === true,
+      );
+
       const addPoint =
         "(() => { const dialog = [...document.querySelectorAll('[role=\"dialog\"]')].find((node) => node.getAttribute('aria-label') === 'Pepsi'); if (!dialog) return null; const buttons = [...dialog.querySelectorAll('button')].filter((button) => (button.textContent || '').includes('Ajouter à la commande')); if (buttons.length !== 1 || buttons[0].disabled || buttons[0].getAttribute('aria-disabled') === 'true') return null; const rect = buttons[0].getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
       await tap(client, addPoint);
@@ -387,6 +625,17 @@ describe("BMBD public mobile interaction proof", () => {
         client,
         "(() => { const raw = localStorage.getItem('ppp.session.v1'); if (!raw) return { cartCount: 0, continueCount: 0 }; const session = JSON.parse(raw); const cart = Array.isArray(session.cart) ? session.cart : []; const continueCount = [...document.querySelectorAll('button')].filter((button) => button.textContent?.trim() === 'Continuer').length; return { cartCount: cart.length, itemId: cart[0]?.itemId, quantity: cart[0]?.quantity, continueCount }; })()",
         (value) => value.cartCount === 1 && value.itemId === "pepsi" && value.continueCount === 1,
+      );
+
+      await verifyDialogKeyboard(client, "Votre commande");
+
+      const reopenCartPoint =
+        "(() => { const matches = [...document.querySelectorAll('button')].filter((button) => (button.textContent || '').includes('Voir la commande') && (button.textContent || '').includes('1')); if (matches.length !== 1) return null; const rect = matches[0].getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
+      await tap(client, reopenCartPoint);
+      await waitForValue(
+        client,
+        "Boolean([...document.querySelectorAll('[role=\"dialog\"]')].find((dialog) => dialog.getAttribute('aria-label') === 'Votre commande'))",
+        (opened) => opened === true,
       );
 
       const continuePoint =
@@ -459,5 +708,5 @@ describe("BMBD public mobile interaction proof", () => {
         retryDelay: 100,
       });
     }
-  }, 90000);
+  }, 180000);
 });
