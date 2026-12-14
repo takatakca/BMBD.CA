@@ -1059,3 +1059,25 @@ A defensible whole-project percentage is not available because the acceptance ch
 
 No email, purchase, payment, order, sign-out, reset, secret access/change, merge, workflow dispatch, deployment, migration, DNS/Coolify/Clover mutation or action on another project was performed in this cycle.
 
+## Cycle 8 — Clover 503 source diagnosis against the served revision — 14 December 2026
+
+The fresh LIVE SHA is 2d547be0f50e200a4da926d0d208ee5696ef772a.
+
+Source comparison at that exact SHA confirms:
+- src/routes/api/public/clover-menu.ts blob 2e483d45b570192c18b3eb2539fcfe3ccc7f1026 returns HTTP 503 with 'Live Clover menu unavailable' whenever fetchLiveInventory() returns null.
+- src/lib/integration/providers/clover/config.server.ts blob 5d506bdd9b87095e38615d1d93d4d2c140aa3db3 obtains the merchant ID from CLOVER_MERCHANT_ID and REST token from CLOVER_API_TOKEN or CLOVER_API_KEY.
+- src/lib/integration/providers/clover/api.server.ts blob cb9cf60034c6dd152da82ba4edb863253c8edb56 returns null immediately when REST token or merchant ID is absent. Otherwise it reads items, modifier_groups and categories. Any non-200 response, no response/timeout, or invalid parsed collection causes null.
+- The route collapses all those causes to the same public 503. The public response cannot prove which one occurred.
+- Current main API implementation blob e72295bb5bebd4ff210373277d564abdf874e15a adds sanitized internal failure classes (missing config, no response, HTTP error, invalid payload, pagination limit), but this improved observability is not in the running build.
+
+The precise failing component is therefore the Clover live-inventory readiness path. A single underlying cause is NOT proven: possibilities remain missing runtime settings, rejected credentials/permissions, upstream Clover HTTP failure, timeout/network failure or invalid response. Authorized internal non-secret readiness/event access is required to distinguish them.
+
+Safest next steps:
+1. Authorized operator reads only non-secret credential-presence flags and sanitized integration events from the BMBD Coolify app. Never retrieve or expose secret values.
+2. If merchant ID or REST token is missing, authorized admin/merchant provisions least-privilege production settings directly in Coolify. If present, validate read-only GETs to items, modifier_groups and categories, capturing status codes only.
+3. Deploy diagnostics-enabled code only through an approved release path with required credential, backup/restore/rollback evidence. Then confirm exact SHA and feed 200 on apex/www.
+4. Keep customer checkout disabled until inventory parity, durable database, Hosted Checkout private key, webhook secret and NDG mapping are truly verified.
+
+Main remains documentation-only at 68b7f59bdf41b8c4cdb5832c2600d94b49623c0d; CI #574 / 49289765501 was pending on last read. Deploy runs #509–#516 were skipped. Google Drive remains DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. No application code, secret, Coolify, Clover, DNS, DB, payment or order mutation occurred.
+
+Verdict: NO-GO / NON CERTIFIÉ 100% LIVE. No weighted whole-project percentage is defined.
