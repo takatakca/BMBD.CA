@@ -765,7 +765,12 @@ describe("BMBD public mobile interaction proof", () => {
       );
       console.log(
         "BMBD_MOBILE_SEARCH_PROOF",
-        JSON.stringify({ pepsiSearchState, clearedPepsiSearchState, emptySearchState, clearedSearchState }),
+        JSON.stringify({
+          pepsiSearchState,
+          clearedPepsiSearchState,
+          emptySearchState,
+          clearedSearchState,
+        }),
       );
       expect(clearedPepsiSearchState).toBe(true);
       expect(clearedSearchState).toBe(true);
