@@ -426,8 +426,7 @@ describe("BMBD public mobile viewport observation", () => {
         return result.result?.value;
       };
 
-      let selected:
-        { ok: true; id: string; names: string[]; buttonText: string } | { ok: false } | undefined;
+      let selected: { ok: true; id: string; names: string[]; buttonText: string } | { ok: false } | undefined;
       for (let attempt = 0; attempt < 40; attempt += 1) {
         selected = await evaluate(`(() => {
           const candidates = ${JSON.stringify(safeItems)};
