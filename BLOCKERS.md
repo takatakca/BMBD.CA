@@ -1118,3 +1118,11 @@ Verdict: NO-GO / NON CERTIFIÉ 100% LIVE. No weighted whole-project percentage i
 - **Coolify:** no Coolify connector surfaced. Alternative hosting plugins are not the existing Coolify account and must not be substituted. Current Actions secret presence unknown; no secret was read.
 - **Drive:** Google Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; sync/read-back blocked by admin policy.
 - **Clover and legal blockers remain unresolved:** route 503 root cause not isolated; `/terms` approval/status not freshly checked; checkout remains fail-closed. No production, secret, DNS, Clover, payment or DB changes.
+
+## Cycle 12 — précision des preuves — 14 décembre 2026
+
+- **Latest usable LIVE proof:** PR #75 CI #605 / run 49292687608, timestamp `2026-12-14T13:12:06Z`; both hosts healthy HTTP 200 but serving stale SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`; catalog 193/17/18; online/card/interac false; Clover 503; /terms 404; /menu, /order, /checkout titles still English. No newer read-only GET accessible in Cycle 12.
+- **Count reconciliation:** source test file proves 196 menu entries = 193 available Clover-linked items + 3 phone/takeout promotion entries without Clover IDs; three Choix du Chef bowls are excluded. Not a missing-product defect.
+- **CI/CD:** CI #633 SUCCESS 2/2 exact notes SHA; CD #573 SUCCESS doc-only with all credential/deploy/exact-LIVE steps SKIPPED. Not deployed.
+- **PR #75 test fix:** two stale offline test workflow markers corrected on Draft branch only, commit `5a8827ecd819408e525b3b9b4b250f358a8457ed`; no merge. New PR CI not yet visible; PR remains non-mergeable at last check.
+- Coolify, Clover 503, legal /terms, checkout, Drive and exact-SHA production certification blockers remain open.

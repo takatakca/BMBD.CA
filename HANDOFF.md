@@ -760,3 +760,11 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - No Coolify connector/API or account connection is available; do not route production to a different hosting provider. Admin-only secret configuration remains blocked and secret state unknown.
 - Google Drive still disabled by admin. Admin must restore connector availability before any Drive sync/read-back.
 - Continue only with authorized, non-secret readiness/event inspection and read-only Clover checks when a legitimate access route is supplied. Keep checkout fail-closed until Clover, legal, durable DB, backup/restore/rollback and exact-SHA proof are met.
+
+## Cycle 12 — précision des preuves — 14 décembre 2026
+
+- Newest usable production evidence is PR #75 CI #605 / [49292687608](https://github.com/takatakca/BMBD.CA/actions/runs/49292687608) at `2026-12-14T13:12:06Z`: apex/www health 200, served SHA old `2d547be0f50e200a4da926d0d208ee5696ef772a`; catalogue 193 items / 17 categories / 18 brands; checkout flags false; Clover 503; /terms 404; menu/order/checkout titles EN. No fresher GET possible from this session.
+- 193 vs 196 is not a missing-product issue: source test contract confirms 193 Clover-linked available items plus 3 phone-only takeout promos = 196 menu entries.
+- CI #633 success 2/2, but CD #573 is documentary-only and skips all production steps. No deployment.
+- PR #75 offline guard test marker corrected (two references) on Draft test branch at commit `5a8827ecd819408e525b3b9b4b250f358a8457ed`; not merged/deployed. Fresh CI for that head is not yet visible.
+- Remaining P0 gates: authorized Coolify credential and release, Clover readiness + HTTP 200/parity, approved legal terms, durable DB/backup/rollback and exact-SHA GET proof. Drive remains disabled by admin.

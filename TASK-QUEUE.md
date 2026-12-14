@@ -874,3 +874,14 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 6. [P1] Reconcile open BMBD PR #73/#74/#75 with current main under their owners; keep #61/#70 Draft and all unrelated brand PRs untouched.
 
 Cycle 12 outcome: NON FINALISÉ / NO-GO / 100 % LIVE non certifié. No email, external send, purchase, payment, order, reset, logout, secret read, merge or production mutation.
+
+## Cycle 12 — précision des preuves — 14 décembre 2026
+
+1. [P0] Obtain new GET-only production probe after authorized network access; #605 at `2026-12-14T13:12:06Z` remains the newest usable proof and shows stale SHA, Clover 503, terms 404 and checkout disabled.
+2. [P0] Resolve Coolify access/credential with an authorized admin; current secret state unknown; CI/CD doc-only success is not a deploy.
+3. [P0] Diagnose Clover using non-secret readiness/events and GET-only items/modifier_groups/categories; repair feed and prove parity.
+4. [P0] Obtain legal approval for /terms; maintain fail-closed checkout until production integration and DB restore/rollback are proven.
+5. [P0] Restore Google Drive availability via workspace admin, then sync/read-back.
+6. [P1] PR #75 has two offline workflow-marker fixes on Draft branch; verify its next CI, reconcile base, and keep it TEST ONLY / DO NOT MERGE OR DEPLOY unless an owner separately approves.
+
+Count note: 193 Clover-linked available items + three phone-only promos = 196 menu entries; the difference is explained, not missing products.

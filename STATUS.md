@@ -766,3 +766,11 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - PR #61/#70 restent OPEN/DRAFT; aucune approbation de release visible dans l'issue #20 (OPEN, 123 commentaires). PR #73–#75 non fusionnées. Aucun changement de portée BMBD.
 - Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune synchro ni read-back.
 - **NON FINALISÉ / NO-GO — 100 % LIVE non certifié.**
+
+## Cycle 12 — précision des preuves — 14 décembre 2026
+
+- Preuve GET-only la plus récente accessible : PR #75 CI #605 / [49292687608](https://github.com/takatakca/BMBD.CA/actions/runs/49292687608), `2026-12-14T13:12:06Z`. Apex + www : health 200, SHA servi `2d547be0f50e200a4da926d0d208ee5696ef772a`; catalogue 193/17/18; checkout désactivé; Clover 503; `/terms` 404; pages clés 200. Titres SSR menu/order/checkout EN.
+- 193/196 réconcilié dans `src/lib/integration/__tests__/clover.test.ts` : 193 articles disponibles reliés à Clover + trois promotions téléphone/emporter seulement = 196 entrées de menu.
+- CI #633 / [49353590662](https://github.com/takatakca/BMBD.CA/actions/runs/49353590662) SUCCESS 2/2 sur le commit documentaire `93882dbeaac89a5bf1a28fef547781cb2ca42d59`. CD #573 / [49353899560](https://github.com/takatakca/BMBD.CA/actions/runs/49353899560) SUCCESS doc-only, toutes étapes production SKIPPED.
+- Test offline PR #75 corrigé sur sa branche Draft par commit `5a8827ecd819408e525b3b9b4b250f358a8457ed`; la sonde avait réussi; aucun merge/deploy. PR #75 toujours non mergeable/dirty au dernier GET.
+- Aucun GET plus récent au contrôle; Drive reste désactivé admin. **NON FINALISÉ / NO-GO.**
