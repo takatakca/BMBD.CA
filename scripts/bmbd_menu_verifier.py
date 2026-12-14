@@ -7,43 +7,108 @@ _COUNT_LINE = re.compile(
     r"\d+\s+(?:categories|catégories|categorías)\s*·\s*\d+\s+(?:products|produits|productos)",
     re.IGNORECASE,
 )
+_HIDDEN_STYLE = re.compile(
+    r"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|content-visibility\s*:\s*hidden)"
+    r"(?:\s*!important)?\s*(?:;|$)",
+    re.IGNORECASE,
+)
+_VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+    "meta", "param", "source", "track", "wbr",
+}
+_HIDDEN_TAGS = {"script", "style", "template", "noscript"}
+_HIDDEN_CLASSES = {
+    "hidden", "invisible", "sr-only", "visually-hidden", "visuallyhidden",
+    "d-none", "is-hidden",
+}
 
 
 class _MenuTextParser(HTMLParser):
+    """Capture H1 and count paragraphs only in the first visible section under main."""
+
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self._active_tag = None
-        self._parts = []
+        self._stack = []
+        self._first_section_seen = False
+        self._capture = None
         self.headings = []
         self.paragraphs = []
 
     def handle_starttag(self, tag, attrs):
-        if tag in {"h1", "p"}:
-            if self._active_tag is not None:
-                self._finish()
-            self._active_tag = tag
-            self._parts = []
+        if tag in _VOID_TAGS:
+            return
 
-    def handle_data(self, data):
-        if self._active_tag is not None:
-            self._parts.append(data)
+        attrs = {key.lower(): (value or "") for key, value in attrs}
+        parent = self._stack[-1] if self._stack else {
+            "tag": "",
+            "hidden": False,
+            "in_first_section": False,
+        }
+        classes = set(attrs.get("class", "").lower().split())
+        hidden = (
+            parent["hidden"]
+            or tag in _HIDDEN_TAGS
+            or "hidden" in attrs
+            or attrs.get("aria-hidden", "").strip().lower() == "true"
+            or bool(_HIDDEN_STYLE.search(attrs.get("style", "")))
+            or bool(classes & _HIDDEN_CLASSES)
+        )
+        in_first_section = parent["in_first_section"]
+        if (
+            tag == "section"
+            and parent["tag"] == "main"
+            and not hidden
+            and not self._first_section_seen
+        ):
+            self._first_section_seen = True
+            in_first_section = True
+
+        self._stack.append({
+            "tag": tag,
+            "hidden": hidden,
+            "in_first_section": in_first_section,
+        })
+        if tag in {"h1", "p"} and in_first_section and not hidden:
+            if self._capture is not None:
+                self._capture = None
+            self._capture = {
+                "depth": len(self._stack),
+                "tag": tag,
+                "parts": [],
+            }
 
     def handle_endtag(self, tag):
-        if tag == self._active_tag:
-            self._finish()
+        match_index = next(
+            (i for i in range(len(self._stack) - 1, -1, -1)
+             if self._stack[i]["tag"] == tag),
+            None,
+        )
+        if match_index is None:
+            return
 
-    def _finish(self):
-        value = " ".join("".join(self._parts).split())
-        if self._active_tag == "h1":
-            self.headings.append(value)
-        elif self._active_tag == "p":
-            self.paragraphs.append(value)
-        self._active_tag = None
-        self._parts = []
+        if (
+            self._capture
+            and self._capture["depth"] == match_index + 1
+            and self._capture["tag"] == tag
+        ):
+            value = " ".join("".join(self._capture["parts"]).split())
+            if tag == "h1":
+                self.headings.append(value)
+            elif tag == "p":
+                self.paragraphs.append(value)
+            self._capture = None
+        elif self._capture and self._capture["depth"] >= match_index + 1:
+            self._capture = None
+
+        del self._stack[match_index:]
+
+    def handle_data(self, data):
+        if self._capture and self._stack and not self._stack[-1]["hidden"]:
+            self._capture["parts"].append(data)
 
 
 def menu_matches(html, expected):
-    """Return true only for one exact H1/count pair in one supported language."""
+    """Return true only for one exact H1/count pair in one visible main-section language."""
     if not isinstance(html, str) or not isinstance(expected, dict):
         return False
     variants = expected.get("variants")
