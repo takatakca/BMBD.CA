@@ -771,3 +771,19 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - PR #64 test-only reste OPEN / DRAFT, HEAD `a2d56670fbeac9682d6806a6647e006b43944626`; CI exacte #489 / `49245699260` COMPLETED / SUCCESS 2/2 (build, TypeScript, lint, tests et garde-fous offline + PostgreSQL).
 - Aucune connexion/permission Drive modifiée, aucune fusion, aucun déploiement, aucune lecture/écriture de secret, aucun courriel, achat, paiement, commande, reset, DNS ou mutation de production.
 - Statut global inchangé : NO-GO / NON CERTIFIÉ 100 % LIVE; aucune preuve exacte du SHA en production, Clover et checkout non certifiés par une sonde actuelle, /terms et approbations légales manquantes.
+
+## Cycle 7 — queue from fresh public GET evidence — 2026-12-14 07:41 EST / 12:41:09Z (test run #558; current follow-up checkpoint 07:45 EST)
+
+- [x] Verify current GitHub `main` SHA and push CI: `240dcb32b4be4fa8e0647c3677d8e38b7ad3116d`; CI #490 / `49245846662` SUCCESS; commit changed only TASK-QUEUE.md.
+- [x] Execute/read current test-only public snapshot: PR #70 CI #558 / `49288416942` SUCCESS; apex/www health 200 but old SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`; mobile API 193 items / 17 categories / 18 brands; checkout online/card/interac false; Clover 503; /terms 404; public pages home/menu/order/checkout 200.
+- [x] Confirm deployment workflow runs #491–#506 skipped; no exact-SHA deploy occurred.
+- [x] Recheck Google Drive plugin: DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; no connector available.
+- [ ] Authorized admin: provision the least-privilege Coolify BMBD secret directly in Actions; never disclose or retrieve the value in chat.
+- [ ] Merchant/operator: restore Clover inventory API authorization, return HTTP 200 and validate item/category/modifier parity; resolve 6280/6284 mapping without real orders/payments.
+- [ ] Verify database migrations, production DB adapter, tenant controls, backup, restore and rollback; keep checkout fail-closed until provider readiness is real.
+- [ ] Responsible legal/corporate/privacy owners: approve legal authority, Loi 25 delegation, final EFVP, data/vendor inventory and FR/EN/ES terms; reconcile privacy-officer name and Clover payment representation. Do not publish PR #65 draft.
+- [ ] After gates are truly ready: approved production release, exact live SHA on apex + www, Clover parity, versioned /terms, no order/payment test unless separately authorized.
+- [ ] Space administrator: enable Google Drive connector; after authorized connection, sync HANDOFF / STATUS / TASK-QUEUE / WORKLOG / BLOCKERS and read back.
+- [ ] Review Draft PR #61–#72 under their current conditions; do not merge a Draft on offline CI alone.
+- Live certification remaining: 100% of required sign-off remains; no weighted whole-project percentage is available.
+
