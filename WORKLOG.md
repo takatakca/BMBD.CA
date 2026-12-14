@@ -981,3 +981,13 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 
 **Conclusion: NO-GO / NON CERTIFIÉ 100% LIVE. The 100%-LIVE release certification remains 100% outstanding; project-wide percentage is not computable without weighted acceptance criteria.**
 
+## Cycle 8 — source-level Clover 503 diagnosis — 14 December 2026
+
+- Checked files at exact production SHA 2d547be0f50e200a4da926d0d208ee5696ef772a and compared to current main.
+- LIVE route blob 2e483d45b570192c18b3eb2539fcfe3ccc7f1026 maps null inventory to HTTP 503. LIVE config blob 5d506bdd9b87095e38615d1d93d4d2c140aa3db3 reads merchant and REST token (CLOVER_API_TOKEN or CLOVER_API_KEY). LIVE API blob cb9cf60034c6dd152da82ba4edb863253c8edb56: missing token/merchant returns null; otherwise any non-200/no-response/timeout/invalid parsed collection among items, modifier_groups, categories returns null.
+- Current main API blob e72295bb5bebd4ff210373277d564abdf874e15a adds sanitized internal failure events; production's old code does not. This is observability improvement, not a live fix.
+- Do not claim a single root cause from public 503: the exact cause (missing credentials vs Clover HTTP/permission vs network/timeout/invalid response) is not distinguishable from public output. Requires authorized non-secret presence flags and sanitized internal event access.
+- Main 68b7f59bdf41b8c4cdb5832c2600d94b49623c0d is documentation-only; CI #574 pending at last read; deploy runs #509–#516 skipped.
+- No application mutation, secret read/change, Coolify/Clover/DNS/DB write, deployment, order, payment, purchase, email, reset, sign-out, merge or workflow dispatch.
+
+**Still NO-GO / NON CERTIFIÉ 100% LIVE.**
