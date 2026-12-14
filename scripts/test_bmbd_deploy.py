@@ -170,9 +170,8 @@ class DockerfileSourcePinning(unittest.TestCase):
         # Fail closed if the inline Dockerfile ever drifts back to an unpinned main clone.
         self.assertIn("ARG SOURCE_COMMIT", DOCKERFILE)
         self.assertIn('ref="${SOURCE_COMMIT:-main}"', DOCKERFILE)
-        self.assertIn("grep -Eq '^[0-9a-f]{40}
-    unittest.main()
-", DOCKERFILE)
+        self.assertIn("grep -Eq", DOCKERFILE)
+        self.assertIn("[0-9a-f]{40}", DOCKERFILE)
         self.assertIn('git fetch --depth=1 origin "$ref"', DOCKERFILE)
         self.assertIn("git checkout -q --detach FETCH_HEAD", DOCKERFILE)
         self.assertIn('actual="$(git rev-parse --verify HEAD)"', DOCKERFILE)
@@ -184,7 +183,6 @@ class DockerfileSourcePinning(unittest.TestCase):
         self.assertIn('"key": "SOURCE_COMMIT"', WORKFLOW)
         self.assertIn('"value": os.environ["VERIFIED_SHA"]', WORKFLOW)
         self.assertIn('"disable_build_cache": True', WORKFLOW)
-
 
 if __name__ == "__main__":
     unittest.main()
