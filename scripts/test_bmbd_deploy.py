@@ -147,10 +147,12 @@ class ManualRecoveryRelease(unittest.TestCase):
         self.assertIn("workflow_dispatch:", WORKFLOW)
         self.assertIn("release_sha:", WORKFLOW)
         self.assertIn("coolify_preflight:", WORKFLOW)
+        self.assertIn("legal_preflight:", WORKFLOW)
         self.assertIn("release_confirmation:", WORKFLOW)
         self.assertIn("github.ref == 'refs/heads/main'", WORKFLOW)
         verify = step("Confirm CI verified the current main commit")
         self.assertIn("COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED", verify)
+        self.assertIn("LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED", verify)
         self.assertIn("DEPLOY BMBD TO PRODUCTION", verify)
         self.assertIn("actions/runs?head_sha=", verify)
         self.assertIn('run.get("conclusion") == "success"', verify)
@@ -203,6 +205,7 @@ curl() {
                         "WORKFLOW_SHA": "",
                         "INPUT_SHA": input_sha,
                         "COOLIFY_PREFLIGHT": "COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED",
+                        "LEGAL_PREFLIGHT": "LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED",
                         "RELEASE_CONFIRMATION": confirmation,
                         "REQUESTED_REF": requested_ref,
                         "REPO": "takatakca/BMBD.CA",
