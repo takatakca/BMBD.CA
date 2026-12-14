@@ -5,7 +5,9 @@ const header = readFileSync(new URL("../ppp-header.tsx", import.meta.url), "utf8
 
 describe("BMBD mobile header touch targets", () => {
   it("keeps logo, location, search and menu controls at least 44px on mobile", () => {
-    expect(header).toContain('className="flex min-h-11 min-w-11 shrink-0 items-center gap-2 focus-ppp"');
+    expect(header).toContain(
+      'className="flex min-h-11 min-w-11 shrink-0 items-center gap-2 focus-ppp"',
+    );
     expect(header).toContain(
       'className="flex min-h-11 min-w-0 items-center gap-1.5 border border-border px-2 py-1.5 text-left lg:hidden focus-ppp"',
     );
