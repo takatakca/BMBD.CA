@@ -18,6 +18,6 @@ describe("BMBD mobile footer touch targets", () => {
 
   it("keeps language controls at least 24px and menu language buttons at 44px", () => {
     expect(languageSwitcher).toContain("press-tap min-h-11 border py-3");
-    expect(languageSwitcher).toContain("focus-ppp min-h-6");
+    expect(languageSwitcher).toContain("focus-ppp min-h-11");
   });
 });
