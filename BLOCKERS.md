@@ -1099,3 +1099,13 @@ Verdict: NO-GO / NON CERTIFIÉ 100% LIVE. No weighted whole-project percentage i
 - Release gate et secrets restent non résolus; le workflow garde des références génériques; PR #61 Draft, review/decision owner requise. Aucun secret lu.
 - Issue #20 OPEN; PR #73/#74/#75 Draft, sans revue, #75 test-only; Clover 503 et /terms 404 restent preuves historiques, non fraîches; Drive désactivé.
 - Verdict NON FINALISÉ / NO-GO 100 % LIVE.
+
+## Cycle 11 — BMBD Deployment Recovery — 14 décembre 2026, 12 h 46 HNE
+
+- **CI vs deploy :** CI #625 / run 49303642197 SUCCESS 2/2 sur main SHA 2059c6b8a72dd0c1f003ff5d9be387d151b6735f. CD #565 / 49303779726 marqué SUCCESS mais toutes les étapes de credential/synchronisation/queue/observation/exact-LIVE sont SKIPPED en raison du commit documentaire. CD #567 / 49304865603 SKIPPED. Ne pas considérer ces runs comme un déploiement.
+- **Production :** pas de nouveau GET à ce contrôle. Web reader inaccessible et DNS curl local non résolu; ce sont des limites de cette session, pas une preuve d'indisponibilité publique. Dernier GET-only historique #558 / 49288416942 (2026-12-14 12:41:09Z) : santé 200 mais SHA servi 2d547be0f50e200a4da926d0d208ee5696ef772a; Clover 503; `/terms` 404; mobile checkout flags false. Exiger nouvelle preuve après accès réseau autorisé.
+- **Coolify credential :** statut actuel INCONNU. Le run #565 n'a pas évalué le secret, car la portée était doc-only. L'ancien run #552 a échoué sur « Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret »; ne pas extrapoler cet ancien état comme état courant.
+- **Clover :** `fetchLiveInventory` échoue si configuration merchant/token absente ou si l'un des GET items/modifier_groups/categories échoue (pas de réponse/timeout, HTTP non-200, payload invalide, limite pagination). La route expose 503 indistinct. Main a des événements assainis par ressource (blob e72295bb5bebd4ff210373277d564abdf874e15a), mais aucune preuve de déploiement ni accès aux événements internes. Cause particulière non prouvée.
+- **Drive :** `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; synchronisation et read-back impossibles.
+- **PR / approbations :** #61 Draft, non mergeable/dirty; #70 Draft test-only. Aucune approbation juridique de `/terms` attestée. Checkout demeure fail-closed jusqu'à preuve d'inventaire, de stockage durable, de secrets et de sécurité opérationnelle.
+- **Aucune mutation production, aucun secret consulté, aucun envoi, aucune commande/paiement.**
