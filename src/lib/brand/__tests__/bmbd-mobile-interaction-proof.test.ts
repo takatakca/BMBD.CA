@@ -612,8 +612,7 @@ describe("BMBD public mobile interaction proof", () => {
         JSON.stringify(label) +
         "); if (matches.length !== 1) return null; matches[0].scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = matches[0].getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
 
-      const cartPanelOpenExpression =
-        `Boolean(document.querySelector('aside[role="dialog"][aria-label="Votre commande"]'))`;
+      const cartPanelOpenExpression = `Boolean(document.querySelector('aside[role="dialog"][aria-label="Votre commande"]'))`;
       const closeCartPanelPoint = `(() => { const panel = document.querySelector('aside[role="dialog"][aria-label="Votre commande"]'); const button = panel?.querySelector('button[aria-label="Fermer"]'); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()`;
       const closeCartPanelIfOpen = async (language: string) => {
         const panelOpen = await evaluateValue<boolean>(mobileClient, cartPanelOpenExpression);
