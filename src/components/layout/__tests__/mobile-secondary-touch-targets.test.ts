@@ -24,8 +24,12 @@ describe("BMBD mobile secondary touch targets", () => {
 
   it("keeps item-sheet icon controls at least 44px square", () => {
     expect(itemSheet).toContain("flex h-11 w-11 items-center justify-center border border-border");
-    expect(itemSheet).toContain("inline-flex h-11 w-11 items-center justify-center border border-border");
-    expect(itemSheet.match(/flex h-11 w-11 items-center justify-center focus-ppp/g)?.length).toBeGreaterThanOrEqual(2);
+    expect(itemSheet).toContain(
+      "inline-flex h-11 w-11 items-center justify-center border border-border",
+    );
+    expect(
+      itemSheet.match(/flex h-11 w-11 items-center justify-center focus-ppp/g)?.length,
+    ).toBeGreaterThanOrEqual(2);
   });
 
   it("keeps menu category/search and checkout text-link targets at least 44px high", () => {
