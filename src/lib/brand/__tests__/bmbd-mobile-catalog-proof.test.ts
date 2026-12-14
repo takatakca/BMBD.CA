@@ -169,9 +169,7 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
     })),
     checkout: catalog.checkout,
   };
-  const contractSha256 = createHash("sha256")
-    .update(JSON.stringify(contract))
-    .digest("hex");
+  const contractSha256 = createHash("sha256").update(JSON.stringify(contract)).digest("hex");
   const orderableItems = catalog.items.filter((item) => item.orderable);
   const orderableWithoutModifierItems = orderableItems
     .filter((item) => item.modifierGroups.length === 0)
