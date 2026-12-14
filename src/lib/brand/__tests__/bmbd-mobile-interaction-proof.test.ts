@@ -421,5 +421,4 @@ describe("BMBD public mobile interaction proof", () => {
       });
     }
     }, 90000);
-  });
 });
