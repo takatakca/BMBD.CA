@@ -65,7 +65,7 @@ jobs:
                   break
                 fi
                 ;;
-              .github/workflows/deploy-bmbd-coolify.yml|scripts/test_bmbd_deploy.py)
+              .github/workflows/deploy-bmbd-coolify.yml|scripts/test_bmbd_deploy.py|scripts/bmbd-menu-contract.json)
                 ;;
               *)
                 deploy_required=true
@@ -316,19 +316,84 @@ jobs:
               raise SystemExit("BMBD homepage does not expose the direct Clover ordering link.")
 
           status, _, menu_bytes = get("https://bmbd.ca/menu", "text/html")
-          menu = unescape(menu_bytes.decode("utf-8", "replace"))
-          # SSR can return the French default or an English request. Require
-          # visible heading and product count in the same language.
-          menu_labels = (
-              ("Le menu BMBD complet", "catégories", "produits"),
-              ("The full BMBD menu", "categories", "products"),
-          )
-          if status != 200 or not any(
-              re.search(rf"<h1\b[^>]*>\s*{heading}\s*</h1>", menu)
-              and re.search(rf"<p\b[^>]*>\s*\d+ {categories}\s*·\s*195 {products}\s*</p>", menu)
-              for heading, categories, products in menu_labels
+          menu = menu_bytes.decode("utf-8", "replace")
+          # Validate the contract against the exact source in CI before deployment.
+          # Displayed phone-only promotions are distinct from Clover inventory.
+          from html.parser import HTMLParser
+          menu_contract = json.loads(Path("scripts/bmbd-menu-contract.json").read_text(encoding="utf-8"))
+          brand = menu_contract["brand"]
+          categories_count = menu_contract["categories"]
+          available_count = menu_contract["availableItems"]
+          phone_count = menu_contract["phoneOnlyOffers"]
+          if (
+              not isinstance(brand, str) or not brand
+              or type(categories_count) is not int or categories_count <= 0
+              or type(available_count) is not int or available_count <= 0
+              or type(phone_count) is not int or phone_count < 0
           ):
-              raise SystemExit("BMBD menu is not the expected 195-product revision.")
+              raise SystemExit("Invalid CI-checked BMBD menu contract.")
+          total = available_count + phone_count
+          menu_labels = (
+              (f"Le menu {brand} complet", f"{categories_count} catégories · {total} produits"),
+              (f"The full {brand} menu", f"{categories_count} categories · {total} products"),
+              (f"El menú completo de {brand}", f"{categories_count} categorías · {total} productos"),
+          )
+
+          class MenuHeader(HTMLParser):
+              # Inspect the first visible section directly under <main>. Ignore comments,
+              # script/template text and explicitly hidden elements. Decode entities.
+              void = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+                      "meta", "param", "source", "track", "wbr"}
+
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.stack = []
+                  self.seen = False
+                  self.capture = None
+                  self.headings = []
+                  self.paragraphs = []
+
+              def handle_starttag(self, tag, attrs):
+                  if tag in self.void:
+                      return
+                  attrs = dict(attrs)
+                  parent = self.stack[-1] if self.stack else ("", False, False)
+                  hidden = (
+                      parent[1] or tag in {"script", "style", "template", "noscript"}
+                      or "hidden" in attrs or attrs.get("aria-hidden") == "true"
+                  )
+                  header = parent[2]
+                  if tag == "section" and parent[0] == "main" and not hidden and not self.seen:
+                      self.seen = header = True
+                  self.stack.append((tag, hidden, header))
+                  if tag in {"h1", "p"} and header and not hidden:
+                      self.capture = (len(self.stack), tag, [])
+
+              def handle_endtag(self, tag):
+                  for i in range(len(self.stack) - 1, -1, -1):
+                      if self.stack[i][0] != tag:
+                          continue
+                      if self.capture and self.capture[0] >= i + 1:
+                          depth, captured_tag, parts = self.capture
+                          if depth == i + 1 and captured_tag == tag:
+                              target = self.headings if tag == "h1" else self.paragraphs
+                              target.append(" ".join("".join(parts).split()))
+                          self.capture = None
+                      del self.stack[i:]
+                      break
+
+              def handle_data(self, data):
+                  if self.capture and self.stack and not self.stack[-1][1]:
+                      self.capture[2].append(data)
+
+          header = MenuHeader()
+          header.feed(menu)
+          header.close()
+          if status != 200 or not any(
+              header.headings == [heading] and header.paragraphs == [count]
+              for heading, count in menu_labels
+          ):
+              raise SystemExit(f"BMBD menu header does not match the CI-checked {categories_count}-category/{total}-product contract.")
           if "The full PPP menu" in menu or "Le menu PPP complet" in menu:
               raise SystemExit("BMBD menu still exposes the stale PPP title.")
 
