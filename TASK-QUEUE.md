@@ -828,3 +828,16 @@ NON FINALISÉ / NO-GO / 100 % LIVE non certifié. Pas d'email, paiement, command
 
 ## Précision de périmètre — supersession des PR mobiles — 2026-12-14
 Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, #69, #70, #71 et #72 comme « superseded ». Il n'inclut pas la PR #67; ne pas la regrouper avec cette liste sans autre preuve. Cette précision prévaut sur toute formulation abrégée « #66–#72 » dans les entrées précédentes.
+
+ 
+## Queue — angle B public site / security / SEO / accessibility / performance — 14 December 2026
+1. **P0 release gate (existing, not angle-A duplication):** wait for authorized admin to restore the least-privilege Actions credential; do not bypass. After approved release only, obtain exact-SHA health proof on apex and www.
+2. **P1 BMBD ordering/provider consistency:** Matt/operator confirms whether BMBD Direct has a real web checkout or currently means browse + phone/marketplace; reconcile site against Uber Eats hours (site 11–23 vs listing 16:30–03:15), postal code (H3X 2B6 vs H4B 2V5) and delivery availability. No real order or payment.
+3. **P1 privacy/legal NAP:** verify whether 5837 Jean-Talon is company/legal office and 5839 is store location; re-approve Clover card-payment/privacy wording against actual production state before editing.
+4. **P2 sitemap inventory:** decide indexability, then consider adding /offers, /rewards, /faq and /help to `sitemap.xml`; retain private/account/order/checkout controls.
+5. **P2 metadata:** after #73 angle-A resolution, review French-first title/description/OG for /about, /contact, /rewards and /gift-cards. Do not duplicate /, /menu, /order, /checkout scope of #73.
+6. **P2 brand identity:** obtain Matt decision on dessert-counter positioning vs homepage chicken/pizza/poutine presentation before changing copy/schema/categories.
+7. **P2 edge security:** obtain actual apex/www response headers through authorized read-only edge access; confirm HSTS, Permissions-Policy and CSP at edge; no guessed server/header change.
+8. **P3 accessibility:** after PR #74, full WCAG/axe, keyboard, reader, zoom and form/error-state audit; do not duplicate its mobile target/focus work.
+9. **P3 performance:** collect Lighthouse/CrUX/Core Web Vitals and mobile transfer budgets before optimization.
+10. Verify /support/ vs /support trailing-slash redirect/canonical and www vs apex via actual GET/HEAD. Audit report: `PUBLIC-AUDIT-ANGLE-B-2026-12-14.md`.
