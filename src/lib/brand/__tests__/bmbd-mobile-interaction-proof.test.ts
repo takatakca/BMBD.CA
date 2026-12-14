@@ -717,7 +717,9 @@ describe("BMBD public mobile interaction proof", () => {
         menuFailures.push("Hamburger hit-test did not resolve to the expanded menu toggle");
       }
       if (closeHitTest.selectedLabel !== "Fermer le menu") {
-        accessibilityFailures.push("Expanded hamburger still exposes the open-menu accessible name");
+        accessibilityFailures.push(
+          "Expanded hamburger still exposes the open-menu accessible name",
+        );
       }
       await tap(client, closeMobileMenuPoint);
       await new Promise((resolve) => setTimeout(resolve, 300));
