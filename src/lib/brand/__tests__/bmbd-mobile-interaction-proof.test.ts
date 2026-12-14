@@ -886,6 +886,30 @@ describe("BMBD public mobile interaction proof", () => {
         (request) => request.method.toUpperCase() === "POST",
       );
 
+      await client.send("Page.navigate", { url: "https://bmbd.ca/" });
+      await waitForValue(
+        client,
+        "window.location.pathname === '/' && document.readyState === 'complete' && Boolean(document.querySelector('footer'))",
+        (ready) => ready === true,
+        20000,
+      );
+      const footerTargets = await evaluateValue<
+        Array<{ tag: string; label: string; width: number; height: number }>
+      >(
+        client,
+        "(() => { const footer = document.querySelector('footer'); footer?.scrollIntoView({ block: 'end', behavior: 'instant' }); return [...(footer?.querySelectorAll('a, button') ?? [])].map((node) => { const rect = node.getBoundingClientRect(); return { tag: node.tagName, label: node.getAttribute('aria-label') ?? node.textContent?.trim() ?? '', width: Math.round(rect.width * 100) / 100, height: Math.round(rect.height * 100) / 100 }; }).filter((target) => target.width > 0 && target.height > 0); })()",
+      );
+      console.log(
+        "BMBD_MOBILE_FOOTER_TOUCH_TARGETS",
+        JSON.stringify({
+          count: footerTargets.length,
+          below24px: footerTargets.filter((target) => target.height < 24),
+          below44px: footerTargets.filter((target) => target.height < 44),
+          targets: footerTargets,
+        }),
+      );
+      expect(footerTargets.length).toBeGreaterThan(0);
+
       console.log(
         "BMBD_MOBILE_INTERACTION_PROOF",
         JSON.stringify({
