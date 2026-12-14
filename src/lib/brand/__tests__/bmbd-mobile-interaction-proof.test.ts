@@ -602,6 +602,9 @@ describe("BMBD public mobile interaction proof", () => {
         (opened) => opened === true,
       );
 
+      const mobileClient = client;
+      if (!mobileClient) throw new Error("Mobile browser client missing before menu test");
+
       const languageFailures: string[] = [];
       const menuFailures: string[] = [];
       const languageButtonPoint = (label: string) =>
@@ -613,15 +616,18 @@ describe("BMBD public mobile interaction proof", () => {
         `Boolean(document.querySelector('aside[role="dialog"][aria-label="Votre commande"]'))`;
       const closeCartPanelPoint = `(() => { const panel = document.querySelector('aside[role="dialog"][aria-label="Votre commande"]'); const button = panel?.querySelector('button[aria-label="Fermer"]'); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()`;
       const closeCartPanelIfOpen = async (language: string) => {
-        const panelOpen = await evaluateValue<boolean>(client, cartPanelOpenExpression);
+        const panelOpen = await evaluateValue<boolean>(mobileClient, cartPanelOpenExpression);
         if (!panelOpen) return false;
-        await tap(client, closeCartPanelPoint);
+        await tap(mobileClient, closeCartPanelPoint);
         await waitForValue(
-          client,
+          mobileClient,
           `document.querySelector('aside[role="dialog"][aria-label="Votre commande"]') === null`,
           (closed) => closed === true,
         );
-        console.log("BMBD_MOBILE_CART_OVERLAY_RECOVERY", JSON.stringify({ language, panelClosed: true }));
+        console.log(
+          "BMBD_MOBILE_CART_OVERLAY_RECOVERY",
+          JSON.stringify({ language, panelClosed: true }),
+        );
         return true;
       };
 
