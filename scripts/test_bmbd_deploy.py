@@ -232,18 +232,21 @@ curl() {
         result, _ = run_case(sha, sha, True, requested_ref="refs/heads/feature")
         self.assertNotEqual(result.returncode, 0)
 
-    def test_manual_recovery_requires_live_clover_mobile_checkout_and_terms_before_coolify(self):
+    def test_manual_recovery_requires_live_clover_mobile_checkout_and_candidate_terms_route_before_coolify(self):
         preflight = step("Require production readiness before manual recovery release")
         for required in (
             "/healthz",
             "/api/public/clover-menu",
             "/api/mobile/v1/catalog",
-            "/terms",
+            'createFileRoute("/terms")',
             'checkout.get("onlineOrdering") is not True',
             'checkout.get("card") is not True',
-            "This preflight sends GET requests only",
+            "owner-approved FR/EN legal content",
         ):
             self.assertIn(required, preflight)
+        self.assertNotIn('get(host, "/terms"', preflight)
+        proof = step("Prove exact LIVE SHA")
+        self.assertIn('get(f"https://{host}/terms"', proof)
         self.assertLess(
             WORKFLOW.index("Require production readiness before manual recovery release"),
             WORKFLOW.index("Check Coolify deployment credential"),
