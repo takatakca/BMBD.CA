@@ -545,3 +545,8 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 - Aucun courriel, brouillon, achat, paiement, commande, envoi externe, reset, lecture/modification de secret, changement DNS/Coolify/Clover, migration ou déploiement applicatif dans cette phase. Les seules écritures effectuées sont les merges demandés et les notes de projet.
 
 Signature de suivi technique : ChatGPT pour Taktak; aucune signature personnelle ou approbation personnelle de Matt n'est affirmée.
+
+
+
+## Correction de référence GitHub — après miroir des notes
+Le SHA `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27` est le dernier SHA applicatif fusionné et testé par le CD #323; il demeure le candidat applicatif non déployé. Le commit `bfbb6a1cb9a03b4452616ba97f11e3cec0b93ed1` est un commit documentation-only de miroir des notes sur main, sans changement applicatif ni déploiement. Ne pas interpréter c392a comme la tête Git main après le commit documentaire.

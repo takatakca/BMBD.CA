@@ -478,3 +478,8 @@ Dockerfile exact-SHA déjà correct; runbook corrigé et test de régression ajo
 - Clover feed HTTP 503; /terms HTTP 404; catalogue 193/17; menu 17/196; checkout onlineOrdering/card/interac false.
 - Prochaine priorité : administrateur configure le secret app-scoped; opérateur admin vérifie la configuration Clover et rétablit les trois lectures REST; ensuite CD exact-SHA et contrôle pré-paiement. Aucune commande ni paiement.
 - La Diperie reste le benchmark dessert; ne créer aucune variante ni allégation sans source Clover/marchand validée.
+
+
+
+## Correction de référence GitHub — après miroir des notes
+Le SHA `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27` est le dernier SHA applicatif fusionné et testé par le CD #323; il demeure le candidat applicatif non déployé. Le commit `bfbb6a1cb9a03b4452616ba97f11e3cec0b93ed1` est un commit documentation-only de miroir des notes sur main, sans changement applicatif ni déploiement. Ne pas interpréter c392a comme la tête Git main après le commit documentaire.

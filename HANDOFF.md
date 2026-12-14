@@ -495,3 +495,8 @@ Prochaines actions : obtenir le secret Coolify directement de l'admin dans GitHu
 - Le benchmark La Diperie est dans COMPETITOR.md; BMBD garde son positionnement multi-cuisine et les desserts en premier. Aucun groupe de saveur ne doit être inventé.
 - Horaires BMBD : NDG et Saint-Léonard 11 h–23 h; 16 h–3 h = PPP NDG seulement.
 - Aucun email, envoi externe, achat, paiement, commande, reset, secret lu, changement DNS/Coolify/Clover ou déploiement effectué dans cette phase.
+
+
+
+## Correction de référence GitHub — après miroir des notes
+Le SHA `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27` est le dernier SHA applicatif fusionné et testé par le CD #323; il demeure le candidat applicatif non déployé. Le commit `bfbb6a1cb9a03b4452616ba97f11e3cec0b93ed1` est un commit documentation-only de miroir des notes sur main, sans changement applicatif ni déploiement. Ne pas interpréter c392a comme la tête Git main après le commit documentaire.
