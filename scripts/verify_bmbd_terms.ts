@@ -1,7 +1,4 @@
-import {
-  BMBD_TERMS_MANIFEST,
-  verifyBmbdTermsManifest,
-} from "../src/lib/legal/bmbd-terms-manifest";
+import { BMBD_TERMS_MANIFEST, verifyBmbdTermsManifest } from "../src/lib/legal/bmbd-terms-manifest";
 
 const verified = await verifyBmbdTermsManifest(BMBD_TERMS_MANIFEST);
 

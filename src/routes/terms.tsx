@@ -15,17 +15,12 @@ const approvedTerms = isBmbdTermsManifestStructurallyApproved(BMBD_TERMS_MANIFES
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      {
-        title: approvedTerms
-          ? "Conditions d’utilisation — Bin Molle & Bin Dure"
-          : "Conditions d’utilisation — Bin Molle & Bin Dure",
-      },
+      { title: "Conditions d’utilisation — Bin Molle & Bin Dure" },
       {
         name: "description",
-        content:
-          approvedTerms
-            ? `Version ${approvedTerms.version} — entrée en vigueur ${approvedTerms.effectiveAt}.`
-            : "Brouillon interne des rubriques à valider avant la publication des conditions d’utilisation de Bin Molle & Bin Dure.",
+        content: approvedTerms
+          ? `Version ${approvedTerms.version} — entrée en vigueur ${approvedTerms.effectiveAt}.`
+          : "Brouillon interne des rubriques à valider avant la publication des conditions d’utilisation de Bin Molle & Bin Dure.",
       },
       { name: "robots", content: "noindex, nofollow" },
       { property: "og:title", content: "Conditions d’utilisation — Bin Molle & Bin Dure" },
@@ -312,7 +307,12 @@ function ApprovedTermsPage({ manifest }: { manifest: ApprovedBmbdTermsManifest }
         <p className="mb-8 text-sm text-muted-foreground">
           Version {manifest.version} · Entrée en vigueur / Effective date: {manifest.effectiveAt}
         </p>
-        <section id="fr" lang="fr-CA" aria-labelledby="approved-terms-fr-title" className="space-y-5">
+        <section
+          id="fr"
+          lang="fr-CA"
+          aria-labelledby="approved-terms-fr-title"
+          className="space-y-5"
+        >
           <h1 id="approved-terms-fr-title" className="text-3xl font-bold">
             Conditions d’utilisation — Bin Molle &amp; Bin Dure
           </h1>
@@ -322,7 +322,12 @@ function ApprovedTermsPage({ manifest }: { manifest: ApprovedBmbdTermsManifest }
           </p>
         </section>
         <hr className="my-12 border-border" />
-        <section id="en" lang="en-CA" aria-labelledby="approved-terms-en-title" className="space-y-5">
+        <section
+          id="en"
+          lang="en-CA"
+          aria-labelledby="approved-terms-en-title"
+          className="space-y-5"
+        >
           <h2 id="approved-terms-en-title" className="text-3xl font-bold">
             Terms of Use — Bin Molle &amp; Bin Dure
           </h2>

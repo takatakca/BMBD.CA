@@ -98,18 +98,15 @@ function isValidLocaleDocument(
 ): document is BmbdTermsLocaleDocument {
   return Boolean(
     document &&
-      document.locale === expectedLocale &&
-      typeof document.text === "string" &&
-      document.text.trim().length > 0 &&
-      /^[a-f0-9]{64}$/.test(document.sha256),
+    document.locale === expectedLocale &&
+    typeof document.text === "string" &&
+    document.text.trim().length > 0 &&
+    /^[a-f0-9]{64}$/.test(document.sha256),
   );
 }
 
 async function sha256Hex(value: string): Promise<string> {
-  const digest = await globalThis.crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(value),
-  );
+  const digest = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
@@ -133,9 +130,7 @@ export function isBmbdTermsManifestStructurallyApproved(
   );
 }
 
-export async function verifyBmbdTermsManifest(
-  manifest: BmbdTermsManifest,
-): Promise<boolean> {
+export async function verifyBmbdTermsManifest(manifest: BmbdTermsManifest): Promise<boolean> {
   if (!isBmbdTermsManifestStructurallyApproved(manifest)) return false;
 
   try {
@@ -143,10 +138,7 @@ export async function verifyBmbdTermsManifest(
       sha256Hex(manifest.content.frCA.text),
       sha256Hex(manifest.content.enCA.text),
     ]);
-    return (
-      frHash === manifest.content.frCA.sha256 &&
-      enHash === manifest.content.enCA.sha256
-    );
+    return frHash === manifest.content.frCA.sha256 && enHash === manifest.content.enCA.sha256;
   } catch {
     return false;
   }
