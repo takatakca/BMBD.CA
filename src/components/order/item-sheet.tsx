@@ -218,7 +218,7 @@ export function ItemSheet({
             rows={2}
             maxLength={200}
             placeholder={t("No pickles, extra sauce…", "Sans cornichons, extra sauce…")}
-            className="mt-2 w-full resize-none border border-border bg-background px-3 py-2 text-sm focus-ppp"
+            className="mt-2 w-full resize-none border border-border bg-background px-3 py-2 text-base focus-ppp sm:text-sm"
           />
 
           {pairings.length > 0 && (
