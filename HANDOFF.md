@@ -722,3 +722,14 @@ Verdict maintenu : NON FINALISÉ / NO-GO / non certifié 100 % LIVE. Aucun email
 
 ## Précision de périmètre — supersession des PR mobiles — 2026-12-14
 Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, #69, #70, #71 et #72 comme « superseded ». Il n'inclut pas la PR #67; ne pas la regrouper avec cette liste sans autre preuve. Cette précision prévaut sur toute formulation abrégée « #66–#72 » dans les entrées précédentes.
+
+ 
+## Successor checkpoint — Cycle 9 / angle B public audit — 14 December 2026
+- Detailed evidence: `PUBLIC-AUDIT-ANGLE-B-2026-12-14.md` (ten read-only cycles; routes, links, canonical/robots/sitemap source, metadata, security, accessibility, performance, mobile/content consistency, prioritized queue).
+- Application main at audit start: `187046c6c61ef1856f1e21f04b423d5f8f4ef0e0`. Main CI #612 / `49297102635`: SUCCESS 2/2. Deploy #552 / `49297518670`: FAILURE; exact gate: `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.`
+- Read-only health check in #552: `bmbd.ca/healthz` returned status ok/service bmbd but served old `2d547be0f50e200a4da926d0d208ee5696ef772a`, not the audited main SHA. No deploy/Coolify call was made. Exact-SHA LIVE certification remains blocked.
+- Parallel angle A owns Draft PRs #73 (mobile metadata), #74 (mobile accessibility/usability) and #75 (exact-SHA probe). All remain untouched; no duplication.
+- B findings: menu/order and several informational page titles remain English while rendered copy is French; source sitemap omits /offers, /rewards, /faq, /help; helper sets CSP frame-ancestors, XFO, nosniff, Referrer-Policy and no-store rules but no HSTS/Permissions-Policy in application helper (edge headers unverified); real CWV and assistive-technology audits not performed.
+- Public content flags for owner review: 193 home vs 196 menu count; BMBD Direct CTA vs checkout fail-closed/phone ordering; Uber Eats listing's hours/address/availability differ from site data; legal address 5837 vs Saint-Léonard location 5839; /support/ stale crawler result vs current /support link. See report for exact URLs and careful qualifications.
+- Google Drive connector remains `DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`; no Drive read/write/read-back. No email, order, payment, reset, secret access, production mutation, Coolify action, deploy or restart.
+- Verdict: NON FINALISÉ / NO-GO 100% LIVE. Continue with angle-B queue in the audit report after authorized owner confirmation and after angle-A PR scope is resolved.
