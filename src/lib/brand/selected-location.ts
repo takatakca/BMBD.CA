@@ -33,10 +33,7 @@ export function brandKitchenOptions(brand: Pick<Brand, "kitchens">): BrandKitche
  * A public location detail route is visible only when the location maps to a
  * kitchen explicitly declared by the brand.
  */
-export function brandCanViewLocation(
-  brand: Pick<Brand, "kitchens">,
-  locationId: string,
-): boolean {
+export function brandCanViewLocation(brand: Pick<Brand, "kitchens">, locationId: string): boolean {
   return brandKitchenOptions(brand).some((option) => option.locationId === locationId);
 }
 
