@@ -742,3 +742,12 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - Issue #20 reste OPEN, 122 commentaires. PR #73/#74/#75 restent OPEN/DRAFT, sans review; PR #75 TEST ONLY / DO NOT MERGE OR DEPLOY. Aucun PR ni issue modifié.
 - Google Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune sync ni read-back.
 - Voir le rapport canonique pour les SHAs, PR, logs exacts, public routes, sécurité, SEO, accessibilité, performance, limitations, risques et queue. NON FINALISÉ / NO-GO.
+
+## Cycle 11 — BMBD Deployment Recovery — 14 décembre 2026, 12 h 46 HNE
+
+- Point de reprise : main `2059c6b8a72dd0c1f003ff5d9be387d151b6735f`, commit documentaire uniquement; CI #625 vert 2/2. Le CD #565 est « success » seulement parce que les étapes deploy sont SKIPPED pour docs-only. Le CD #567 est SKIPPED. Ne pas rapporter ces runs comme déploiement.
+- Dernière lecture LIVE encore disponible : #558 / 49288416942, 12:41:09Z (14 déc.) : SHA servi ancien `2d547be0f50e200a4da926d0d208ee5696ef772a`; health 200; Clover 503; mobile 193/17/18, online/card/interac=false; /terms 404. Aucun nouveau GET n'a pu être exécuté depuis cette session (DNS local non résolu/lecteur web inaccessible); une nouvelle mesure doit être faite depuis un runner réseau autorisé.
+- Main a un logger Clover assaini par ressource, non prouvé en production. L'étape suivante est la lecture autorisée des indicateurs de présence non secrets et des événements internes après déploiement; ne jamais révéler token/merchant id.
+- Déblocages requis : administrateur autorisé décide et configure lui-même credential Coolify app-scoped; opérateur Clover/merchant diagnostique seulement par GET les ressources items, modifier_groups et categories; propriétaire/juridique approuve textes FR/EN et conformité; ops prouve PostgreSQL, backups/restore et rollback; ensuite release autorisée, exact-SHA GET health et Clover HTTP 200 + parité sur apex/www, /terms, pages/assets, flags checkout.
+- Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; administrateur d'espace doit rétablir disponibilité avant toute sync/read-back.
+- Ne pas merger #61 (Draft, mergeable=false/dirty) ni #70 (TEST ONLY / DO NOT MERGE OR DEPLOY). Pas de release implicite, aucune approbation de Matt supposée.
