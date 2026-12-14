@@ -221,7 +221,7 @@ export function ItemSheet({
             className="mt-2 w-full resize-none border border-border bg-background px-3 py-2 text-sm focus-ppp"
           />
 
-          {pairings.length > 0 && (
+          {pairings.length > 0 && !orderAlternative && (
             <div className="mt-7">
               <h3 className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
                 {t("Complete your order", "Complétez votre commande")}

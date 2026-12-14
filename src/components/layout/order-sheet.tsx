@@ -8,6 +8,7 @@ import { useBrand, useOrderingChannels, useSelectedBrandKitchenLocation } from "
 import { brandPhone } from "@/config/brands";
 import { trackExternalOrder } from "@/lib/analytics";
 import { startOrder } from "@/lib/order";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 
 /**
  * "Order your way" — one place that ranks direct ordering above every
@@ -20,6 +21,7 @@ export function OrderSheet() {
   const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
   // PPP's own store links on bmbd.ca; the brand's live store pages on a franchise domain.
   const selected = useSelectedBrandKitchenLocation();
+  const canUseCart = canUseIntegratedCart(brand.id, selected.id) && selected.ordering.direct;
   const orderingChannels = useOrderingChannels(lang, selected);
   const location = useSelectedLocation();
   const navigate = useNavigate();
@@ -65,7 +67,7 @@ export function OrderSheet() {
         </div>
 
         <div className="px-5 py-5">
-          {selected.ordering.direct ? (
+          {canUseCart ? (
             <>
               <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
                 {t(
@@ -176,9 +178,9 @@ export function OrderSheet() {
               <p className="font-bold">{selected.neighborhood}</p>
               <p className="text-sm mt-2">
                 {t(
-                  "Order by phone or use the app below. The website cart is for NDG.",
-                  "Commandez par téléphone ou par l’application ci-dessous. Le panier du site est réservé à NDG.",
-                  "Pide por teléfono o en la aplicación. El carrito web es para NDG.",
+                  `Online checkout is not available for ${brand.name} at ${selected.neighborhood}. Call the restaurant or use a verified app below.`,
+                  `La commande en ligne n'est pas disponible pour ${brand.name} à ${selected.neighborhood}. Appelez le restaurant ou utilisez une application confirmée ci-dessous.`,
+                  `El pago en línea no está disponible para ${brand.name} en ${selected.neighborhood}. Llama al restaurante o usa una aplicación verificada.`,
                 )}
               </p>
               <button

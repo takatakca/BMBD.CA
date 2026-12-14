@@ -11,27 +11,27 @@ import { PreferredNameStep } from "@/components/account/preferred-name-step";
 import { MemberDashboard } from "@/components/account/member-dashboard";
 import { useCustomerSession } from "@/lib/customer/session";
 import { canonicalUrl } from "@/config/site";
+import { currentBrand } from "@/lib/brand/current";
 
 export const Route = createFileRoute("/account")({
-  head: () => ({
-    meta: [
-      { title: "My BMBD Account | Bin Molle & Bin Dure NDG" },
-      { name: "robots", content: "noindex" },
-      {
-        name: "description",
-        content: "Access your BMBD account or browse the menu and find a restaurant as a guest.",
-      },
-      { property: "og:title", content: "My BMBD Account" },
-      {
-        property: "og:description",
-        content: "Account access, the BMBD menu and restaurant contact details.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/account") },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/account") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const title = `My ${brand.name} Account`;
+    const description = `Access your ${brand.name} account or browse the menu and contact the restaurant as a guest.`;
+    return {
+      meta: [
+        { title },
+        { name: "robots", content: "noindex" },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/account") },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/account") }],
+    };
+  },
   component: AccountPage,
 });
 

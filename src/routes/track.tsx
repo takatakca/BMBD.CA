@@ -14,26 +14,30 @@ import { trackExternalOrder, trackProviderSelected } from "@/lib/analytics";
 import { orderingChannels } from "@/config/external-presence";
 import { canonicalUrl } from "@/config/site";
 import { listMyOrders, type OrderView } from "@/lib/orders/orders.functions";
+import { currentBrand } from "@/lib/brand/current";
+import { useBrand } from "@/context/brand";
+import { brandPhone } from "@/config/brands";
 
 export const Route = createFileRoute("/track")({
-  head: () => ({
-    meta: [
-      { title: "Track your order | Bin Molle & Bin Dure" },
-      {
-        name: "description",
-        content:
-          "Suivez une commande BMBD Direct, retrouvez une commande dans votre application de livraison ou appelez votre succursale.",
-      },
-      { property: "og:title", content: "Track your BMBD order" },
-      {
-        property: "og:description",
-        content: "Pick the way you ordered to find the right place to check its status.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/track") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const title = `Track your order | ${brand.name}`;
+    const description =
+      brand.id === "bmbd"
+        ? "Suivez une commande BMBD Direct, retrouvez une commande dans votre application de livraison ou appelez votre succursale."
+        : `Pour suivre une commande ${brand.name}, consultez l'application où vous avez commandé ou contactez le restaurant.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/track") }],
+    };
+  },
   component: TrackPage,
 });
 
@@ -43,6 +47,8 @@ const trackingChannels = orderingChannels.filter((channel) => channel.trackingUr
 
 function TrackPage() {
   const { t, lang } = usePPP();
+  const brand = useBrand();
+  const brandPhoneNumber = brandPhone(brand);
   const location = useSelectedRestaurantLocation();
   const [provider, setProvider] = useState<Provider>(null);
   const marketplace = trackingChannels.find((channel) => channel.id === provider);
@@ -51,6 +57,42 @@ function TrackPage() {
   const [lookupTried, setLookupTried] = useState(false);
   const [lookupError, setLookupError] = useState<string | null>(null);
   const [foundOrder, setFoundOrder] = useState<OrderView | null>(null);
+
+  if (brand.id !== "bmbd") {
+    return (
+      <div className="min-h-screen bg-background pb-16 lg:pb-0">
+        <PPPHeader />
+        <main className="mx-auto max-w-[70rem] px-3 pt-24 pb-24 sm:px-6 lg:pt-32">
+          <h1 className="font-display text-4xl uppercase leading-none sm:text-6xl">
+            {t(`Track a ${brand.name} order`, `Suivre une commande ${brand.name}`)}
+          </h1>
+          <p className="mt-4 max-w-xl text-sm text-muted-foreground">
+            {t(
+              `Online order lookup is not connected for ${brand.name} yet. Check the delivery app you ordered with, or contact the restaurant directly.`,
+              `Le suivi en ligne n'est pas encore relié pour ${brand.name}. Consultez l'application utilisée pour commander ou contactez directement le restaurant.`,
+            )}
+          </p>
+          <a
+            href={`tel:${brandPhoneNumber.e164}`}
+            className="mt-6 inline-flex items-center gap-2 bg-primary px-5 py-3 font-display text-lg uppercase text-primary-foreground"
+          >
+            <Phone className="h-4 w-4" />
+            {brandPhoneNumber.display}
+          </a>
+          <div className="mt-5">
+            <Link to="/menu" className="underline">
+              {t("View the menu", "Voir le menu")}
+            </Link>
+          </div>
+        </main>
+        <PPPFooter />
+        <MobileOrderBar />
+        <SearchOverlay />
+        <LocationSheet />
+        <OrderSheet />
+      </div>
+    );
+  }
 
   function choose(p: Exclude<Provider, null>) {
     setProvider(p);

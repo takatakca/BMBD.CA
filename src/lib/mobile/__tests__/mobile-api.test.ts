@@ -35,9 +35,18 @@ describe("MontrealHub app catalog", () => {
     const ids = new Set(catalog.items.map((i) => i.id));
     for (const brand of catalog.brands) {
       for (const rail of brand.rails) for (const id of rail.itemIds) expect(ids.has(id)).toBe(true);
-      if (brand.id !== "bmbd") expect(brand.markSvg).toContain("<svg");
+      if (brand.id === "bmbd" || brand.id === "popoulet") {
+        expect(brand.logo).toMatch(/^https:\/\/.+\/brand\//);
+        expect(brand.markSvg).toBeNull();
+      } else {
+        expect(brand.markSvg).toContain("<svg");
+        expect(brand.logo).toBeNull();
+      }
     }
     expect(catalog.brands[0]?.logo).toBe("https://bmbd.ca/brand/bmbd-logo-badge-512.png");
+    expect(catalog.brands.find((brand) => brand.id === "popoulet")?.logo).toBe(
+      "https://popoulet.ca/brand/po-poulet-logo-256.png",
+    );
   });
 
   it("never exposes a credential or a Clover merchant id", () => {

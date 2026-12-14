@@ -3,13 +3,8 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
 import { useBrand } from "@/context/brand";
 import { Reveal } from "@/components/motion/reveal";
-import {
-  comingSoonLocations,
-  openLocations,
-  pastLocations,
-  restaurantLocations,
-  type RestaurantLocation,
-} from "@/config/locations";
+import { restaurantLocations, type RestaurantLocation } from "@/config/locations";
+import { locationsForBrand } from "@/lib/brand/selected-location";
 
 const statusLabel: Record<RestaurantLocation["lifecycleStatus"], { en: string; fr: string }> = {
   open: { en: "Open", fr: "Ouvert" },
@@ -27,6 +22,11 @@ export function LocationStrip() {
   const { t, lang } = usePPP();
   const brand = useBrand();
   const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
+  const visibleLocations = locationsForBrand(brand, restaurantLocations);
+  const openCount = visibleLocations.filter((loc) => loc.lifecycleStatus === "open").length;
+  const comingSoonCount = visibleLocations.filter(
+    (loc) => loc.lifecycleStatus === "coming_soon",
+  ).length;
 
   return (
     <section id="locations-strip" className="border-y border-border bg-secondary/40">
@@ -36,22 +36,22 @@ export function LocationStrip() {
             {t(`${brandLabel} is growing`, `${brandLabel} est en croissance`)}
           </p>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.85] sm:text-6xl">
-            {openLocations.length} {t("locations open", "emplacements ouverts")}
+            {openCount} {t("locations open", "emplacements ouverts")}
             <span className="block text-flame">
-              {comingSoonLocations.length} {t("more on the way", "de plus en préparation")}
+              {comingSoonCount} {t("more on the way", "de plus en préparation")}
             </span>
           </h2>
         </Reveal>
 
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {restaurantLocations.map((loc, i) => (
+          {visibleLocations.map((loc, i) => (
             <Reveal key={loc.id} delay={i * 60} as="li">
               <LocationCard loc={loc} />
             </Reveal>
           ))}
         </ul>
 
-        <Reveal delay={restaurantLocations.length * 60} className="mt-8 flex flex-wrap gap-2">
+        <Reveal delay={visibleLocations.length * 60} className="mt-8 flex flex-wrap gap-2">
           <Link
             to="/locations"
             className="cta-motion inline-flex items-center gap-2 bg-primary px-6 py-3.5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"

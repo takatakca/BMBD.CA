@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { getBrand } from "@/config/brands";
 import { NDG_LOCATION_ID, SAINT_LEONARD_LOCATION_ID } from "@/config/locations";
-import { brandKitchenOptions, selectedBrandLocationId } from "@/lib/brand/selected-location";
+import {
+  brandKitchenOptions,
+  locationsForBrand,
+  selectedBrandLocationId,
+} from "@/lib/brand/selected-location";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 
 describe("franchise kitchen selector", () => {
   it("offers only kitchens declared for the selected brand, without BMBD store facts", () => {
@@ -29,6 +34,30 @@ describe("franchise kitchen selector", () => {
     const poPoulet = getBrand("popoulet");
     expect(brandKitchenOptions(poPoulet).map((option) => option.kitchen)).toEqual(["st-leonard"]);
     expect(selectedBrandLocationId(poPoulet, NDG_LOCATION_ID)).toBe(SAINT_LEONARD_LOCATION_ID);
+  });
+
+  it("filters public homepage locations to only this brand's approved kitchens", () => {
+    const poPoulet = getBrand("popoulet");
+    const locations = [
+      { id: NDG_LOCATION_ID, neighborhood: "Notre-Dame-de-Grâce" },
+      { id: SAINT_LEONARD_LOCATION_ID, neighborhood: "Saint-Léonard" },
+    ];
+    expect(locationsForBrand(poPoulet, locations)).toEqual([locations[1]]);
+    expect(locationsForBrand(getBrand("bmbd"), locations)).toEqual(locations);
+  });
+
+  it("only enables the shared Clover cart for a declared NDG kitchen while NDG is selected", () => {
+    expect(canUseIntegratedCart("bmbd", NDG_LOCATION_ID)).toBe(true);
+    expect(canUseIntegratedCart("bmbd", SAINT_LEONARD_LOCATION_ID)).toBe(false);
+    expect(canUseIntegratedCart("popoulet", SAINT_LEONARD_LOCATION_ID)).toBe(false);
+    expect(canUseIntegratedCart("popoulet", NDG_LOCATION_ID)).toBe(false);
+    expect(canUseIntegratedCart("placeafrique", NDG_LOCATION_ID)).toBe(true);
+    // A stale persisted NDG value on a single-kitchen Po Poulet domain must resolve
+    // to its declared Saint-Léonard kitchen, never to the shared NDG cart.
+    expect(canUseIntegratedCart("popoulet", "stale-location-id")).toBe(false);
+    // Multi-kitchen brands can use the cart only when NDG is the resolved selection.
+    expect(canUseIntegratedCart("mythos", NDG_LOCATION_ID)).toBe(true);
+    expect(canUseIntegratedCart("mythos", SAINT_LEONARD_LOCATION_ID)).toBe(false);
   });
 
   it("preserves a valid selected kitchen for a multi-kitchen franchise", () => {

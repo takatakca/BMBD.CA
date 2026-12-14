@@ -44,28 +44,36 @@ import { track } from "@/lib/analytics";
 import { orderError, type OrderError } from "@/lib/orders/errors";
 import { DEFAULT_TIP_PERCENT, checkoutTotals } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
+import { currentBrand } from "@/lib/brand/current";
+import { useBrand } from "@/context/brand";
+import { brandPhone } from "@/config/brands";
+import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
+import { useSelectedBrandKitchenLocation } from "@/context/brand";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({
-    meta: [
-      { title: "Checkout | Bin Molle & Bin Dure NDG" },
-      {
-        name: "description",
-        content:
-          "Review your BMBD order, choose pickup or delivery and confirm your details before finishing your order with the Notre-Dame-de-Grâce kitchen.",
-      },
-      { property: "og:title", content: "Checkout | Bin Molle & Bin Dure NDG" },
-      {
-        property: "og:description",
-        content: "Review your BMBD order and confirm pickup or delivery details.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "robots", content: "noindex" },
-      { property: "og:url", content: canonicalUrl("/checkout") },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/checkout") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const title =
+      brand.id === "bmbd" ? "Checkout | Bin Molle & Bin Dure NDG" : `Checkout | ${brand.name}`;
+    const description =
+      brand.id === "bmbd"
+        ? "Review your BMBD order, choose pickup or delivery and confirm your details before finishing your order with the Notre-Dame-de-Grâce kitchen."
+        : `Review your ${brand.name} order and confirm the available pickup or delivery options before continuing.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "robots", content: "noindex" },
+        { property: "og:url", content: canonicalUrl("/checkout") },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/checkout") }],
+    };
+  },
   component: CheckoutPage,
 });
 
@@ -82,6 +90,59 @@ type Problem =
   "delivery_closed" | "address" | "outside" | "name" | "phone" | "email" | "email_needed";
 
 function CheckoutPage() {
+  const brand = useBrand();
+  const selectedKitchen = useSelectedBrandKitchenLocation();
+  const canUseCart =
+    canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
+  return canUseCart ? <IntegratedCheckoutPage /> : <FranchiseCheckoutPage />;
+}
+
+function FranchiseCheckoutPage() {
+  const brand = useBrand();
+  const { t } = usePPP();
+  const phone = brandPhone(brand);
+  return (
+    <div className="min-h-dvh bg-background pb-20 lg:pb-0">
+      <PPPHeader />
+      <main className="mx-auto max-w-3xl px-4 pt-24 pb-24 sm:px-6 lg:pt-32">
+        <h1 className="font-display text-4xl uppercase leading-none sm:text-6xl">
+          {t(
+            `Checkout unavailable — ${brand.name}`,
+            `Paiement en ligne indisponible — ${brand.name}`,
+          )}
+        </h1>
+        <p className="mt-5 max-w-2xl text-sm text-muted-foreground">
+          {t(
+            `Online checkout for ${brand.name} is not connected on this site yet. No order has been placed. View the available ordering options or contact the restaurant directly.`,
+            `Le paiement en ligne de ${brand.name} n'est pas relié à ce site pour le moment. Aucune commande n'a été passée. Consultez les options de commande disponibles ou contactez directement le restaurant.`,
+          )}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            to="/order"
+            className="bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
+          >
+            {t("View ordering options", "Voir les options de commande")}
+          </Link>
+          <a
+            href={`tel:${phone.e164}`}
+            className="border border-border px-5 py-3 font-display text-lg uppercase leading-none focus-ppp"
+          >
+            {phone.display}
+          </a>
+        </div>
+      </main>
+      <PPPFooter />
+      <MobileOrderBar />
+      <SearchOverlay />
+      <LocationSheet />
+      <OrderSheet />
+    </div>
+  );
+}
+
+function IntegratedCheckoutPage() {
+  const brand = useBrand();
   const { cart, mode, setMode, lang, t, openLocationSheet, clearCart } = usePPP();
   const location = useSelectedLocation();
   const { accountsAvailable, customer } = useCustomerSession();
@@ -423,9 +484,9 @@ function CheckoutPage() {
                         "El pago en línea no está disponible. Llama para confirmar el pedido y la dirección de recogida. No se ha enviado tu carrito.",
                       )
                     : t(
-                        "The website cart is for NDG. To order here, call the restaurant or use its own Uber Eats page. Your cart has not been sent.",
-                        "Le panier du site est réservé à NDG. Pour commander ici, appelez la succursale ou ouvrez sa page Uber Eats. Votre panier n’a pas été transmis.",
-                        "El carrito web es para NDG. Para pedir aquí, llama o visita la página de Uber Eats de la sucursal. No se ha enviado tu carrito.",
+                        `Online checkout is not enabled for ${brand.name} at this kitchen. Your cart has not been sent. Call the restaurant or use a verified app.`,
+                        `La commande en ligne n'est pas activée pour ${brand.name} dans cette cuisine. Votre panier n'a pas été transmis. Appelez le restaurant ou utilisez une application confirmée.`,
+                        `El pago en línea no está habilitado para ${brand.name} en esta cocina. No se ha enviado el carrito. Llama al restaurante o usa una aplicación verificada.`,
                       )}
                 </p>
                 <ul className="my-4 space-y-1">
@@ -734,14 +795,14 @@ function CheckoutPage() {
                               <Lock className="mt-px h-3.5 w-3.5 shrink-0" />
                               {m === "card"
                                 ? t(
-                                    "On Clover's secure page, then you come back here. BMBD never sees your card.",
-                                    "Sur la page sécurisée de Clover, puis vous revenez ici. BMBD ne voit jamais votre carte.",
-                                    "En la página segura de Clover y vuelves aquí. BMBD nunca ve tu tarjeta.",
+                                    "On Clover's secure page, then you come back here. The restaurant never sees your card details.",
+                                    "Sur la page sécurisée de Clover, puis vous revenez ici. Le restaurant ne voit jamais les données de votre carte.",
+                                    "En la página segura de Clover y vuelves aquí. El restaurante nunca ve los datos de tu tarjeta.",
                                   )
                                 : t(
-                                    "BMBD sends you a money request by email for the exact total. Accept it in your bank app; we start your order when it's paid.",
-                                    "BMBD vous envoie une demande de paiement par courriel pour le total exact. Acceptez-la dans votre application bancaire; nous préparons la commande dès le paiement reçu.",
-                                    "BMBD te envía una solicitud de pago por correo por el total exacto. Acéptala en tu app bancaria; preparamos tu pedido al recibir el pago.",
+                                    `${brand.name} sends you a money request by email for the exact total. Accept it in your bank app; we start your order when it's paid.`,
+                                    `${brand.name} vous envoie une demande de paiement par courriel pour le total exact. Acceptez-la dans votre application bancaire; nous préparons la commande dès le paiement reçu.`,
+                                    `${brand.name} te envía una solicitud de pago por correo por el total exacto. Acéptala en tu app bancaria; preparamos tu pedido al recibir el pago.`,
                                   )}
                             </span>
                           </span>

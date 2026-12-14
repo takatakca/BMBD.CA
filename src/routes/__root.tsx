@@ -15,14 +15,12 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PPPProvider, usePPP } from "../context/ppp-store";
 import { CustomerSessionProvider } from "../lib/customer/session";
 import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
+import { PoPouletFraudAlert } from "../components/security/po-poulet-fraud-alert";
+import { isPoPouletSensitivePath } from "../lib/security/po-poulet-sensitive-path";
 import { htmlLangFor } from "../i18n/types";
 import { BrandProvider, useBrand } from "../context/brand";
 import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
-import {
-  BMBD_LOGO_ORIGINAL,
-  brandMarkDataUrl,
-  hasLogoArtwork,
-} from "../components/brand/brand-mark";
+import { brandLogoPngSrc, brandOgImageSrc, brandMarkDataUrl } from "../components/brand/brand-mark";
 import { brandSeo } from "../lib/brand/facts";
 import type { Brand, BrandId } from "../config/brands";
 
@@ -98,6 +96,8 @@ function brandCss(brand: Brand): string {
 /** Head of a franchise brand (PPP keeps its own head, pppHead below). */
 function franchiseHead(brand: Brand, preview: boolean) {
   const { title, description } = brandSeo(brand);
+  const logoPng = brandLogoPngSrc(brand);
+  const ogImage = brandOgImageSrc(brand);
   return {
     meta: [
       { charSet: "utf-8" },
@@ -110,11 +110,11 @@ function franchiseHead(brand: Brand, preview: boolean) {
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "fr_CA" },
-      ...(hasLogoArtwork(brand)
+      ...(ogImage
         ? [
-            { property: "og:image", content: `https://${brand.domain}${BMBD_LOGO_ORIGINAL}` },
-            { property: "og:image:width", content: "1024" },
-            { property: "og:image:height", content: "1024" },
+            { property: "og:image", content: `https://${brand.domain}${ogImage}` },
+            { property: "og:image:width", content: brand.id === "popoulet" ? "1200" : "1024" },
+            { property: "og:image:height", content: brand.id === "popoulet" ? "630" : "1024" },
             { property: "og:image:alt", content: brand.name },
           ]
         : []),
@@ -127,13 +127,18 @@ function franchiseHead(brand: Brand, preview: boolean) {
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      ...(hasLogoArtwork(brand)
+      ...(brand.id === "bmbd"
         ? [
             { rel: "icon", type: "image/png", sizes: "64x64", href: "/favicon.png" },
             { rel: "apple-touch-icon", sizes: "180x180", href: "/brand/apple-touch-icon.png" },
             { rel: "manifest", href: "/manifest.webmanifest" },
           ]
-        : [{ rel: "icon", type: "image/svg+xml", href: brandMarkDataUrl(brand) }]),
+        : logoPng
+          ? [
+              { rel: "icon", type: "image/png", sizes: "256x256", href: logoPng },
+              { rel: "apple-touch-icon", sizes: "256x256", href: logoPng },
+            ]
+          : [{ rel: "icon", type: "image/svg+xml", href: brandMarkDataUrl(brand) }]),
     ],
     styles: [{ children: brandCss(brand) }],
   };
@@ -208,6 +213,13 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function BrandSecurityAlerts() {
+  const brand = useBrand();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  if (brand.id !== "popoulet" || !isPoPouletSensitivePath(pathname)) return null;
+  return <PoPouletFraudAlert />;
+}
+
 function RootComponent() {
   const { queryClient, brandId } = Route.useRouteContext();
 
@@ -219,6 +231,7 @@ function RootComponent() {
             <HtmlLangSync />
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
+            <BrandSecurityAlerts />
             {/* BMBD sign-up popup (trilingue, sans montant de rabais : aucun montant canonique trouvé). */}
             {(brandId ?? "bmbd") === "bmbd" && <AcquisitionPopup />}
           </CustomerSessionProvider>

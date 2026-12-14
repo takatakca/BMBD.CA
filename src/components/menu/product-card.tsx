@@ -1,4 +1,4 @@
-import { Heart, Plus } from "lucide-react";
+import { Eye, Heart, Plus } from "lucide-react";
 import type { MenuItem } from "@/data/menu";
 import { usePPP } from "@/context/ppp-store";
 import { MenuImage } from "@/components/menu/menu-item-image";
@@ -15,12 +15,15 @@ export function ProductCard({
   badge,
   index = 0,
   fluid = false,
+  viewOnly = false,
 }: {
   item: MenuItem;
   onOpen: (item: MenuItem) => void;
   badge?: string;
   index?: number;
   fluid?: boolean;
+  /** Franchise menus without a connected cart open details instead of implying an add action. */
+  viewOnly?: boolean;
 }) {
   const { lang, t, isFavourite, addFavourite, removeFavourite } = usePPP();
   const name = localizedName(item, lang);
@@ -89,8 +92,10 @@ export function ProductCard({
             )}
           </span>
           <span className="mt-2 inline-flex items-center justify-center gap-1 bg-primary py-1.5 font-display text-xs uppercase leading-none text-primary-foreground transition-all duration-200 group-hover:brightness-110 group-hover:shadow-[0_0_18px_-2px_hsl(var(--primary)/0.7)]">
-            <Plus className="h-3 w-3" />
-            {t("Add", "Ajouter", "Agregar")}
+            {viewOnly ? <Eye className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
+            {viewOnly
+              ? t("View details", "Voir les détails", "Ver detalles")
+              : t("Add", "Ajouter", "Agregar")}
           </span>
         </span>
       </button>

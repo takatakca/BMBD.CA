@@ -22,6 +22,8 @@ import { keepKnownSelections } from "@/lib/modifiers";
 import { menuRepository } from "@/lib/menu-repository";
 import { isLang } from "@/i18n/types";
 import { translate, type TranslationKey } from "@/i18n";
+import { currentBrandId } from "@/lib/brand/current";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 
 const KEY = "ppp.session.v1";
 
@@ -234,6 +236,8 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       },
       clearRecentSearches: () => persist({ ...state, recentSearches: [] }),
       addToCart: (itemId, quantity, instructions, selections) => {
+        // Shared Clover cart is limited to brands with an approved NDG kitchen.
+        if (!canUseIntegratedCart(currentBrandId(), state.selectedLocationId)) return;
         const item = menuRepository.getItem(itemId);
         if (!item || !canAddCartLine(item, quantity, selections ?? {}, state.locationId)) return;
         track("cart_item_added", { itemId, quantity });
@@ -312,6 +316,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         return removed;
       },
       reorderToCart: (lines) => {
+        if (!canUseIntegratedCart(currentBrandId(), state.selectedLocationId)) return;
         const added: string[] = [];
         const cart = [...state.cart];
         for (const line of lines) {
@@ -342,38 +347,40 @@ export function PPPProvider({ children }: { children: ReactNode }) {
   return (
     <PPPContext.Provider value={value}>
       {children}
-      {cartRecovery && !cartOpen && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-20 left-3 right-3 z-[96] mx-auto max-w-lg border border-primary bg-card p-4 text-foreground shadow-xl sm:bottom-5"
-        >
-          <p className="text-sm leading-relaxed">{recoveryMessage}</p>
-          <div className="mt-3 flex flex-wrap gap-3 text-xs font-bold uppercase tracking-wider">
-            <button
-              type="button"
-              className="bg-primary px-4 py-2 text-primary-foreground focus-ppp"
-              onClick={() => {
-                setCartRecovery(null);
-                setCartOpen(true);
-              }}
-            >
-              {state.lang === "fr"
-                ? "Vérifier mon panier"
-                : state.lang === "es"
-                  ? "Revisar mi pedido"
-                  : "Review my cart"}
-            </button>
-            <button
-              type="button"
-              className="border border-border px-4 py-2 focus-ppp"
-              onClick={() => setCartRecovery(null)}
-            >
-              {state.lang === "fr" ? "Fermer" : state.lang === "es" ? "Cerrar" : "Dismiss"}
-            </button>
+      {cartRecovery &&
+        !cartOpen &&
+        canUseIntegratedCart(currentBrandId(), state.selectedLocationId) && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-20 left-3 right-3 z-[96] mx-auto max-w-lg border border-primary bg-card p-4 text-foreground shadow-xl sm:bottom-5"
+          >
+            <p className="text-sm leading-relaxed">{recoveryMessage}</p>
+            <div className="mt-3 flex flex-wrap gap-3 text-xs font-bold uppercase tracking-wider">
+              <button
+                type="button"
+                className="bg-primary px-4 py-2 text-primary-foreground focus-ppp"
+                onClick={() => {
+                  setCartRecovery(null);
+                  setCartOpen(true);
+                }}
+              >
+                {state.lang === "fr"
+                  ? "Vérifier mon panier"
+                  : state.lang === "es"
+                    ? "Revisar mi pedido"
+                    : "Review my cart"}
+              </button>
+              <button
+                type="button"
+                className="border border-border px-4 py-2 focus-ppp"
+                onClick={() => setCartRecovery(null)}
+              >
+                {state.lang === "fr" ? "Fermer" : state.lang === "es" ? "Cerrar" : "Dismiss"}
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
     </PPPContext.Provider>
   );
 }

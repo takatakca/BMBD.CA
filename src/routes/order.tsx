@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Bike, Mic, Phone, Search, ShoppingBag, X } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -27,7 +27,10 @@ import type { MenuItem } from "@/data/menu";
 import { pppBusiness } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
 import { currentBrand } from "@/lib/brand/current";
-import { useBrand } from "@/context/brand";
+import { useBrand, useOrderingChannels, useSelectedBrandKitchenLocation } from "@/context/brand";
+import { brandPhone } from "@/config/brands";
+import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 
 export const Route = createFileRoute("/order")({
   validateSearch: (
@@ -64,6 +67,11 @@ function OrderPage() {
   const location = useSelectedLocation();
   const brand = useBrand();
   const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
+  const selectedKitchen = useSelectedBrandKitchenLocation();
+  const verifiedOrderingChannels = useOrderingChannels(lang, selectedKitchen);
+  const brandPhoneNumber = brandPhone(brand);
+  const canUseCart =
+    canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
   const categories = useMemo(() => orderCategories(locationId), [locationId]);
   const { category, item, q } = search;
   const link = useMemo(
@@ -146,6 +154,86 @@ function OrderPage() {
       }),
     [lang],
   );
+
+  // Only brands with NDG declared may use the shared Clover cart, and only at NDG.
+  if (!canUseCart) {
+    return (
+      <div className="min-h-dvh bg-background pb-20 lg:pb-0">
+        <PPPHeader />
+        <main className="mx-auto max-w-4xl px-4 pt-24 pb-24 sm:px-6 lg:pt-32">
+          <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
+            {selectedKitchen.neighborhood}
+          </p>
+          <h1 className="mt-2 font-display text-4xl uppercase leading-none sm:text-6xl">
+            {t(`Order ${brand.name}`, `Commander ${brand.name}`, `Pedir ${brand.name}`)}
+          </h1>
+          <p className="mt-5 max-w-2xl text-sm text-muted-foreground">
+            {t(
+              `Online checkout for ${brand.name} is not connected on this site yet. Use a verified delivery app below or contact the restaurant directly.`,
+              `Le paiement en ligne pour ${brand.name} n'est pas relié à ce site pour le moment. Utilisez une application de livraison confirmée ci-dessous ou contactez directement le restaurant.`,
+              `El pago en línea de ${brand.name} todavía no está conectado en este sitio. Usa una aplicación de entrega verificada o contacta directamente con el restaurante.`,
+            )}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={`tel:${brandPhoneNumber.e164}`}
+              className="inline-flex items-center gap-2 border border-border px-5 py-3 font-display text-lg uppercase leading-none hover:border-primary focus-ppp"
+            >
+              <Phone className="h-4 w-4 text-primary" />
+              {brandPhoneNumber.display}
+            </a>
+            <Link
+              to="/menu"
+              className="inline-flex items-center border border-border px-5 py-3 font-display text-lg uppercase leading-none hover:border-primary focus-ppp"
+            >
+              {t("View the menu", "Voir le menu", "Ver el menú")}
+            </Link>
+          </div>
+          {verifiedOrderingChannels.length > 0 ? (
+            <section className="mt-10">
+              <h2 className="font-display text-2xl uppercase leading-none">
+                {t(
+                  "Verified ordering apps",
+                  "Applications de commande confirmées",
+                  "Aplicaciones de pedido verificadas",
+                )}
+              </h2>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {verifiedOrderingChannels.map((channel) => (
+                  <li key={channel.id}>
+                    <a
+                      href={channel.orderingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between border border-border bg-card px-4 py-4 font-display text-lg uppercase hover:border-primary focus-ppp"
+                    >
+                      {channel.name}
+                      <span className="text-xs font-bold text-muted-foreground">
+                        {channel.labelFr}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : (
+            <p className="mt-8 border border-dashed border-border p-4 text-sm text-muted-foreground">
+              {t(
+                "No online ordering platform has been confirmed for this kitchen yet. Please call the restaurant.",
+                "Aucune plateforme de commande en ligne n'est confirmée pour cette cuisine. Veuillez appeler le restaurant.",
+                "Ninguna plataforma de pedido en línea está confirmada para esta cocina. Llama al restaurante.",
+              )}
+            </p>
+          )}
+        </main>
+        <PPPFooter />
+        <MobileOrderBar />
+        <SearchOverlay />
+        <LocationSheet />
+        <OrderSheet />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-dvh bg-background pb-28 lg:pb-0">

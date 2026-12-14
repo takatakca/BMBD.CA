@@ -20,6 +20,9 @@ import type { MenuItem } from "@/data/menu";
 import { canonicalUrl } from "@/config/site";
 import { currentBrand } from "@/lib/brand/current";
 import { useBrand } from "@/context/brand";
+import { brandPhone } from "@/config/brands";
+import { useSelectedBrandKitchenLocation } from "@/context/brand";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 import { menuPageTitles } from "@/lib/brand/menu-seo";
 
 export const Route = createFileRoute("/menu")({
@@ -48,6 +51,20 @@ export const Route = createFileRoute("/menu")({
 function MenuPage() {
   const { lang, locationId, t, openSearch } = usePPP();
   const brand = useBrand();
+  const selectedKitchen = useSelectedBrandKitchenLocation();
+  const canUseCart =
+    canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
+  const phone = brandPhone(brand);
+  const orderAlternative = canUseCart
+    ? undefined
+    : {
+        note: t(
+          `Online checkout is not connected for ${brand.name} yet. Call the restaurant or use a verified ordering app.`,
+          `Le paiement en ligne n'est pas relié pour ${brand.name}. Appelez le restaurant ou utilisez une application de commande confirmée.`,
+        ),
+        href: `tel:${phone.e164}`,
+        label: t("Call to order", "Appeler pour commander"),
+      };
   const categories = orderCategories(locationId);
   const popular = menuRepository.getPopularItems(locationId, 14);
   const [active, setActive] = useState<MenuItem | null>(null);
@@ -119,7 +136,8 @@ function MenuPage() {
     });
   };
 
-  const phoneOffers = getPhonePickupOffers(locationId);
+  // These phone-only promotions belong to BMBD's approved offer ledger only.
+  const phoneOffers = brand.id === "bmbd" ? getPhonePickupOffers(locationId) : [];
   const total = menuRepository.getItems(locationId).length + phoneOffers.length;
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
@@ -205,6 +223,7 @@ function MenuPage() {
                 index={i}
                 onOpen={setActive}
                 badge={t("Popular", "Populaire", "Popular")}
+                viewOnly={!canUseCart}
               />
             ))}
           </MenuRail>
@@ -226,7 +245,14 @@ function MenuPage() {
                 </div>
                 <ul className="mx-auto mt-2 grid max-w-[110rem] grid-cols-2 gap-2 px-3 pb-2 pt-1 sm:grid-cols-3 sm:px-6 lg:grid-cols-4 xl:grid-cols-5">
                   {items.map((item, i) => (
-                    <ProductCard key={item.id} item={item} index={i} onOpen={setActive} fluid />
+                    <ProductCard
+                      key={item.id}
+                      item={item}
+                      index={i}
+                      onOpen={setActive}
+                      fluid
+                      viewOnly={brand.id !== "bmbd"}
+                    />
                   ))}
                 </ul>
                 <PhonePickupOffers offers={phone} heading="h3" />
@@ -241,8 +267,13 @@ function MenuPage() {
       <SearchOverlay />
       <LocationSheet />
       <OrderSheet />
-      <CartPanel />
-      <ItemSheet item={active} onClose={() => setActive(null)} onSelectItem={setActive} />
+      {canUseCart && <CartPanel />}
+      <ItemSheet
+        item={active}
+        onClose={() => setActive(null)}
+        onSelectItem={setActive}
+        {...(orderAlternative ? { orderAlternative } : {})}
+      />
     </div>
   );
 }

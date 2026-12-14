@@ -1,17 +1,39 @@
 import type { Brand, BrandIcon } from "@/config/brands";
 
 /**
- * Official BMBD logo (« Logo de BMBD Crèmerie.png », Drive « TAKATAK — Logos et images officiels / Logos »,
- * 2026-12-10). public/brand/bmbd-logo.png is the untouched 1024 px original; the badge files are the same artwork
- * cropped to its circle.
+ * Official brand artwork. BMBD and Po Poulet have owner-approved, brand-specific files;
+ * all other franchise brands keep the text-logo mark until their own artwork is approved.
  */
 export const BMBD_LOGO_SRC = "/brand/bmbd-logo-badge-256.webp";
 export const BMBD_LOGO_PNG = "/brand/bmbd-logo-badge-512.png";
 export const BMBD_LOGO_ORIGINAL = "/brand/bmbd-logo.png";
+export const POPOULET_LOGO_SRC = "/brand/po-poulet-logo-256.webp";
+export const POPOULET_LOGO_PNG = "/brand/po-poulet-logo-256.png";
+export const POPOULET_OG_IMAGE = "/brand/po-poulet-og-1200x630.jpg";
 
-/** True when the brand has real logo artwork (only BMBD); the other brands keep their text-logo mark. */
+/** Optimized display artwork for brands with an approved logo. */
+export function brandLogoSrc(brand: Pick<Brand, "id">): string | null {
+  if (brand.id === "bmbd") return BMBD_LOGO_SRC;
+  if (brand.id === "popoulet") return POPOULET_LOGO_SRC;
+  return null;
+}
+
+/** PNG artwork for mobile catalog and touch icons. */
+export function brandLogoPngSrc(brand: Pick<Brand, "id">): string | null {
+  if (brand.id === "bmbd") return BMBD_LOGO_PNG;
+  if (brand.id === "popoulet") return POPOULET_LOGO_PNG;
+  return null;
+}
+
+/** Wide social-preview artwork when a brand has an approved Open Graph image. */
+export function brandOgImageSrc(brand: Pick<Brand, "id">): string | null {
+  if (brand.id === "bmbd") return BMBD_LOGO_ORIGINAL;
+  if (brand.id === "popoulet") return POPOULET_OG_IMAGE;
+  return null;
+}
+
 export function hasLogoArtwork(brand: Pick<Brand, "id">): boolean {
-  return brand.id === "bmbd";
+  return brandLogoSrc(brand) !== null;
 }
 
 /**
