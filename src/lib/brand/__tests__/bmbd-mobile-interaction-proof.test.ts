@@ -298,6 +298,19 @@ async function waitForDocumentResponse(
   throw new Error("Timed out waiting for document response: " + path);
 }
 
+async function replaceFocusedInputText(client: CdpClient, text: string): Promise<void> {
+  const params = {
+    key: "a",
+    code: "KeyA",
+    windowsVirtualKeyCode: 65,
+    nativeVirtualKeyCode: 65,
+    modifiers: 2,
+  };
+  await client.send("Input.dispatchKeyEvent", { type: "keyDown", ...params });
+  await client.send("Input.dispatchKeyEvent", { type: "keyUp", ...params });
+  await client.send("Input.insertText", { text });
+}
+
 async function pressKey(client: CdpClient, key: "Escape" | "Tab", shiftKey = false): Promise<void> {
   const keyCode = key === "Escape" ? 27 : 9;
   const params = {
@@ -590,6 +603,7 @@ describe("BMBD public mobile interaction proof", () => {
         (opened) => opened === true,
       );
 
+      const languageFailures: string[] = [];
       const languageButtonPoint = (label: string) =>
         "(() => { const matches = [...document.querySelectorAll('header nav button')].filter((button) => button.textContent?.trim() === " +
         JSON.stringify(label) +
@@ -631,26 +645,23 @@ describe("BMBD public mobile interaction proof", () => {
         "(() => { const buttons = [...document.querySelectorAll('header nav button')].filter((button) => ['English', 'Français', 'Español'].includes(button.textContent?.trim() ?? '')); const selected = buttons.find((button) => button.getAttribute('aria-pressed') === 'true'); return { lang: document.documentElement.lang, searchLabel: document.querySelector('input')?.getAttribute('aria-label') ?? '', menuExpanded: document.querySelector('header button[aria-expanded]')?.getAttribute('aria-expanded') ?? null, selectedLanguage: selected?.textContent?.trim() ?? '', languageButtons: buttons.map((button) => ({ label: button.textContent?.trim() ?? '', pressed: button.getAttribute('aria-pressed') })) }; })()",
       );
       console.log("BMBD_MOBILE_LANGUAGE_ENGLISH_DIAGNOSTIC", JSON.stringify(englishState));
-      expect(englishState.lang).toBe("en-CA");
-      expect(englishState.searchLabel).toBe("Search the menu");
+      if (englishState.lang !== "en-CA" || englishState.searchLabel !== "Search the menu") {
+        languageFailures.push("English language selection was intercepted or not applied");
+      }
 
       await tap(client, languageButtonPoint("Español"));
-      await waitForValue(
-        client,
-        "document.documentElement.lang === 'es'",
-        (ready) => ready === true,
-      );
+      await new Promise((resolve) => setTimeout(resolve, 500));
       const spanishState = await evaluateValue<{ lang: string; searchLabel: string }>(
         client,
         "(() => ({ lang: document.documentElement.lang, searchLabel: document.querySelector('input')?.getAttribute('aria-label') ?? '' }))()",
       );
 
+      if (spanishState.lang !== "es" || spanishState.searchLabel !== "Buscar en el menú") {
+        languageFailures.push("Spanish language selection was intercepted or not applied");
+      }
+
       await tap(client, languageButtonPoint("Français"));
-      await waitForValue(
-        client,
-        "document.documentElement.lang === 'fr-CA'",
-        (ready) => ready === true,
-      );
+      await new Promise((resolve) => setTimeout(resolve, 500));
       const frenchState = await evaluateValue<{ lang: string; searchLabel: string }>(
         client,
         "(() => ({ lang: document.documentElement.lang, searchLabel: document.querySelector('input')?.getAttribute('aria-label') ?? '' }))()",
@@ -665,22 +676,13 @@ describe("BMBD public mobile interaction proof", () => {
         (closed) => closed === true,
       );
 
+      if (frenchState.lang !== "fr-CA" || frenchState.searchLabel !== "Rechercher au menu") {
+        languageFailures.push("French language selection was intercepted or not applied");
+      }
       console.log(
         "BMBD_MOBILE_LANGUAGE_SWITCH_PROOF",
-        JSON.stringify({ englishState, spanishState, frenchState }),
+        JSON.stringify({ englishState, spanishState, frenchState, languageFailures }),
       );
-      expect(englishState).toEqual({
-        lang: "en-CA",
-        searchLabel: "Search the menu",
-      });
-      expect(spanishState).toEqual({
-        lang: "es",
-        searchLabel: "Buscar en el menú",
-      });
-      expect(frenchState).toEqual({
-        lang: "fr-CA",
-        searchLabel: "Rechercher au menu",
-      });
 
       const categoryPoint =
         "(() => { const matches = [...document.querySelectorAll('button')].filter((button) => button.textContent?.trim() === 'Breuvages'); if (matches.length !== 1) return null; const element = matches[0]; element.scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = element.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
@@ -690,6 +692,51 @@ describe("BMBD public mobile interaction proof", () => {
         "(() => [...document.querySelectorAll('button')].some((button) => button.textContent?.trim() === 'Breuvages' && button.getAttribute('aria-pressed') === 'true'))()",
         (selected) => selected === true,
       );
+
+      const searchFocused = await evaluateValue<boolean>(
+        client,
+        "(() => { const input = [...document.querySelectorAll('input')].find((node) => node.getAttribute('aria-label') === 'Rechercher au menu'); if (!input) return false; input.focus(); return document.activeElement === input; })()",
+      );
+      expect(searchFocused).toBe(true);
+      await client.send("Input.insertText", { text: "Pepsi" });
+      const pepsiSearchState = await waitForValue<{
+        query: string;
+        countText: string;
+        itemNames: string[];
+        emptyText: string;
+      }>(
+        client,
+        "(() => { const input = document.querySelector('input'); const itemNames = [...document.querySelectorAll('ul.mt-3.grid button.food-motion')].map((button) => button.textContent?.trim() ?? ''); const emptyText = [...document.querySelectorAll('main p')].map((node) => node.textContent?.trim() ?? '').find((value) => value.includes('Aucun résultat')) ?? ''; const count = [...document.querySelectorAll('main [role]')].find((node) => node.getAttribute('role') === 'status')?.textContent?.trim() ?? ''; return { query: input?.value ?? '', countText: count, itemNames, emptyText }; })()",
+        (state) => state.query === "Pepsi" && state.itemNames.some((name) => name.includes("Pepsi") && !name.includes("Diet Pepsi")),
+      );
+      expect(pepsiSearchState.itemNames.some((name) => name.includes("Pepsi") && !name.includes("Diet Pepsi"))).toBe(true);
+
+      const searchFocusedAgain = await evaluateValue<boolean>(
+        client,
+        "(() => { const input = document.querySelector('input'); if (!input) return false; input.focus(); return document.activeElement === input; })()",
+      );
+      expect(searchFocusedAgain).toBe(true);
+      await replaceFocusedInputText(client, "mobile-no-match-xyz");
+      const emptySearchState = await waitForValue(
+        client,
+        "(() => { const input = document.querySelector('input'); const main = document.querySelector('main'); return Boolean(input && input.value === 'mobile-no-match-xyz' && main?.innerText.includes('Aucun résultat.')); })()",
+        (empty) => empty === true,
+      );
+      expect(emptySearchState).toBe(true);
+
+      const clearSearchPoint =
+        "(() => { const button = [...document.querySelectorAll('button')].find((node) => node.getAttribute('aria-label') === 'Effacer'); if (!button) return null; button.scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
+      await tap(client, clearSearchPoint);
+      const clearedSearchState = await waitForValue(
+        client,
+        "(() => { const input = document.querySelector('input'); const results = document.querySelectorAll('ul.mt-3.grid button.food-motion'); return Boolean(input && input.value === '' && results.length > 0); })()",
+        (cleared) => cleared === true,
+      );
+      console.log(
+        "BMBD_MOBILE_SEARCH_PROOF",
+        JSON.stringify({ pepsiSearchState, emptySearchState, clearedSearchState }),
+      );
+      expect(clearedSearchState).toBe(true);
 
       const productPoint =
         "(() => { const matches = [...document.querySelectorAll('ul.mt-3.grid button.food-motion')].filter((button) => { const text = button.textContent || ''; return text.includes('Pepsi') && !text.includes('Diet Pepsi'); }); if (matches.length !== 1) return null; const element = matches[0]; element.scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = element.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
@@ -776,6 +823,7 @@ describe("BMBD public mobile interaction proof", () => {
       expect(client.blockedPosts).toEqual([]);
       expect(postRequests).toEqual([]);
       expect(client.exceptions).toEqual([]);
+      expect(languageFailures).toEqual([]);
     } finally {
       client?.close();
       const chromeChild = chromeProcess;
