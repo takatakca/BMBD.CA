@@ -91,7 +91,10 @@ class CdpClient {
       }
 
       if (message.method === "Network.responseReceived") {
-        const params = message.params as { type?: string; response?: { url?: string; status?: number } } | undefined;
+        const params = message.params as {
+          type?: string;
+          response?: { url?: string; status?: number };
+        } | undefined;
         const url = params?.response?.url;
         const status = params?.response?.status;
         if (url && typeof status === "number") {
