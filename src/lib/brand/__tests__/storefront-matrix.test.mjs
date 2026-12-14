@@ -281,8 +281,7 @@ function compareMerchant(feed, expected = snapshot) {
       results[section] = { valid: false, reason: "invalid-retired-reference" };
       continue;
     }
-    const wanted =
-      section === "items" ? reference.filter((r) => !retiredIds.has(r.id)) : reference;
+    const wanted = section === "items" ? reference.filter((r) => !retiredIds.has(r.id)) : reference;
     const liveIds = new Set(live.map((r) => r.id));
     const wantedIds = new Set(wanted.map((r) => r.id));
     const missing = wanted.filter((r) => !liveIds.has(r.id)).length;
@@ -314,8 +313,10 @@ it("checks the exact merchant snapshot separately from public menu counts", () =
   expect(compareMerchant(feed).match).toBe(true);
   const item = feed.items[0];
   expect(
-    compareMerchant({ ...feed, items: [{ ...item, price: item.price + 1 }, ...feed.items.slice(1)] })
-      .match,
+    compareMerchant({
+      ...feed,
+      items: [{ ...item, price: item.price + 1 }, ...feed.items.slice(1)],
+    }).match,
   ).toBe(false);
   expect(compareMerchant({ ...feed, items: feed.items.slice(1) }).sections.items.missing).toBe(1);
   expect(compareMerchant({ ...feed, items: [...feed.items, item] }).sections.items.valid).toBe(
