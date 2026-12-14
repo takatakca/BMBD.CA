@@ -35,7 +35,7 @@ export function CategoryExplorer() {
           </div>
           <Link
             to="/menu"
-            className="shrink-0 text-[0.65rem] font-bold uppercase tracking-[0.25em] text-accent focus-ppp"
+            className="inline-flex min-h-11 shrink-0 items-center text-[0.65rem] font-bold uppercase tracking-[0.25em] text-accent focus-ppp"
           >
             {t("Full menu", "Menu complet")}
           </Link>
@@ -47,7 +47,7 @@ export function CategoryExplorer() {
               key={c.id}
               type="button"
               onClick={() => setCatId(c.id)}
-              className={`press-tap shrink-0 whitespace-nowrap border px-3 py-1.5 font-display text-xs uppercase leading-none transition-colors focus-ppp ${
+              className={`press-tap inline-flex min-h-11 shrink-0 items-center whitespace-nowrap border px-3 py-1.5 font-display text-xs uppercase leading-none transition-colors focus-ppp ${
                 c.id === current.id
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border text-muted-foreground hover:text-foreground"
