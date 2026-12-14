@@ -8,8 +8,8 @@
 
 - Dépôt : `takatakca/BMBD.CA`
 - `main` observé : `5f0bd97f4b6b603b2661aa01744d3d6efca9bd77`
-- PR #61, release workflow : tête `bdfd836f5eb27546ac65f075a209596e39174ccf`, base `5f0bd97f`, CI #479 en attente.
-- PR #64, preuve catalogue mobile : tête `d2de5367d1ddae003625cd9cb3cd45da569fcd63`, base `dc89b6bf02964bba3ac8b2996655f9ee7452a839` (base plus ancienne que main), CI #480 en file.
+- PR #61, release workflow : tête `bdfd836f5eb27546ac65f075a209596e39174ccf`, base `5f0bd97f`, CI #479 SUCCESS (PostgreSQL schema/tenant isolation et typecheck/lint/tests/server build).
+- PR #64, preuve catalogue mobile : tête `bcbb0f066b6634a1555affb75dd641560545d1f1`, base `dc89b6bf02964bba3ac8b2996655f9ee7452a839` (base plus ancienne que main), CI #484 en cours après correction de formatage; le run #480 avait échoué au lint Prettier.
 - PR #65, conditions FR/EN : tête `1c4b640376871ceff8e159f4d4b9a4675071f388`, base `5f0bd97f`, CI #471 SUCCESS.
 - Preuve publique GET-only antérieure : CI #470, run `49242045971`, job `151490679086`, exécutée le 2026-12-14 vers 08:14:58 UTC.
 
@@ -99,3 +99,10 @@ Sources publiques :
 6. Après toute autorisation distincte de déploiement, revalider le SHA servi, `/terms` 200 avec version/hash attendus, Clover 200 et tous les contrôles d'acceptation. Aucune de ces étapes n'est autorisée dans cette passe.
 
 **État global : NOT LIVE / non certifié.**
+
+
+### Mise à jour CI — 14 décembre 2026, 08:32 UTC
+
+- PR #61 : run #479 SUCCESS sur la tête exacte bdfd836f. Les deux jobs sont verts, y compris les tests offline du workflow Coolify après ajout du readback GET.
+- PR #64 : run #480 a échoué uniquement au lint Prettier dans l'assertion des rails de marque. Un correctif de formatage seul a été poussé sur la branche existante; nouvelle tête bcbb0f06 et run #484 en cours. La base PR reste ancienne (dc89b6bf).
+- PR #65 : run #471 SUCCESS sur la tête exacte 1c4b6403.
