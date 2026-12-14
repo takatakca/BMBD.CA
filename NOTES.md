@@ -741,3 +741,12 @@ Rapport complet : `PUBLIC-AUDIT-ANGLE-B-2026-12-14.md`.
 
 ## BMBD LIVE — Cycle 10 / angle C — rapport canonique — 14 décembre 2026
 Le claim existant et sa seconde passe sont consignés dans PUBLIC-AUDIT-ANGLE-C-2026-12-14.md (20 cycles indépendants). Main avant ce pointeur 4a721eb8e683ec62bc5b5e6798c9f414d70c51fb; CI #624 49302663458 SUCCESS 2/2; CD #564 49302846771 SUCCESS documentaire seulement, étapes Coolify et exact-SHA SKIPPED. P0 issue #20 OPEN; aucune décision de Matt supposée. Drive indisponible. NON FINALISÉ / NO-GO.
+
+## Cycle 13 — fleet supervisor / deployment recovery — 14 décembre 2026, 17 h 48 HNE
+
+- Reprise supervisée : relecture GitHub faite; Drive indisponible `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`.
+- Main `3078b9a5675c6e3d44b508593b9dbc1ead813792`, CI #634 SUCCESS 2/2; CD #574 doc-only SUCCESS, production steps skipped.
+- Sonde GET-only la plus fraîche: run #605 / 49292687608 attempt 2 à 22:50:25.776860Z; apex et www identiques : health 200 ancien SHA 2d547be..., mobile 193/17/18, checkout flags false, Clover 503, /terms 404, pages clés 200 et titles /menu /order /checkout EN. GET test passé; job overall échoue ensuite sur deux marqueurs offline obsolètes de l'ancien SHA testé.
+- PR #75 Draft branch current head 5a8827ec contient marker fix; aucune CI fraîche attachée à ce nouveau head, mergeable=false/dirty. #61/#70 Draft, leurs anciennes checks CI vertes ne valent pas revue/autorisation de production.
+- Coolify exact error historique #552 : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` L'étape actuelle a été ignorée par CD #574, donc secret actuel non revalidé.
+- Clover internal readiness inaccessible; public 503 only. Legal /terms 404; checkout disabled. **NO-GO.**

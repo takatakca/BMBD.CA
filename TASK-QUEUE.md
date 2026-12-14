@@ -885,3 +885,16 @@ Cycle 12 outcome: NON FINALISÉ / NO-GO / 100 % LIVE non certifié. No email, ex
 6. [P1] PR #75 has two offline workflow-marker fixes on Draft branch; verify its next CI, reconcile base, and keep it TEST ONLY / DO NOT MERGE OR DEPLOY unless an owner separately approves.
 
 Count note: 193 Clover-linked available items + three phone-only promos = 196 menu entries; the difference is explained, not missing products.
+
+## Cycle 13 — fleet supervisor / deployment recovery — 14 décembre 2026, 17 h 48 HNE
+
+1. [P0] Matt/admin: authorize the existing Coolify delivery path and have the authorized administrator provision the app-scoped credential; current workflow last recorded exact gate `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.`; do not expose/read secret values.
+2. [P0] Authorized runner: after a separately approved app release, repeat exact-SHA GET health + catalogue + Clover + /terms on apex/www; current 17:50:25 HNE probe confirms old SHA `2d547be...`, Clover 503, /terms 404, checkout flags false.
+3. [P0] Merchant/Clover administrator: provide access to non-secret readiness and sanitized integration events; none is available in this session. Diagnose feed with GET only; resolve 503 + inventory parity.
+4. [P0] Owner/legal: approve correct FR/EN legal terms and disclosures before publishing /terms.
+5. [P0] Keep checkout fail-closed until Clover, Hosted Checkout/webhook/mapping, PostgreSQL durability, backup/restore and rollback are verified.
+6. [P0] Workspace administrator: restore Google Drive connection. Exact state `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; then sync and read back notes.
+7. [P1] PR #75: corrected two offline test markers on Draft head `5a8827ec...`; current check-runs zero. Obtain a fresh CI on that head only after a supported trigger; do not merge or deploy. #61/#70 remain Draft.
+8. [P1] Keep menu counts interpretation: 193 Clover-linked available items + three phone-only promos = 196 menu entries.
+
+Cycle 13 outcome: NON FINALISÉ / NO-GO / 100 % LIVE non certifié.

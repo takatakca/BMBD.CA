@@ -1074,3 +1074,23 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - La limite de Cycle 12 demeure : aucun GET public plus récent ne peut être effectué depuis ce lecteur; run #605 est la dernière preuve accessible, pas une mesure de cet instant. Aucune modification applicative ou production.
 
 **Verdict maintenu : NON FINALISÉ / NO-GO / 100 % LIVE non certifié.**
+
+## Cycle 13 — fleet supervisor / deployment recovery — 14 décembre 2026, 17 h 48 HNE
+
+- Initial source re-read: latest sections of HANDOFF/STATUS/BLOCKERS/TASK-QUEUE/WORKLOG/NOTES on main. Drive check: Google Drive plugin `DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`; no Google Drive actions exposed, so no Drive read or sync.
+- Main #3078b9a5675c6e3d44b508593b9dbc1ead813792; CI #634 / 49354316424 SUCCESS 2/2; CD #574 / 49354469827 SUCCESS documentary only; every Coolify/deploy/observe/exact-live step SKIPPED. No deploy.
+- PR status exact: #61 OPEN/DRAFT, checks #402 both SUCCESS; #70 OPEN/DRAFT, checks #558 both SUCCESS; #75 OPEN/DRAFT, head 5a8827ecd819408e525b3b9b4b250f358a8457ed, base ed1680abb5649f3ac9a0ca603cfd5cd0df15045e, mergeable=false/dirty, no check runs. PR #75 corrected two old test markers only; no merge.
+- One fresh GET-only probe run through the existing PR #75 quality job rerun (run #605 / 49292687608, attempt 2, new job 152092578236). At 2026-12-14T22:50:25.7768600Z both domains gave the following identical observations:
+  - /healthz 200, status=ok, service=bmbd, commit 2d547be0f50e200a4da926d0d208ee5696ef772a (not current main).
+  - /api/mobile/v1/catalog 200; 193 items, 17 categories, 18 brands; onlineOrdering=false, card=false, interac=false.
+  - /api/public/clover-menu 503; text `Live Clover menu unavailable`.
+  - /terms 404.
+  - /, /menu, /order, /checkout 200, htmlLang=fr-CA. Titles on /menu, /order, /checkout in English.
+  - Test named `collects anonymous GET-only evidence for apex and www` passes. GET request source has method GET, no credentials/cookies, and no form submission.
+- Overall quality job after GET fails in offline test step (2 IndexErrors in scripts/test_bmbd_deploy.py on old tested SHA 2e4ed18bdf00379a38e78824a6fd2074c693f096). The expected marker is stale; current Draft PR #75 HEAD 5a8827ecd819408e525b3b9b4b250f358a8457ed contains a two-occurrence marker fix, but GitHub has no check-run on that new commit. PostgreSQL job on retry passed.
+- Coolify: no authorized read-only connector/API available. Last exact credential-gate error from run #552 / 49297518670: `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` Current status unknown since #574 skipped credential check (docs-only). No secrets viewed.
+- Clover internal diagnostics: no Clover connector or internal integration log access available; public 503 observed; root cause still not isolated.
+- Issue #20 OPEN with 124 comments; no new BMBD release decision visible. Latest comment at the current read concerns unrelated O'Crêpe PR #77.
+- No code/main deployment/production/configuration changes, no merge, checkout, order, payment, purchase, email, external send, reset, logout, secret read or DNS/Coolify/Clover/DB write.
+
+**Verdict: NON FINALISÉ / NO-GO / 100 % LIVE non certifié.**

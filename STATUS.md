@@ -774,3 +774,13 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - CI #633 / [49353590662](https://github.com/takatakca/BMBD.CA/actions/runs/49353590662) SUCCESS 2/2 sur le commit documentaire `93882dbeaac89a5bf1a28fef547781cb2ca42d59`. CD #573 / [49353899560](https://github.com/takatakca/BMBD.CA/actions/runs/49353899560) SUCCESS doc-only, toutes étapes production SKIPPED.
 - Test offline PR #75 corrigé sur sa branche Draft par commit `5a8827ecd819408e525b3b9b4b250f358a8457ed`; la sonde avait réussi; aucun merge/deploy. PR #75 toujours non mergeable/dirty au dernier GET.
 - Aucun GET plus récent au contrôle; Drive reste désactivé admin. **NON FINALISÉ / NO-GO.**
+
+## Cycle 13 — fleet supervisor / deployment recovery — 14 décembre 2026, 17 h 48 HNE
+
+- Main `3078b9a5675c6e3d44b508593b9dbc1ead813792`; CI #634 SUCCESS 2/2; CD #574 doc-only SUCCESS, toutes étapes Coolify/deploy/exact-LIVE SKIPPED. [CI](https://github.com/takatakca/BMBD.CA/actions/runs/49354316424) · [CD](https://github.com/takatakca/BMBD.CA/actions/runs/49354469827)
+- **GET probe fresh** via PR #75 #605 attempt 2 / [49292687608](https://github.com/takatakca/BMBD.CA/actions/runs/49292687608), observation 2026-12-14 22:50:25.776860Z, apex/www identiques : health 200 mais ancien SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`; catalogue 193/17/18; onlineOrdering/card/interac=false; Clover 503; /terms 404; pages / /menu /order /checkout 200, FR lang mais titres menu/order/checkout EN. Sonde GET réussie; le job quality échoue après coup sur deux marqueurs Python obsolètes du commit testé. PostgreSQL job SUCCESS.
+- PR #61 et #70 toujours OPEN/DRAFT; #75 Draft, HEAD `5a8827ec...`, non mergeable/dirty, aucun check-run neuf après correction. Ne pas merger.
+- Coolify : aucune action/API exposée. Blocage historique exact #552 : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.`; état courant secret non vérifié car CD #574 doc-only saute l'étape.
+- Clover interne non accessible; feed public 503 sans cause unique prouvée.
+- Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune sync/read-back.
+- **NON FINALISÉ / NO-GO / 100 % LIVE non certifié.**

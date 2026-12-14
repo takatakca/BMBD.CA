@@ -1126,3 +1126,12 @@ Verdict: NO-GO / NON CERTIFIÉ 100% LIVE. No weighted whole-project percentage i
 - **CI/CD:** CI #633 SUCCESS 2/2 exact notes SHA; CD #573 SUCCESS doc-only with all credential/deploy/exact-LIVE steps SKIPPED. Not deployed.
 - **PR #75 test fix:** two stale offline test workflow markers corrected on Draft branch only, commit `5a8827ecd819408e525b3b9b4b250f358a8457ed`; no merge. New PR CI not yet visible; PR remains non-mergeable at last check.
 - Coolify, Clover 503, legal /terms, checkout, Drive and exact-SHA production certification blockers remain open.
+
+## Cycle 13 — fleet supervisor / deployment recovery — 14 décembre 2026, 17 h 48 HNE
+
+- **Fresh production probe obtained:** PR #75 test-only CI #605 attempt 2, run 49292687608, at `2026-12-14T22:50:25.776860Z`. Apex + www /healthz HTTP 200 but served SHA is stale `2d547be0f50e200a4da926d0d208ee5696ef772a`. Mobile catalog HTTP 200, 193/17/18; online/card/interac false. Clover feed HTTP 503 (`Live Clover menu unavailable`). `/terms` HTTP 404. Four pages HTTP 200; French language, English SSR titles on menu/order/checkout. GET test passed; broader quality job fails later on offline Python test marker mismatch.
+- **Current Coolify gate is unverified:** exact historical #552 error: `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` Current CD #574 docs-only skipped credential step; no Coolify tools/connector/API exposed. Do not infer the current secret value/status and do not read secrets.
+- **Clover diagnostics blocked:** no Clover tool or authorized internal logs/readiness exposed. Public 503 is confirmed but not its underlying reason (missing settings vs REST upstream/no-response/payload).
+- **PRs:** #61 OPEN/DRAFT, last exposed CI #402 SUCCESS; #70 OPEN/DRAFT, #558 SUCCESS test branch; #75 OPEN/DRAFT/dirty, corrected HEAD `5a8827ec...` has no new check-run. No merges.
+- **Drive exact blocker:** `DISABLED_BY_ADMIN`; `installation_policy=NOT_AVAILABLE`; `installed=false`. No Drive tools exposed; no read/write/sync/read-back.
+- CI #634 SUCCESS 2/2 on main `3078b9a...`; CD #574 SUCCESS documentary, all production actions SKIPPED. No production deployment.
