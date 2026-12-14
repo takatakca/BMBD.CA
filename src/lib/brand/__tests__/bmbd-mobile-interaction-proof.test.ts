@@ -732,16 +732,16 @@ describe("BMBD public mobile interaction proof", () => {
         emptyText: string;
       }>(
         client,
-        "(() => { const input = document.querySelector('input'); const itemNames = [...document.querySelectorAll('ul.mt-3.grid button.food-motion')].map((button) => button.textContent?.trim() ?? ''); const emptyText = [...document.querySelectorAll('main p')].map((node) => node.textContent?.trim() ?? '').find((value) => value.includes('Aucun résultat')) ?? ''; const count = [...document.querySelectorAll('main [role]')].find((node) => node.getAttribute('role') === 'status')?.textContent?.trim() ?? ''; return { query: input?.value ?? '', countText: count, itemNames, emptyText }; })()",
+        "(() => { const input = [...document.querySelectorAll('input')].find((node) => node.getAttribute('aria-label') === 'Rechercher au menu'); const itemNames = [...document.querySelectorAll('ul.mt-3.grid button.food-motion')].map((button) => button.textContent?.trim() ?? ''); const emptyText = [...document.querySelectorAll('main p')].map((node) => node.textContent?.trim() ?? '').find((value) => value.includes('Aucun résultat')) ?? ''; const count = [...document.querySelectorAll('main [role]')].find((node) => node.getAttribute('role') === 'status')?.textContent?.trim() ?? ''; return { query: input?.value ?? '', countText: count, itemNames, emptyText }; })()",
         (state) =>
           state.query === "Pepsi" &&
           state.itemNames.length > 0 &&
           state.itemNames.length < 193 &&
-          state.itemNames[0].includes("Pepsi"),
+          state.itemNames[0]?.includes("Pepsi") === true,
       );
       expect(pepsiSearchState.itemNames.length).toBeGreaterThan(0);
       expect(pepsiSearchState.itemNames.length).toBeLessThan(193);
-      expect(pepsiSearchState.itemNames[0]).toContain("Pepsi");
+      expect(pepsiSearchState.itemNames[0] ?? "").toContain("Pepsi");
 
       const clearSearchPoint =
         "(() => { const button = [...document.querySelectorAll('button')].find((node) => node.getAttribute('aria-label') === 'Effacer'); if (!button) return null; button.scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
