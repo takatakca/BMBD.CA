@@ -727,3 +727,19 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - [ ] Ne pas fusionner PR #61/#62/#63/#65; ne pas sortir du Draft avant review/approbation distincte et preuves requises.
 
 **Hors périmètre inchangé : aucun email, achat, paiement, commande, reset, DNS, mutation production, accès secret ou action sur d'autres projets.**
+
+
+## Cycle 3 — file de travail — 14 décembre 2026
+
+- [x] Vérifier le résultat de CI PR #61 #479 : SUCCESS, 2/2 sur HEAD bdfd836f5eb27546ac65f075a209596e39174ccf.
+- [x] Examiner le diff de PR #61 : sections de continuité supprimées dans HANDOFF.md et BLOCKERS.md; base stale et mergeable=false. Aucun merge/rebase effectué.
+- [x] Vérifier les PR #62/#63/#64/#65/#50, leurs états Draft, reviews et mergeability.
+- [x] Vérifier CD #419 sur le HEAD main : SKIPPED. Aucun déploiement.
+- [ ] Suivre CI main #482 / run 49244631756 jusqu’à conclusion terminale.
+- [ ] Suivre CI test-only PR #64 #480 / run 49244169231 jusqu’à conclusion terminale.
+- [ ] Réconcilier le diff de PR #61 avec les notes actuelles, conserver les sections de HANDOFF/BLOCKERS, réaligner la branche sans reset puis demander une revue propriétaire avant fusion.
+- [ ] Obtenir les pièces de gouvernance et d’approbation : autorité corporative, délégation Loi 25, textes FR/EN approuvés, inventaire des données/tiers, EFVP finale.
+- [ ] Obtenir une preuve GET fraîche et autorisée pour health exact-SHA, /terms, feed Clover et catalogue mobile; aucune commande ni paiement.
+- [ ] Ne pas lire le secret app-scoped; l’opérateur autorisé doit traiter séparément le credential, l’accès Coolify et les attestations backup/restore/rollback/exclusivité.
+- Drive bloqué : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation possible.
+- Interdits inchangés : aucun courriel, achat, paiement, commande, reset, secret, DNS, mutation Coolify/Clover/production ou action hors BMBD.

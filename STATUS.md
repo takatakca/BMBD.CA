@@ -673,3 +673,17 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Blocage restant : aucun exact-SHA LIVE n'est prouvé, Clover/checkout non certifiés, /terms et l'approbation légale/EFVP manquantes, PR #61 non approuvée. Pas de secret lu; aucun accès ou changement Coolify, DNS, Clover ou production.
 
 **Statut : NON CERTIFIÉ 100 % LIVE / NO-GO.**
+
+
+## Cycle 3 — statut consolidé et décision — 14 décembre 2026
+
+- HEAD main de référence : 1fe2eba3aab43759c32d03cf0127cddad708f7c6. CI #482 / run 49244631756 reste PENDING à l’instant de rédaction; CD #419 / run 49244642826 est SKIPPED, sans job de déploiement exécuté.
+- PR #61 reste OPEN / DRAFT / sans review / mergeable=false. HEAD bdfd836f5eb27546ac65f075a209596e39174ccf; base 5f0bd97f4b6b603b2661aa01744d3d6efca9bd77. CI #479 / 49244036881 : SUCCESS 2/2. Le succès ne vaut pas approbation, fusion ou vérification live.
+- Le diff de #61 supprime des sections historiques dans HANDOFF.md et BLOCKERS.md. Exiger une réconciliation de notes et une revue indépendante avant toute fusion. Ne pas force-push, reset ou merge.
+- PR #62/#63/#65 restent Draft sans review et non mergeables; #64 est TEST ONLY, Draft, mergeable, CI #480 en cours; #50 test-only, Draft et non mergeable.
+- Le CD #418 précédent a réussi uniquement en mode documentation (deploy_required=false, sync/credential/queue/observe/exact proof skipped). Le CD #419 actuel est skipped. Aucun changement de Coolify, DNS, Clover ou production.
+- Le message exact du blocage credential historique #323 est : Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. Secret actuel non lu et statut courant non connu.
+- Clover 503 (#379) et /terms 404 (#440) sont des mesures historiques; aucun statut HTTP actuel n’est fourni par le lecteur web. Aucun exact-SHA LIVE démontré.
+- Drive : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Sync/read-back non disponibles.
+
+**Statut : NO-GO / NON CERTIFIÉ 100 % LIVE.**

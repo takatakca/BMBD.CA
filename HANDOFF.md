@@ -626,3 +626,19 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Aucun email ou brouillon, achat, paiement, commande, reset, merge, approbation, dispatch, lecture/écriture de secret, mutation DNS/Coolify/Clover ou modification applicative n'a été effectué.
 
 **Verdict maintenu : NO-GO / NON CERTIFIÉ 100 % LIVE.**
+
+
+## Cycle 3 — CI PR #61, revue des branches et preuves — 14 décembre 2026
+
+- Main au départ de cette note : 1fe2eba3aab43759c32d03cf0127cddad708f7c6. CI #482 / run 49244631756 sur ce HEAD est encore PENDING à l’instant de rédaction; CD #419 / run 49244642826 est SKIPPED, job deploy skipped.
+- PR #61, branche codex/bmbd-manual-release-gate-20261214 : OPEN / DRAFT, aucun review, HEAD bdfd836f5eb27546ac65f075a209596e39174ccf, base 5f0bd97f4b6b603b2661aa01744d3d6efca9bd77, mergeable=false. CI #479 / run 49244036881 sur ce HEAD : COMPLETED / SUCCESS, 2/2 jobs. Le succès couvre tests offline, build, TypeScript, lint, tests applicatifs et PostgreSQL; ce n’est pas une preuve LIVE.
+- Historique du test #61 : CI #473 a échoué sur une ligne shell mal séparée (fi puis if); #474 a échoué sur une lecture post-PATCH simulée incohérente; #476 a identifié les champs de fixture dockerfile, git_commit_sha et disable_build_cache. Le mock a été corrigé pour compter les GET dans le journal partagé et produire la réponse post-PATCH à partir du payload PATCH local. #479 valide le correctif offline.
+- Revue diff : PR #61 retire des sections de reprise de HANDOFF.md et BLOCKERS.md en plus du workflow manuel. La base est en retard sur main et GitHub indique mergeable=false. Ne pas fusionner ni rebaser à l’aveugle; réconcilier les suppressions de notes, réaligner sans reset et faire une revue propriétaire séparée.
+- PR #62, #63 et #65 : OPEN / DRAFT, zéro review, mergeable=false, base antérieure au main courant. PR #64 reste TEST ONLY / OPEN / DRAFT / mergeable=true; CI #480 est encore en cours au point de contrôle. PR #50 reste TEST ONLY / OPEN / DRAFT / mergeable=false. Aucune fusion ou approbation n’a été effectuée.
+- CD #418 sur le précédent commit documentaire a terminé SUCCESS avec deploy_required=false; les étapes de secret Coolify, synchronisation, queue, observation et exact-SHA proof étaient toutes SKIPPED. CD #419 sur le HEAD main courant est SKIPPED. Aucun déploiement ni accès Coolify réel.
+- Blocage historique credential du CD #323 : Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. Le statut actuel du secret reste inconnu; aucune valeur n’a été lue.
+- État LIVE : pas de preuve fraîche exact-SHA. Le feed Clover 503 du probe #379 et le /terms HTTP 404 du probe #440 sont historiques seulement. Le lecteur web courant ne donne pas de statut HTTP pour /terms. Les pages publiques GET confirment accueil 193 articles, menu 17 catégories/196 produits, order 17 catégories/16 desserts exposés en premier; rewards et cartes-cadeaux en ligne demeurent non activés. Ces pages ne prouvent ni disponibilité Clover ni checkout/paiements.
+- Google Drive : connecteur google-drive, status DISABLED_BY_ADMIN, installation_policy NOT_AVAILABLE, installed=false. Synchronisation et read-back impossibles; aucun miroir Drive effectué.
+- Aucune commande, aucun paiement, aucun courriel/draft, achat, reset, merge, approbation, workflow_dispatch, lecture de secret, changement DNS, accès/écriture Coolify, mutation Clover ou production.
+
+**Verdict maintenu : NO-GO / NON CERTIFIÉ 100 % LIVE.**
