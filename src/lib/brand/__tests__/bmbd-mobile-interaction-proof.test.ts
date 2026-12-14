@@ -62,7 +62,7 @@ function findChrome(): string | null {
   return null;
 }
 
-async function waitForJson<T>(url: string, timeoutMs = 10000): Promise<T> {
+async function waitForJson<T>(url: string, timeoutMs = 20000): Promise<T> {
   const deadline = Date.now() + timeoutMs;
   let lastError: unknown;
   while (Date.now() < deadline) {
@@ -255,7 +255,7 @@ describe("BMBD public mobile interaction proof", () => {
     if (!chrome) throw new Error("Chrome binary not present on runner");
 
     const userDataDir = await mkdtemp(join(tmpdir(), "bmbd-mobile-interaction-"));
-    const port = 9224;
+    const port = 9222;
     let chromeProcess: ChildProcess | null = null;
     let client: CdpClient | null = null;
 
@@ -266,7 +266,8 @@ describe("BMBD public mobile interaction proof", () => {
           "--headless=new",
           "--no-sandbox",
           "--disable-gpu",
-          "--disable-background-networking",
+          "--remote-allow-origins=*",
+          "--disable-dev-shm-usage",
           "--remote-debugging-port=" + port,
           "--user-data-dir=" + userDataDir,
           "about:blank",
