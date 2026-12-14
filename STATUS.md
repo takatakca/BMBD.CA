@@ -661,3 +661,15 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 ### Décision
 - Conserver les écarts à corriger après revue éditoriale/propriétaire; ne pas éditer le catalogue, les prix, les fonctionnalités de récompenses/cartes-cadeaux ou le checkout sur la base de ces seules observations.
 - Verdict maintenu : NO-GO / NON CERTIFIÉ 100 % LIVE.
+ 
+
+## Cycle 2 — statut CI/CD et portée LIVE — 14 décembre 2026 — vérification du checkpoint 08:xx UTC
+
+- `main` à `fe3cf29be2ca9965babbbc70d08aa4442f046598`; CI #477 / `49243964403` est SUCCESS 2/2. CD #418 / `49244279948` est SUCCESS comme contrôle documentaire uniquement : `deploy_required=false`, secret Coolify non lu, synchronisation/PATCH/queue/observation/preuve exacte-SHA tous SKIPPED. Aucun déploiement n'a eu lieu.
+- PR #61 reste un brouillon owner-only/manual-only, ouvert et non revu; HEAD `bdfd836f5eb27546ac65f075a209596e39174ccf`, base `5f0bd97f4b6b603b2661aa01744d3d6efca9bd77`. Runs précédents #473/#474/#476 ont échoué dans le test de garde offline; l'erreur #476 est maintenant comprise comme compteur de GET perdu en substitution de commande Bash. Le mock actuel utilise le journal des requêtes et une réponse post-PATCH construite à partir du PATCH local. Run #479 / `49244036881` reste PENDING; le résultat n'est pas présumé.
+- Lecture publique GET seulement : accueil 193 articles; menu 17 catégories / 196 produits; commande 17 catégories / 16 desserts listés; récompenses non activées; achat/envoi des cartes-cadeaux non activés. Ces pages montrent l'accessibilité éditoriale, pas la disponibilité des paiements.
+- `/terms` non lisible par le lecteur web actuel (pas de statut HTTP obtenu); preuve réseau #440 antérieure : 404. Clover 503, API mobile checkout/card false et ancien SHA LIVE restent des observations historiques du probe #379; aucune mesure HTTP fraîche n'a été faite ici.
+- Drive : `google-drive` `DISABLED_BY_ADMIN`, politique `NOT_AVAILABLE`, `installed=false`; synchronisation impossible et non effectuée.
+- Blocage restant : aucun exact-SHA LIVE n'est prouvé, Clover/checkout non certifiés, /terms et l'approbation légale/EFVP manquantes, PR #61 non approuvée. Pas de secret lu; aucun accès ou changement Coolify, DNS, Clover ou production.
+
+**Statut : NON CERTIFIÉ 100 % LIVE / NO-GO.**

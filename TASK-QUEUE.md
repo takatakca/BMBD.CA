@@ -713,3 +713,17 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Aucun courriel/draft, achat, paiement, commande, login, reset, merge, approbation, workflow_dispatch, déploiement, migration, secret lu/modifié, DNS/Coolify/Clover muté, ni action sur inntime.ca ou Délices d'Aden.
 
 **Verdict : NO-GO / NON CERTIFIÉ 100 % LIVE.** Les tests mobiles montrent un rendu sans overflow sur deux viewports simulés; ils ne réparent pas les défauts de checkout/Clover/terms et ne prouvent pas le candidat app LIVE.
+ 
+
+## Cycle 2 — file d'attente et prochaines actions — 14 décembre 2026 — vérification du checkpoint 08:xx UTC
+
+- [x] Relire les quatre notes de continuité et l'addendum Cycle 1 du WORKLOG; vérifier HEAD main et CI/CD.
+- [x] Vérifier en lecture seule les pages publiques home/menu/order/rewards/gift-cards, sans clic ni interaction.
+- [x] Confirmer le statut Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun sync possible.
+- [ ] Suivre CI PR #61 #479 / run `49244036881` sur HEAD `bdfd836f5eb27546ac65f075a209596e39174ccf` jusqu'à une conclusion terminale; corriger uniquement les tests offline si nécessaire. PR reste Draft, sans merge/review/dispatch.
+- [ ] Obtenir des responsables la preuve corporative de l'autorité de signature, l'approbation juridique des conditions FR/EN, la délégation Loi 25, l'inventaire des données/tiers et l'EFVP finale; aucun brouillon n'est publiable en l'état.
+- [ ] L'opérateur autorisé devra traiter séparément le secret app-scoped `BMBD_COOLIFY_API_TOKEN`, l'accès Coolify, le pré-vol PostgreSQL/sauvegarde/restauration/rollback, l'exclusivité et la validation du checkout/Clover. Ne jamais lire ni afficher un secret dans ce flux.
+- [ ] Obtenir un probe réseau GET autorisé, actuel et exact-SHA sur apex/www, /healthz, /terms, Clover (items/categories/modifierGroups) et le catalogue mobile; aucune commande ni paiement ne doit être créé.
+- [ ] Ne pas fusionner PR #61/#62/#63/#65; ne pas sortir du Draft avant review/approbation distincte et preuves requises.
+
+**Hors périmètre inchangé : aucun email, achat, paiement, commande, reset, DNS, mutation production, accès secret ou action sur d'autres projets.**

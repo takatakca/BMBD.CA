@@ -916,3 +916,15 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - CI postérieure attendue après toute mise à jour documentaire : suivre le run associé au nouveau SHA jusqu'à conclusion terminale, sans relancer ni dispatcher un déploiement.
 - Aucun changement de code applicatif, secret, DNS, Coolify, Clover ou production effectué; aucun achat, paiement, commande, courriel ou reset.
 - Attribution de suivi : Taktak (opérateur), non cryptographique; aucune signature personnelle de Matt n'est affirmée.
+ 
+
+## Cycle 2 — lecture publique, CI et connecteurs — 14 décembre 2026 — vérification du checkpoint 08:xx UTC
+
+- Relecture faite : `HANDOFF.md`, `STATUS.md`, `TASK-QUEUE.md`, `WORKLOG.md`. HEAD main de départ du cycle `fe3cf29be2ca9965babbbc70d08aa4442f046598`; la note WORKLOG contient déjà l'append Cycle 1 concurrent (« point de départ GitHub / CI main »), conservé sans duplication.
+- Main CI #477 / run `49243964403` terminé SUCCESS 2/2. CD #418 / run `49244279948` terminé SUCCESS en mode doc-only : `deploy_required=false`; credential, sync, queue, observe et exact-LIVE proof SKIPPED.
+- PR #61 : HEAD courant `bdfd836f5eb27546ac65f075a209596e39174ccf`, base `5f0bd97...`, OPEN/DRAFT, zéro review. #473 initial a échoué sur `fi  if` dans le mock; #474 a ensuite échoué sur la comparaison post-PATCH; #476 a révélé que le GET mock répondait toujours avec l'ancien instantané, parce que son compteur shell était modifié dans une substitution de commande. Correction de la fixture : compter avec `grep -c '^GET '` sur le journal partagé et générer le JSON post-PATCH à partir du PATCH simulé. Le workflow Draft donne maintenant les noms de champs divergents sans exposer leurs valeurs. Run #479 / `49244036881` encore PENDING, à suivre.
+- Lecture publique GET, sans aucune interaction : accueil « Envie de BMBD? », 193 articles; menu 17 catégories / 196 produits; ordre 17 catégories et 16 desserts dans la première catégorie; Récompenses indique aucun point/inscription disponible; Cartes-cadeaux indique pas d'achat/envoi en ligne et aucun paiement depuis l'aperçu. Les URLs publiques sont `https://bmbd.ca/`, `/menu`, `/order`, `/rewards`, `/gift-cards`. `/terms` non accessible au lecteur de cette session, donc aucun statut HTTP actuel n'est avancé; GET #440 antérieur avait rapporté 404. Le probe détaillé #379 avait observé Clover 503 et checkout mobile online/card=false; ces valeurs restent historiques.
+- Google Drive : recherche du connecteur Google Drive, statut exact `DISABLED_BY_ADMIN`, politique `NOT_AVAILABLE`, `installed=false`. Aucun outil Drive n'est disponible; aucun upload, sync ou read-back.
+- Aucun email/draft, achat, paiement, commande, reset, merge, review, dispatch, secret lu ou modifié, DNS/Coolify/Clover/production modifié. Aucune signature personnelle de Matt n'est prétendue.
+
+**Verdict : NO-GO / NON CERTIFIÉ 100 % LIVE. Prochaine étape indépendante : conclure CI #479 et continuer les vérifications GET/notes sans toucher à la production.**
