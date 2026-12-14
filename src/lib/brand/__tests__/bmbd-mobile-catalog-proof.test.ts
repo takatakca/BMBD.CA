@@ -66,8 +66,11 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
   const bytes = Buffer.from(await response.arrayBuffer());
   const sha256 = createHash("sha256").update(bytes).digest("hex");
   if (response.status !== 200) {
-    throw new Error(`${host} mobile catalogue GET returned HTTP ${response.status}; bytes=${bytes.length}; sha256=${sha256}`);
+    throw new Error(
+      `${host} mobile catalogue GET returned HTTP ${response.status}; bytes=${bytes.length}; sha256=${sha256}`,
+    );
   }
+
   const catalog = JSON.parse(bytes.toString("utf8")) as MobileCatalog;
   expect(catalog.version).toBe(1);
   expect(Number.isFinite(Date.parse(catalog.generatedAt))).toBe(true);
@@ -87,47 +90,89 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
   expect(new Set(categoryIds).size).toBe(categoryIds.length);
   const categoryIdSet = new Set(categoryIds);
   expect(catalog.items.every((item) => categoryIdSet.has(item.categoryId))).toBe(true);
-  expect(catalog.items.every((item) =>
-    typeof item.id === "string" &&
-    item.id.length > 0 &&
-    typeof item.name?.fr === "string" &&
-    item.name.fr.trim().length > 0 &&
-    typeof item.name?.en === "string" &&
-    item.name.en.trim().length > 0 &&
-    (item.price === null || (typeof item.price === "number" && Number.isFinite(item.price))) &&
-    typeof item.orderable === "boolean" &&
-    Array.isArray(item.modifierGroups) &&
-    (!item.orderable || typeof item.price === "number")
-  )).toBe(true);
+  expect(
+    catalog.items.every(
+      (item) =>
+        typeof item.id === "string" &&
+        item.id.length > 0 &&
+        typeof item.name?.fr === "string" &&
+        item.name.fr.trim().length > 0 &&
+        typeof item.name?.en === "string" &&
+        item.name.en.trim().length > 0 &&
+        (item.price === null || (typeof item.price === "number" && Number.isFinite(item.price))) &&
+        typeof item.orderable === "boolean" &&
+        Array.isArray(item.modifierGroups) &&
+        (!item.orderable || typeof item.price === "number"),
+    ),
+  ).toBe(true);
 
   const computedCounts = new Map<string, number>();
   for (const item of catalog.items) {
     computedCounts.set(item.categoryId, (computedCounts.get(item.categoryId) ?? 0) + 1);
   }
-  expect(catalog.categories.every((category) =>
-    category.count === computedCounts.get(category.id)
-  )).toBe(true);
-  expect(catalog.categories.reduce((sum, category) => sum + category.count, 0)).toBe(catalog.items.length);
+  expect(
+    catalog.categories.every(
+      (category) => category.count === computedCounts.get(category.id),
+    ),
+  ).toBe(true);
+  expect(
+    catalog.categories.reduce((sum, category) => sum + category.count, 0),
+  ).toBe(catalog.items.length);
   expect(catalog.popularItemIds.every((id) => itemIds.includes(id))).toBe(true);
 
   // Compare customer-visible menu and checkout contracts across apex/www while
   // excluding origin-specific absolute URLs and generatedAt timestamps.
   const contract = {
     version: catalog.version,
-    categories: catalog.categories.map(({ id, slug, name, description, sortOrder, count }) =>
-      ({ id, slug, name, description, sortOrder, count })
+    categories: catalog.categories.map(
+      ({ id, slug, name, description, sortOrder, count }) => ({
+        id,
+        slug,
+        name,
+        description,
+        sortOrder,
+        count,
+      }),
     ),
-    items: catalog.items.map(({
-      id, categoryId, name, description, price, compareAtPrice, badges, orderable, modifierGroups, search
-    }) => ({
-      id, categoryId, name, description, price, compareAtPrice, badges, orderable, modifierGroups, search
-    })),
+    items: catalog.items.map(
+      ({
+        id,
+        categoryId,
+        name,
+        description,
+        price,
+        compareAtPrice,
+        badges,
+        orderable,
+        modifierGroups,
+        search,
+      }) => ({
+        id,
+        categoryId,
+        name,
+        description,
+        price,
+        compareAtPrice,
+        badges,
+        orderable,
+        modifierGroups,
+        search,
+      }),
+    ),
     popularItemIds: catalog.popularItemIds,
-    brands: catalog.brands.map(({ id, name, heroItemIds, rails }) => ({ id, name, heroItemIds, rails })),
+    brands: catalog.brands.map(({ id, name, heroItemIds, rails }) => ({
+      id,
+      name,
+      heroItemIds,
+      rails,
+    })),
     checkout: catalog.checkout,
   };
-  const contractSha256 = createHash("sha256").update(JSON.stringify(contract)).digest("hex");
+  const contractSha256 = createHash("sha256")
+    .update(JSON.stringify(contract))
+    .digest("hex");
   const orderableItems = catalog.items.filter((item) => item.orderable);
+
   return {
     host,
     status: response.status,
@@ -138,7 +183,9 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
     categoryCount: catalog.categories.length,
     brandCount: catalog.brands.length,
     orderableCount: orderableItems.length,
-    orderableWithoutModifiers: orderableItems.filter((item) => item.modifierGroups.length === 0).length,
+    orderableWithoutModifiers: orderableItems.filter(
+      (item) => item.modifierGroups.length === 0,
+    ).length,
     checkout: catalog.checkout,
     contract,
   };
@@ -150,10 +197,13 @@ describe("BMBD public mobile catalogue proof", () => {
       observeCatalog("bmbd.ca"),
       observeCatalog("www.bmbd.ca"),
     ]);
-    console.log("BMBD_MOBILE_CATALOG_PROOF", JSON.stringify([
-      { ...apex, contract: undefined },
-      { ...www, contract: undefined },
-    ]));
+    console.log(
+      "BMBD_MOBILE_CATALOG_PROOF",
+      JSON.stringify([
+        { ...apex, contract: undefined },
+        { ...www, contract: undefined },
+      ]),
+    );
     expect(apex.contract).toEqual(www.contract);
     expect(apex.contractSha256).toBe(www.contractSha256);
   }, 60000);
