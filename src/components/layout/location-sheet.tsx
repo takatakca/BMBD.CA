@@ -37,7 +37,7 @@ export function LocationSheet() {
         role="dialog"
         aria-modal="true"
         aria-label={t("Choose a location", "Choisir un emplacement")}
-        className="max-h-[90dvh] w-full max-w-lg overflow-y-auto surface-panel p-6 rise-in"
+        className="max-h-[90dvh] w-full max-w-lg overflow-y-auto surface-panel px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] rise-in"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
