@@ -717,3 +717,15 @@ Les pages ci-dessous ont été récupérées par le lecteur Web durant ce contr�
 8. Décision Matt requise pour tout changement visuel d'accueil; les filtres alimentaires attendent la matrice validée.
 - Aucun code applicatif modifié dans cette passe; seules les notes sont mises à jour. Aucun courriel, paiement, achat, commande, envoi externe, secret lu, reset, changement DNS/Coolify/Clover, merge PR #55, changement visuel ou intervention sur inntime.ca.
 - Signature de suivi technique : ChatGPT pour Taktak; aucune signature ni approbation personnelle de Matt n'est affirmée.
+
+
+
+## BMBD — WORKLOG Phase 7 — 13 décembre 2026, 23 h 28 HNE
+
+1. Relecture du dépôt `takatakca/BMBD.CA`, branche main, des notes GitHub et du journal Drive BMBD (document natif ID `1NuVxwERIRRAWxpj2Zw8crCdr0KJtVW2wcsg2UT3mQV0`). Main avant cette phase : `743a66dad125e6d7cafb934386d83638d6271284`.
+2. Benchmark concurrent direct vérifié sur le site officiel La Diperie; les résultats et les améliorations sans dénaturation ont été conservés dans COMPETITOR.md.
+3. Revue technique et fusion PR #58 (`f8494e36...`), #59 (`28a132cc...`) et #60 (`c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`). Aucun changement de menu/prix/snapshot, aucune nouvelle option inventée.
+4. CI main #384 / 49212367404 : SUCCESS 2/2; build, lint, tests et PostgreSQL/tenant isolation réussis.
+5. Contrôle de production #322 et #323 : les deux échouent au credential gate Coolify; aucun PATCH/POST Coolify, sync ou queue. #323 prouve aussi que le health public sert encore `2d547be0...`, pas `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`.
+6. Sonde publique GET-only #379 / 49210321320 : health apex/www 200, Clover 503, /terms 404, catalogue 193/17, flags checkout false, menu 17/196, deux gâteaux avec zéro groupe dans la projection publique. Aucune commande/paiement.
+7. Aucune correction autonome ne peut rendre le site LIVE sans provisioning admin Coolify et rétablissement Clover. Les prochains gestes sont listés dans TASK-QUEUE et HANDOFF.

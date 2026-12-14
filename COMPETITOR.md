@@ -139,3 +139,11 @@ Sources officielles consultées en lecture publique :
 ### Verdict concurrentiel
 
 BMBD se différencie par son menu multi-cuisine (17 catégories), deux succursales et son parcours de commande où les desserts sont déjà mis en avant. La Diperie est la référence d'expérience dessert personnalisable; Benny & Co. est la référence de transparence produit, de succursale et de prix par canal. Les améliorations qui renforcent BMBD sans dénaturer sa proposition sont les variantes dessert réellement liées à Clover et les informations produits vérifiées. Elles restent bloquées par le feed Clover HTTP 503 et les validations marchandes. Aucun changement de menu, prix, allergène, visuel, fidélité, carte-cadeau ou traiteur n'a été effectué dans ce benchmark.
+
+
+
+## Recontrôle officiel — 13 décembre 2026, 23 h 28 HNE
+
+Source concurrente : [La Diperie — menu officiel](https://ladiperie.com/menu/). Le parcours public demande de choisir le produit, le trempage « DIP » et la garniture; le menu couvre glaces molles/dures, sorbets, Razzle, sundae, milkshakes, sandwichs glacés, donuts, gâteaux, cheesecakes, cookies, gaufres/crêpes, vegan pops et boissons. Le site expose aussi commande en ligne, fidélité, cartes-cadeaux et traiteur; le ramassage peut être planifié.
+
+BMBD garde un avantage distinct : 17 catégories multi-cuisine, deux succursales et 16 articles dans la section Desserts placée en premier dans /order. Les améliorations à retenir sont les variantes de desserts réellement définies dans Clover et la transparence produit validée. La sonde #379 indique que les deux produits gâteau entier ont zéro groupe dans la projection publique, tandis que le feed Clover reste HTTP 503; aucune saveur ou modificateur ne doit être inventé. Ne pas activer fidélité, cartes-cadeaux, vegan, nutrition, allergènes ou traiteur sans backend, données marchandes et conditions approuvées.

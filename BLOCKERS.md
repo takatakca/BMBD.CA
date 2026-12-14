@@ -875,3 +875,28 @@ Signé pour le suivi technique — ChatGPT pour Taktak. Aucune signature au nom 
 8. Décision Matt requise pour tout changement visuel d'accueil; les filtres alimentaires attendent la matrice validée.
 - Aucun code applicatif modifié dans cette passe; seules les notes sont mises à jour. Aucun courriel, paiement, achat, commande, envoi externe, secret lu, reset, changement DNS/Coolify/Clover, merge PR #55, changement visuel ou intervention sur inntime.ca.
 - Signature de suivi technique : ChatGPT pour Taktak; aucune signature ni approbation personnelle de Matt n'est affirmée.
+
+
+
+## BMBD — blocages actuels revalidés — 13 décembre 2026, 23 h 28 HNE
+
+### P0 — déploiement
+- Run #323 / 49212454408 échoue au credential gate : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.`
+- Le secret doit être configuré par l'administrateur GitHub, strictement limité à l'app Coolify BMBD `td7hwku7bjyfq5gb82fotapc`; valeur jamais exposée.
+- Sync Coolify, queue, observation et déploiement sont SKIPPED; health public demeure à l'ancien SHA `2d547be0...`.
+
+### P0 — Clover / checkout
+- Sonde #379 / 49210321320 : Clover feed HTTP 503; mobile catalogue 193/17; checkout flags false.
+- Admin/marchand doit confirmer les variables runtime et les permissions, puis items/modifier_groups/categories à HTTP 200. La parité snapshot doit être calculée uniquement sur un feed complet.
+- Les deux gâteaux entiers montrent 0 groupe dans la projection publique; confirmation marchand nécessaire avant toute option de saveur. PR #60 protège maintenant les exigences obligatoires côté normalisation/tarification; cela ne provisionne pas Clover.
+- Aucun test de commande, paiement ou transaction.
+
+### P1 — légal / catalogue / opération
+- /terms 404; conditions FR/EN, délégation Loi 25, inventaire de collecte/tiers et EFVP approuvée manquants.
+- Comptes 193 articles / 196 éléments menu / 198 lignes snapshot à réconcilier (193 disponibles + 3 offres téléphoniques; 2 références historiques retirées).
+- Adresse publique 6280 vs ancienne référence Clover 6284 à confirmer par marchand.
+- Rewards/cartes-cadeaux et checkout intégré non actifs/non certifiés.
+
+### Hors périmètre BMBD direct
+- Plusieurs domaines d'alias .ca de franchises ENOTFOUND et labels BMBD sur Place Afrique/Po Poulet dans la sonde #379; conserver comme blocages multi-marques distincts.
+- BMBD NDG et Saint-Léonard : 11 h–23 h; 16 h–3 h concerne PPP NDG seulement.

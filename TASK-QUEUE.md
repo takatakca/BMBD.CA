@@ -539,3 +539,22 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 8. Décision Matt requise pour tout changement visuel d'accueil; les filtres alimentaires attendent la matrice validée.
 - Aucun code applicatif modifié dans cette passe; seules les notes sont mises à jour. Aucun courriel, paiement, achat, commande, envoi externe, secret lu, reset, changement DNS/Coolify/Clover, merge PR #55, changement visuel ou intervention sur inntime.ca.
 - Signature de suivi technique : ChatGPT pour Taktak; aucune signature ni approbation personnelle de Matt n'est affirmée.
+
+
+
+## BMBD — prochaine file de travail — 13 décembre 2026, 23 h 28 HNE
+
+### P0 — administrateur / opérateur
+1. Configurer `BMBD_COOLIFY_API_TOKEN` dans GitHub Actions, token strictement app-scoped `td7hwku7bjyfq5gb82fotapc`. Ne jamais copier sa valeur dans chat/notes.
+2. Pré-vol par administrateur/opérateur Coolify : app existante, image/rollback, variables runtime (présence booléenne seulement), santé.
+3. Marchand/admin Clover : vérifier `CLOVER_MERCHANT_ID`, `CLOVER_API_TOKEN` ou `CLOVER_API_KEY`, `CLOVER_ENV` dans l'environnement runtime; rétablir les GET `items`, `modifier_groups`, `categories` à HTTP 200.
+4. Réconcilier les IDs et prix de l'inventaire 198 lignes (196 disponibles + 2 legacy retirés), catégories et groupes; confirmer les groupes de saveur des deux gâteaux entiers. Aucun ajout d'option sans preuve marchand.
+5. Après les étapes 1–4, relancer le CD sur le SHA approuvé, prouver le SHA complet sur apex/www, assets/pages et feed 200 + parité; vérifier le checkout jusqu'avant soumission, sans commande/paiement.
+
+### P1 — propriétaire / responsable vie privée
+6. Fournir conditions FR/EN, délégation Loi 25, inventaire des collectes/tiers et EFVP approuvée avant de publier /terms.
+7. Confirmer 6280 vs 6284 avec le marchand avant modification de l'adresse.
+
+### P2 — après backend et validation
+8. Rewards/cartes-cadeaux/traiteur/ramassage planifié seulement après backend, règles, conditions, capacité et consentements approuvés.
+9. Domaine aliases .ca et fuites Place Afrique/Po Poulet restent tâches multi-marques séparées.

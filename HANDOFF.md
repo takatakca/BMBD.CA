@@ -481,3 +481,17 @@ Prochaines actions : obtenir le secret Coolify directement de l'admin dans GitHu
 8. Décision Matt requise pour tout changement visuel d'accueil; les filtres alimentaires attendent la matrice validée.
 - Aucun code applicatif modifié dans cette passe; seules les notes sont mises à jour. Aucun courriel, paiement, achat, commande, envoi externe, secret lu, reset, changement DNS/Coolify/Clover, merge PR #55, changement visuel ou intervention sur inntime.ca.
 - Signature de suivi technique : ChatGPT pour Taktak; aucune signature ni approbation personnelle de Matt n'est affirmée.
+
+
+
+## BMBD — relève exacte — 13 décembre 2026, 23 h 28 HNE
+
+- Dépôt : `takatakca/BMBD.CA`; main `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`.
+- PR #58, #59, #60 sont fusionnées. CI main #384 / 49212367404 SUCCESS 2/2.
+- Déploiement #323 / 49212454408 FAILED au credential gate : secret Coolify manquant. Sync/queue/observation SKIPPED; aucun déploiement.
+- Public bmbd.ca et www : /healthz 200, mais SHA servi `2d547be0f50e200a4da926d0d208ee5696ef772a`, non `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`. Clover 503, /terms 404, checkout flags false. Dernière sonde GET-only #379 / 49210321320.
+- PR #50 demeure outil TEST ONLY / DRAFT, ne pas fusionner. Les autres PR de franchises ne font pas partie de ce déploiement BMBD.
+- Prochaine étape exacte : l'administrateur configure directement le secret Actions app-scoped; l'opérateur/admin vérifie Coolify et les variables Clover (sans jamais lire/consigner les valeurs), rétablit les trois GET REST à 200; ensuite CD exact-SHA et preuve apex/www + parité Clover; checkout jusqu'avant soumission seulement.
+- Le benchmark La Diperie est dans COMPETITOR.md; BMBD garde son positionnement multi-cuisine et les desserts en premier. Aucun groupe de saveur ne doit être inventé.
+- Horaires BMBD : NDG et Saint-Léonard 11 h–23 h; 16 h–3 h = PPP NDG seulement.
+- Aucun email, envoi externe, achat, paiement, commande, reset, secret lu, changement DNS/Coolify/Clover ou déploiement effectué dans cette phase.

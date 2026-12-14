@@ -466,3 +466,15 @@ Dockerfile exact-SHA déjà correct; runbook corrigé et test de régression ajo
 8. Décision Matt requise pour tout changement visuel d'accueil; les filtres alimentaires attendent la matrice validée.
 - Aucun code applicatif modifié dans cette passe; seules les notes sont mises à jour. Aucun courriel, paiement, achat, commande, envoi externe, secret lu, reset, changement DNS/Coolify/Clover, merge PR #55, changement visuel ou intervention sur inntime.ca.
 - Signature de suivi technique : ChatGPT pour Taktak; aucune signature ni approbation personnelle de Matt n'est affirmée.
+
+
+
+## BMBD — statut courant — 13 décembre 2026, 23 h 28 HNE
+**VERDICT : NON CERTIFIÉ 100 % LIVE / NO-GO PRODUCTION.**
+
+- main `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`; PR #58/#59/#60 fusionnées; CI main #384 / 49212367404 SUCCESS 2/2.
+- Déploiement #323 / 49212454408 FAILED : secret Actions Coolify absent. Aucun sync Coolify ni déploiement n'a été exécuté.
+- Production apex/www : health HTTP 200 mais SHA servi `2d547be0f50e200a4da926d0d208ee5696ef772a`, pas `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`.
+- Clover feed HTTP 503; /terms HTTP 404; catalogue 193/17; menu 17/196; checkout onlineOrdering/card/interac false.
+- Prochaine priorité : administrateur configure le secret app-scoped; opérateur admin vérifie la configuration Clover et rétablit les trois lectures REST; ensuite CD exact-SHA et contrôle pré-paiement. Aucune commande ni paiement.
+- La Diperie reste le benchmark dessert; ne créer aucune variante ni allégation sans source Clover/marchand validée.

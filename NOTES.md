@@ -510,3 +510,38 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 8. Décision Matt requise pour tout changement visuel d'accueil; les filtres alimentaires attendent la matrice validée.
 - Aucun code applicatif modifié dans cette passe; seules les notes sont mises à jour. Aucun courriel, paiement, achat, commande, envoi externe, secret lu, reset, changement DNS/Coolify/Clover, merge PR #55, changement visuel ou intervention sur inntime.ca.
 - Signature de suivi technique : ChatGPT pour Taktak; aucune signature ni approbation personnelle de Matt n'est affirmée.
+
+
+
+## BMBD — Phase 7 finalisation / contrôle du 13 décembre 2026, 23 h 28 HNE (2026-12-14 04:28 UTC)
+
+### État GitHub vérifié
+- Dépôt : https://github.com/takatakca/BMBD.CA ; branche `main` = `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`.
+- PR #58 fusionnée, commit `f8494e36c5c5cd0230719e6882472e164222aa3a` : vérificateur du menu dérivé du SHA source, FR/EN/ES, compte calculé depuis le catalogue; les fichiers de preuve ne déclenchent pas de déploiement à eux seuls.
+- PR #59 fusionnée, commit `28a132cc0280d86a1294d7109c4049abd0a9b93b` : lecture Clover fail-closed, pas de cache d'inventaire partiel, diagnostics bornés et expurgés (aucune URL, réponse, ID marchand ou valeur secrète).
+- PR #60 fusionnée, commit `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27` : refus des articles lorsque les groupes obligatoires manquent ou ne peuvent satisfaire le minimum marchand; vérification côté tarification serveur avant préparation du paiement. Aucun modificateur, saveur, article, prix ou donnée Clover inventé.
+- CI main #384 / run 49212367404 : COMPLETED / SUCCESS, 2/2 jobs. Build, TypeScript, lint, tests métier/sécurité, garde-fous Coolify offline, PostgreSQL, isolation tenant, commandes durables et dispatch simulé réussis.
+
+### Preuve de production — distinction stricte entre site accessible et version LIVE
+- Sonde GET/DNS #50, CI #379 / run 49210321320, observation 2026-12-14 04:10:41–04:10:51 UTC : `bmbd.ca/healthz` et `www.bmbd.ca/healthz` = HTTP 200, `status=ok`, `service=bmbd`, SHA servi `2d547be0f50e200a4da926d0d208ee5696ef772a`.
+- La sonde #379 a aussi observé `/api/public/clover-menu` HTTP 503 sur apex/www, `/terms` HTTP 404, catalogue mobile HTTP 200 avec 193 articles / 17 catégories et drapeaux `onlineOrdering=false`, `card=false`, `interac=false`. Le menu rend 17 catégories / 196 éléments (193 articles disponibles + 3 offres téléphoniques). Les deux articles « gâteau entier au choix » et « cheesecake entier au choix » ont chacun `modifierGroups=0` dans la projection publique; cela ne prouve pas les groupes disponibles côté caisse puisque le feed Clover est 503.
+- DNS des domaines d'alias .ca observés dans la sonde : plusieurs domaines de marques (Place Afrique, Café Bolon, Nutrition Shake, Déjeuner Montréal, Pita Libanais, Mythos, Pizza Algérie, Poulet Express) sont ENOTFOUND. Ce périmètre de franchises reste distinct de bmbd.ca; aucune correction DNS faite.
+- Déploiement #322 / run 49212300137 (main `28a132cc...`) et #323 / run 49212454408 (main `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`) : échec au contrôle de credential, message exact `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` Synchronisation Coolify, mise en file et observation de déploiement : SKIPPED. La preuve exact-SHA a échoué : le health public répond toujours avec `2d547be0...`, pas avec le SHA candidat `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`. Aucun déploiement applicatif n'a été effectué.
+- Conclusion : BMBD n'est PAS certifié 100 % LIVE. HTTP 200 ne signifie pas que le bon SHA est déployé ni que Clover/checkout fonctionnent.
+
+### Concurrent direct — recontrôle
+- La Diperie : https://ladiperie.com/menu/ . Le menu officiel met en avant le choix du produit, du trempage (« DIP ») et des garnitures; glaces molles/dures, sorbets, Razzle, sundae, milkshakes, sandwichs glacés, donuts, gâteaux, cheesecakes, biscuits, gaufres/crêpes, options vegan et boissons. La navigation officielle expose aussi commande en ligne, fidélité, cartes-cadeaux et traiteur; le site annonce la possibilité de planifier le ramassage.
+- BMBD conserve un avantage différent : menu multi-cuisine de 17 catégories, deux succursales et desserts placés en premier dans /order (16 articles). Amélioration pertinente uniquement après rétablissement du feed : relier des choix de dessert réels à des groupes Clover validés, sans copier les catégories/programmes du concurrent ni inventer saveurs, prix, allergènes ou ingrédients.
+- BMBD NDG et Saint-Léonard : horaires publics 11 h–23 h; la plage 16 h–3 h est l'exception PPP NDG seulement. Aucune correction d'heures nécessaire.
+
+### Blocages / prochaine séquence
+1. Administrateur GitHub : configurer directement `BMBD_COOLIFY_API_TOKEN` limité à l'application Coolify BMBD `td7hwku7bjyfq5gb82fotapc`. Ne jamais demander, lire, copier ou consigner sa valeur.
+2. Administrateur/opérateur Coolify : confirmer l'application existante, le pré-vol image/rollback et la présence (booléens seulement) des variables runtime Clover; aucune session admin accessible dans ce Chat.
+3. Marchand/admin Clover : rétablir les lectures REST `items`, `modifier_groups`, `categories` à HTTP 200; vérifier les permissions et rapprocher IDs, catégories, groupes et prix du snapshot 198 lignes (196 disponibles + 2 références historiques retirées). Confirmer les groupes de choix pour les deux gâteaux entiers; ne pas créer de choix sans confirmation.
+4. Après provisioning et feed 200, exécuter le CD contrôlé sur le SHA approuvé, puis prouver SHA complet identique sur apex et www, pages/assets, feed Clover et parité. Vérifier le checkout uniquement jusqu'avant soumission; aucune commande/paiement.
+5. Propriétaire / responsable vie privée : fournir les conditions FR/EN, délégation Loi 25, inventaire de collecte/tiers et EFVP approuvée avant de créer /terms; endpoint actuel 404.
+6. Réconcilier 193 / 196 / 198 (articles, offres téléphoniques, références retirées) et confirmer l'adresse marchande 6280 vs ancienne référence Clover 6284 avant toute modification.
+7. Rewards, cartes-cadeaux, checkout et commandes intégrées restent inactifs/non certifiés jusqu'au backend, règles, conditions et paiements approuvés. Les fuites de marque Place Afrique / Po Poulet et les domaines d'alias ENOTFOUND restent des tâches distinctes, ne pas les traiter comme BMBD livré.
+- Aucun courriel, brouillon, achat, paiement, commande, envoi externe, reset, lecture/modification de secret, changement DNS/Coolify/Clover, migration ou déploiement applicatif dans cette phase. Les seules écritures effectuées sont les merges demandés et les notes de projet.
+
+Signature de suivi technique : ChatGPT pour Taktak; aucune signature personnelle ou approbation personnelle de Matt n'est affirmée.

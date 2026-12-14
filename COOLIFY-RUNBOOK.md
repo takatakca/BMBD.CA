@@ -104,3 +104,14 @@ undefined
 - CI main #78 `48673762520` au SHA `07b4a1ed5734292c62ed9177c6bc07f37d6f6e13`: completed/success, deux jobs. Le test Python `scripts/test_bmbd_deploy.py` est maintenant intégré à la CI et a réussi.
 - CD run #8 `48673968053`: SHA check sur main passed; credentials check failed explicitement `Missing BMBD_COOLIFY_API_TOKEN or COOLIFY_TOKEN repository secret.` Aucun PATCH Coolify, aucun POST deploy, aucun rebuild, observation et preuve LIVE ignorées.
 - Après ajout du secret par l'admin (token Coolify minimal pour app UUID `td7hwku7bjyfq5gb82fotapc`), rerun CD. Ne pas stocker la valeur du secret ici.
+
+
+
+## BMBD — dernier CD / credential gate — 13 décembre 2026, 23 h 28 HNE
+
+- CI main #384 / run 49212367404 sur `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27` : SUCCESS 2/2.
+- CD #323 / run 49212454408 sur le même SHA : FAILED à `Check Coolify deployment credential`; message exact `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.`
+- Sync Dockerfile/SOURCE_COMMIT, queue deploy, observation Coolify : SKIPPED. Ne pas confondre avec un déploiement.
+- La preuve publique de la même exécution a lu /healthz HTTP 200 mais le commit servi était `2d547be0f50e200a4da926d0d208ee5696ef772a`, pas `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`.
+- Prochaine étape administrateur : configurer un secret dédié, minimal et limité à l'application `td7hwku7bjyfq5gb82fotapc`. Ne jamais demander ou consigner la valeur.
+- Après provisioning, l'opérateur autorisé relance le CD; confirmer l'exact-SHA apex/www, ressources, Clover feed 200 et parité. Le feed est encore 503 dans la sonde #379; ne pas annoncer LIVE tant que ce contrôle échoue.
