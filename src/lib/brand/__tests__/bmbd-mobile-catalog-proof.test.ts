@@ -150,7 +150,7 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
             Number.isSafeInteger(max) &&
             max >= min &&
             max <= group.choices.length &&
-            group.required === (min > 0) &&
+            group.required === min > 0 &&
             group.choices.length > 0 &&
             new Set(choiceIds).size === choiceIds.length &&
             group.choices.every(
@@ -189,9 +189,8 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
     catalog.brands.every(
       (brand) =>
         brand.heroItemIds.every((id) => itemIds.includes(id)) &&
-        brand.rails.every(
-          (rail) =>
-            rail.itemIds.every((id) => itemIds.includes(id)) && Array.isArray(rail.extras),
+        brand.rails.every((rail) =>
+          rail.itemIds.every((id) => itemIds.includes(id)) && Array.isArray(rail.extras),
         ),
     ),
   ).toBe(true);
