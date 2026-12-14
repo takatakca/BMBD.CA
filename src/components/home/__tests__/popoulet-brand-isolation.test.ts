@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getBrand } from "@/config/brands";
-import { brandKitchenOptions } from "@/lib/brand/selected-location";
+import { brandCanViewLocation, brandKitchenOptions } from "@/lib/brand/selected-location";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 const homeLocations = read("../locations-section.tsx");
@@ -39,10 +39,10 @@ describe("Po Poulet brand isolation on shared location surfaces", () => {
   });
 
   it("rejects non-owned location URLs and renders brand-specific titles and ordering links", () => {
-    expect(locationDetail).toContain("brandKitchenOptions(brand)");
-    expect(locationDetail).toContain(
-      "if (!loc || !visibleLocationIds.has(loc.id)) throw notFound();",
-    );
+    expect(locationDetail).toContain("brandCanViewLocation(brand, loc.id)");
+    expect(locationDetail).toContain("if (!loc || !brandCanViewLocation(brand, loc.id)) throw notFound();");
+    expect(brandCanViewLocation(getBrand("popoulet"), "loc-saint-leonard")).toBe(true);
+    expect(brandCanViewLocation(getBrand("popoulet"), "loc-ndg-somerled")).toBe(false);
     expect(locationDetail).toContain("${brandName} — ${loc.neighborhood}");
     expect(locationDetail).toContain("orderingChannelsForSelectedLocation(brand, lang, loc)");
     expect(locationDetail).toContain('brand.id === "bmbd"');
