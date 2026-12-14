@@ -48,7 +48,7 @@ describe("franchise kitchen selector", () => {
   });
 
   it("fails closed when a brand declares no public kitchen", () => {
-    expect(brandCanViewLocation(getBrand("dejeuner"), SAINT_LEONARD_LOCATION_ID)).toBe(false);
+    expect(brandCanViewLocation({ kitchens: [] }, SAINT_LEONARD_LOCATION_ID)).toBe(false);
   });
 
   it("allows only the Saint-Léonard detail route for Po Poulet", () => {
