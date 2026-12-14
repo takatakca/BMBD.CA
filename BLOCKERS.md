@@ -1024,3 +1024,38 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Action sûre réalisée : lecture complète du patch cumulatif et comparaison avec la tête main courante; aucun changement de branche, rebase, force-push, merge ou suppression de note. Conserver l'état de main comme référence.
 - Prochaine étape précise propriétaire/mainteneur : restaurer ou déplacer explicitement ces sections historiques dans la branche PR #61, comparer le diff final à main, puis demander une revue séparée. Aucun changement de workflow release ou approbation ne doit être accepté avant cela.
 - Main CI #486 / run `49245338527` sur SHA `4b3e48f015e9364966d57a7170b029bbccb9a536` : COMPLETED / SUCCESS 2/2. CD #425 / `49245363706` : COMPLETED / SKIPPED; aucun déploiement déclenché.
+
+## Cycle 7 — fresh exact production snapshot and release blockers — 2026-12-14 07:41 EST / 12:41:09Z (test run #558; current follow-up checkpoint 07:45 EST)
+
+### Fresh anonymous GET evidence
+Source: TEST-ONLY PR #70, head `c1922c6be592ecb75bce9c877906f466b1b2d8e8`, CI #558 / run `49288416942`, job logs at `2026-12-14T12:41:09Z`. This probe uses anonymous GET only; it does not submit a form, POST an order, pay, log in, follow redirects or mutate production. Keep PR #70 OPEN / DRAFT / DO NOT MERGE OR DEPLOY.
+
+- `https://bmbd.ca/healthz` and `https://www.bmbd.ca/healthz`: HTTP 200, `status=ok`, `service=bmbd`, both serve SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`.
+- Current GitHub `main`: `240dcb32b4be4fa8e0647c3677d8e38b7ad3116d`; the commit changes only `TASK-QUEUE.md`. Push CI #490 / run `49245846662` is SUCCESS. This public runtime SHA is not the current main SHA.
+- `/api/mobile/v1/catalog` on both hosts: HTTP 200; 193 items, 17 categories, 18 brands; `checkout.onlineOrdering=false`, `card=false`, `interac=false`.
+- `/api/public/clover-menu` on both hosts: HTTP 503, message `Live Clover menu unavailable`; live item/category/modifier-group counts are absent.
+- `/terms` on both hosts: HTTP 404.
+- `/`, `/menu`, `/order`, `/checkout` on both hosts: HTTP 200, HTML language `fr-CA`. SSR titles remain English on menu, order and checkout.
+- A separate current public page crawl also reads `/offers`, `/locations` and `/privacy.html`. Homepage count is 193 versus menu page 196 (17 categories); /order shows 17 categories and 16 desserts first. The privacy page says Clover processes card payments while the live mobile flags are false, and names Pierre Lévesque as privacy officer; reconcile the representation and the legally authoritative responsible person before sign-off. No business copy, price, legal term or operational state was changed.
+
+### Deployment route diagnosis
+- Deploy workflow `Deploy BMBD to Coolify` run #506 / `49289200065` is COMPLETED / SKIPPED; runs #491–#506 against the same main SHA are also SKIPPED. No deployment job or exact-SHA post-deploy proof was executed in these runs.
+- The last actual credential-gate failure remains run #323 / `49212454408`: exact error `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` This is historical evidence; the current secret presence is unknown. No secret value was read.
+- The GitHub connector does not expose the repository Actions secrets/variables endpoint in this session (request rejected as unsupported endpoint). No value or metadata was obtained. The public Coolify application API was not readable by the web reader; the container runtime also failed DNS resolution. No alternate Coolify connector is available. Do not bypass the fail-closed deployment gate or invent a token.
+- The test-only CI #558 validates source tests plus this GET-only runtime observation; it does not deploy. Its CI result (54 test files passed, 4 skipped; 379 tests passed, 14 skipped) is not production certification.
+- Google Drive plugin check is exact: `google-drive`, `DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`. No Drive read/write tool is available; no Drive sync/read-back is claimed. Do not use Gmail or another account as a workaround.
+
+### Remaining release gates / next actions
+1. Provision the least-privilege BMBD Coolify Actions secret through the authorized GitHub administrator, without disclosing its value; then use the controlled, approved deployment path and prove exact SHA on apex + www.
+2. Restore/authorize Clover inventory access so the feed returns 200 with items, categories and modifier groups; reconcile item IDs, required modifiers, availability and the 6280/6284 location mapping. Do not create a real order/payment.
+3. Keep direct checkout fail-closed until mobile flags and server/provider readiness are legitimately true; verify durable order storage, migrations, backups, restore and rollback before enabling it.
+4. Obtain legally authorized FR/EN/ES terms, corporate signing authority, signed Loi 25 delegation, final EFVP and vendor/data-location inventory. Only then publish a versioned /terms page and acceptance mechanism. Do not publish PR #65's visible internal draft.
+5. Reconcile the privacy-policy officer identity and its Clover-card-payment wording with the approved production state.
+6. Administrator must enable Google Drive and make the connector installable; after an explicit authorized connection, sync `HANDOFF.md`, `STATUS.md`, `TASK-QUEUE.md`, `WORKLOG.md` (and `BLOCKERS.md`) and perform read-back.
+7. Review Draft PRs #61–#72 under their stated conditions; do not merge or release a draft merely because its offline CI is green. PR #70 is test-only.
+
+### Completion accounting
+A defensible whole-project percentage is not available because the acceptance checklist has no agreed weighting. The **100%-LIVE release certification remains 100% outstanding**: current exact-main SHA, Clover feed, online/card checkout, terms/EFVP approvals, and the authorized production-release proof have not passed together. Public pages being HTTP 200 do not reduce those critical gates.
+
+No email, purchase, payment, order, sign-out, reset, secret access/change, merge, workflow dispatch, deployment, migration, DNS/Coolify/Clover mutation or action on another project was performed in this cycle.
+
