@@ -203,7 +203,7 @@ export function PPPHeader() {
             </button>
             <button
               onClick={() => setOpen((v) => !v)}
-              aria-label={t("Open menu", "Ouvrir le menu", "Abrir el menú")}
+              aria-label={open ? t("Close menu", "Fermer le menu", "Cerrar menú") : t("Open menu", "Ouvrir le menu", "Abrir el menú")}
               aria-expanded={open}
               className="inline-flex h-9 w-9 items-center justify-center border border-border focus-ppp lg:hidden"
             >
