@@ -298,11 +298,7 @@ async function waitForDocumentResponse(
   throw new Error("Timed out waiting for document response: " + path);
 }
 
-async function pressKey(
-  client: CdpClient,
-  key: "Escape" | "Tab",
-  shiftKey = false,
-): Promise<void> {
+async function pressKey(client: CdpClient, key: "Escape" | "Tab", shiftKey = false): Promise<void> {
   const keyCode = key === "Escape" ? 27 : 9;
   const params = {
     key,
@@ -390,10 +386,7 @@ async function verifyDialogKeyboard(client: CdpClient, label: string): Promise<v
     (node) => node.getAttribute("aria-label") === ${labelLiteral},
   ))`;
   await waitForValue(client, closedExpression, (value) => value === true);
-  const restoredOverflow = await evaluateValue<string>(
-    client,
-    "document.body.style.overflow",
-  );
+  const restoredOverflow = await evaluateValue<string>(client, "document.body.style.overflow");
   expect(restoredOverflow).not.toBe("hidden");
 }
 
@@ -514,9 +507,9 @@ describe("BMBD public mobile interaction proof", () => {
         platform: "Android",
       });
       const viewportMatrix = [
-        { width: 320, height: 568, label: "320x568 portrait" },
-        { width: 430, height: 932, label: "430x932 portrait" },
-        { width: 844, height: 390, label: "844x390 landscape" },
+        { width: 320, height: 568 },
+        { width: 430, height: 932 },
+        { width: 844, height: 390 },
       ];
       const mobileRoutes = ["/", "/menu", "/order", "/checkout"];
       const layoutObservations: MobileLayoutObservation[] = [];
@@ -534,19 +527,17 @@ describe("BMBD public mobile interaction proof", () => {
         for (const path of mobileRoutes) {
           const responseStart = client.responses.length;
           await client.send("Page.navigate", { url: "https://bmbd.ca" + path });
-          await waitForDocumentReady(client);
           await waitForValue(
             client,
-            "Boolean(document.body && document.body.innerText.trim().length > 40)",
+            "window.location.pathname === " +
+              JSON.stringify(path) +
+              " && document.readyState === 'complete' && Boolean(document.body && document.body.innerText.trim().length > 40)",
             (ready) => ready === true,
             20000,
           );
           const response = await waitForDocumentResponse(client, path, responseStart);
           const layout = await evaluateValue<
-            Omit<
-              MobileLayoutObservation,
-              "path" | "expectedWidth" | "expectedHeight" | "status"
-            >
+            Omit<MobileLayoutObservation, "path" | "expectedWidth" | "expectedHeight" | "status">
           >(
             client,
             "(() => ({ width: window.innerWidth, height: window.innerHeight, scrollWidth: document.documentElement.scrollWidth, bodyScrollWidth: document.body.scrollWidth, visualViewportWidth: window.visualViewport?.width ?? null, viewportMeta: document.querySelector('meta[name=\"viewport\"]')?.getAttribute('content') ?? '', lang: document.documentElement.lang }))()",
