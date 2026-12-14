@@ -12,12 +12,10 @@ type CdpMessage = {
   result?: unknown;
   error?: { message?: string };
 };
-
 type PendingRequest = {
   resolve: (value: unknown) => void;
   reject: (reason: Error) => void;
 };
-
 type Observation = {
   path: string;
   viewport: Viewport;
@@ -31,6 +29,10 @@ type Observation = {
   languageControls: string[];
   exceptions: string[];
 };
+type PageMetrics = Omit<
+  Observation,
+  "path" | "viewport" | "status" | "exceptions"
+>;
 
 const routes = ["/", "/menu", "/order", "/checkout"] as const;
 const viewports: Viewport[] = [
@@ -39,7 +41,13 @@ const viewports: Viewport[] = [
 ];
 
 function findChrome(): string | null {
-  for (const candidate of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]) {
+  const candidates = [
+    "google-chrome",
+    "google-chrome-stable",
+    "chromium",
+    "chromium-browser",
+  ];
+  for (const candidate of candidates) {
     const result = spawnSync("which", [candidate], { encoding: "utf8" });
     if (result.status === 0 && result.stdout.trim()) return result.stdout.trim();
   }
@@ -51,14 +59,18 @@ async function waitForJson<T>(url: string, timeoutMs = 8000): Promise<T> {
   let lastError: unknown;
   while (Date.now() < deadline) {
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(1000) });
+      const response = await fetch(url, {
+        signal: AbortSignal.timeout(1000),
+      });
       if (response.ok) return (await response.json()) as T;
     } catch (error) {
       lastError = error;
     }
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
-  throw new Error(`Chrome DevTools did not become ready: ${String(lastError ?? "timeout")}`);
+  throw new Error(
+    `Chrome DevTools did not become ready: ${String(lastError ?? "timeout")}`,
+  );
 }
 
 class CdpClient {
@@ -74,13 +86,18 @@ class CdpClient {
         const request = this.pending.get(message.id);
         if (!request) return;
         this.pending.delete(message.id);
-        if (message.error) request.reject(new Error(message.error.message ?? "CDP error"));
-        else request.resolve(message.result);
+        if (message.error) {
+          request.reject(new Error(message.error.message ?? "CDP error"));
+        } else {
+          request.resolve(message.result);
+        }
         return;
       }
 
       if (message.method === "Runtime.exceptionThrown") {
-        const params = message.params as { exceptionDetails?: { text?: string } } | undefined;
+        const params = message.params as
+          | { exceptionDetails?: { text?: string } }
+          | undefined;
         const text = params?.exceptionDetails?.text;
         if (text) this.exceptions.push(text);
       }
@@ -101,7 +118,10 @@ class CdpClient {
   static async connect(url: string): Promise<CdpClient> {
     const ws = new WebSocket(url);
     await new Promise<void>((resolve, reject) => {
-      const timeout = setTimeout(() => reject(new Error("CDP websocket timeout")), 5000);
+      const timeout = setTimeout(
+        () => reject(new Error("CDP websocket timeout")),
+        5000,
+      );
       ws.onopen = () => {
         clearTimeout(timeout);
         resolve();
@@ -114,7 +134,10 @@ class CdpClient {
     return new CdpClient(ws);
   }
 
-  async send(method: string, params: Record<string, unknown> = {}): Promise<unknown> {
+  async send(
+    method: string,
+    params: Record<string, unknown> = {},
+  ): Promise<unknown> {
     const id = ++this.seq;
     const promise = new Promise<unknown>((resolve, reject) => {
       this.pending.set(id, { resolve, reject });
@@ -128,7 +151,10 @@ class CdpClient {
   }
 }
 
-async function waitForDocumentReady(client: CdpClient, timeoutMs = 12000): Promise<void> {
+async function waitForDocumentReady(
+  client: CdpClient,
+  timeoutMs = 12000,
+): Promise<void> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     const result = (await client.send("Runtime.evaluate", {
@@ -151,9 +177,15 @@ async function observeRoute(
     `http://127.0.0.1:${chromePort}/json/new?${encodeURIComponent(targetUrl)}`,
     { method: "PUT", signal: AbortSignal.timeout(3000) },
   );
-  if (!target.ok) throw new Error(`Unable to create Chrome target: HTTP ${target.status}`);
-  const targetInfo = (await target.json()) as { webSocketDebuggerUrl?: string };
-  if (!targetInfo.webSocketDebuggerUrl) throw new Error("Chrome target websocket missing");
+  if (!target.ok) {
+    throw new Error(`Unable to create Chrome target: HTTP ${target.status}`);
+  }
+  const targetInfo = (await target.json()) as {
+    webSocketDebuggerUrl?: string;
+  };
+  if (!targetInfo.webSocketDebuggerUrl) {
+    throw new Error("Chrome target websocket missing");
+  }
 
   const client = await CdpClient.connect(targetInfo.webSocketDebuggerUrl);
   try {
@@ -194,14 +226,17 @@ async function observeRoute(
         };
       })()`,
       returnByValue: true,
-    })) as { result?: { value?: Omit<Observation, "path" | "viewport" | "status" | "exceptions"> } };
+    })) as { result?: { value?: PageMetrics } };
 
     const value = evaluated.result?.value;
     if (!value) throw new Error("Mobile observation result missing");
 
     const documentResponse = [...client.responses]
       .reverse()
-      .find((response) => response.type === "Document" && response.url.startsWith(targetUrl));
+      .find(
+        (response) =>
+          response.type === "Document" && response.url.startsWith(targetUrl),
+      );
 
     return {
       path,
@@ -216,68 +251,70 @@ async function observeRoute(
 }
 
 describe("BMBD public mobile viewport observation", () => {
-  it(
-    "checks 360x800 and 390x844 without clicks, checkout submission, login, or payment",
-    async () => {
-      const chrome = findChrome();
-      if (!chrome) {
-        console.log(
-          "BMBD_MOBILE_PUBLIC_PROOF",
-          JSON.stringify({ available: false, reason: "Chrome binary not present on runner" }),
-        );
-        expect(chrome).toBeNull();
-        return;
+  it("checks 360x800 and 390x844 without clicks, checkout submission, login, or payment", async () => {
+    const chrome = findChrome();
+    if (!chrome) {
+      console.log(
+        "BMBD_MOBILE_PUBLIC_PROOF",
+        JSON.stringify({
+          available: false,
+          reason: "Chrome binary not present on runner",
+        }),
+      );
+      expect(chrome).toBeNull();
+      return;
+    }
+
+    const userDataDir = await mkdtemp(join(tmpdir(), "bmbd-mobile-proof-"));
+    const port = 9222;
+    let chromeProcess: ChildProcess | null = null;
+    try {
+      chromeProcess = spawn(
+        chrome,
+        [
+          "--headless=new",
+          "--no-sandbox",
+          "--disable-gpu",
+          `--remote-debugging-port=${port}`,
+          `--user-data-dir=${userDataDir}`,
+          "about:blank",
+        ],
+        { stdio: "ignore" },
+      );
+
+      await waitForJson<{ webSocketDebuggerUrl?: string }>(
+        `http://127.0.0.1:${port}/json/version`,
+      );
+
+      const observations: Observation[] = [];
+      for (const viewport of viewports) {
+        for (const path of routes) {
+          observations.push(await observeRoute(port, path, viewport));
+        }
       }
 
-      const userDataDir = await mkdtemp(join(tmpdir(), "bmbd-mobile-proof-"));
-      const port = 9222;
-      let process: ChildProcess | null = null;
-      try {
-        process = spawn(
-          chrome,
-          [
-            "--headless=new",
-            "--no-sandbox",
-            "--disable-gpu",
-            `--remote-debugging-port=${port}`,
-            `--user-data-dir=${userDataDir}`,
-            "about:blank",
-          ],
-          { stdio: "ignore" },
-        );
+      console.log(
+        "BMBD_MOBILE_PUBLIC_PROOF",
+        JSON.stringify({ available: true, observations }),
+      );
 
-        await waitForJson<{ webSocketDebuggerUrl?: string }>(
-          `http://127.0.0.1:${port}/json/version`,
-        );
-
-        const observations: Observation[] = [];
-        for (const viewport of viewports) {
-          for (const path of routes) {
-            observations.push(await observeRoute(port, path, viewport));
-          }
+      expect(observations).toHaveLength(viewports.length * routes.length);
+      for (const observation of observations) {
+        expect(observation.status).toBe(200);
+        expect(observation.width).toBe(observation.viewport.width);
+        expect(observation.overflow).toBe(false);
+        expect(observation.hasViewportMeta).toBe(true);
+        expect(observation.title).toMatch(/Bin Molle|BMBD/i);
+        expect(observation.exceptions).toEqual([]);
+        if (observation.path !== "/checkout") {
+          expect(observation.languageControls).toEqual(
+            expect.arrayContaining(["FR", "EN", "ES"]),
+          );
         }
-
-        console.log("BMBD_MOBILE_PUBLIC_PROOF", JSON.stringify({ available: true, observations }));
-
-        expect(observations).toHaveLength(viewports.length * routes.length);
-        for (const observation of observations) {
-          expect(observation.status).toBe(200);
-          expect(observation.width).toBe(observation.viewport.width);
-          expect(observation.overflow).toBe(false);
-          expect(observation.hasViewportMeta).toBe(true);
-          expect(observation.title).toMatch(/Bin Molle|BMBD/i);
-          expect(observation.exceptions).toEqual([]);
-          if (observation.path !== "/checkout") {
-            expect(observation.languageControls).toEqual(
-              expect.arrayContaining(["FR", "EN", "ES"]),
-            );
-          }
-        }
-      } finally {
-        process?.kill("SIGTERM");
-        await rm(userDataDir, { recursive: true, force: true });
       }
-    },
-    90000,
-  );
+    } finally {
+      chromeProcess?.kill("SIGTERM");
+      await rm(userDataDir, { recursive: true, force: true });
+    }
+  }, 90000);
 });
