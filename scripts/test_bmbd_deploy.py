@@ -681,5 +681,75 @@ class DockerfileSourcePinning(unittest.TestCase):
         self.assertIn('"disable_build_cache": True', WORKFLOW)
         self.assertIn('RUN SOURCE_COMMIT="$(git rev-parse --verify HEAD)" bun run build', DOCKERFILE)
 
+class CoolifyRollbackCompareBeforeRestore(unittest.TestCase):
+    def test_rollback_refuses_to_overwrite_a_concurrent_external_change(self):
+        script = step("Restore BMBD Coolify configuration when release is not queued")
+        mock = r"""
+curl() {
+  local method="GET" output="" url=""
+  while (($#)); do
+    case "$1" in
+      --request) method="$2"; shift 2;;
+      --output) output="$2"; shift 2;;
+      --write-out|--header|--connect-timeout|--max-time) shift 2;;
+      --silent|--show-error) shift;;
+      https://*) url="$1"; shift;;
+      *) shift;;
+    esac
+  done
+  printf '%s %s\\n' "$method" "$url" >> "$RUNNER_TEMP/requests"
+  if [[ "$method" == "GET" ]]; then
+    printf '%s' "$CURRENT_RESPONSE" > "$output"
+    printf '200'
+    return 0
+  fi
+  if [[ "$method" == "PATCH" ]]; then
+    printf '{}' > "$output"
+    printf '200'
+    return 0
+  fi
+  return 97
+}
+"""
+        current = {
+            "build_pack": "dockerfile",
+            "dockerfile": "CONCURRENT_EXTERNAL_CHANGE",
+            "dockerfile_location": "/Dockerfile",
+            "git_commit_sha": "1" * 40,
+            "settings": {
+                "include_source_commit_in_build": True,
+                "inject_build_args_to_dockerfile": True,
+                "disable_build_cache": True,
+            },
+        }
+        expected = {
+            "build_pack": "dockerfile",
+            "dockerfile": "THIS_WORKFLOW_PATCH",
+            "dockerfile_location": "/Dockerfile",
+            "git_commit_sha": "2" * 40,
+            "include_source_commit_in_build": True,
+            "inject_build_args_to_dockerfile": True,
+            "disable_build_cache": True,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "bmbd-app-patch-attempted").write_text("1")
+            Path(tmp, "bmbd-app-restore.json").write_text(json.dumps({"build_pack": "dockerfile"}))
+            Path(tmp, "bmbd-app-patch.json").write_text(json.dumps(expected))
+            result = subprocess.run(
+                ["bash", "-c", mock + script], cwd=ROOT, capture_output=True, text=True,
+                env={"PATH": os.environ["PATH"], "RUNNER_TEMP": tmp, "BMBD_TOKEN": "offline",
+                     "CURRENT_RESPONSE": json.dumps(current)},
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("refusing to overwrite the concurrent change", result.stderr + result.stdout)
+            requests = Path(tmp, "requests").read_text().splitlines()
+            self.assertEqual(len(requests), 1)
+            self.assertTrue(requests[0].startswith("GET https://coolify.takatak.ca/api/v1/applications/"))
+
+    def test_deployment_queue_does_not_cancel_other_queued_releases(self):
+        self.assertNotIn("cancel_previous=queued", WORKFLOW)
+        self.assertIn("force=true", WORKFLOW)
+
+
 if __name__ == "__main__":
     unittest.main()
