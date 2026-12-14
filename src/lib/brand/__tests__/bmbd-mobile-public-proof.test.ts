@@ -285,8 +285,16 @@ describe("BMBD public mobile viewport observation", () => {
         }
       }
     } finally {
-      chromeProcess?.kill("SIGTERM");
-      await rm(userDataDir, { recursive: true, force: true });
+      if (chromeProcess && chromeProcess.exitCode === null) {
+        const exited = new Promise<void>((resolve) => {
+          chromeProcess?.once("exit", () => resolve());
+          setTimeout(resolve, 2000);
+        });
+        chromeProcess.kill("SIGTERM");
+        await exited;
+        if (chromeProcess.exitCode === null) chromeProcess.kill("SIGKILL");
+      }
+      await rm(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
     }
   }, 90000);
 });
