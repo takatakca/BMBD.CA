@@ -104,14 +104,19 @@ class CdpClient {
       }
 
       if (message.method === "Network.requestWillBeSent") {
-        const params = message.params as { request?: { url?: string; method?: string } } | undefined;
+        const params = message.params as {
+          request?: { url?: string; method?: string };
+        } | undefined;
         const url = params?.request?.url;
         const method = params?.request?.method ?? "GET";
         if (url) this.requests.push({ url, method });
       }
 
       if (message.method === "Fetch.requestPaused") {
-        const params = message.params as { requestId?: string; request?: { url?: string; method?: string } } | undefined;
+        const params = message.params as {
+          requestId?: string;
+          request?: { url?: string; method?: string };
+        } | undefined;
         const requestId = params?.requestId;
         const url = params?.request?.url ?? "";
         const method = (params?.request?.method ?? "GET").toUpperCase();
@@ -409,5 +414,5 @@ describe("BMBD public mobile interaction proof", () => {
         retryDelay: 100,
       });
     }
-}, 90000);
+  }, 90000);
 });
