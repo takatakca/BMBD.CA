@@ -275,9 +275,7 @@ git() {
                     "VERIFIED_SHA": "a" * 40,
                     "EVENT_NAME": "workflow_dispatch",
                     "GITHUB_OUTPUT": str(output),
-                    "MOCK_CHANGED_FILES": "BLOCKERS.md
-NOTES.md
-STATUS.md",
+                    "MOCK_CHANGED_FILES": "BLOCKERS.md\nNOTES.md\nSTATUS.md",
                 },
             )
             self.assertEqual(result.returncode, 0, result.stderr)
