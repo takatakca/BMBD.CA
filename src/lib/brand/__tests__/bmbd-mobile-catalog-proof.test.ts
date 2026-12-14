@@ -269,17 +269,20 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
     orderableCount: orderableItems.length,
     orderableWithoutModifiers: orderableWithoutModifierItems.length,
     orderableWithoutModifierItems,
-    itemInventory:
-      host === "bmbd.ca"
-        ? catalog.items.map(({ id, categoryId, name, price, orderable, modifierGroups }) => ({
-            id,
-            categoryId,
-            nameFr: name.fr,
-            price,
-            orderable,
-            modifierGroupIds: modifierGroups.map((group) => group.id).sort(),
-          }))
-        : undefined,
+    ...(host === "bmbd.ca"
+      ? {
+          itemInventory: catalog.items.map(
+            ({ id, categoryId, name, price, orderable, modifierGroups }) => ({
+              id,
+              categoryId,
+              nameFr: name.fr,
+              price,
+              orderable,
+              modifierGroupIds: modifierGroups.map((group) => group.id).sort(),
+            }),
+          ),
+        }
+      : {}),
     checkout: catalog.checkout,
     contract,
   };
