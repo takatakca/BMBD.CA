@@ -266,13 +266,11 @@ jobs:
         if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
         env:
           BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
-          GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-          GENERIC_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
-          if [ -z "${BMBD_TOKEN}" ] && [ -z "${GENERIC_TOKEN}" ] && [ -z "${GENERIC_API_TOKEN}" ]; then
-            echo "::error::Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret."
+          if [ -z "${BMBD_TOKEN}" ]; then
+            echo "::error::Missing dedicated BMBD_COOLIFY_API_TOKEN Actions secret."
             exit 1
           fi
 
@@ -297,13 +295,11 @@ jobs:
         id: sync
         env:
           BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
-          GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-          GENERIC_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
           VERIFIED_SHA: ${{ steps.verify.outputs.verified_sha }}
         shell: bash
         run: |
           set -euo pipefail
-          TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN:-${GENERIC_API_TOKEN}}}"
+          TOKEN="${BMBD_TOKEN}"
           API_ORIGIN="https://coolify.takatak.ca"
           APP_UUID="td7hwku7bjyfq5gb82fotapc"
           CURRENT_CONFIG="${RUNNER_TEMP}/bmbd-app-current.json"
@@ -404,12 +400,10 @@ jobs:
         id: queue
         env:
           BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
-          GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-          GENERIC_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
-          TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN:-${GENERIC_API_TOKEN}}}"
+          TOKEN="${BMBD_TOKEN}"
           APP_UUID="td7hwku7bjyfq5gb82fotapc"
           RESPONSE="${RUNNER_TEMP}/bmbd-coolify-response.json"
           : > "${RUNNER_TEMP}/bmbd-deploy-request-attempted"
@@ -446,8 +440,6 @@ jobs:
         if: ${{ failure() && steps.source_scope.outputs.deploy_required == 'true' && steps.queue.outcome != 'success' }}
         env:
           BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
-          GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-          GENERIC_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -466,7 +458,7 @@ jobs:
             echo "::error::Coolify was patched but the allowlisted rollback snapshot is missing; operator recovery is required."
             exit 1
           fi
-          TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN:-${GENERIC_API_TOKEN}}}"
+          TOKEN="${BMBD_TOKEN}"
           API_ORIGIN="https://coolify.takatak.ca"
           APP_UUID="td7hwku7bjyfq5gb82fotapc"
           rollback_code="$(curl --silent --show-error --connect-timeout 10 --max-time 60 --output "${RUNNER_TEMP}/bmbd-app-rollback-response.json" --write-out '%{http_code}' --request PATCH --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" --header "Content-Type: application/json" --data-binary @"${RESTORE_CONFIG}" "${API_ORIGIN}/api/v1/applications/${APP_UUID}" || true)"
@@ -481,13 +473,11 @@ jobs:
         if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
         env:
           BMBD_TOKEN: ${{ secrets.BMBD_COOLIFY_API_TOKEN }}
-          GENERIC_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-          GENERIC_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
           DEPLOYMENT_UUID: ${{ steps.queue.outputs.deployment_uuid }}
         shell: bash
         run: |
           set -euo pipefail
-          TOKEN="${BMBD_TOKEN:-${GENERIC_TOKEN:-${GENERIC_API_TOKEN}}}"
+          TOKEN="${BMBD_TOKEN}"
           URL="https://coolify.takatak.ca/api/v1/deployments/${DEPLOYMENT_UUID}"
           for attempt in $(seq 1 45); do
             code="$(curl --silent --show-error --output "${RUNNER_TEMP}/bmbd-deployment.json" --write-out '%{http_code}' --connect-timeout 10 --max-time 20 --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" "${URL}" || true)"

@@ -21,6 +21,32 @@ def step(name):
     return textwrap.dedent(section.split("        run: |\n", 1)[1])
 
 
+class DedicatedCoolifyCredential(unittest.TestCase):
+    def test_only_the_dedicated_bmbd_secret_is_referenced(self):
+        self.assertEqual(WORKFLOW.count("secrets.BMBD_COOLIFY_API_TOKEN"), 5)
+        self.assertNotIn("secrets.COOLIFY_TOKEN", WORKFLOW)
+        self.assertNotIn("secrets.COOLIFY_API_TOKEN", WORKFLOW)
+        self.assertNotIn("GENERIC_TOKEN", WORKFLOW)
+        self.assertNotIn("GENERIC_API_TOKEN", WORKFLOW)
+        self.assertEqual(WORKFLOW.count('TOKEN="${BMBD_TOKEN}"'), 4)
+
+    def test_generic_placeholders_cannot_satisfy_dedicated_credential_gate(self):
+        script = step("Check Coolify deployment credential")
+        for token, expected in (("", 1), ("offline-dedicated-placeholder", 0)):
+            with self.subTest(dedicated_present=bool(token)):
+                result = subprocess.run(
+                    ["bash", "-c", script],
+                    capture_output=True, text=True,
+                    env={"PATH": os.environ["PATH"], "BMBD_TOKEN": token,
+                         "GENERIC_TOKEN": "offline-generic-placeholder",
+                         "GENERIC_API_TOKEN": "offline-generic-placeholder"},
+                )
+                self.assertEqual(result.returncode, expected, result.stderr)
+                self.assertNotIn("offline-", result.stdout + result.stderr)
+                if expected:
+                    self.assertIn("Missing dedicated BMBD_COOLIFY_API_TOKEN", result.stdout)
+
+
 class CoolifySync(unittest.TestCase):
     def test_snapshot_is_allowlisted_and_patch_pins_exact_source_without_env_writes(self):
         mock = r"""
