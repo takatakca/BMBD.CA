@@ -73,6 +73,16 @@ function isCanonicalUtcTimestamp(value: string | null): value is string {
   return Number.isFinite(parsed) && new Date(parsed).toISOString() === value;
 }
 
+export interface ApprovedBmbdTermsManifest extends BmbdTermsManifest {
+  status: "approved";
+  version: string;
+  effectiveAt: string;
+  content: {
+    frCA: BmbdTermsLocaleDocument;
+    enCA: BmbdTermsLocaleDocument;
+  };
+}
+
 function isValidApproval(evidence: BmbdTermsApprovalEvidence): boolean {
   return (
     evidence.approved === true &&
@@ -109,23 +119,24 @@ async function sha256Hex(value: string): Promise<string> {
  * legal publication and the order-consent flow still require a separately
  * authorized implementation and production verification.
  */
+export function isBmbdTermsManifestStructurallyApproved(
+  manifest: BmbdTermsManifest,
+): manifest is ApprovedBmbdTermsManifest {
+  return (
+    manifest.status === "approved" &&
+    typeof manifest.version === "string" &&
+    /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(manifest.version) &&
+    isCanonicalUtcTimestamp(manifest.effectiveAt) &&
+    isValidLocaleDocument(manifest.content.frCA, "fr-CA") &&
+    isValidLocaleDocument(manifest.content.enCA, "en-CA") &&
+    approvalRoles.every((role) => isValidApproval(manifest.approvals[role]))
+  );
+}
+
 export async function verifyBmbdTermsManifest(
   manifest: BmbdTermsManifest,
 ): Promise<boolean> {
-  if (
-    manifest.status !== "approved" ||
-    typeof manifest.version !== "string" ||
-    !/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(manifest.version) ||
-    !isCanonicalUtcTimestamp(manifest.effectiveAt) ||
-    !isValidLocaleDocument(manifest.content.frCA, "fr-CA") ||
-    !isValidLocaleDocument(manifest.content.enCA, "en-CA")
-  ) {
-    return false;
-  }
-
-  if (!approvalRoles.every((role) => isValidApproval(manifest.approvals[role]))) {
-    return false;
-  }
+  if (!isBmbdTermsManifestStructurallyApproved(manifest)) return false;
 
   try {
     const [frHash, enHash] = await Promise.all([

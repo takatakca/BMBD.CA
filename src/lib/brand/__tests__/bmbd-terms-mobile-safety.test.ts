@@ -7,6 +7,10 @@ describe("BMBD terms draft and mobile safety contracts", () => {
   it("keeps /terms visibly non-operative and out of search indexes", () => {
     const terms = source("../../../routes/terms.tsx");
     expect(terms).toContain('createFileRoute("/terms")');
+    expect(terms).toContain("BMBD_TERMS_MANIFEST");
+    expect(terms).toContain("isBmbdTermsManifestStructurallyApproved");
+    expect(terms).toContain("manifest.content.frCA.text");
+    expect(terms).toContain("manifest.content.enCA.text");
     expect(terms).toContain('{ name: "robots", content: "noindex, nofollow" }');
     expect(terms).toContain("BROUILLON INTERNE — NON APPROUVÉ — NE PAS PUBLIER");
     expect(terms).toContain("INTERNAL DRAFT — NOT APPROVED");

@@ -2,21 +2,38 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useBrand } from "@/context/brand";
 import { canonicalUrl } from "@/config/site";
+import {
+  BMBD_TERMS_MANIFEST,
+  isBmbdTermsManifestStructurallyApproved,
+  type ApprovedBmbdTermsManifest,
+} from "@/lib/legal/bmbd-terms-manifest";
+
+const approvedTerms = isBmbdTermsManifestStructurallyApproved(BMBD_TERMS_MANIFEST)
+  ? BMBD_TERMS_MANIFEST
+  : null;
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Conditions d’utilisation — Bin Molle & Bin Dure" },
+      {
+        title: approvedTerms
+          ? "Conditions d’utilisation — Bin Molle & Bin Dure"
+          : "Conditions d’utilisation — Bin Molle & Bin Dure",
+      },
       {
         name: "description",
         content:
-          "Brouillon interne des rubriques à valider avant la publication des conditions d’utilisation de Bin Molle & Bin Dure.",
+          approvedTerms
+            ? `Version ${approvedTerms.version} — entrée en vigueur ${approvedTerms.effectiveAt}.`
+            : "Brouillon interne des rubriques à valider avant la publication des conditions d’utilisation de Bin Molle & Bin Dure.",
       },
       { name: "robots", content: "noindex, nofollow" },
       { property: "og:title", content: "Conditions d’utilisation — Bin Molle & Bin Dure" },
       {
         property: "og:description",
-        content: "Brouillon interne non approuvé. Ne constitue pas des conditions applicables.",
+        content: approvedTerms
+          ? `Conditions d’utilisation version ${approvedTerms.version} — Bin Molle & Bin Dure.`
+          : "Brouillon interne non approuvé. Ne constitue pas des conditions applicables.",
       },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/terms") }],
@@ -42,6 +59,10 @@ function TermsPage() {
         </main>
       </div>
     );
+  }
+
+  if (approvedTerms) {
+    return <ApprovedTermsPage manifest={approvedTerms} />;
   }
 
   return (
@@ -279,6 +300,37 @@ function TermsPage() {
           Internal drafting artifact only. Do not link from customer checkout or use as consent
           evidence until formally approved and released.
         </p>
+      </main>
+    </div>
+  );
+}
+
+function ApprovedTermsPage({ manifest }: { manifest: ApprovedBmbdTermsManifest }) {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <main className="mx-auto max-w-4xl px-4 pb-16 pt-10 sm:px-6 lg:pt-12">
+        <p className="mb-8 text-sm text-muted-foreground">
+          Version {manifest.version} · Entrée en vigueur / Effective date: {manifest.effectiveAt}
+        </p>
+        <section id="fr" lang="fr-CA" aria-labelledby="approved-terms-fr-title" className="space-y-5">
+          <h1 id="approved-terms-fr-title" className="text-3xl font-bold">
+            Conditions d’utilisation — Bin Molle &amp; Bin Dure
+          </h1>
+          <div className="whitespace-pre-wrap text-sm leading-7">{manifest.content.frCA.text}</div>
+          <p className="break-all text-xs text-muted-foreground">
+            SHA-256: {manifest.content.frCA.sha256}
+          </p>
+        </section>
+        <hr className="my-12 border-border" />
+        <section id="en" lang="en-CA" aria-labelledby="approved-terms-en-title" className="space-y-5">
+          <h2 id="approved-terms-en-title" className="text-3xl font-bold">
+            Terms of Use — Bin Molle &amp; Bin Dure
+          </h2>
+          <div className="whitespace-pre-wrap text-sm leading-7">{manifest.content.enCA.text}</div>
+          <p className="break-all text-xs text-muted-foreground">
+            SHA-256: {manifest.content.enCA.sha256}
+          </p>
+        </section>
       </main>
     </div>
   );

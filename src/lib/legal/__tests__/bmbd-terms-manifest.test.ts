@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
   BMBD_TERMS_MANIFEST,
+  isBmbdTermsManifestStructurallyApproved,
   verifyBmbdTermsManifest,
   type BmbdTermsApprovalRole,
   type BmbdTermsManifest,
@@ -54,11 +55,14 @@ describe("BMBD versioned FR/EN terms approval gate", () => {
     expect(BMBD_TERMS_MANIFEST.version).toBeNull();
     expect(BMBD_TERMS_MANIFEST.content.frCA).toBeNull();
     expect(BMBD_TERMS_MANIFEST.content.enCA).toBeNull();
+    expect(isBmbdTermsManifestStructurallyApproved(BMBD_TERMS_MANIFEST)).toBe(false);
     expect(await verifyBmbdTermsManifest(BMBD_TERMS_MANIFEST)).toBe(false);
   });
 
   it("accepts only an exact FR/EN hash match with version, effective date and all approval evidence", async () => {
-    expect(await verifyBmbdTermsManifest(approvedFixture())).toBe(true);
+    const manifest = approvedFixture();
+    expect(isBmbdTermsManifestStructurallyApproved(manifest)).toBe(true);
+    expect(await verifyBmbdTermsManifest(manifest)).toBe(true);
   });
 
   it("rejects any FR or EN text change after its recorded hash", async () => {
