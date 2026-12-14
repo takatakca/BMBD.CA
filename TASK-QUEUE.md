@@ -760,3 +760,14 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Interdits inchangés : aucun email, achat, paiement, commande, reset, secret, DNS, Coolify/Clover ou production; aucune action hors BMBD.
 
 **À la clôture : aucun exact-SHA LIVE prouvé; pas de certification 100 %.**
+
+
+## Cycle 6 — vérification connecteur Google Drive et clôture BMBD — 14 décembre 2026
+
+- Nouvelle recherche du catalogue des connecteurs « Google Drive » : `google-drive`, ID `plugin_connector_1p_ab21a553bfbc81919ea8fd1858e3ffa7`, statut exact `DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`. Aucun outil Drive correspondant n'est exposé dans les outils accessibles à cette session.
+- Blocage exact : le connecteur Google Drive est désactivé par l'administrateur et sa politique d'installation est `NOT_AVAILABLE`; l'installation/la connexion ne sont pas proposées à ce compte. Aucune lecture, écriture, synchronisation ou relecture Drive n'a été effectuée. Ne pas prétendre que les notes GitHub sont miroirées dans Drive.
+- Prochaine étape précise : administrateur de l'espace doit rendre le connecteur Google Drive disponible/activé. Après activation par l'administrateur et connexion explicite autorisée, synchroniser les quatre notes de continuité `HANDOFF.md`, `STATUS.md`, `TASK-QUEUE.md`, `WORKLOG.md`, puis effectuer un read-back Drive. Aucun contournement via Gmail ou un autre projet.
+- Main HEAD au contrôle : `537d3467d85e2f8877df597f2edbbe248bc60c74`; CI #488 / `49245570351` COMPLETED / SUCCESS 2/2. CD #427 / `49245632116` COMPLETED / SKIPPED, aucune étape de déploiement.
+- PR #64 test-only reste OPEN / DRAFT, HEAD `a2d56670fbeac9682d6806a6647e006b43944626`; CI exacte #489 / `49245699260` COMPLETED / SUCCESS 2/2 (build, TypeScript, lint, tests et garde-fous offline + PostgreSQL).
+- Aucune connexion/permission Drive modifiée, aucune fusion, aucun déploiement, aucune lecture/écriture de secret, aucun courriel, achat, paiement, commande, reset, DNS ou mutation de production.
+- Statut global inchangé : NO-GO / NON CERTIFIÉ 100 % LIVE; aucune preuve exacte du SHA en production, Clover et checkout non certifiés par une sonde actuelle, /terms et approbations légales manquantes.
