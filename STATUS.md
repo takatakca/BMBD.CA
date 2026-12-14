@@ -709,3 +709,13 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 **NO-GO / NOT 100% LIVE.** Fresh GET probe #558 shows both hosts healthy at old SHA 2d547be0f50e200a4da926d0d208ee5696ef772a, not current main 68b7f59bdf41b8c4cdb5832c2600d94b49623c0d. Clover feed HTTP 503; mobile catalog 193/17/18 and online/card/Interac false; /terms HTTP 404.
 
 Source confirms the public Clover 503 masks missing REST merchant/token configuration or failure of any live inventory REST read. It does not prove which underlying cause occurred. Current main adds sanitized failure logs but has not been deployed. Deploy runs #509–#516 are skipped; CI #574 was pending at last read. Google Drive remains DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. No app code or production changes.
+
+## BMBD — état angle A, successor slot 5/15 — 2026-12-14
+
+Main pré-append 187046c6c61ef1856f1e21f04b423d5f8f4ef0e0; CI #612 / 49297102635 SUCCESS 2/2. CD #552 / 49297518670 FAILED au gate Coolify; erreur exacte : Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. Aucune synchro Dockerfile/queue/deploy/observation Coolify; preuve LIVE en échec.
+20 PR ouvertes, toutes Draft. #73 CI #601 lint fail; #74 #603 lint fail; #75 #605 offline deploy-verifier fail; #64 #544 interaction fail; #61 #479 CI success mais mergeable=false. Les branches récentes sont non mergeables au relevé.
+Drive recontrôlé : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Le commentaire parallèle #7699865936 dit Drive accessible mais cette affirmation est contredite par le catalogue actuel; aucune sync/read-back.
+Aucun marqueur slot 5/15/angle A exact trouvé; le workstream mobile parallèle #73–#75 est conservé et non dupliqué. Aucun GitHub Release listé.
+Queue : correction CI des PR par mainteneur; revue/choix owner et décision Matt avant merge/release; admin pour credential sans exposer valeur; autorisations juridiques; Clover 200/parité, /terms approuvée, flags checkout, backup/restore/rollback, puis autorisation release + exact-SHA proof; Drive seulement après activation admin.
+
+Statut : NON FINALISÉ / NO-GO / 100 % LIVE non certifié. Pas d'email, commande, paiement, secret lu, merge ou mutation production.

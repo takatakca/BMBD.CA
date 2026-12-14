@@ -800,3 +800,20 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Drive remains admin-disabled; no sync/read-back. No orders, payments, purchases, email, sign-out, reset, secret access, deployment or production mutation occurred.
 
 **Verdict stays NO-GO / NON CERTIFIÉ 100% LIVE.**
+
+## BMBD — queue successor slot 5/15, angle A — 2026-12-14
+
+- [x] Relire HANDOFF/STATUS/TASK-QUEUE/WORKLOG; relever que main a dépassé l'ancien SHA 240dcb32b4be4fa8e0647c3677d8e38b7ad3116d; main courant pré-append : 187046c6c61ef1856f1e21f04b423d5f8f4ef0e0.
+- [x] Rechercher les marqueurs slot 5/15 / angle A / parallèle : aucun claim exact trouvé dans le code search GitHub.
+- [x] Détecter le claim parallèle existant : issue #20 comment #7699865936 couvre les travaux mobiles #73/#74/#75; ne pas redoubler ces correctifs.
+- [x] Revalider Google Drive : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; pas de sync ni read-back.
+- [x] Main CI #612 / 49297102635 success 2/2; CD #552 / 49297518670 failed au gate secret, message exact dans HANDOFF; aucune étape Coolify/deploy effectuée.
+- [x] CI par SHA : #73 #601 lint fail (1 Prettier); #74 #603 lint fail (3 Prettier); #75 #605 offline verifier fail (IndexError); #64 #544 interaction mobile fail; #61 #479 success mais PR non mergeable.
+- [ ] Mainteneur : corriger Prettier #73/#74, test offline #75 et interaction #64; relancer CI sur têtes actuelles.
+- [ ] Owner : revue des diffs, réalignement sans reset si nécessaire, décision écrite sur merge des Draft; maintenir #66–#72 superseded.
+- [ ] Admin/Matt selon délégation : traiter le credential app-scoped; pas de valeur lue/consignée.
+- [ ] Opérateur autorisé : Clover 200/parité, /terms approuvée, flags checkout réellement habilités, preuve DB/backup/rollback puis autorisation release et exact-SHA apex/www.
+- [ ] Administrateur espace : rendre Google Drive activable, puis sync + read-back des journaux.
+- [ ] Finalisation : seulement après toutes ces preuves; aucun poids de complétude global défini.
+
+NON FINALISÉ / NO-GO / 100 % LIVE non certifié. Pas d'email, paiement, commande, reset, logout, secret, merge ou mutation de production.

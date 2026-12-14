@@ -676,3 +676,37 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - If settings are missing, authorized admin/merchant provisions least-privilege values directly in Coolify. Then use approved controlled release and exact-SHA proof. Keep checkout disabled until PostgreSQL durability, Clover hosted checkout/webhook config and NDG mapping are verified.
 - Drive remains DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; no sync/read-back.
 - No emails, purchases, payments, orders, sign-outs, resets, secret access, merges, deployments or production mutations were performed.
+
+## BMBD LIVE — reprise successor slot 5/15 — angle A — 2026-12-14
+
+Portée : notes de continuité, dépôt, branches/SHAs, PR, CI/CD, issue P0 et file d'attente. Aucun correctif mobile ou applicatif n'est revendiqué dans cet angle A; ne pas dupliquer la reprise mobile déjà enregistrée dans l'issue #20, commentaire #7699865936 (13:05:57Z), qui suit notamment #73/#74/#75.
+
+### Dix cycles indépendants de lecture seule effectués
+1. Reprise des journaux HANDOFF/STATUS/TASK-QUEUE/WORKLOG et repérage des checkpoints antérieurs.
+2. Recherche GitHub de marqueurs de claim parallèle « slot 5/15 », « angle A », « BMBD parallel claim » : aucun résultat correspondant.
+3. Revalidation du catalogue Google Drive : google-drive = DISABLED_BY_ADMIN, installation_policy=NOT_AVAILABLE, installed=false; aucun connecteur/outillage Drive utilisable, aucun read/write/read-back.
+4. Métadonnées du dépôt : takatakca/BMBD.CA public, branche par défaut main, autorisations repo admin/push; main non protégée au contrôle.
+5. Lecture du commit parent avant cette note : 187046c6c61ef1856f1e21f04b423d5f8f4ef0e0; message « style(popoulet): format route assertion for Prettier » (2026-12-14T13:27:16Z); un seul fichier touché, src/components/home/__tests__/popoulet-brand-isolation.test.ts.
+6. CI sur le SHA main 187046c6c61ef1856f1e21f04b423d5f8f4ef0e0 : « PPPMTL CI » run #612 / 49297102635 COMPLETED/SUCCESS, deux jobs (PostgreSQL/schema/tenant isolation; typecheck/lint/tests/build/safeguards offline).
+7. PR/queue : 20 PR ouvertes dans le snapshot; elles sont DRAFT. Issue P0 #20 reste OPEN, 121 commentaires au dernier relevé. Les PR récentes #73/#74/#75 et le commentaire parallèle de l'issue sont conservés sans modification.
+8. CI exact-SHA des têtes sélectionnées : #73 head 385f4f534715b2a78adf068943231db2c6054e9f, run #601 failed au lint (1 erreur Prettier); #74 head 933d6223ed6d91504cd8fa5139fde0073873190a, run #603 failed au lint (3 erreurs Prettier); #75 head 2e4ed18bdf00379a38e78824a6fd2074c693f096, run #605 failed au test offline de déploiement (IndexError: list index out of range); #64 head 0623a312192c4ba0d7913e4836495173c5b09032, run #544 failed au test d'interaction mobile (langues English/Spanish et nom accessible du menu); #61 head bdfd836f5eb27546ac65f075a209596e39174ccf, run #479 success 2/2, mais PR non mergeable.
+9. Issue #20/commentaire récent, workflow de déploiement, package.json et Releases : workflow déclenché après push CI réussi sur main; root-level Markdown est document-only; package inclut pg et scripts build/lint/test/typecheck; aucune GitHub Release retournée.
+10. Recontrôle de la tête main, de la liste PR/issues et du run de déploiement avant écriture; une nouvelle vérification après append est requise à la clôture de ce checkpoint.
+
+### État exact vérifié
+- Branche main avant l'append documentaire : 187046c6c61ef1856f1e21f04b423d5f8f4ef0e0. Le checkpoint HANDOFF antérieur mentionnait 240dcb32b4be4fa8e0647c3677d8e38b7ad3116d; cette référence est dépassée.
+- CI main #612 vert 2/2 ne signifie pas déploiement.
+- CD « Deploy BMBD to Coolify » run #552 / 49297518670 sur le SHA ci-dessus : FAILED au contrôle du credential, message exact : « Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. » La synchronisation Dockerfile/SOURCE_COMMIT, la queue Coolify et l'observation Coolify sont SKIPPED; la preuve LIVE est également en échec. Aucun déploiement n'est établi. La présence actuelle du secret n'a pas été lue; aucune valeur n'a été consultée.
+- Le dernier probe GET-only préexistant consigné au commentaire #7699865936 / run #595 a observé apex/www health 200 mais SHA servi 2d547be0f50e200a4da926d0d208ee5696ef772a, Clover 503, /terms 404 et flags onlineOrdering/card/interac=false. C'est un relevé daté, pas un contrôle LIVE fait par ce checkpoint.
+- Drive : une note/commentaire parallèle (#7699865936) disait « Google Drive is reachable in this session ». Le catalogue des plugins recontrôlé dans cette session dit cependant DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. L'état présent accessible à cet opérateur est donc non connecté/non disponible; aucun sync ou read-back ne peut être revendiqué.
+- #73/#74/#75 restent OPEN/DRAFT/non fusionnées/non mergeables au contrôle. #66–#72 sont indiquées superseded dans le commentaire de continuité; ne pas les fusionner en plus des successeurs. #64 demeure TEST ONLY/DRAFT; #61 DRAFT/non mergeable et son historique de suppression de sections HANDOFF/BLOCKERS doit être préservé/revu.
+- Aucun GitHub Release visible. Le workflow déclenche le CD après le CI push main; une entrée sous src/ comme le test ci-dessus est classée source change et déclenche le gate de déploiement, contrairement à un append Markdown racine.
+
+### Queue / décisions non présumées
+1. Administrateur autorisé : vérifier/provisionner le secret Coolify limité à l'application BMBD si et seulement si Matt/admin le décide; ne jamais lire/écrire sa valeur en notes/chat.
+2. Mainteneur/owner : corriger et relancer les CI de #73/#74/#75/#64; réconcilier les bases et relire les diffs; demander revue humaine; aucun merge automatique de Draft.
+3. Propriétaire/opérateur autorisé : après autorisation explicite, résoudre Clover feed/options, /terms approuvées, flags checkout, backup/restore/rollback, puis seulement release contrôlée et preuve exact-SHA apex/www. Ne pas tester de commandes/paiements réels.
+4. Administrateur d'espace : rendre Google Drive disponible/activable; seulement après cela et connexion autorisée, synchroniser les notes et effectuer un read-back.
+5. Matt : décisions d'autorité/release et approbations légales/commerciales demeurent en attente; aucune décision n'est inférée.
+
+Verdict maintenu : NON FINALISÉ / NO-GO / non certifié 100 % LIVE. Aucun email/draft, achat, paiement, commande, reset, logout, secret consulté, merge, review/approval, workflow_dispatch, deployment, migration, DNS/Coolify/Clover/production write ou action hors BMBD effectué. Attribution de continuité : Taktak (textuelle, non cryptographique; aucune approbation Matt affirmée).

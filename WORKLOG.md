@@ -991,3 +991,18 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - No application mutation, secret read/change, Coolify/Clover/DNS/DB write, deployment, order, payment, purchase, email, reset, sign-out, merge or workflow dispatch.
 
 **Still NO-GO / NON CERTIFIÉ 100% LIVE.**
+
+## BMBD — worklog vérifiable — successor slot 5/15, angle A — 2026-12-14
+
+1. Lecture des 4 journaux de continuité : constaté que HANDOFF/STATUS/TASK-QUEUE/WORKLOG retenaient des snapshots de main antérieurs; HANDOFF citait 240dcb…, alors que main pré-append était 187046c6c61ef1856f1e21f04b423d5f8f4ef0e0.
+2. Recherche GitHub sur BMBD + slot 5/15 + angle A + parallel claim : aucun résultat exact; aucune branche/PR créée pour ce claim.
+3. Recherche plugin Google Drive : DISABLED_BY_ADMIN, installation_policy NOT_AVAILABLE, installed=false; conflit explicite avec le commentaire parallèle #7699865936 disant « Google Drive is reachable in this session »; le contrôle courant ne permet pas de confirmer accès Drive.
+4. Lecture repo/branch : takatakca/BMBD.CA, public, main par défaut, non protégée; permissions admin/push constatées.
+5. Commit main pré-update 187046c6c61ef1856f1e21f04b423d5f8f4ef0e0, message « style(popoulet): format route assertion for Prettier », un seul fichier modifié src/components/home/__tests__/popoulet-brand-isolation.test.ts.
+6. CI push main #612 / run 49297102635 : SUCCESS 2/2; PostgreSQL schema/tenant isolation et build/typecheck/lint/tests/safeguards offline.
+7. Deploy BMBD to Coolify #552 / run 49297518670 : FAILED; erreur exacte « Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. »; sync Dockerfile, queue, observe SKIPPED; preuve LIVE failed. Aucun deploy établi.
+8. PR queue snapshot : 20 PR ouvertes; #73 head 385f4f… / CI #601 lint fail (1 Prettier); #74 head 933d62… / CI #603 lint fail (3 Prettier); #75 head 2e4ed1… / CI #605 offline verifier fail IndexError; #64 head 0623a3… / CI #544 mobile interaction fail; #61 head bdfd83… / CI #479 success mais non mergeable.
+9. Issue #20 demeure open P0 avec 121 commentaires; commentaire #7699865936 conserve le workstream mobile parallèle #73–#75 et un ancien claim Drive accessible. Workflow deployment listens to successful PPPMTL CI on push main; root Markdown docs skip app deploy gates. Package includes pg and build/lint/test/typecheck; aucun GitHub Release listé.
+10. Recontrôle de branche/PR/issues/status effectué avant append; vérification finale de la nouvelle tête à effectuer après écriture.
+
+Aucun code applicatif, workflow, secret, PR, production, DNS, Coolify ou Clover modifié. Aucun email/draft, achat, paiement, commande, logout, reset, merge, review/approval, deploy ou workflow_dispatch.
