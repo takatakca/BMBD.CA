@@ -7,6 +7,6 @@ const order = readFileSync(new URL("../../../routes/order.tsx", import.meta.url)
 describe("BMBD mobile navigation stacking", () => {
   it("keeps the expanded menu above the fixed mobile order bar", () => {
     expect(header).toContain('open ? "z-[75]" : "z-[60]"');
-    expect(order).toContain('fixed inset-x-0 bottom-0 z-[70]');
+    expect(order).toContain("fixed inset-x-0 bottom-0 z-[70]");
   });
 });
