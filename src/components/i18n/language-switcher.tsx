@@ -64,7 +64,7 @@ export function LanguageSwitcher({
           onClick={() => choose(l.code)}
           aria-pressed={l.code === lang}
           lang={l.htmlLang}
-          className={`focus-ppp ${popup ? "px-3 py-1.5 text-[0.7rem]" : "px-2 py-0.5 text-[0.65rem]"} font-bold uppercase tracking-[0.2em] transition-colors ${
+          className={`focus-ppp min-h-6 ${popup ? "px-3 py-1.5 text-[0.7rem]" : "px-2 py-0.5 text-[0.65rem]"} font-bold uppercase tracking-[0.2em] transition-colors ${
             l.code === lang
               ? "bg-primary text-primary-foreground"
               : "text-muted-foreground hover:text-foreground"
