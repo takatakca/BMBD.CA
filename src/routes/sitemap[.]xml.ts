@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { restaurantLocations } from "@/config/locations";
 import { currentBrand, currentOrigin } from "@/lib/brand/current";
+import { locationsForBrand } from "@/lib/brand/selected-location";
 
 interface SitemapEntry {
   path: string;
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         // Each domain lists its own pages: a franchise brand has its store page and the shared pages.
         const origin = currentOrigin();
+        const brand = currentBrand();
         const franchise: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/marques", changefreq: "weekly", priority: "0.7" },
@@ -22,7 +24,9 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/order", changefreq: "daily", priority: "0.6" },
           { path: "/about", changefreq: "monthly", priority: "0.6" },
           { path: "/locations", changefreq: "weekly", priority: "0.8" },
-          ...restaurantLocations
+          // Same kitchen allowlist as /locations and /locations/$slug: never list a store
+          // page that this domain answers with 404 (for example NDG on popoulet.ca).
+          ...locationsForBrand(brand, restaurantLocations)
             .filter((location) => location.lifecycleStatus === "open")
             .map((location) => ({
               path: `/locations/${location.slug}`,
@@ -32,7 +36,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/gift-cards", changefreq: "monthly", priority: "0.4" },
         ];
         const entries: SitemapEntry[] =
-          currentBrand().id !== "ppp"
+          brand.id !== "ppp"
             ? franchise
             : [
                 { path: "/marques", changefreq: "weekly", priority: "0.8" },
