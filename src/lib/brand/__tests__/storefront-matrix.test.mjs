@@ -78,7 +78,11 @@ const bool = (x) => (typeof x === "boolean" ? x : null);
 function stable(value) {
   if (Array.isArray(value)) return value.map(stable);
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.keys(value).sort().map((k) => [k, stable(value[k])]));
+    return Object.fromEntries(
+      Object.keys(value)
+        .sort()
+        .map((k) => [k, stable(value[k])]),
+    );
   }
   return value;
 }
@@ -93,17 +97,32 @@ function catalogFingerprint(data) {
   }
   const { items, categories } = data;
   if (!items.length || !categories.length) return { valid: false, reason: "empty-catalog" };
-  if (!items.every((x) => x && validId(x.id) && validId(x.categoryId) &&
-      bilingual(x.name) && validPrice(x.price) && validPrice(x.compareAtPrice) &&
-      typeof x.orderable === "boolean" && Array.isArray(x.modifierGroups))) {
+  if (
+    !items.every(
+      (x) =>
+        x &&
+        validId(x.id) &&
+        validId(x.categoryId) &&
+        bilingual(x.name) &&
+        validPrice(x.price) &&
+        validPrice(x.compareAtPrice) &&
+        typeof x.orderable === "boolean" &&
+        Array.isArray(x.modifierGroups),
+    )
+  ) {
     return { valid: false, reason: "invalid-item" };
   }
-  if (!categories.every((x) => x && validId(x.id) && bilingual(x.name) &&
-      Number.isInteger(x.count) && x.count > 0)) {
+  if (
+    !categories.every(
+      (x) => x && validId(x.id) && bilingual(x.name) && Number.isInteger(x.count) && x.count > 0,
+    )
+  ) {
     return { valid: false, reason: "invalid-category" };
   }
-  if (new Set(items.map((x) => x.id)).size !== items.length ||
-      new Set(categories.map((x) => x.id)).size !== categories.length) {
+  if (
+    new Set(items.map((x) => x.id)).size !== items.length ||
+    new Set(categories.map((x) => x.id)).size !== categories.length
+  ) {
     return { valid: false, reason: "duplicate-id" };
   }
   const counts = new Map(categories.map((x) => [x.id, 0]));
@@ -115,25 +134,56 @@ function catalogFingerprint(data) {
     return { valid: false, reason: "category-count-mismatch" };
   }
   const business = {
-    items: items.map(({ id, categoryId, name, price, compareAtPrice, orderable, modifierGroups }) =>
-      ({ id, categoryId, name, price, compareAtPrice, orderable, modifierGroups })).sort(byId),
+    items: items
+      .map(({ id, categoryId, name, price, compareAtPrice, orderable, modifierGroups }) => ({
+        id,
+        categoryId,
+        name,
+        price,
+        compareAtPrice,
+        orderable,
+        modifierGroups,
+      }))
+      .sort(byId),
     categories: categories.map(({ id, name, count }) => ({ id, name, count })).sort(byId),
   };
-  return { valid: true, sha256: createHash("sha256").update(JSON.stringify(stable(business))).digest("hex") };
+  return {
+    valid: true,
+    sha256: createHash("sha256")
+      .update(JSON.stringify(stable(business)))
+      .digest("hex"),
+  };
 }
 
 it("fingerprints complete business fields and rejects incomplete or inconsistent catalogues offline", () => {
-  const a = { id: "a", categoryId: "c", name: { fr: "A", en: "A" }, price: 4,
-    compareAtPrice: null, orderable: true, modifierGroups: [{ id: "g", options: [{ id: "o", price: 1 }] }] };
+  const a = {
+    id: "a",
+    categoryId: "c",
+    name: { fr: "A", en: "A" },
+    price: 4,
+    compareAtPrice: null,
+    orderable: true,
+    modifierGroups: [{ id: "g", options: [{ id: "o", price: 1 }] }],
+  };
   const b = { ...a, id: "b", price: 5 };
   const c = { id: "c", name: { fr: "Desserts", en: "Desserts" }, count: 2 };
   const base = { items: [a, b], categories: [c] };
   const digest = catalogFingerprint(base);
   expect(digest.valid).toBe(true);
-  expect(catalogFingerprint({ ...base, generatedAt: "different",
-    items: [{ ...b, image: "https://example.com/b" }, { ...a, image: "https://example.org/a" }] })).toEqual(digest);
+  expect(
+    catalogFingerprint({
+      ...base,
+      generatedAt: "different",
+      items: [
+        { ...b, image: "https://example.com/b" },
+        { ...a, image: "https://example.org/a" },
+      ],
+    }),
+  ).toEqual(digest);
   for (const change of [
-    { price: 6 }, { orderable: false }, { name: { en: "B", fr: "Autre" } },
+    { price: 6 },
+    { orderable: false },
+    { name: { en: "B", fr: "Autre" } },
     { modifierGroups: [{ id: "g", options: [{ id: "o", price: 2 }] }] },
   ]) {
     const changed = catalogFingerprint({ ...base, items: [{ ...a, ...change }, b] });
@@ -141,12 +191,17 @@ it("fingerprints complete business fields and rejects incomplete or inconsistent
     expect(changed.sha256).not.toBe(digest.sha256);
   }
   expect(catalogFingerprint({ ...base, items: [a, a] }).reason).toBe("duplicate-id");
-  expect(catalogFingerprint({ ...base, items: [{ ...a, categoryId: "unknown" }, b] }).reason).toBe("orphan-item");
-  expect(catalogFingerprint({ ...base, categories: [{ ...c, count: 1 }] }).reason).toBe("category-count-mismatch");
-  expect(catalogFingerprint({ ...base, items: [{ ...a, modifierGroups: undefined }, b] }).reason).toBe("invalid-item");
+  expect(catalogFingerprint({ ...base, items: [{ ...a, categoryId: "unknown" }, b] }).reason).toBe(
+    "orphan-item",
+  );
+  expect(catalogFingerprint({ ...base, categories: [{ ...c, count: 1 }] }).reason).toBe(
+    "category-count-mismatch",
+  );
+  expect(
+    catalogFingerprint({ ...base, items: [{ ...a, modifierGroups: undefined }, b] }).reason,
+  ).toBe("invalid-item");
   expect(catalogFingerprint({ items: [a] }).reason).toBe("missing-arrays");
 });
-
 
 async function get(host, path) {
   try {
@@ -186,7 +241,8 @@ async function observe([host, brand]) {
     } else if (path === "/api/mobile/v1/catalog") {
       row.items = size(data?.items);
       row.categories = size(data?.categories);
-      row.catalogFingerprint = status === 200 ? catalogFingerprint(data) : { valid: false, reason: "http-unavailable" };
+      row.catalogFingerprint =
+        status === 200 ? catalogFingerprint(data) : { valid: false, reason: "http-unavailable" };
       row.checkout = ["onlineOrdering", "card", "interac"].map((field) =>
         bool(data?.checkout?.[field]),
       );
@@ -239,20 +295,35 @@ it("observes every approved storefront and checks undelegated aliases via DNS on
     observations.push(...(await Promise.all(targets.slice(i, i + 3).map(observe))));
   }
   const baseline = observations.find((row) => row.host === "bmbd.ca");
-  const reference = baseline?.service === "bmbd" && baseline?.healthy && baseline?.catalogFingerprint?.valid
-    ? baseline.catalogFingerprint.sha256 : null;
+  const reference =
+    baseline?.service === "bmbd" && baseline?.healthy && baseline?.catalogFingerprint?.valid
+      ? baseline.catalogFingerprint.sha256
+      : null;
   const rows = observations.filter((row) => !["pppmtl.com", "www.pppmtl.com"].includes(row.host));
-  const comparable = rows.filter((row) => row.service === "bmbd" && row.healthy && row.catalogFingerprint?.valid);
-  console.log("CATALOG_PARITY " + JSON.stringify({
-    at: new Date().toISOString(),
-    scope: "BMBD shared storefronts; not Clover inventory certification",
-    baseline: reference,
-    total: rows.length,
-    comparable: comparable.length,
-    matching: reference === null ? null : comparable.filter((row) => row.catalogFingerprint.sha256 === reference).length,
-    differingHosts: reference === null ? [] : comparable.filter((row) => row.catalogFingerprint.sha256 !== reference).map((row) => row.host),
-    unverifiedHosts: rows.filter((row) => !comparable.includes(row)).map((row) => row.host),
-  }));
+  const comparable = rows.filter(
+    (row) => row.service === "bmbd" && row.healthy && row.catalogFingerprint?.valid,
+  );
+  console.log(
+    "CATALOG_PARITY " +
+      JSON.stringify({
+        at: new Date().toISOString(),
+        scope: "BMBD shared storefronts; not Clover inventory certification",
+        baseline: reference,
+        total: rows.length,
+        comparable: comparable.length,
+        matching:
+          reference === null
+            ? null
+            : comparable.filter((row) => row.catalogFingerprint.sha256 === reference).length,
+        differingHosts:
+          reference === null
+            ? []
+            : comparable
+                .filter((row) => row.catalogFingerprint.sha256 !== reference)
+                .map((row) => row.host),
+        unverifiedHosts: rows.filter((row) => !comparable.includes(row)).map((row) => row.host),
+      }),
+  );
   for (const host of feeds.reverse()) await inventory(host, 2);
   console.log("STORE_END " + new Date().toISOString());
 }, 180000);
