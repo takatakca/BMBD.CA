@@ -606,6 +606,7 @@ describe("BMBD public mobile interaction proof", () => {
       if (!mobileClient) throw new Error("Mobile browser client missing before menu test");
 
       const languageFailures: string[] = [];
+      const accessibilityFailures: string[] = [];
       const menuFailures: string[] = [];
       const languageButtonPoint = (label: string) =>
         "(() => { const matches = [...document.querySelectorAll('header nav button')].filter((button) => button.textContent?.trim() === " +
@@ -716,7 +717,7 @@ describe("BMBD public mobile interaction proof", () => {
         menuFailures.push("Hamburger hit-test did not resolve to the expanded menu toggle");
       }
       if (closeHitTest.selectedLabel !== "Fermer le menu") {
-        menuFailures.push("Expanded hamburger still exposes the open-menu accessible name");
+        accessibilityFailures.push("Expanded hamburger still exposes the open-menu accessible name");
       }
       await tap(client, closeMobileMenuPoint);
       await new Promise((resolve) => setTimeout(resolve, 300));
@@ -740,7 +741,14 @@ describe("BMBD public mobile interaction proof", () => {
       }
       console.log(
         "BMBD_MOBILE_LANGUAGE_SWITCH_PROOF",
-        JSON.stringify({ englishState, spanishState, frenchState, languageFailures, menuFailures }),
+        JSON.stringify({
+          englishState,
+          spanishState,
+          frenchState,
+          languageFailures,
+          accessibilityFailures,
+          menuFailures,
+        }),
       );
 
       const categoryPoint =
@@ -905,6 +913,8 @@ describe("BMBD public mobile interaction proof", () => {
       expect(client.blockedPosts).toEqual([]);
       expect(postRequests).toEqual([]);
       expect(client.exceptions).toEqual([]);
+      expect(menuFailures).toEqual([]);
+      expect(accessibilityFailures).toEqual([]);
       expect(languageFailures).toEqual([]);
     } finally {
       client?.close();
