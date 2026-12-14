@@ -39,7 +39,7 @@ export function StayInTheLoop({ compact = false }: { compact?: boolean }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t("you@email.com", "vous@courriel.com")}
-          className="w-full bg-secondary px-3 py-3 text-sm outline-none placeholder:text-muted-foreground"
+          className="w-full bg-secondary px-3 py-3 text-base outline-none placeholder:text-muted-foreground sm:text-sm"
         />
         <button
           type="submit"
