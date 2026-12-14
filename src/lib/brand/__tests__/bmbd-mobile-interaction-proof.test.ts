@@ -595,7 +595,7 @@ describe("BMBD public mobile interaction proof", () => {
       );
 
       const openMobileMenuPoint =
-        "(() => { const button = document.querySelector('header button[aria-expanded=\\\"false\\\"]'); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
+        "(() => { const button = [...document.querySelectorAll('header button')].find((node) => node.getAttribute('aria-expanded') === 'false'); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
       await tap(client, openMobileMenuPoint);
       await waitForValue(
         client,
@@ -668,11 +668,11 @@ describe("BMBD public mobile interaction proof", () => {
       );
 
       const closeMobileMenuPoint =
-        "(() => { const button = document.querySelector('header button[aria-expanded=\\\"true\\\"]'); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
+        "(() => { const button = [...document.querySelectorAll('header button')].find((node) => node.getAttribute('aria-expanded') === 'true'); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
       await tap(client, closeMobileMenuPoint);
       await waitForValue(
         client,
-        "document.querySelector('header button[aria-expanded=\\\"false\\\"]') !== null",
+        "(() => { const button = [...document.querySelectorAll('header button')].find((node) => node.hasAttribute('aria-expanded')); return button?.getAttribute('aria-expanded') === 'false'; })()",
         (closed) => closed === true,
       );
 
