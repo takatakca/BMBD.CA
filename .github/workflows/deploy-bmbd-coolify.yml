@@ -424,7 +424,57 @@ jobs:
             echo "::error::Could not update BMBD Dockerfile in Coolify (HTTP ${app_code}); rollback will be attempted."
             exit 1
           fi
-          echo "Coolify BMBD build configuration synchronized to the CI-verified source revision. Runtime environment variables were not read or changed; the Dockerfile embeds the checked-out commit during build."
+
+          # Read-after-write verification stops the release if Coolify did not persist
+          # the exact allowlisted configuration. It complements, but cannot replace,
+          # the operator-held exclusive lock: this API has no documented atomic CAS.
+          POSTPATCH_CONFIG="${RUNNER_TEMP}/bmbd-app-postpatch.json"
+          postpatch_code="$(curl --silent --show-error --connect-timeout 10 --max-time 60 --output "${POSTPATCH_CONFIG}" --write-out '%{http_code}' --header "Authorization: Bearer ${TOKEN}" --header "Accept: application/json" "${API_ORIGIN}/api/v1/applications/${APP_UUID}" || true)"
+          if [[ "${postpatch_code}" != "200" ]]; then
+            echo "::error::Could not verify BMBD Coolify configuration after PATCH (HTTP ${postpatch_code:-unknown}); release stopped before deployment queue."
+            exit 1
+          fi
+          python3 - "${POSTPATCH_CONFIG}" "${RUNNER_TEMP}/bmbd-app-patch.json" "${APP_UUID}" <<'PY'
+          import base64
+          import json
+          import sys
+          from pathlib import Path
+
+          current_path, patch_path, expected_uuid = sys.argv[1:]
+          current = json.loads(Path(current_path).read_text(encoding="utf-8"))
+          patch = json.loads(Path(patch_path).read_text(encoding="utf-8"))
+          if not isinstance(current, dict) or current.get("uuid") != expected_uuid:
+              raise SystemExit("Coolify returned an unexpected BMBD application identity after PATCH.")
+          settings = current.get("settings")
+          if not isinstance(settings, dict):
+              raise SystemExit("Coolify settings are unavailable after PATCH; refusing deployment queue.")
+          try:
+              expected_dockerfile = base64.b64decode(patch["dockerfile"], validate=True).decode("utf-8")
+          except (KeyError, ValueError, UnicodeDecodeError) as error:
+              raise SystemExit("The allowlisted BMBD PATCH payload could not be verified after write.") from error
+          expected = {
+              "build_pack": patch.get("build_pack"),
+              "dockerfile": expected_dockerfile,
+              "dockerfile_location": patch.get("dockerfile_location"),
+              "git_commit_sha": patch.get("git_commit_sha"),
+              "include_source_commit_in_build": patch.get("include_source_commit_in_build"),
+              "inject_build_args_to_dockerfile": patch.get("inject_build_args_to_dockerfile"),
+              "disable_build_cache": patch.get("disable_build_cache"),
+          }
+          observed = {
+              "build_pack": current.get("build_pack"),
+              "dockerfile": current.get("dockerfile"),
+              "dockerfile_location": current.get("dockerfile_location"),
+              "git_commit_sha": current.get("git_commit_sha"),
+              "include_source_commit_in_build": settings.get("include_source_commit_in_build"),
+              "inject_build_args_to_dockerfile": settings.get("inject_build_args_to_dockerfile"),
+              "disable_build_cache": settings.get("disable_build_cache"),
+          }
+          if observed != expected:
+              raise SystemExit("Coolify application configuration does not match the exact allowlisted PATCH after write; refusing deployment queue.")
+          PY
+          rm -f "${POSTPATCH_CONFIG}"
+          echo "Coolify BMBD build configuration synchronized and read back exactly. Runtime environment variables were not read or changed; the Dockerfile embeds the checked-out commit during build."
 
       - name: Reconfirm exact main SHA before queueing Coolify deployment
         if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
