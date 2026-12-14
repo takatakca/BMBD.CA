@@ -55,10 +55,10 @@ export const Route = createFileRoute("/checkout")({
   head: () => {
     const brand = currentBrand();
     const title =
-      brand.id === "bmbd" ? "Checkout | Bin Molle & Bin Dure NDG" : `Checkout | ${brand.name}`;
+      brand.id === "bmbd" ? "Paiement | Bin Molle & Bin Dure NDG" : `Checkout | ${brand.name}`;
     const description =
       brand.id === "bmbd"
-        ? "Review your BMBD order, choose pickup or delivery and confirm your details before finishing your order with the Notre-Dame-de-Grâce kitchen."
+        ? "Vérifiez votre commande BMBD, choisissez la cueillette ou la livraison et confirmez vos coordonnées avant de terminer votre commande avec la cuisine de Notre-Dame-de-Grâce."
         : `Review your ${brand.name} order and confirm the available pickup or delivery options before continuing.`;
     return {
       meta: [
