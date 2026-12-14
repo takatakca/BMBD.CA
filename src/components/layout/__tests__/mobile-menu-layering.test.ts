@@ -3,11 +3,15 @@ import { describe, expect, it } from "vitest";
 
 const header = readFileSync(new URL("../ppp-header.tsx", import.meta.url), "utf8");
 const order = readFileSync(new URL("../../../routes/order.tsx", import.meta.url), "utf8");
+const orderSheet = readFileSync(new URL("../order-sheet.tsx", import.meta.url), "utf8");
+const cartPanel = readFileSync(new URL("../../order/cart-panel.tsx", import.meta.url), "utf8");
 
 describe("BMBD mobile navigation stacking", () => {
-  it("keeps the expanded menu above the fixed mobile order bar", () => {
+  it("keeps the mobile menu above the order bar and below modal layers", () => {
     expect(header).toContain('open ? "z-[75]" : "z-[60]"');
     expect(order).toContain("fixed inset-x-0 bottom-0 z-[70]");
+    expect(orderSheet).toContain("z-[85]");
+    expect(cartPanel).toContain("z-[88]");
   });
 
   it("announces the mobile menu toggle state to assistive technology", () => {
