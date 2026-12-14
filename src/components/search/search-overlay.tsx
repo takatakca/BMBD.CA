@@ -152,7 +152,7 @@ export function SearchOverlay() {
               <button
                 onClick={() => setQuery("")}
                 aria-label={t("Clear search", "Effacer la recherche", "Borrar búsqueda")}
-                className="rounded-md p-1 text-muted-foreground hover:text-foreground focus-ppp"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-ppp"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -168,7 +168,7 @@ export function SearchOverlay() {
               }}
               disabled={!voice.supported}
               aria-label={t("Search by voice", "Recherche vocale", "Buscar por voz")}
-              className={`inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors focus-ppp ${
+              className={`inline-flex h-11 w-11 shrink-0 items-center justify-center transition-colors focus-ppp ${
                 voice.status === "listening"
                   ? "listening-ring bg-primary text-primary-foreground"
                   : "bg-secondary text-foreground disabled:opacity-40"
@@ -220,7 +220,7 @@ export function SearchOverlay() {
                   setQuery(label);
                   track("quick_craving_selected", { craving: c.en });
                 }}
-                className="shrink-0 border border-border bg-card px-4 py-2 text-sm font-semibold transition-colors hover:border-primary focus-ppp"
+                className="min-h-11 shrink-0 border border-border bg-card px-4 py-2 text-sm font-semibold transition-colors hover:border-primary focus-ppp"
               >
                 {label}
               </button>
@@ -237,7 +237,7 @@ export function SearchOverlay() {
                 </h2>
                 <button
                   onClick={clearRecentSearches}
-                  className="text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+                  className="inline-flex min-h-11 items-center px-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
                 >
                   {t("Clear", "Effacer", "Borrar")}
                 </button>
@@ -247,7 +247,7 @@ export function SearchOverlay() {
                   <li key={r}>
                     <button
                       onClick={() => setQuery(r)}
-                      className="w-full rounded-lg px-3 py-2 text-left text-sm text-muted-foreground hover:bg-secondary hover:text-foreground focus-ppp"
+                      className="min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm text-muted-foreground hover:bg-secondary hover:text-foreground focus-ppp"
                     >
                       {r}
                     </button>
