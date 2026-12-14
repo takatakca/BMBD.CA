@@ -34,7 +34,7 @@ export function CartPanel() {
         role="dialog"
         aria-modal="true"
         aria-label={t("Your order", "Votre commande")}
-        className="slide-in-right-panel flex h-full w-full max-w-md flex-col border-l border-border bg-card"
+        className="slide-in-right-panel flex h-full w-full max-w-md flex-col border-l border-border bg-card pb-[env(safe-area-inset-bottom)]"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="font-display text-2xl uppercase leading-none">
