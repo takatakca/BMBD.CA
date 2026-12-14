@@ -37,7 +37,7 @@ export function AllCategoriesSheet({
           <button
             onClick={onClose}
             aria-label={t("Close", "Fermer")}
-            className="border border-border p-2 focus-ppp"
+            className="inline-flex h-11 w-11 items-center justify-center border border-border focus-ppp"
           >
             <X className="h-4 w-4" />
           </button>
