@@ -2,6 +2,9 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
+const expectFragments = (source: string, fragments: string[]) => {
+  for (const fragment of fragments) expect(source).toContain(fragment);
+};
 
 const header = read("../ppp-header.tsx");
 const footer = read("../ppp-footer.tsx");
@@ -28,121 +31,70 @@ const checkoutRoute = read("../../../routes/checkout.tsx");
 
 describe("BMBD current-main mobile regression contracts", () => {
   it("keeps the open mobile menu above the order bar and keyboard-accessible", () => {
-    expect(header).toContain('open ? "z-[75]" : "z-[60]"');
-    expect(header).toContain("menuToggleRef.current?.focus()");
-    expect(header).toContain('if (event.key === "Escape") setOpen(false)');
-    expect(header).toContain('aria-controls="mobile-navigation"');
-    expect(header).toContain('id="mobile-navigation"');
-    expect(header).toContain("hidden={!open}");
-    expect(header).toContain(
+    expectFragments(header, [
+      'open ? "z-[75]" : "z-[60]"',
+      "menuToggleRef.current?.focus()",
+      'if (event.key === "Escape") setOpen(false)',
+      'aria-controls="mobile-navigation"',
+      'id="mobile-navigation"',
+      "hidden={!open}",
       't("Close menu", "Fermer le menu", "Cerrar menú")',
-    );
+    ]);
   });
 
   it("keeps mobile header, footer and language controls at least 44px", () => {
-    expect(header).toContain(
+    expectFragments(header, [
       'className="flex min-h-11 min-w-11 shrink-0 items-center gap-2 focus-ppp"',
-    );
-    expect(header).toContain(
       "flex min-h-11 min-w-0 items-center gap-1.5 border border-border",
-    );
-    expect(header).toContain("inline-flex h-11 items-center gap-2");
-    expect(header).toContain(
+      "inline-flex h-11 items-center gap-2",
       "inline-flex h-11 w-11 items-center justify-center border border-border",
-    );
-    expect(header).toContain(
       "flex min-h-11 h-full items-center justify-center border border-border",
-    );
-    expect(header).toContain("inline-flex min-h-11 items-center gap-1.5");
-    expect(footer).toContain("flex min-h-11 items-center gap-2");
-    expect(footer).toContain("inline-flex min-h-11 items-center text-sm");
-    expect(languageSwitcher).toContain("press-tap min-h-11 border py-3");
-    expect(languageSwitcher).toContain("focus-ppp min-h-11");
+      "inline-flex min-h-11 items-center gap-1.5",
+    ]);
+    expectFragments(footer, [
+      "flex min-h-11 items-center gap-2",
+      "inline-flex min-h-11 items-center text-sm",
+    ]);
+    expectFragments(languageSwitcher, [
+      "press-tap min-h-11 border py-3",
+      "focus-ppp min-h-11",
+    ]);
   });
 
   it("keeps core mobile overlays and route controls at least 44px", () => {
-    expect(search).toContain(
-      "inline-flex h-11 w-11 items-center justify-center rounded-md",
-    );
-    expect(locationSheet).toContain(
-      "inline-flex h-11 w-11 items-center justify-center rounded-lg",
-    );
-    expect(orderSheet).toContain(
-      "inline-flex h-11 w-11 items-center justify-center",
-    );
-    expect(itemSheet).toContain(
-      "flex h-11 w-11 items-center justify-center border border-border",
-    );
-    expect(cartPanel).toContain(
-      "flex h-11 w-11 items-center justify-center focus-ppp",
-    );
-    expect(categoriesSheet).toContain(
-      "inline-flex h-11 w-11 items-center justify-center",
-    );
-    expect(deliverySheet).toContain(
-      "inline-flex h-11 w-11 items-center justify-center",
-    );
-    expect(productCard).toContain(
-      "z-20 flex h-11 w-11 items-center justify-center rounded-full",
-    );
-    expect(categoryExplorer).toContain(
-      "press-tap inline-flex min-h-11 shrink-0 items-center",
-    );
-    expect(menuRoute).toContain(
-      "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap",
-    );
-    expect(orderRoute).toContain(
-      "press-tap inline-flex min-h-11 items-center justify-center",
-    );
-    expect(checkoutRoute).toContain(
-      "inline-flex min-h-11 items-center gap-1.5 text-xs",
-    );
-    expect(faqList).toContain(
-      "press-tap inline-flex min-h-11 items-center border",
-    );
+    expectFragments(search, ["inline-flex h-11 w-11 items-center justify-center rounded-md"]);
+    expectFragments(locationSheet, ["inline-flex h-11 w-11 items-center justify-center rounded-lg"]);
+    expectFragments(orderSheet, ["inline-flex h-11 w-11 items-center justify-center"]);
+    expectFragments(itemSheet, ["flex h-11 w-11 items-center justify-center border border-border"]);
+    expectFragments(cartPanel, ["flex h-11 w-11 items-center justify-center focus-ppp"]);
+    expectFragments(categoriesSheet, ["inline-flex h-11 w-11 items-center justify-center"]);
+    expectFragments(deliverySheet, ["inline-flex h-11 w-11 items-center justify-center"]);
+    expectFragments(productCard, ["z-20 flex h-11 w-11 items-center justify-center rounded-full"]);
+    expectFragments(categoryExplorer, ["press-tap inline-flex min-h-11 shrink-0 items-center"]);
+    expectFragments(menuRoute, ["inline-flex min-h-11 shrink-0 items-center whitespace-nowrap"]);
+    expectFragments(orderRoute, ["press-tap inline-flex min-h-11 items-center justify-center"]);
+    expectFragments(checkoutRoute, ["inline-flex min-h-11 items-center gap-1.5 text-xs"]);
+    expectFragments(faqList, ["press-tap inline-flex min-h-11 items-center border"]);
   });
 
   it("keeps bottom-aligned mobile surfaces clear of the device safe area", () => {
-    expect(search).toContain(
-      "pb-[max(2rem,env(safe-area-inset-bottom))]",
-    );
-    expect(locationSheet).toContain(
-      "pb-[max(1.5rem,env(safe-area-inset-bottom))]",
-    );
-    expect(orderSheet).toContain("pb-[env(safe-area-inset-bottom)]");
-    expect(itemSheet).toContain("pb-[env(safe-area-inset-bottom)]");
-    expect(cartPanel).toContain("pb-[env(safe-area-inset-bottom)]");
-    expect(categoriesSheet).toContain("pb-[env(safe-area-inset-bottom)]");
-    expect(deliverySheet).toContain("pb-[env(safe-area-inset-bottom)]");
-    expect(checkoutRoute).toContain(
-      "pb-[max(0.75rem,env(safe-area-inset-bottom))]",
-    );
+    expectFragments(search, ["pb-[max(2rem,env(safe-area-inset-bottom))]"]);
+    expectFragments(locationSheet, ["pb-[max(1.5rem,env(safe-area-inset-bottom))]"]);
+    for (const source of [orderSheet, itemSheet, cartPanel, categoriesSheet, deliverySheet]) {
+      expect(source).toContain("pb-[env(safe-area-inset-bottom)]");
+    }
+    expectFragments(checkoutRoute, ["pb-[max(0.75rem,env(safe-area-inset-bottom))]"]);
   });
 
   it("keeps public mobile text-entry controls at 16px before desktop breakpoints", () => {
-    expect(orderRoute).toContain(
-      "bg-transparent text-base outline-none sm:text-sm",
-    );
-    expect(itemSheet).toContain(
-      "px-3 py-2 text-base focus-ppp sm:text-sm",
-    );
-    expect(faqList).toContain(
-      "bg-transparent text-base outline-none sm:text-sm",
-    );
-    expect(askPpp).toContain(
-      "bg-transparent text-base outline-none sm:text-sm",
-    );
-    expect(marketingLoop).toContain("px-3 py-3 text-base outline-none");
-    expect(checkoutStyles).toContain("px-3 text-base outline-none");
-    expect(checkoutStyles).toContain("sm:text-sm");
-    expect(addressAutocomplete).toContain(
-      "px-3 text-base outline-none focus-ppp sm:text-sm",
-    );
-    expect(deliveryAddressForm).toContain(
-      "px-3 text-base outline-none focus-ppp sm:text-sm",
-    );
-    expect(locationsSection).toContain(
-      "flex min-h-11 cursor-pointer list-none items-center",
-    );
+    expectFragments(orderRoute, ["bg-transparent text-base outline-none sm:text-sm"]);
+    expectFragments(itemSheet, ["px-3 py-2 text-base focus-ppp sm:text-sm"]);
+    expectFragments(faqList, ["bg-transparent text-base outline-none sm:text-sm"]);
+    expectFragments(askPpp, ["bg-transparent text-base outline-none sm:text-sm"]);
+    expectFragments(marketingLoop, ["px-3 py-3 text-base outline-none"]);
+    expectFragments(checkoutStyles, ["px-3 text-base outline-none", "sm:text-sm"]);
+    expectFragments(addressAutocomplete, ["px-3 text-base outline-none focus-ppp sm:text-sm"]);
+    expectFragments(deliveryAddressForm, ["px-3 text-base outline-none focus-ppp sm:text-sm"]);
+    expectFragments(locationsSection, ["flex min-h-11 cursor-pointer list-none items-center"]);
   });
 });
