@@ -747,3 +747,13 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - Main avant ce rattachement : 4a721eb8e683ec62bc5b5e6798c9f414d70c51fb; CI #624 / 49302663458 SUCCESS 2/2; CD #564 / 49302846771 SUCCESS documentaire, étapes Coolify et preuve LIVE SKIPPED.
 - Le claim angle C existe déjà dans le rapport; ne pas en créer un autre ni modifier les PR des angles précédents.
 - Issue #20 OPEN; Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. NON FINALISÉ / NO-GO.
+
+## Cycle 11 — BMBD Deployment Recovery — 14 décembre 2026, 12 h 46 HNE
+
+**État de livraison : NO-GO — 100 % LIVE non certifié.**
+- Main : `2059c6b8a72dd0c1f003ff5d9be387d151b6735f` (commit documentaire).
+- CI #625 / [49303642197](https://github.com/takatakca/BMBD.CA/actions/runs/49303642197) : SUCCESS 2/2 exact-SHA.
+- CD #565 / [49303779726](https://github.com/takatakca/BMBD.CA/actions/runs/49303779726) : SUCCESS documentaire uniquement; credential, sync Coolify, deploy, observe et preuve LIVE SKIPPED. #567 / [49304865603](https://github.com/takatakca/BMBD.CA/actions/runs/49304865603) : SKIPPED. Aucun nouveau déploiement.
+- Dernière observation production disponible : GET-only #558 / [49288416942](https://github.com/takatakca/BMBD.CA/actions/runs/49288416942), 12:41:09Z : health 200 mais ancien SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`; Clover 503; mobile catalogue 193 / 17 / 18 avec onlineOrdering/card/interac=false; `/terms` 404. Aucun GET frais disponible depuis cette session (DNS local échoue); ne pas présenter cette observation antérieure comme mesure instantanée.
+- Main possède un logger Clover assaini mais pas de preuve qu'il est en production. Drive toujours `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; pas de sync/read-back.
+- Les blocs P0 restent credential/autorisation Coolify, diagnostic Clover, textes légaux approuvés, checkout/DB/backup/rollback et exact-SHA live. Voir WORKLOG.md et BLOCKERS.md Cycle 11.
