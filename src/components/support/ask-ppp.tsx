@@ -64,7 +64,7 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("How can I track my order?", "Comment suivre ma commande?")}
-          className="w-full bg-transparent text-sm outline-none"
+          className="w-full bg-transparent text-base outline-none sm:text-sm"
           aria-label={t("Ask BMBD a question", "Posez une question à BMBD")}
         />
       </label>
