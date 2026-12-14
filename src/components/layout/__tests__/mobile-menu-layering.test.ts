@@ -11,7 +11,7 @@ describe("BMBD mobile navigation stacking", () => {
   });
 
   it("announces the mobile menu toggle state to assistive technology", () => {
-    expect(header).toContain('aria-label={');
+    expect(header).toContain("aria-label={");
     expect(header).toContain('t("Close menu", "Fermer le menu", "Cerrar menú")');
     expect(header).toContain('t("Open menu", "Ouvrir le menu", "Abrir el menú")');
     expect(header).toContain("aria-expanded={open}");
