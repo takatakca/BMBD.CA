@@ -74,7 +74,8 @@ curl() {
     fi
     printf '200'
     return 0
-  fi  if [[ "$url" == */applications/* && "$method" == "PATCH" ]]; then
+  fi
+  if [[ "$url" == */applications/* && "$method" == "PATCH" ]]; then
     cp "$data_file" "$RUNNER_TEMP/app-patch.json"
     printf '{}' > "$output"
     printf '200'
