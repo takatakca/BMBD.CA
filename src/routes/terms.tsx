@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { PPPHeader } from "@/components/layout/ppp-header";
@@ -264,7 +265,7 @@ function TermsPage() {
   );
 }
 
-function DraftSection({ title, children }: { title: string; children: React.ReactNode }) {
+function DraftSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-b border-border pb-5">
       <h2 className="text-lg font-semibold">{title}</h2>
