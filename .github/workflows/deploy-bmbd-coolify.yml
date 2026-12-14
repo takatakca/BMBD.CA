@@ -379,12 +379,32 @@ jobs:
               locations_lower = popoulet_locations.lower()
               if (
                   status != 200
-                  or not re.search(r"<title[^>]*>\s*po poulet locations\b", locations_lower)
+                  or not re.search(r"<title[^>]*>\\s*po poulet locations\\b", locations_lower)
                   or "saint-léonard" not in locations_lower
                   or "5839 rue jean-talon e" not in locations_lower
                   or any(fragment in locations_lower for fragment in forbidden_popoulet_copy)
               ):
                   raise SystemExit(f"{host}/locations is not isolated to the Po Poulet Saint-Léonard location.")
+
+              # A direct URL must not bypass the franchise kitchen allowlist.
+              try:
+                  get(f"https://{host}/locations/ndg", "text/html")
+              except HTTPError as exc:
+                  if exc.code != 404:
+                      raise SystemExit(f"{host}/locations/ndg returned HTTP {exc.code}, expected 404.")
+              else:
+                  raise SystemExit(f"{host}/locations/ndg is publicly reachable for Po Poulet; expected HTTP 404.")
+
+              status, _, saint_leonard_bytes = get(f"https://{host}/locations/saint-leonard", "text/html")
+              saint_leonard = unescape(saint_leonard_bytes.decode("utf-8", "replace"))
+              saint_lower = saint_leonard.lower()
+              if (
+                  status != 200
+                  or not re.search(r"<title[^>]*>\\s*po poulet\\s*[—-]\\s*saint-léonard", saint_lower)
+                  or "5839 rue jean-talon e" not in saint_lower
+                  or any(fragment in saint_lower for fragment in forbidden_popoulet_copy)
+              ):
+                  raise SystemExit(f"{host}/locations/saint-leonard is not a Po Poulet-branded location page.")
 
           status, _, menu_bytes = get("https://bmbd.ca/menu", "text/html")
           menu = unescape(menu_bytes.decode("utf-8", "replace"))

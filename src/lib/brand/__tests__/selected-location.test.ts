@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getBrand } from "@/config/brands";
 import { NDG_LOCATION_ID, SAINT_LEONARD_LOCATION_ID } from "@/config/locations";
 import {
+  brandCanViewLocation,
   brandKitchenOptions,
   locationsForBrand,
   selectedBrandLocationId,
@@ -44,6 +45,13 @@ describe("franchise kitchen selector", () => {
     ];
     expect(locationsForBrand(poPoulet, locations)).toEqual([locations[1]]);
     expect(locationsForBrand(getBrand("bmbd"), locations)).toEqual(locations);
+  });
+
+  it("allows only the Saint-Léonard detail route for Po Poulet", () => {
+    const poPoulet = getBrand("popoulet");
+    expect(brandCanViewLocation(poPoulet, SAINT_LEONARD_LOCATION_ID)).toBe(true);
+    expect(brandCanViewLocation(poPoulet, NDG_LOCATION_ID)).toBe(false);
+    expect(brandCanViewLocation(getBrand("bmbd"), NDG_LOCATION_ID)).toBe(true);
   });
 
   it("only enables the shared Clover cart for a declared NDG kitchen while NDG is selected", () => {

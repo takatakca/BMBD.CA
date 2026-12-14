@@ -30,6 +30,17 @@ export function brandKitchenOptions(brand: Pick<Brand, "kitchens">): BrandKitche
 }
 
 /**
+ * A public location detail route is visible only when the location maps to a
+ * kitchen explicitly declared by the brand.
+ */
+export function brandCanViewLocation(
+  brand: Pick<Brand, "kitchens">,
+  locationId: string,
+): boolean {
+  return brandKitchenOptions(brand).some((option) => option.locationId === locationId);
+}
+
+/**
  * Resolve a persisted shared-store selection to a kitchen actually declared
  * for this brand. If it does not belong to the brand, use its first declared
  * kitchen; if no kitchen is declared, retain the current value and fail closed
