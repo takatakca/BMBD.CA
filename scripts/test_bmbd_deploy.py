@@ -93,6 +93,8 @@ git() {
         cases = [
             ("BLOCKERS.md\nNOTES.md\nSTATUS.md", "false"),
             ("README.md\n.github/workflows/deploy-bmbd-coolify.yml\nscripts/test_bmbd_deploy.py", "false"),
+            ("scripts/bmbd-menu-contract.json", "false"),
+            ("scripts/bmbd-menu-contract.json\nsrc/routes/menu.tsx", "true"),
             ("README.md\nsrc/routes/index.tsx", "true"),
             ("src/content/terms.md", "true"),
             ("docs/guide.md", "true"),
@@ -133,32 +135,110 @@ git() {
 
 
 class MenuProof(unittest.TestCase):
+    def test_contract_matches_candidate_source(self):
+        # Derive from the same pure data functions as /menu, using CI's Bun.
+        source = r"""
+import { getBrand } from "./src/config/brands";
+import { locations } from "./src/data/menu";
+import { getPhonePickupOffers } from "./src/data/phone-pickup-offers";
+import { menuRepository } from "./src/lib/menu-repository";
+import { orderCategories } from "./src/lib/order-discovery";
+const locationId = locations[0]?.id ?? null;
+const items = menuRepository.getItems(locationId);
+const phone = getPhonePickupOffers(locationId);
+const categories = orderCategories(locationId);
+const ids = [...items, ...phone].map((i) => i.id);
+if (new Set(ids).size !== ids.length || phone.some((i) => i.cloverItemId)) {
+    throw new Error("Duplicate menu item or non-phone-only promotion.");
+}
+if (phone.some((i) => !categories.some((c) => c.id === i.categoryId))) {
+    throw new Error("Phone-only promotion would not render in a menu rail.");
+}
+console.log(JSON.stringify({
+    brand: getBrand("bmbd").name,
+    locationId,
+    categories: categories.length,
+    availableItems: items.length,
+    phoneOnlyOffers: phone.length
+}));
+"""
+        actual = subprocess.run(
+            ["bun", "-e", source], cwd=ROOT, capture_output=True, text=True,
+            env={"PATH": os.environ["PATH"]},
+        )
+        self.assertEqual(actual.returncode, 0, actual.stderr)
+        expected = json.loads((ROOT / "scripts/bmbd-menu-contract.json").read_text(encoding="utf-8"))
+        self.assertEqual(json.loads(actual.stdout), expected)
+        print("BMBD_MENU_CONTRACT " + json.dumps(expected, ensure_ascii=False))
+        # Detect changes to the route's rendering formula or default location.
+        route = (ROOT / "src/routes/menu.tsx").read_text(encoding="utf-8")
+        store = (ROOT / "src/context/ppp-store.tsx").read_text(encoding="utf-8")
+        for fragment in (
+            "const categories = orderCategories(locationId);",
+            "const phoneOffers = getPhonePickupOffers(locationId);",
+            "menuRepository.getItems(locationId).length + phoneOffers.length",
+            "`The full ${brand.name} menu`",
+            "`Le menu ${brand.name} complet`",
+            "`El menú completo de ${brand.name}`",
+            "`${categories.length} categories · ${total} products`",
+            "`${categories.length} catégories · ${total} produits`",
+            "`${categories.length} categorías · ${total} productos`",
+        ):
+            self.assertIn(fragment, route)
+        self.assertIn("locationId: locations[0]?.id ?? null", store)
+
     def test_matched_visible_menu_labels(self):
         proof = step("Prove exact LIVE SHA")
-        # Execute only the menu predicate, without issuing network requests.
-        predicate = proof[proof.index("menu_labels = "):proof.index("for path in (")]
-        program = compile("import re\n" + predicate, "BMBD menu verifier", "exec")
-        en = "The full BMBD menu"
-        fr = "Le menu BMBD complet"
-        english = "17 categories · 195 products"
-        french = "17 catégories · 195 produits"
-        for title, count, valid in [
-            (fr, french, True), (en, english, True),
-            (fr, english, False), (en, french, False),
-            (fr, "17 catégories · 173 produits", False),
-            (en, "17 categories · 1195 products", False),
-            ("Le menu PPP complet", french, False),
-            ("The full PPP menu", english, False),
-        ]:
-            with self.subTest(title=title, count=count):
-                menu = f'<p class="count">{count}</p><h1 class="title">{title}</h1>'
+        # Run the exact predicate with synthetic HTML, never the network.
+        predicate = proof[proof.index("menu = menu_bytes.decode"):proof.index("for path in (")]
+        program = compile(predicate, "BMBD menu verifier", "exec")
+        expected = json.loads((ROOT / "scripts/bmbd-menu-contract.json").read_text(encoding="utf-8"))
+        cats = expected["categories"]
+        total = expected["availableItems"] + expected["phoneOnlyOffers"]
+        brand = expected["brand"]
+        from html import escape
+        en = f"The full {escape(brand)} menu"
+        fr = f"Le menu {escape(brand)} complet"
+        es = f"El menú completo de {escape(brand)}"
+        english = f"{cats} categories · {total} products"
+        french = f"{cats} catégories · {total} produits"
+        spanish = f"{cats} categorías · {total} productos"
+
+        def header(title, count):
+            return f'<main><section><p class="count">{count}</p><h1>{title}</h1></section></main>'
+
+        cases = [
+            (header(fr, french), 200, True),
+            (header(en, english), 200, True),
+            (header(es, spanish), 200, True),
+            (header(fr, french.replace(" · ", " <!-- -->·<!-- --> ")), 200, True),
+            (header(fr, english), 200, False),
+            (header(es, french), 200, False),
+            (header(en, f"{cats} categories · {total - 1} products"), 200, False),
+            (header(en, f"{cats + 1} categories · {total} products"), 200, False),
+            (header(en, f"{cats} categories · 1{total} products"), 200, False),
+            (header("Le menu BMBD complet", french), 200, False),
+            (header("The full PPP menu", english), 200, False),
+            (header(fr, french), 404, False),
+            ("<!-- " + header(fr, french) + " -->", 200, False),
+            ("<script>" + header(fr, french) + "</script>", 200, False),
+            (header(fr, french).replace("<section>", "<section hidden>"), 200, False),
+            (header(fr, french).replace("</h1>", "</h1><h1>Wrong brand</h1>"), 200, False),
+            (f"<main><section><h1>{fr}</h1></section><section><p>{french}</p></section></main>", 200, False),
+            (header(fr, french).replace("<p ", '<p aria-hidden="true" '), 200, False),
+        ]
+        for html, status, valid in cases:
+            with self.subTest(html=html, status=status):
+                env = {
+                    "menu_bytes": html.encode("utf-8"), "status": status,
+                    "json": json, "Path": lambda path: ROOT / path,
+                }
                 try:
-                    exec(program, {"menu": menu, "status": 200})
+                    exec(program, env)
                 except SystemExit:
                     self.assertFalse(valid)
                 else:
                     self.assertTrue(valid)
-
 
 
 DOCKERFILE = (ROOT / "Dockerfile").read_text(encoding="utf-8")
