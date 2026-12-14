@@ -641,3 +641,53 @@ Le SHA `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27` est le dernier SHA applicatif 
 - PR #63 : head 0aaebf75e6b19250abdd963ae3820ae35c7b747c, base 6c302094bfcfa409ac63fbcca647eb9ba1253074, CI #421 / run 49233235133 SUCCESS 2/2.
 - Les trois PR restent OPEN/DRAFT/non fusionnées, zéro review; mergeable=true lors de la vérification immédiatement après la synchronisation.
 - Aucune action ultérieure n'a modifié les branches applicatives. Le rapport de release principal et la conclusion NO-GO restent inchangés.
+
+
+## BMBD mobile / conditions — checkpoint superviseur 14 décembre 2026
+
+### CI et exact-SHA
+- PR Draft #61 : le run demandé 49225900506 sur le commit 2132d6558faf47ae9cc70dfe6673c74ecc5efe48 est COMPLETED / SUCCESS, 2/2 jobs : Typecheck/lint/tests/build et PostgreSQL schema/tenant isolation.
+- La tête actuelle de #61 a avancé à 48b9376787852685722077f5619ebc1c12ee29cb; CI 49233223470 est aussi COMPLETED / SUCCESS, 2/2. PR reste OPEN / DRAFT / non fusionnée.
+- PR test-only #64, SHA 6f4e40ed7b620052a41d3b445472205e9a5023f0, run 49232691162 SUCCESS 2/2. Logs exacts : GET anonyme, redirect=manual, credentials=omit, apex et www. /checkout HTTP 200 sur les deux; /terms HTTP 404 sur les deux. Aucune soumission de panier, commande ou paiement.
+- Le titre de /checkout observé : « Checkout | Bin Molle &amp; Bin Dure NDG ». Le 200 n'atteste ni la disponibilité du checkout ni un achat. /terms 404 confirme l'absence de page publique sur les deux hôtes au moment du test.
+
+### Travail de cette passe — PR Draft #65
+- PR https://github.com/takatakca/BMBD.CA/pull/65, branche draft/bmbd-terms-mobile-safety-20261214, tête exacte a0c7f7f5558f134480abcda2ce8fbfd902f4b75c, base 73b44464d2e5a891d2cbeee2ab9f9cc307f7074a. OPEN / DRAFT / mergeable=true à la dernière lecture.
+- Route de travail src/routes/terms.tsx, blob 4180962863a383acb7a7ebb89a04dc68523ca817. Ajoute un canevas FR/EN/ES visible et explicitement « BROUILLON INTERNE — NON APPROUVÉ — NE PAS PUBLIER », robots noindex,nofollow. Les sections exploitant, admissibilité, prix/catalogue, acceptation commande, paiement/livraison, annulation/remboursement, allergènes, comptes/sécurité, vie privée, propriété intellectuelle, responsabilité/droit applicable et coordonnées restent en attente de validations; aucun terme juridique factuel ou date d'entrée en vigueur n'est inventé.
+- Test src/lib/brand/__tests__/bmbd-terms-mobile-safety.test.ts, blob 6b1cc04c3981c2599c129cdaee9f41b7eef7faff. Contrats source-level : avertissement non opérant et trois langues, absence de consentement/commande, liens privacy/data deletion, dock mobile accessible avec safe-area et min-h-11, checkout noindex, soumission uniquement via action explicite, viewport responsive.
+- CI PR #65 : run 49233673882 QUEUED au moment de la note. Aucun résultat de test encore revendiqué. Les tests sont statiques/source-level; aucun vrai appareil mobile, navigateur mobile ou test de débordement runtime n'est revendiqué.
+- La route est seulement dans une branche/PR Draft; aucun changement de route LIVE, aucun lien client et aucun mécanisme de consentement n'est activé.
+
+### Revue sécurité / points encore ouverts
+- Le garde-fou rollback de #61 (relecture + comparaison avant PATCH) reste non atomique : une mutation externe peut survenir entre GET et PATCH. Exiger verrou opérateur exclusif ou mécanisme conditionnel/ETag prouvé côté Coolify avant usage réel.
+- Ne pas appeler placeOrder pour tester. Le code serveur crée et soumet une commande; le test public ne fait que GET anonyme et aucun redirect.
+- Les pages privacy/data-deletion contiennent une divergence d'identité de dirigeant et l'adresse 5837 vs l'adresse de succursale 5839; identité légale, adresse de notification et autorité signataire doivent être prouvées avant de remplir les conditions.
+- Les sections de conditions restent à valider par représentant corporatif autorisé, marchand et responsable vie privée/conseiller juridique; EFVP finale, inventaire des traitements, fournisseurs, rétention et politique FR/EN cohérente non certifiés.
+- La recette responsive réelle aux largeurs mobiles, orientation, safe-area, zoom, clavier et débordements demeure à exécuter dans un navigateur/appareil mobile réel.
+
+### Sécurité des actions
+Aucun secret lu ou modifié, aucune fusion, aucun déploiement, aucun workflow de release lancé, aucune commande, aucun paiement, aucun achat, aucun reset, aucun changement DNS/Coolify/Clover, aucun courriel ni message externe. Verdict : NON CERTIFIÉ 100 % LIVE / NO-GO production.
+
+## PR #64/#65 — vérification conditions et isolement mobile, 14 décembre 2026
+
+### PR #64 — preuve publique GET-only
+- PR #64 reste TEST ONLY / OPEN / DRAFT / ne pas fusionner ni déployer. CI #417 / run 49232691162 : COMPLETED / SUCCESS, 2/2.
+- L'observation en lecture seule utilise GET anonyme, redirect=manual, credentials=omit; aucune soumission de panier, POST, commande, paiement, login, cookie ou accès admin.
+- Résultats à l'horodatage du run : bmbd.ca et www.bmbd.ca, /checkout HTTP 200 avec titre « Checkout | Bin Molle & Bin Dure NDG »; /terms HTTP 404 sur les deux. Le 200 de /checkout atteste seulement que la route répond, pas que la commande est possible ni que le paiement est prêt. /terms 404 confirme qu'aucune page publique de conditions n'était exposée au moment de ce GET.
+- Le run teste les routes publiques sans exécuter d'action de commande. Aucun panier, commande ni paiement n'a été créé.
+
+### PR #65 — brouillon /terms et sécurité mobile
+- PR #65 : OPEN / DRAFT / non fusionnée; branche `draft/bmbd-terms-mobile-safety-20261214`; tête finale `5ccd737aa5842dd1705dcec5b96da187c4f122e7`; base de départ actuelle documentée `73b44464d2e5a891d2cbeee2ab9f9cc307f7074a`. Elle n'est pas sur main ni en production.
+- La page `src/routes/terms.tsx` est un canevas FR/EN/ES noindex,nofollow, avec avertissement visible « BROUILLON INTERNE — NON APPROUVÉ — NE PAS PUBLIER ». Les sections opérateur, identité, adresse, acceptation, paiement, livraison, remboursement, allergènes, vie privée, responsabilité et droit applicable restent des champs de validation, pas des clauses approuvées. Aucun consentement ni version de termes n'est recueilli.
+- Première CI #423 / run 49233673882 : job Typecheck/lint/tests a échoué au lint Prettier avec 34 erreurs de formatage sur les deux nouveaux fichiers; aucune erreur sémantique de build n'a été signalée dans ce journal. Correction de formatage seule publiée dans commit `a282bb88eafbea318c673a996a94d8a32ba57ebe`; CI #429 / run 49234497363 : COMPLETED / SUCCESS, 2/2.
+- Revue de sécurité supplémentaire : le brouillon chargeait initialement PPPHeader, PPPFooter et MobileOrderBar, exposant les boutons/liens de navigation vers le parcours de commande sur une page de conditions non approuvée. Le commit `5ccd737aa5842dd1705dcec5b96da187c4f122e7` retire ces composants partagés et ajoute des assertions source-level interdisant PPPHeader, PPPFooter, MobileOrderBar et openOrderSheet dans la page. Il ne modifie pas le checkout ni le handler placeOrder.
+- CI finale #432 / run 49234785880 sur `5ccd737...` : COMPLETED / SUCCESS, 2/2 (Build/TypeScript/Lint/tests/Coolify safeguards offline + PostgreSQL schema/tenant isolation).
+- Limite explicite : le test mobile est une vérification statique de contrats (viewport, safe area, minimum tap targets) et non une recette sur vrai appareil, navigateur mobile, rotation, clavier, zoom ou overflow runtime.
+- La route et son avertissement restent dans une branche Draft. Ne pas supprimer le noindex ou l'avertissement, ne pas ajouter de lien client ni de consentement tant que l'autorité corporative, le marchand et le responsable vie privée/conseiller juridique n'ont pas approuvé le texte exact.
+
+### Blocages / décision
+- Le besoin de conditions FR/EN/ES ne se transforme pas en texte contractuel par le seul fait que la page fonctionne en CI. LOI25-PREASSESSMENT reste interne, non signé, non approuvé; identité juridique, signataire autorisé, adresse légale/notification, délégation Loi 25, EFVP finale et inventaire de traitement demeurent à confirmer.
+- Le code PlaceOrderInput et le checkout web ne prouvent toujours aucune acceptation/version de conditions. Ne pas appeler placeOrder ni tester « Commander » dans cette mission.
+- /terms public était HTTP 404 lors du run #417; le brouillon #65 n'est pas live. Aucun déploiement n'a été fait.
+
+**Statut : PR #64/#65 sont des preuves/tests et un canevas non approuvé, pas une mise en conformité. BMBD reste NON CERTIFIÉ 100 % LIVE / NO-GO.** Drive demeure DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Aucune commande, paiement, achat, email, merge, approbation, workflow_dispatch ou mutation production effectuée.
