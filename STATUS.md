@@ -730,3 +730,13 @@ Statut : NON FINALISÉ / NO-GO / 100 % LIVE non certifié. Pas d'email, commande
 
 ## Précision de périmètre — supersession des PR mobiles — 2026-12-14
 Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, #69, #70, #71 et #72 comme « superseded ». Il n'inclut pas la PR #67; ne pas la regrouper avec cette liste sans autre preuve. Cette précision prévaut sur toute formulation abrégée « #66–#72 » dans les entrées précédentes.
+
+ 
+## Contrôle public angle B — 14 décembre 2026 (Cycle 9)
+- Audit détaillé et dix cycles : `PUBLIC-AUDIT-ANGLE-B-2026-12-14.md`.
+- SHA applicatif main au départ : `187046c6c61ef1856f1e21f04b423d5f8f4ef0e0`; CI #612 / `49297102635` SUCCESS 2/2; deploy #552 / `49297518670` FAILURE au garde-fou `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.`
+- GET public healthz dans #552 : status ok, service bmbd, ancien SHA servi `2d547be0f50e200a4da926d0d208ee5696ef772a`; le SHA main courant n'est pas certifié LIVE.
+- Angle A réservé aux Draft PR #73 (métadonnées mobiles), #74 (accessibilité mobile), #75 (test exact-SHA); aucune duplication ni modification.
+- Pages lues : /, /menu, /order, /offers, /locations, /about, /contact, /faq, /rewards, /gift-cards, /help, /support et /privacy.html. /robots.txt, /sitemap.xml et plusieurs endpoints n'ont pas été lisibles au lecteur public; ne pas en déduire 404.
+- B : sitemap source incomplet pour routes éditoriales candidates; métadonnées encore EN sur plusieurs pages FR; HSTS/Permissions-Policy absents du helper applicatif mais présence edge inconnue; performance réelle et audit WCAG restent non mesurés. Réconciliation des heures/adresse/availability Uber Eats, compteurs catalogue, copy checkout et adresse légale en attente.
+- Drive non disponible : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Aucun changement de code/prod, Coolify, DNS, paiement ou commande. NON FINALISÉ.
