@@ -237,11 +237,11 @@ export function PPPHeader() {
         </div>
       </div>
 
-      {open && (
-        <nav
-          id="mobile-navigation"
-          className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 pt-4 lg:hidden"
-        >
+      <nav
+        id="mobile-navigation"
+        hidden={!open}
+        className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 pt-4 lg:hidden"
+      >
           <button
             onClick={() => {
               setOpen(false);
@@ -329,8 +329,7 @@ export function PPPHeader() {
             ))}
           </ul>
           <LanguageSwitcher variant="menu" className="mt-5" />
-        </nav>
-      )}
+      </nav>
     </header>
   );
 }
