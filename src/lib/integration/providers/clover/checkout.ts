@@ -73,6 +73,15 @@ export function priceCloverCart(
     }
     const quantity = line.quantity;
     const siteGroups = siteGroupsFor(inventory, item.id);
+    // Refuse malformed/stale inventories before the UI projection can clamp
+    // a mandatory minimum or hide an unavailable group.
+    for (const id of item.modifierGroupIds) {
+      const group = groups.get(id);
+      if (!group) return { ok: false, code: "menu_changed", detail: "missing modifier group" };
+      if (group.min > 0 && !siteGroups.some((g) => g.id === id && g.min === group.min)) {
+        return { ok: false, code: "item_unavailable", detail: "required modifier unavailable" };
+      }
+    }
     const check = checkSelections(siteGroups, line.selections ?? {});
     if (!check.ok) {
       const what = [

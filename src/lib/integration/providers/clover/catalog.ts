@@ -141,9 +141,12 @@ export function normalizeCloverInventory(
 
   const used = new Set(items.flatMap((i) => i.modifierGroupIds));
   const modifierGroups: CloverModifierGroup[] = [];
+  const knownGroups = new Set<string>();
+  const unfulfillableGroups = new Set<string>();
   for (const row of raw.modifierGroups.map(asRecord)) {
     const id = str(row["id"]);
     if (!used.has(id)) continue;
+    knownGroups.add(id);
     const seen = new Set<string>();
     const modifiers: CloverModifier[] = asArray(row["modifiers"])
       .map(asRecord)
@@ -161,17 +164,26 @@ export function normalizeCloverInventory(
           available: m["available"] !== false,
         };
       });
-    if (!modifiers.length) continue;
     // Clover: no maximum (null / 0) means any number of the options.
     const maxRaw = int(row["maxAllowed"]);
     const max = maxRaw > 0 ? Math.min(maxRaw, modifiers.length) : modifiers.length;
-    const min = Math.min(Math.max(0, int(row["minRequired"])), max);
+    const required = Math.max(0, int(row["minRequired"]));
+    const available = modifiers.filter((modifier) => modifier.available).length;
+    // Never reduce a merchant requirement to make an impossible order purchasable.
+    if (required > Math.min(max, available)) unfulfillableGroups.add(id);
+    if (!modifiers.length) continue;
+    const min = Math.min(required, max);
     modifierGroups.push({ id, name: str(row["name"]).trim() || "Options", min, max, modifiers });
   }
-  // Items only point at groups that exist (an empty or unreadable group is dropped).
+  // A known empty optional group can be omitted. A missing group is not proof
+  // that it is optional, and an impossible requirement must prevent checkout.
   const groupIds = new Set(modifierGroups.map((g) => g.id));
-  for (const item of items)
+  for (const item of items) {
+    if (item.modifierGroupIds.some((id) => !knownGroups.has(id) || unfulfillableGroups.has(id))) {
+      item.available = false;
+    }
     item.modifierGroupIds = item.modifierGroupIds.filter((g) => groupIds.has(g));
+  }
 
   return {
     source: opts.source,
