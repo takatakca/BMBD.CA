@@ -98,3 +98,44 @@ Source officielle consultée : [La Diperie — site français](https://ladiperie
 8. Décision Matt requise pour tout changement visuel d'accueil; les filtres alimentaires attendent la matrice validée.
 - Aucun code applicatif modifié dans cette passe; seules les notes sont mises à jour. Aucun courriel, paiement, achat, commande, envoi externe, secret lu, reset, changement DNS/Coolify/Clover, merge PR #55, changement visuel ou intervention sur inntime.ca.
 - Signature de suivi technique : ChatGPT pour Taktak; aucune signature ni approbation personnelle de Matt n'est affirmée.
+
+
+## Benchmark direct actualisé — 13 décembre 2026, 23 h 14 HNE
+
+Sources officielles consultées en lecture publique :
+- [La Diperie — menu français](https://ladiperie.com/fr/menu/) et [site français](https://ladiperie.com/fr/).
+- [Benny & Co. — FAQ française](https://www.benny-co.com/faq/), [FAQ anglaise](https://www.benny-co.com/en/faq/) et [commande en ligne](https://www.benny-co.com/en/order/).
+- [BMBD — menu](https://bmbd.ca/menu), [commande](https://bmbd.ca/order) et [emplacements](https://bmbd.ca/locations).
+
+### Ce que les concurrents font concrètement
+
+**La Diperie — concurrent dessert direct**
+- Le menu guide le client en trois décisions : choisir le délice, choisir le « DIP », puis choisir la garniture. Il décline la personnalisation sur crème glacée, Razzle, sundae, lait frappé, biscuits, beignes, gâteaux, cheesecake, gaufres et crêpes.
+- La page présente des prix d'appel et des suppléments explicites (ex. DIP/garniture), des choix de saveurs et des options végétaliennes/sans lactose annoncées par l'enseigne.
+- La FAQ annonce le ramassage à une heure planifiée; un formulaire traiteur collecte le type d'événement, invités, budget, date, heure et préférences.
+- Le programme de fidélité et ses conditions sont publiés séparément. Ces fonctions reposent sur leurs systèmes et conditions propres; ne pas supposer que BMBD peut les reproduire sans backend et règles approuvées.
+
+**Benny & Co. — concurrent poulet / restauration rapide**
+- La FAQ renvoie vers un localisateur de succursales et des informations de services/heures.
+- Le client peut distinguer les menus et prix comptoir/livraison; l'adresse est utilisée pour déterminer si la livraison est disponible.
+- Les ingrédients, valeurs nutritives et allergènes sont consultables par article; la FAQ décrit aussi les limites de contamination croisée et conseille de contacter la succursale pour les cas particuliers.
+- Les cartes-cadeaux sont vendues en ligne et en succursale. Le parcours de commande présente des catégories, prix et choix de type de commande.
+
+### BMBD — état constaté et décisions applicables
+
+- Le menu public BMBD montre 17 catégories et 196 produits; le parcours `/order` place déjà Desserts en premier et affiche 16 articles. **Cette amélioration concurrentielle est déjà en place** : ne pas créer un doublon ni déplacer visuellement la page d'accueil sans approbation par item.
+- Les produits « Gâteau entier — au choix » et « Cheesecake entier — au choix » affichent respectivement huit et quatre saveurs dans leur description. Le dernier runner public #378 a trouvé ces deux IDs une fois chacun dans le catalogue mobile, mais `modifierGroups=0` pour chacun; le feed Clover public restait HTTP 503. Cela ne prouve pas l'absence d'options dans la caisse du marchand, mais ne prouve pas non plus que le client peut choisir la saveur en ligne.
+- Le total catalogue reste à rapprocher : 193 articles disponibles dans le flux mobile, 196 produits affichés sur `/menu` (dont trois offres téléphone), snapshot Clover de référence à 198 entrées avec deux IDs retirés/indisponibles. Ne pas modifier les produits/prix pour faire correspondre les nombres.
+- La page `/locations` indique 11 h–23 h pour NDG et Saint-Léonard. C'est conforme au fichier maître d'entreprise : BMBD NDG est à 11 h–23 h; **seul PPP NDG** bénéficie de l'exception 16 h–3 h. La note de phase 5 qui avait proposé de corriger BMBD NDG à 16 h–3 h était une mauvaise interprétation et est annulée. Le code et le test actuels sont déjà corrects; aucune PR de correction d'heures n'est nécessaire.
+
+### Améliorations à appliquer dans l'ordre sûr
+
+1. **Variantes dessert reliées à Clover** : après rétablissement du feed items/categories/modifier_groups à HTTP 200, faire confirmer par le marchand les huit saveurs de gâteau et quatre de cheesecake, leurs IDs, prix, disponibilité et routage cuisine. Créer/afficher des choix seulement si le marchand les confirme et les configure réellement dans Clover. Ne pas simuler un modificateur côté site.
+2. **Détails ingrédients/allergènes/nutrition** : préparer une fiche par article à partir d'une matrice validée par le propriétaire/merchant; afficher les avertissements de contamination croisée approuvés. Aucun filtre végétarien, végane, sans lactose, sans gluten ou allergène ne doit être déduit du nom d'un produit.
+3. **Disponibilité livraison et prix par canal** : conserver le choix de succursale et vérifier le rayon/adresse ainsi que les prix comptoir, ramassage et livraison depuis la source marchande. Ne pas copier les règles de Benny & Co. ni afficher un tarif non confirmé.
+4. **Fidélité et cartes-cadeaux** : uniquement après backend de solde/points, règles, conditions FR/EN, gestion des consentements, remboursement et paiement vérifiés.
+5. **Traiteur et ramassage planifié** : préparer seulement après approbation des offres, prix, capacité de production, calendrier, traitement des renseignements personnels et conditions légales.
+
+### Verdict concurrentiel
+
+BMBD se différencie par son menu multi-cuisine (17 catégories), deux succursales et son parcours de commande où les desserts sont déjà mis en avant. La Diperie est la référence d'expérience dessert personnalisable; Benny & Co. est la référence de transparence produit, de succursale et de prix par canal. Les améliorations qui renforcent BMBD sans dénaturer sa proposition sont les variantes dessert réellement liées à Clover et les informations produits vérifiées. Elles restent bloquées par le feed Clover HTTP 503 et les validations marchandes. Aucun changement de menu, prix, allergène, visuel, fidélité, carte-cadeau ou traiteur n'a été effectué dans ce benchmark.
