@@ -1,6 +1,23 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 
+type MobileModifierChoice = {
+  id: string;
+  labelEn: string;
+  labelFr: string;
+  priceDelta: number | null;
+};
+
+type MobileModifierGroup = {
+  id: string;
+  labelEn: string;
+  labelFr: string;
+  required: boolean;
+  min?: number;
+  max?: number;
+  choices: MobileModifierChoice[];
+};
+
 type MobileCatalog = {
   version: number;
   generatedAt: string;
@@ -22,7 +39,7 @@ type MobileCatalog = {
     compareAtPrice: number | null;
     badges: unknown[];
     orderable: boolean;
-    modifierGroups: unknown[];
+    modifierGroups: MobileModifierGroup[];
     search: string;
   }>;
   popularItemIds: string[];
@@ -54,6 +71,7 @@ type CatalogObservation = {
     id: string;
     categoryId: string;
     name: { fr: string; en: string };
+    price: number | null;
   }>;
   checkout: MobileCatalog["checkout"];
   contract: unknown;
@@ -110,6 +128,49 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
         (!item.orderable || typeof item.price === "number"),
     ),
   ).toBe(true);
+  expect(
+    catalog.items.every((item) => {
+      const groupIds = item.modifierGroups.map((group) => group.id);
+      return (
+        new Set(groupIds).size === groupIds.length &&
+        item.modifierGroups.every((group) => {
+          const min = group.min ?? (group.required ? 1 : 0);
+          const max = group.max ?? 1;
+          const choiceIds = group.choices.map((choice) => choice.id);
+          return (
+            typeof group.id === "string" &&
+            group.id.length > 0 &&
+            typeof group.labelEn === "string" &&
+            group.labelEn.trim().length > 0 &&
+            typeof group.labelFr === "string" &&
+            group.labelFr.trim().length > 0 &&
+            typeof group.required === "boolean" &&
+            Number.isSafeInteger(min) &&
+            min >= 0 &&
+            Number.isSafeInteger(max) &&
+            max >= min &&
+            max <= group.choices.length &&
+            group.required === (min > 0) &&
+            group.choices.length > 0 &&
+            new Set(choiceIds).size === choiceIds.length &&
+            group.choices.every(
+              (choice) =>
+                typeof choice.id === "string" &&
+                choice.id.length > 0 &&
+                typeof choice.labelEn === "string" &&
+                choice.labelEn.trim().length > 0 &&
+                typeof choice.labelFr === "string" &&
+                choice.labelFr.trim().length > 0 &&
+                (choice.priceDelta === null ||
+                  (typeof choice.priceDelta === "number" &&
+                    Number.isFinite(choice.priceDelta) &&
+                    choice.priceDelta >= 0)),
+            )
+          );
+        })
+      );
+    }),
+  ).toBe(true);
 
   const computedCounts = new Map<string, number>();
   for (const item of catalog.items) {
@@ -122,6 +183,20 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
     catalog.items.length,
   );
   expect(catalog.popularItemIds.every((id) => itemIds.includes(id))).toBe(true);
+  const brandIds = catalog.brands.map((brand) => brand.id);
+  expect(new Set(brandIds).size).toBe(brandIds.length);
+  expect(
+    catalog.brands.every(
+      (brand) =>
+        brand.heroItemIds.every((id) => itemIds.includes(id)) &&
+        brand.rails.every(
+          (rail) =>
+            rail.itemIds.every((id) => itemIds.includes(id)) && Array.isArray(rail.extras),
+        ),
+    ),
+  ).toBe(true);
+  expect(catalog.checkout.card).toBe(catalog.checkout.onlineOrdering);
+  expect(!catalog.checkout.interac || catalog.checkout.onlineOrdering).toBe(true);
 
   // Compare customer-visible menu and checkout contracts across apex/www while
   // excluding origin-specific absolute URLs and generatedAt timestamps.
@@ -173,7 +248,7 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
   const orderableItems = catalog.items.filter((item) => item.orderable);
   const orderableWithoutModifierItems = orderableItems
     .filter((item) => item.modifierGroups.length === 0)
-    .map(({ id, categoryId, name }) => ({ id, categoryId, name }));
+    .map(({ id, categoryId, name, price }) => ({ id, categoryId, name, price }));
 
   return {
     host,
