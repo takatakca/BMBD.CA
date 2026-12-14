@@ -1081,3 +1081,13 @@ Safest next steps:
 Main remains documentation-only at 68b7f59bdf41b8c4cdb5832c2600d94b49623c0d; CI #574 / 49289765501 was pending on last read. Deploy runs #509–#516 were skipped. Google Drive remains DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. No application code, secret, Coolify, Clover, DNS, DB, payment or order mutation occurred.
 
 Verdict: NO-GO / NON CERTIFIÉ 100% LIVE. No weighted whole-project percentage is defined.
+
+ 
+## Cycle 9 — blocages et constats d'angle B — 14 décembre 2026
+- **Release proof:** main app SHA at audit start `187046c6c61ef1856f1e21f04b423d5f8f4ef0e0`; deploy #552 / `49297518670` fails with `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` Public health GET returned status ok/service bmbd but old `2d547be0f50e200a4da926d0d208ee5696ef772a`. No production change or secret access.
+- **Scope exclusion:** angle A Draft PR #73 (mobile metadata), #74 (mobile accessibility/usability), #75 (GET exact-SHA test) left untouched.
+- **SEO:** source sitemap omits /offers, /rewards, /faq, /help; public robots/sitemap not readable by current web reader. Canonical helper relies on allowlisted origins; runtime tags and www redirects remain unverified.
+- **Security:** application helper sends XFO, CSP frame-ancestors, nosniff, Referrer-Policy and route-sensitive no-store/noindex. HSTS and Permissions-Policy are absent from that helper; edge/CDN headers are unknown because raw response headers were unavailable.
+- **Accessibility/performance:** source positives documented, but no live WCAG/axe/screen-reader or Lighthouse/CrUX/Core Web Vitals results. Do not represent as passed.
+- **Content/provider reconciliation:** 193 home count vs 196 menu count; BMBD Direct CTA vs checkout fail-closed path/phone ordering; site hours/address vs Uber Eats listing; legal entity 5837 Jean-Talon vs Saint-Léonard store 5839; /support/ old crawler snapshot vs current /support page. Owner/provider review required.
+- Evidence and prioritized queue: `PUBLIC-AUDIT-ANGLE-B-2026-12-14.md`. No code/prod/edge/Coolify changes, no order/payment, no email. Drive unavailable.
