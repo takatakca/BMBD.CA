@@ -667,7 +667,7 @@ describe("BMBD public mobile interaction proof", () => {
         "(() => ({ lang: document.documentElement.lang, searchLabel: document.querySelector('input')?.getAttribute('aria-label') ?? '' }))()",
       );
 
-      const closeMobileMenuPoint = `(() => { const button = document.querySelector("header button[aria-expanded='true'][aria-label='Fermer le menu']"); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()`;
+      const closeMobileMenuPoint = `(() => { const button = document.querySelector("header button[aria-expanded='true']"); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()`;
       const closePoint = await evaluateValue<ClickPoint>(client, closeMobileMenuPoint);
       expect(closePoint).not.toBeNull();
       if (!closePoint) throw new Error("Mobile menu close button point missing");
@@ -688,8 +688,12 @@ describe("BMBD public mobile interaction proof", () => {
           "); const button = document.querySelector('header button[aria-expanded=\\\"true\\\"][aria-label=\\\"Ouvrir le menu\\\"]'); const hitButton = target?.closest('button'); const targetPath = []; let node = target; for (let i = 0; node && i < 5; i++, node = node.parentElement) targetPath.push(node.tagName + (node.getAttribute('aria-label') ? '[' + node.getAttribute('aria-label') + ']' : '') + (node.className && typeof node.className === 'string' ? '.' + node.className.split(' ').slice(0, 2).join('.') : '')); const candidates = [...document.querySelectorAll('button[aria-expanded]')].map((node) => { const rect = node.getBoundingClientRect(); return { label: node.getAttribute('aria-label') ?? node.textContent?.trim() ?? '', expanded: node.getAttribute('aria-expanded') ?? '', rect: [rect.x, rect.y, rect.width, rect.height].join(',') }; }); return { targetTag: target?.tagName ?? '', targetText: target?.textContent?.trim() ?? '', targetPath, selectedLabel: button?.getAttribute('aria-label') ?? '', hitButtonLabel: hitButton?.getAttribute('aria-label') ?? '', hitIsSelectedButton: Boolean(button && hitButton === button), candidates }; })()",
       );
       console.log("BMBD_MOBILE_MENU_CLOSE_HIT_TEST", JSON.stringify({ closePoint, closeHitTest }));
-      expect(closeHitTest.hitIsSelectedButton).toBe(true);
-      expect(closeHitTest.selectedLabel).toBe("Fermer le menu");
+      if (!closeHitTest.hitIsSelectedButton) {
+        menuFailures.push("Hamburger hit-test did not resolve to the expanded menu toggle");
+      }
+      if (closeHitTest.selectedLabel !== "Fermer le menu") {
+        menuFailures.push("Expanded hamburger still exposes the open-menu accessible name");
+      }
       await tap(client, closeMobileMenuPoint);
       await new Promise((resolve) => setTimeout(resolve, 300));
       const menuClosed = await evaluateValue<boolean>(
