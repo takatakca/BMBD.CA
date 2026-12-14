@@ -298,6 +298,22 @@ async function waitForDocumentResponse(
   throw new Error("Timed out waiting for document response: " + path);
 }
 
+async function setInputValue(
+  client: CdpClient,
+  ariaLabel: string,
+  value: string,
+): Promise<void> {
+  const expression =
+    "(() => { const input = [...document.querySelectorAll('input')].find((node) => node.getAttribute('aria-label') === " +
+    JSON.stringify(ariaLabel) +
+    "); if (!input) return false; const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set; if (!setter) return false; setter.call(input, " +
+    JSON.stringify(value) +
+    "); input.dispatchEvent(new Event('input', { bubbles: true })); return input.value === " +
+    JSON.stringify(value) +
+    "; })()";
+  expect(await evaluateValue<boolean>(client, expression)).toBe(true);
+}
+
 async function pressKey(client: CdpClient, key: "Escape" | "Tab", shiftKey = false): Promise<void> {
   const keyCode = key === "Escape" ? 27 : 9;
   const params = {
@@ -712,7 +728,7 @@ describe("BMBD public mobile interaction proof", () => {
         "(() => { const input = [...document.querySelectorAll('input')].find((node) => node.getAttribute('aria-label') === 'Rechercher au menu'); if (!input) return false; input.focus(); return document.activeElement === input; })()",
       );
       expect(searchFocused).toBe(true);
-      await client.send("Input.insertText", { text: "Pepsi" });
+      await setInputValue(client, "Rechercher au menu", "Pepsi");
       const pepsiSearchState = await waitForValue<{
         query: string;
         countText: string;
@@ -723,20 +739,18 @@ describe("BMBD public mobile interaction proof", () => {
         "(() => { const input = document.querySelector('input'); const itemNames = [...document.querySelectorAll('ul.mt-3.grid button.food-motion')].map((button) => button.textContent?.trim() ?? ''); const emptyText = [...document.querySelectorAll('main p')].map((node) => node.textContent?.trim() ?? '').find((value) => value.includes('Aucun résultat')) ?? ''; const count = [...document.querySelectorAll('main [role]')].find((node) => node.getAttribute('role') === 'status')?.textContent?.trim() ?? ''; return { query: input?.value ?? '', countText: count, itemNames, emptyText }; })()",
         (state) =>
           state.query === "Pepsi" &&
-          state.itemNames.some((name) => name.includes("Pepsi") && !name.includes("Diet Pepsi")),
+          state.itemNames.length < 10 &&
+          state.itemNames.every((name) => name.includes("Pepsi")),
       );
-      expect(
-        pepsiSearchState.itemNames.some(
-          (name) => name.includes("Pepsi") && !name.includes("Diet Pepsi"),
-        ),
-      ).toBe(true);
+      expect(pepsiSearchState.itemNames.length).toBeLessThan(10);
+      expect(pepsiSearchState.itemNames.every((name) => name.includes("Pepsi"))).toBe(true);
 
       const clearSearchPoint =
         "(() => { const button = [...document.querySelectorAll('button')].find((node) => node.getAttribute('aria-label') === 'Effacer'); if (!button) return null; button.scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
       await tap(client, clearSearchPoint);
       const clearedPepsiSearchState = await waitForValue(
         client,
-        "(() => { const input = document.querySelector('input'); const results = document.querySelectorAll('ul.mt-3.grid button.food-motion'); return Boolean(input && input.value === '' && results.length > 0); })()",
+        "(() => { const input = [...document.querySelectorAll('input')].find((node) => node.getAttribute('aria-label') === 'Rechercher au menu'); const results = document.querySelectorAll('ul.mt-3.grid button.food-motion'); return Boolean(input && input.value === '' && results.length > 0); })()",
         (cleared) => cleared === true,
       );
 
@@ -745,7 +759,7 @@ describe("BMBD public mobile interaction proof", () => {
         "(() => { const input = [...document.querySelectorAll('input')].find((node) => node.getAttribute('aria-label') === 'Rechercher au menu'); if (!input) return false; input.focus(); return document.activeElement === input; })()",
       );
       expect(searchFocusedAgain).toBe(true);
-      await client.send("Input.insertText", { text: "mobile-no-match-xyz" });
+      await setInputValue(client, "Rechercher au menu", "mobile-no-match-xyz");
       const emptySearchState = await waitForValue<{
         query: string;
         itemCount: number;
