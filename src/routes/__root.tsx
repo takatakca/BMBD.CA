@@ -234,7 +234,6 @@ function RootComponent() {
  * (after hydration) so SSR output stays deterministic ("en") and hydration-safe.
  */
 
-
 function HtmlLangSync() {
   const { lang } = usePPP();
   const brand = useBrand();
