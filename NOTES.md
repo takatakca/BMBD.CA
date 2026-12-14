@@ -728,3 +728,12 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Aucun courriel/draft, achat, paiement, commande, login, reset, merge, approbation, workflow_dispatch, déploiement, migration, secret lu/modifié, DNS/Coolify/Clover muté, ni action sur inntime.ca ou Délices d'Aden.
 
 **Verdict : NO-GO / NON CERTIFIÉ 100 % LIVE.** Les tests mobiles montrent un rendu sans overflow sur deux viewports simulés; ils ne réparent pas les défauts de checkout/Clover/terms et ne prouvent pas le candidat app LIVE.
+
+ 
+## Angle B — 14 décembre 2026 — rapport de contrôle public
+Rapport complet : `PUBLIC-AUDIT-ANGLE-B-2026-12-14.md`.
+- 10 cycles en lecture seule; pages, liens, canonical/robots/sitemap source, metadata, header helper, accessibilité/performance source, cohérence mobile/contenu et queue priorisée.
+- Main au début `187046c6c61ef1856f1e21f04b423d5f8f4ef0e0`; CI #612 success 2/2; deploy #552 failed au credential gate; healthz public dans son log a servi ancien SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`.
+- A : PR #73/#74/#75, Draft et non modifiées. B ne duplique pas leur portée.
+- Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune synchronisation.
+- Site non certifié 100% LIVE; détails, URLs et limites exactes dans le rapport.
