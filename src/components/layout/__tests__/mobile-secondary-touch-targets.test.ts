@@ -143,4 +143,13 @@ describe("BMBD mobile secondary touch targets", () => {
     );
     expect(marketingLoop).toContain("px-3 py-3 text-base outline-none");
   });
+  it("keeps bottom-aligned mobile overlays clear of the device safe area", () => {
+    expect(locationSheet).toContain("pb-[max(1.5rem,env(safe-area-inset-bottom))]");
+    expect(search).toContain("pb-[max(2rem,env(safe-area-inset-bottom))]");
+    expect(itemSheet).toContain("pb-[env(safe-area-inset-bottom)]");
+    expect(cartPanel).toContain("pb-[env(safe-area-inset-bottom)]");
+    expect(orderSheet).toContain("pb-[env(safe-area-inset-bottom)]");
+    expect(categoriesSheet).toContain("pb-[env(safe-area-inset-bottom)]");
+    expect(deliverySheet).toContain("pb-[env(safe-area-inset-bottom)]");
+  });
 });
