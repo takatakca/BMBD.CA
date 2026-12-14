@@ -215,10 +215,8 @@ class MenuProof(unittest.TestCase):
             "Install pinned dependencies for source-derived BMBD menu proof",
             "Derive BMBD menu proof from the verified source SHA",
         ):
-            self.assertIn(
-                "if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}",
-                step(name),
-            )
+            section = WORKFLOW.split("      - name: " + name, 1)[1].split("\n      - name: ", 1)[0]
+            self.assertIn("if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}", section)
 
 
 DOCKERFILE = (ROOT / "Dockerfile").read_text(encoding="utf-8")
