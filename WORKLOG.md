@@ -765,3 +765,30 @@ Les pages ci-dessous ont été récupérées par le lecteur Web durant ce contr�
 - Aucune action de production, aucun secret lu/modifié, aucun email, envoi externe, commande, achat, paiement, reset ou intervention sur un autre projet.
 
 **Verdict : hardening et CI terminés sur la branche Draft; BMBD reste NON CERTIFIÉ 100 % LIVE.**
+
+## BMBD — contrôle indépendant LIVE et benchmark concurrent — 14 décembre 2026 (observations 06:06–06:07 UTC)
+
+### État GitHub exact
+- Main observé : `de49859ff134013be00147c92ac01e9a49c52c7f`. Dernier commit applicatif fusionné consigné : `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`.
+- CI main #396 / run [49221947406](https://github.com/takatakca/BMBD.CA/actions/runs/49221947406) : SUCCESS 2/2.
+- Dernier workflow Deploy #? / run [49224487957](https://github.com/takatakca/BMBD.CA/actions/runs/49224487957) : COMPLETED / SKIPPED, aucun job de déploiement exécuté. Le précédent run [49222029018](https://github.com/takatakca/BMBD.CA/actions/runs/49222029018) était documentaire seulement. Aucun déploiement applicatif n'est prouvé.
+- PR [#61](https://github.com/takatakca/BMBD.CA/pull/61) : OPEN / DRAFT / non fusionnée, HEAD `defd8f95212d0d1231fc061dfaad83f0ca01cb3b`, 14 commits ahead / 3 behind main, CI [49222991783](https://github.com/takatakca/BMBD.CA/actions/runs/49222991783) SUCCESS 2/2. Le candidat contient un workflow de release manuelle avec attestations et rollback compensatoire; main conserve encore l'ancien `workflow_run`. Aucun dispatch ni review.
+- PR [#62](https://github.com/takatakca/BMBD.CA/pull/62) : OPEN / DRAFT / non fusionnée, HEAD `acc9a65f93ddbdb692eab688faf0881e3b6753c5`, 4 ahead / 0 behind, CI [49223648740](https://github.com/takatakca/BMBD.CA/actions/runs/49223648740) SUCCESS 2/2.
+- PR [#63](https://github.com/takatakca/BMBD.CA/pull/63) : OPEN / DRAFT / non fusionnée, HEAD `3ca5bb657ea7b3297c1445a90f6f5865441f97cb`, 6 ahead / 0 behind, CI [49224579883](https://github.com/takatakca/BMBD.CA/actions/runs/49224579883) SUCCESS. Métadonnées françaises des pages succursales, récompenses et cartes-cadeaux seulement. Aucun changement visuel ou activation.
+- Ne pas fusionner ces brouillons ni déployer sur la seule base d'une CI verte. #61 doit être revue et synchronisée (3 commits derrière); #62/#63 restent indépendantes.
+
+### Vérification publique indépendante, GET seulement
+- `https://bmbd.ca/healthz` et `https://www.bmbd.ca/healthz` ont retourné le JSON `status=ok`, `service=bmbd`, SHA servi `2d547be0f50e200a4da926d0d208ee5696ef772a` sur les deux hôtes. Ce SHA est différent du dernier commit applicatif fusionné `c392a781...`.
+- `/api/public/clover-menu` : HTTP 503. `/terms` : HTTP 404.
+- `/api/mobile/v1/catalog` : JSON reçu, `generatedAt=2026-12-14T06:06:40.890Z`; extraction coupée à 1 000 000 sur 1 162 594 caractères. Ne pas certifier le compte total, les drapeaux checkout ou la parité à partir de ce payload tronqué.
+- Pages publiques consultées : accueil = 193 articles annoncés; `/menu` = 17 catégories / 196 produits; `/order` = 16 desserts en premier. L'accueil a une description SEO « desserts » mais le texte visible du hero dit « poulet · pizza · poutine »; la fiche maître Drive définit BMBD comme une crèmerie. Écart de marque/contenu à arbitrer, sans changement visuel dans cette passe.
+- `/privacy.html`, `/data-deletion.html`, `/offers`, `/rewards`, `/gift-cards`, `/locations` accessibles. Rewards n'est pas actif; l'achat/envoi web des cartes-cadeaux n'est pas actif. Les routes directes `/en` et `/es` retournent 404; les boutons de langue n'ont pas été cliqués, leur fonctionnement reste à vérifier.
+- Les adresses publiques sont NDG 6280 av. Somerled et Saint-Léonard 5839 rue Jean-Talon E. Une ancienne référence 6284 reste non résolue; aucune adresse modifiée.
+
+### Concurrent direct — La Diperie
+- Recontrôle du site officiel français et de son menu : [site](https://ladiperie.com/fr/) · [menu](https://ladiperie.com/fr/menu/). La marque met de l'avant la personnalisation base / trempage / garnitures, les crèmes glacées et sorbets, gaufres, desserts, options végétaliennes, traiteur, commande en ligne avec ramassage planifié, cartes-cadeaux et programme de loyauté.
+- Les conditions officielles du programme décrivent le partenariat Paystone / DATACANDY et une récompense liée aux achats ([conditions FR](https://ladiperie.com/wp-content/uploads/2025/12/2025-05-08-LOYALTY-TCs-REWARDS-La-Diperie-FR.pdf)). BMBD a déjà 16 desserts en tête du parcours `/order`, mais Rewards, cartes-cadeaux, traiteur et les options produits ne sont pas tous certifiés en production. Le feed Clover 503 empêche la validation des options/modificateurs réels; aucune allégation alimentaire ne doit être ajoutée sans matrice approuvée.
+
+### Actions et verdict
+- Aucun appel Coolify, lecture/écriture de secret, mutation Clover/DNS, merge, dispatch, déploiement, login, commande, achat, paiement, courriel ou envoi externe effectué.
+- **BMBD reste NON CERTIFIÉ 100 % LIVE / NO-GO production.** Prochaines étapes : review et synchronisation contrôlée de #61; credential Coolify app-scoped provisionné par administrateur (présence actuelle inconnue); pré-vol Coolify/PostgreSQL/migrations/backup/restore/rollback; Clover GET 200 + parité complète; conditions FR/EN, délégation Loi 25, inventaire et EFVP approuvés avant `/terms`; test mobile/langues et preuve exact-SHA apex/www après release autorisée.
