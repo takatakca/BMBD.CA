@@ -76,8 +76,8 @@ class PublicProofFallback(unittest.TestCase):
         self.assertIn('get(f"https://{host}/locations", "text/html")', WORKFLOW)
         self.assertIn('get(f"https://{host}/locations/ndg", "text/html")', WORKFLOW)
         self.assertIn('get(f"https://{host}/locations/saint-leonard", "text/html")', WORKFLOW)
-        self.assertIn("r\"<title[^>]*>\\s*po poulet locations\\b\"", WORKFLOW)
-        self.assertIn("r\"<title[^>]*>\\s*po poulet\\s*[—-]\\s*saint-léonard\"", WORKFLOW)
+        self.assertIn(r'r"<title[^>]*>\s*po poulet locations\b"', WORKFLOW)
+        self.assertIn(r'r"<title[^>]*>\s*po poulet\s*[—-]\s*saint-léonard"', WORKFLOW)
         self.assertIn("po poulet ndg", WORKFLOW.lower())
         self.assertIn("5839 rue jean-talon e", WORKFLOW.lower())
 

@@ -47,6 +47,10 @@ describe("franchise kitchen selector", () => {
     expect(locationsForBrand(getBrand("bmbd"), locations)).toEqual(locations);
   });
 
+  it("fails closed when a brand declares no public kitchen", () => {
+    expect(brandCanViewLocation(getBrand("dejeuner"), SAINT_LEONARD_LOCATION_ID)).toBe(false);
+  });
+
   it("allows only the Saint-Léonard detail route for Po Poulet", () => {
     const poPoulet = getBrand("popoulet");
     expect(brandCanViewLocation(poPoulet, SAINT_LEONARD_LOCATION_ID)).toBe(true);
