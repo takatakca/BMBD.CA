@@ -65,7 +65,7 @@ function findChrome(): string | null {
   return null;
 }
 
-async function waitForJson<T>(url: string, timeoutMs = 8000): Promise<T> {
+async function waitForJson<T>(url: string, timeoutMs = 20000): Promise<T> {
   const deadline = Date.now() + timeoutMs;
   let lastError: unknown;
   while (Date.now() < deadline) {
