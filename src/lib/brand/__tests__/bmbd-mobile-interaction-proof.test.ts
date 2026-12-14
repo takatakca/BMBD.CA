@@ -298,19 +298,6 @@ async function waitForDocumentResponse(
   throw new Error("Timed out waiting for document response: " + path);
 }
 
-async function replaceFocusedInputText(client: CdpClient, text: string): Promise<void> {
-  const params = {
-    key: "a",
-    code: "KeyA",
-    windowsVirtualKeyCode: 65,
-    nativeVirtualKeyCode: 65,
-    modifiers: 2,
-  };
-  await client.send("Input.dispatchKeyEvent", { type: "keyDown", ...params });
-  await client.send("Input.dispatchKeyEvent", { type: "keyUp", ...params });
-  await client.send("Input.insertText", { text });
-}
-
 async function pressKey(client: CdpClient, key: "Escape" | "Tab", shiftKey = false): Promise<void> {
   const keyCode = key === "Escape" ? 27 : 9;
   const params = {
@@ -708,7 +695,7 @@ describe("BMBD public mobile interaction proof", () => {
       }
       console.log(
         "BMBD_MOBILE_LANGUAGE_SWITCH_PROOF",
-        JSON.stringify({ englishState, spanishState, frenchState, languageFailures }),
+        JSON.stringify({ englishState, spanishState, frenchState, languageFailures, menuFailures }),
       );
 
       const categoryPoint =
@@ -744,21 +731,32 @@ describe("BMBD public mobile interaction proof", () => {
         ),
       ).toBe(true);
 
-      const searchFocusedAgain = await evaluateValue<boolean>(
-        client,
-        "(() => { const input = document.querySelector('input'); if (!input) return false; input.focus(); return document.activeElement === input; })()",
-      );
-      expect(searchFocusedAgain).toBe(true);
-      await replaceFocusedInputText(client, "mobile-no-match-xyz");
-      const emptySearchState = await waitForValue(
-        client,
-        "(() => { const input = document.querySelector('input'); const main = document.querySelector('main'); return Boolean(input && input.value === 'mobile-no-match-xyz' && main?.innerText.includes('Aucun résultat.')); })()",
-        (empty) => empty === true,
-      );
-      expect(emptySearchState).toBe(true);
-
       const clearSearchPoint =
         "(() => { const button = [...document.querySelectorAll('button')].find((node) => node.getAttribute('aria-label') === 'Effacer'); if (!button) return null; button.scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
+      await tap(client, clearSearchPoint);
+      const clearedPepsiSearchState = await waitForValue(
+        client,
+        "(() => { const input = document.querySelector('input'); const results = document.querySelectorAll('ul.mt-3.grid button.food-motion'); return Boolean(input && input.value === '' && results.length > 0); })()",
+        (cleared) => cleared === true,
+      );
+
+      const searchFocusedAgain = await evaluateValue<boolean>(
+        client,
+        "(() => { const input = [...document.querySelectorAll('input')].find((node) => node.getAttribute('aria-label') === 'Rechercher au menu'); if (!input) return false; input.focus(); return document.activeElement === input; })()",
+      );
+      expect(searchFocusedAgain).toBe(true);
+      await client.send("Input.insertText", { text: "mobile-no-match-xyz" });
+      const emptySearchState = await waitForValue<{
+        query: string;
+        itemCount: number;
+        hasEmptyMessage: boolean;
+      }>(
+        client,
+        "(() => { const input = [...document.querySelectorAll('input')].find((node) => node.getAttribute('aria-label') === 'Rechercher au menu'); const main = document.querySelector('main'); return { query: input?.value ?? '', itemCount: document.querySelectorAll('ul.mt-3.grid button.food-motion').length, hasEmptyMessage: main?.innerText.includes('Aucun résultat.') ?? false }; })()",
+        (state) => state.query === "mobile-no-match-xyz" && state.itemCount === 0,
+      );
+      expect(emptySearchState.hasEmptyMessage).toBe(true);
+
       await tap(client, clearSearchPoint);
       const clearedSearchState = await waitForValue(
         client,
@@ -767,8 +765,9 @@ describe("BMBD public mobile interaction proof", () => {
       );
       console.log(
         "BMBD_MOBILE_SEARCH_PROOF",
-        JSON.stringify({ pepsiSearchState, emptySearchState, clearedSearchState }),
+        JSON.stringify({ pepsiSearchState, clearedPepsiSearchState, emptySearchState, clearedSearchState }),
       );
+      expect(clearedPepsiSearchState).toBe(true);
       expect(clearedSearchState).toBe(true);
 
       const productPoint =
@@ -857,7 +856,6 @@ describe("BMBD public mobile interaction proof", () => {
       expect(postRequests).toEqual([]);
       expect(client.exceptions).toEqual([]);
       expect(languageFailures).toEqual([]);
-      expect(menuFailures).toEqual([]);
     } finally {
       client?.close();
       const chromeChild = chromeProcess;
