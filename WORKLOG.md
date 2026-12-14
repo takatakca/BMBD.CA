@@ -906,3 +906,13 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Aucun courriel/draft, achat, paiement, commande, login, reset, merge, approbation, workflow_dispatch, déploiement, migration, secret lu/modifié, DNS/Coolify/Clover muté, ni action sur inntime.ca ou Délices d'Aden.
 
 **Verdict : NO-GO / NON CERTIFIÉ 100 % LIVE.** Les tests mobiles montrent un rendu sans overflow sur deux viewports simulés; ils ne réparent pas les défauts de checkout/Clover/terms et ne prouvent pas le candidat app LIVE.
+
+
+## Cycle 1 — point de départ GitHub / CI main — 14 décembre 2026
+
+- Dépôt `takatakca/BMBD.CA`, branche `main`, HEAD vérifié avant cet addendum : `5f0bd97f4b6b603b2661aa01744d3d6efca9bd77`; commit précédent `bceac64f2df8deebb9e17d41af166432a00e56fa`. Le commit HEAD est documentaire (fichiers de suivi uniquement), il ne change pas le code applicatif.
+- CI main #441 / run `49235842990` sur le HEAD exact : COMPLETED / SUCCESS, 2/2. Job « Typecheck, lint, tests and server build » : Build Nitro, TypeScript, lint, tests de sécurité/commande/marque/intégrations et safeguards Coolify offline tous SUCCESS. Job « PostgreSQL schema and tenant isolation » : migrations de test, rôle limité, isolation tenant, transactions et commandes Clover durables tous SUCCESS.
+- CD `Deploy BMBD to Coolify` #414 / run `49243563576` sur le même SHA : COMPLETED / SKIPPED; job `deploy` SKIPPED, aucune étape de déploiement exécutée. Les runs #410–#413 du même checkpoint sont également SKIPPED. Ce n'est pas une publication LIVE.
+- CI postérieure attendue après toute mise à jour documentaire : suivre le run associé au nouveau SHA jusqu'à conclusion terminale, sans relancer ni dispatcher un déploiement.
+- Aucun changement de code applicatif, secret, DNS, Coolify, Clover ou production effectué; aucun achat, paiement, commande, courriel ou reset.
+- Attribution de suivi : Taktak (opérateur), non cryptographique; aucune signature personnelle de Matt n'est affirmée.
