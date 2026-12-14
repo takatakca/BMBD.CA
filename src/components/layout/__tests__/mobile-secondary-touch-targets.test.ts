@@ -26,6 +26,24 @@ const locationsSection = readFileSync(
   new URL("../../home/locations-section.tsx", import.meta.url),
   "utf8",
 );
+const productCard = readFileSync(new URL("../../menu/product-card.tsx", import.meta.url), "utf8");
+const checkoutStyles = readFileSync(
+  new URL("../../checkout/styles.ts", import.meta.url),
+  "utf8",
+);
+const addressAutocomplete = readFileSync(
+  new URL("../../order/address-autocomplete.tsx", import.meta.url),
+  "utf8",
+);
+const deliveryAddressForm = readFileSync(
+  new URL("../../order/delivery-address-form.tsx", import.meta.url),
+  "utf8",
+);
+const askPpp = readFileSync(new URL("../../support/ask-ppp.tsx", import.meta.url), "utf8");
+const marketingLoop = readFileSync(
+  new URL("../../marketing/stay-in-the-loop.tsx", import.meta.url),
+  "utf8",
+);
 
 describe("BMBD mobile secondary touch targets", () => {
   it("keeps search controls and recent-search actions at least 44px high", () => {
@@ -100,5 +118,17 @@ describe("BMBD mobile secondary touch targets", () => {
     expect(locationsSection).toContain(
       "flex min-h-11 cursor-pointer list-none items-center",
     );
+  });
+  it("keeps product favourite and mobile text-entry controls iOS-friendly", () => {
+    expect(productCard).toContain("z-20 flex h-11 w-11 items-center justify-center rounded-full");
+    expect(checkoutStyles).toContain("px-3 text-base outline-none");
+    expect(checkoutStyles).toContain("sm:text-sm");
+    expect(addressAutocomplete).toContain("px-3 text-base outline-none focus-ppp sm:text-sm");
+    expect(deliveryAddressForm).toContain("px-3 text-base outline-none focus-ppp sm:text-sm");
+    expect(itemSheet).toContain("px-3 py-2 text-base focus-ppp sm:text-sm");
+    expect(orderRoute).toContain("bg-transparent text-base outline-none sm:text-sm");
+    expect(faqList).toContain("bg-transparent text-base outline-none sm:text-sm");
+    expect(askPpp).toContain("bg-transparent text-base outline-none sm:text-sm");
+    expect(marketingLoop).toContain("px-3 py-3 text-base outline-none");
   });
 });
