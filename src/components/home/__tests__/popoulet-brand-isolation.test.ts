@@ -40,7 +40,9 @@ describe("Po Poulet brand isolation on shared location surfaces", () => {
 
   it("rejects non-owned location URLs and renders brand-specific titles and ordering links", () => {
     expect(locationDetail).toContain("brandCanViewLocation(brand, loc.id)");
-    expect(locationDetail).toContain("if (!loc || !brandCanViewLocation(brand, loc.id)) throw notFound();");
+    expect(locationDetail).toContain(
+      "if (!loc || !brandCanViewLocation(brand, loc.id)) throw notFound();",
+    );
     expect(brandCanViewLocation(getBrand("popoulet"), "loc-saint-leonard")).toBe(true);
     expect(brandCanViewLocation(getBrand("popoulet"), "loc-ndg-somerled")).toBe(false);
     expect(locationDetail).toContain("${brandName} — ${loc.neighborhood}");
