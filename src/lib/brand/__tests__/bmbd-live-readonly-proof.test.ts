@@ -74,10 +74,13 @@ describe("BMBD public live SHA and Clover read-only proof", () => {
     );
 
     console.log("BMBD_LIVE_READONLY_PROOF", JSON.stringify(observations));
-    expect(observations[0].health.commit).toBe(observations[1].health.commit);
-    expect(observations[0].clover.status).toBe(observations[1].clover.status);
-    if (observations[0].clover.status === 200) {
-      expect(observations[0].clover).toEqual(observations[1].clover);
+    expect(observations).toHaveLength(hosts.length);
+    const apex = observations[0]!;
+    const www = observations[1]!;
+    expect(apex.health.commit).toBe(www.health.commit);
+    expect(apex.clover.status).toBe(www.clover.status);
+    if (apex.clover.status === 200) {
+      expect(apex.clover).toEqual(www.clover);
     }
   }, 60000);
 });
