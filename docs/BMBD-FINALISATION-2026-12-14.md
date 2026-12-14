@@ -9,7 +9,7 @@
 - Dépôt : `takatakca/BMBD.CA`
 - `main` observé : `5f0bd97f4b6b603b2661aa01744d3d6efca9bd77`
 - PR #61, release workflow : tête `bdfd836f5eb27546ac65f075a209596e39174ccf`, base `5f0bd97f`, CI #479 SUCCESS (PostgreSQL schema/tenant isolation et typecheck/lint/tests/server build).
-- PR #64, preuve catalogue mobile : tête `bcbb0f066b6634a1555affb75dd641560545d1f1`, base `dc89b6bf02964bba3ac8b2996655f9ee7452a839` (base plus ancienne que main), CI #484 en cours après correction de formatage; le run #480 avait échoué au lint Prettier.
+- PR #64, preuve catalogue mobile : tête `a2d56670fbeac9682d6806a6647e006b43944626`, base `dc89b6bf02964bba3ac8b2996655f9ee7452a839` (base plus ancienne que main), CI #489 SUCCESS. La tête ajoute l'inventaire complet des 193 articles aux logs GET-only.
 - PR #65, conditions FR/EN : tête `1c4b640376871ceff8e159f4d4b9a4675071f388`, base `5f0bd97f`, CI #471 SUCCESS.
 - Preuve publique GET-only antérieure : CI #470, run `49242045971`, job `151490679086`, exécutée le 2026-12-14 vers 08:14:58 UTC.
 
@@ -104,5 +104,33 @@ Sources publiques :
 ### Mise à jour CI — 14 décembre 2026, 08:32 UTC
 
 - PR #61 : run #479 SUCCESS sur la tête exacte bdfd836f. Les deux jobs sont verts, y compris les tests offline du workflow Coolify après ajout du readback GET.
-- PR #64 : run #480 a échoué uniquement au lint Prettier dans l'assertion des rails de marque. Un correctif de formatage seul a été poussé sur la branche existante; nouvelle tête bcbb0f06 et run #484 en cours. La base PR reste ancienne (dc89b6bf).
+- PR #64 : run #480 a échoué uniquement au lint Prettier dans l'assertion des rails de marque. Correctif de formatage sur la branche existante; run #484 SUCCESS sur la tête intermédiaire bcbb0f06. Le run #489 SUCCESS sur la tête actuelle a2d56670 ajoute le dump compact des 193 articles. La base PR reste ancienne (dc89b6bf).
 - PR #65 : run #471 SUCCESS sur la tête exacte 1c4b6403.
+
+
+## Vérification complète du catalogue — CI #489
+
+CI #489 (run `49245699260`, job `151502930555`) a réexécuté les probes GET-only et consigné un inventaire compact des 193 articles publics.
+
+- Santé : HTTP 200 sur apex et www; les deux servent toujours le SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`, différent du `main` actuel.
+- Clover : HTTP 503 sur les deux hôtes.
+- `/terms` : HTTP 404 sur les deux hôtes.
+- Catalogue mobile : HTTP 200 sur les deux hôtes; 193 articles, 17 catégories, 18 marques, 193 orderable, 33 sans modificateurs; checkout/card/Interac restent désactivés.
+- Hash de contrat normalisé apex/www : `27adade1612883322a3cc3e76ec504371f6869be75c9236e2ef0838ff718274a`.
+
+Réconciliation des 193 articles de l'API contre la carte Clover et l'instantané au SHA servi :
+- 193/193 identifiants mappés à un Clover ID et 193/193 trouvés dans l'instantané.
+- 193/193 prix publics identiques au prix de l'instantané (conversion cents CAD).
+- 193/193 marqués disponibles dans l'instantané.
+- 193/193 ensembles d'identifiants de groupes de modificateurs identiques après les règles du site (exclusion des groupes « suggérés » et des groupes sans choix disponibles).
+- Deux slots de la carte ne figurent pas dans l'API mobile : `cheesecake-chocolat-chips` (Cheesecake CHOCOLAT CHIPS, 8,25 $) et `clean-water` (CLEAN WATER, 0,42 $). Les deux sont `available=false` dans l'instantané et sont donc exclus par le filtre `isAvailable`.
+
+La page publique `/menu` annonce 195 produits et 17 catégories, tandis que l'API mobile sert 193 articles et 17 catégories. Les deux slots indisponibles ci-dessus expliquent plausiblement le delta de deux produits; confirmer que le compteur public inclut volontairement les articles indisponibles. La page `/marques` affiche 17 marques alors que l'API mobile en annonce 18 : cet écart reste à réconcilier.
+
+Autre incohérence publique : le répertoire BMBD annonce 11 h–23 h et PPP Pizzeria affiche 0 plat; la page officielle PPP pour NDG annonce plutôt 16 h–3 h. Aligner les horaires et les assortiments par marque et par emplacement avant communication publique.
+
+Sources additionnelles :
+- Catalogue public : https://bmbd.ca/menu
+- Répertoire des marques : https://bmbd.ca/marques
+- Horaire PPP : https://pppmtl.com/
+- Che Churro : https://www.ubereats.com/ca/store/patisserie-che-churro/xO-4VqRpTVm94AnqUBIa5g
