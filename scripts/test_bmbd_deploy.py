@@ -133,32 +133,105 @@ git() {
 
 
 class MenuProof(unittest.TestCase):
-    def test_matched_visible_menu_labels(self):
+    @staticmethod
+    def menu_proof_program():
         proof = step("Prove exact LIVE SHA")
-        # Execute only the menu predicate, without issuing network requests.
-        predicate = proof[proof.index("menu_labels = "):proof.index("for path in (")]
-        program = compile("import re\n" + predicate, "BMBD menu verifier", "exec")
-        en = "The full BMBD menu"
-        fr = "Le menu BMBD complet"
-        english = "17 categories · 195 products"
-        french = "17 catégories · 195 produits"
-        for title, count, valid in [
-            (fr, french, True), (en, english, True),
-            (fr, english, False), (en, french, False),
-            (fr, "17 catégories · 173 produits", False),
-            (en, "17 categories · 1195 products", False),
-            ("Le menu PPP complet", french, False),
-            ("The full PPP menu", english, False),
-        ]:
-            with self.subTest(title=title, count=count):
-                menu = f'<p class="count">{count}</p><h1 class="title">{title}</h1>'
-                try:
-                    exec(program, {"menu": menu, "status": 200})
-                except SystemExit:
-                    self.assertFalse(valid)
-                else:
-                    self.assertTrue(valid)
+        # Execute the actual source-derived menu predicate without issuing network requests.
+        predicate = proof[proof.index("brand_source = "):proof.index("for path in (")]
+        return compile(
+            "import json\\nimport re\\nfrom pathlib import Path\\n" + predicate,
+            "BMBD source-derived menu verifier",
+            "exec",
+        )
 
+    def assert_menu_valid(self, menu, valid=True, status=200):
+        namespace = {"status": status, "menu": menu}
+        if valid:
+            exec(self.menu_proof_program(), namespace)
+        else:
+            with self.assertRaises(SystemExit):
+                exec(self.menu_proof_program(), namespace)
+        return namespace
+
+    def test_expected_menu_is_derived_from_the_checked_out_source(self):
+        menu = (
+            "<p>17 catégories · 196 produits</p>"
+            "<h1>Le menu Bin Molle & Bin Dure complet</h1>"
+        )
+        namespace = self.assert_menu_valid(menu)
+        self.assertEqual(namespace["brand_name"], "Bin Molle & Bin Dure")
+        self.assertEqual(namespace["expected_categories"], 17)
+        self.assertEqual(namespace["expected_products"], 196)
+        self.assertEqual(len(namespace["excluded_ids"]), 3)
+        self.assertEqual(len(namespace["phone_offer_ids"]), 3)
+        self.assertEqual(
+            namespace["expected_products"],
+            len(namespace["v3_items"]) - len(namespace["excluded_ids"]),
+        )
+
+    def test_french_english_and_spanish_headings_match_the_same_source_count(self):
+        cases = [
+            (
+                "<p>17 catégories · 196 produits</p>"
+                "<h1>Le menu Bin Molle & Bin Dure complet</h1>",
+                True,
+            ),
+            (
+                "<p>17 categories · 196 products</p>"
+                "<h1>The full Bin Molle & Bin Dure menu</h1>",
+                True,
+            ),
+            (
+                "<p>17 categorías · 196 productos</p>"
+                "<h1>El menú completo de Bin Molle & Bin Dure</h1>",
+                True,
+            ),
+            (
+                "<p>17 catégories · 195 produits</p>"
+                "<h1>Le menu Bin Molle & Bin Dure complet</h1>",
+                False,
+            ),
+            (
+                "<p>17 categories · 196 products</p>"
+                "<h1>Le menu Bin Molle & Bin Dure complet</h1>",
+                False,
+            ),
+            (
+                "<p>16 catégories · 196 produits</p>"
+                "<h1>Le menu Bin Molle & Bin Dure complet</h1>",
+                False,
+            ),
+            (
+                "<p>17 catégories · 1196 produits</p>"
+                "<h1>Le menu Bin Molle & Bin Dure complet</h1>",
+                False,
+            ),
+            (
+                "<p>17 catégories · 196 produits</p>"
+                "<h1>Le menu BMBD complet</h1>",
+                False,
+            ),
+            (
+                "<p>17 catégories · 196 produits</p>"
+                "<h1>Le menu PPP complet</h1>",
+                False,
+            ),
+        ]
+        for menu, valid in cases:
+            with self.subTest(menu=menu):
+                self.assert_menu_valid(menu, valid=valid)
+
+    def test_non_200_menu_is_rejected(self):
+        menu = (
+            "<p>17 catégories · 196 produits</p>"
+            "<h1>Le menu Bin Molle & Bin Dure complet</h1>"
+        )
+        self.assert_menu_valid(menu, valid=False, status=404)
+
+    def test_clover_inventory_count_remains_independent(self):
+        # 196 is the visible online-menu count; 195 remains the separate LIVE Clover feed count.
+        self.assertIn("if len(live_items) != 195:", WORKFLOW)
+        self.assertIn("195 live Clover items match the snapshot", WORKFLOW)
 
 
 DOCKERFILE = (ROOT / "Dockerfile").read_text(encoding="utf-8")
