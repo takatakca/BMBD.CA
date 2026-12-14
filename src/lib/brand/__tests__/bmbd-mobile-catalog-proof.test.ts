@@ -73,6 +73,14 @@ type CatalogObservation = {
     name: { fr: string; en: string };
     price: number | null;
   }>;
+  itemInventory?: Array<{
+    id: string;
+    categoryId: string;
+    nameFr: string;
+    price: number | null;
+    orderable: boolean;
+    modifierGroupIds: string[];
+  }>;
   checkout: MobileCatalog["checkout"];
   contract: unknown;
 };
@@ -261,6 +269,17 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
     orderableCount: orderableItems.length,
     orderableWithoutModifiers: orderableWithoutModifierItems.length,
     orderableWithoutModifierItems,
+    itemInventory:
+      host === "bmbd.ca"
+        ? catalog.items.map(({ id, categoryId, name, price, orderable, modifierGroups }) => ({
+            id,
+            categoryId,
+            nameFr: name.fr,
+            price,
+            orderable,
+            modifierGroupIds: modifierGroups.map((group) => group.id).sort(),
+          }))
+        : undefined,
     checkout: catalog.checkout,
     contract,
   };
@@ -281,5 +300,6 @@ describe("BMBD public mobile catalogue proof", () => {
     );
     expect(apex.contract).toEqual(www.contract);
     expect(apex.contractSha256).toBe(www.contractSha256);
+    expect(apex.itemInventory).toHaveLength(apex.itemCount);
   }, 60000);
 });
