@@ -604,6 +604,7 @@ describe("BMBD public mobile interaction proof", () => {
       );
 
       const languageFailures: string[] = [];
+      const menuFailures: string[] = [];
       const languageButtonPoint = (label: string) =>
         "(() => { const matches = [...document.querySelectorAll('header nav button')].filter((button) => button.textContent?.trim() === " +
         JSON.stringify(label) +
@@ -669,12 +670,38 @@ describe("BMBD public mobile interaction proof", () => {
 
       const closeMobileMenuPoint =
         "(() => { const button = [...document.querySelectorAll('header button')].find((node) => node.getAttribute('aria-expanded') === 'true'); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
+      const closePoint = await evaluateValue<ClickPoint>(client, closeMobileMenuPoint);
+      expect(closePoint).not.toBeNull();
+      if (!closePoint) throw new Error("Mobile menu close button point missing");
+      const closeHitTest = await evaluateValue<{
+        targetTag: string;
+        targetText: string;
+        isCloseButton: boolean;
+      }>(
+        client,
+        "(() => { const target = document.elementFromPoint(" +
+          closePoint.x +
+          ", " +
+          closePoint.y +
+          "); const button = [...document.querySelectorAll('header button')].find((node) => node.getAttribute('aria-expanded') === 'true'); return { targetTag: target?.tagName ?? '', targetText: target?.textContent?.trim() ?? '', isCloseButton: Boolean(button && (target === button || button.contains(target))) }; })()",
+      );
+      console.log("BMBD_MOBILE_MENU_CLOSE_HIT_TEST", JSON.stringify({ closePoint, closeHitTest }));
       await tap(client, closeMobileMenuPoint);
-      await waitForValue(
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      const menuClosed = await evaluateValue<boolean>(
         client,
         "(() => { const button = [...document.querySelectorAll('header button')].find((node) => node.hasAttribute('aria-expanded')); return button?.getAttribute('aria-expanded') === 'false'; })()",
-        (closed) => closed === true,
       );
+      if (!menuClosed) {
+        menuFailures.push("Mobile menu did not close after hamburger touch");
+        await client.send("Page.navigate", { url: "https://bmbd.ca/order" });
+        await waitForValue(
+          client,
+          "window.location.pathname === '/order' && document.readyState === 'complete' && Boolean(document.querySelector('input'))",
+          (ready) => ready === true,
+          20000,
+        );
+      }
 
       if (frenchState.lang !== "fr-CA" || frenchState.searchLabel !== "Rechercher au menu") {
         languageFailures.push("French language selection was intercepted or not applied");
@@ -830,6 +857,7 @@ describe("BMBD public mobile interaction proof", () => {
       expect(postRequests).toEqual([]);
       expect(client.exceptions).toEqual([]);
       expect(languageFailures).toEqual([]);
+      expect(menuFailures).toEqual([]);
     } finally {
       client?.close();
       const chromeChild = chromeProcess;
