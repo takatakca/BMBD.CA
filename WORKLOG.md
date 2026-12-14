@@ -968,3 +968,16 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Aucune commande, aucun paiement, email/draft, achat, reset, secret, DNS, action Coolify/Clover/production ou fusion.
 
 **Conclusion : NO-GO / NON CERTIFIÉ 100 % LIVE.**
+
+## Cycle 7 — independent exact-SHA / provider / legal checkpoint — 2026-12-14 07:41 EST / 12:41:09Z (test run #558; current follow-up checkpoint 07:45 EST)
+
+- Recovered BMBD package + repo notes. Active repo: `takatakca/BMBD.CA`.
+- Main `240dcb32b4be4fa8e0647c3677d8e38b7ad3116d`; commit message `docs(bmbd): record cycle 6 google drive blocker`; changed file only TASK-QUEUE.md. CI push #490 / `49245846662` SUCCESS.
+- Current GET-only read-only probe from TEST-ONLY PR #70 at head `c1922c6be592ecb75bce9c877906f466b1b2d8e8`; CI #558 / `49288416942` SUCCESS. Job emitted exact observations at 12:41:09Z: apex and www health 200 / old commit `2d547be0f50e200a4da926d0d208ee5696ef772a`; mobile 193/17/18; online/card/Interac false; Clover feed 503; /terms 404; home/menu/order/checkout 200, menu/order/checkout SSR titles English under fr-CA.
+- Current deploy workflow run #506 / `49289200065` and prior #491–#505 are SKIPPED; no live deployment executed. Historic run #323 has exact missing Coolify Actions secret error; current secret state unknown. Actions secret metadata endpoint not exposed by GitHub connector. No secret values were read.
+- Current page crawl: homepage says 193 items; menu 17 categories / 196 products; offers are phone-only; locations show NDG and Saint-Léonard; privacy copy names Pierre Lévesque and says Clover processes card payments, conflicting with live mobile flags false. Do not edit legal/commercial claims without authorized approval.
+- Google Drive plugin state exact: DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; no read/write/read-back. No workaround attempted.
+- No emails, purchases, payments, orders, sign-outs, resets, secret access/change, merge, dispatch, deployments, migrations or production mutations.
+
+**Conclusion: NO-GO / NON CERTIFIÉ 100% LIVE. The 100%-LIVE release certification remains 100% outstanding; project-wide percentage is not computable without weighted acceptance criteria.**
+
