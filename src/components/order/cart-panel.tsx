@@ -47,7 +47,7 @@ export function CartPanel() {
             ref={closeButtonRef}
             onClick={closeCart}
             aria-label={t("Close", "Fermer")}
-            className="border border-border p-2 focus-ppp"
+            className="inline-flex h-11 w-11 items-center justify-center border border-border focus-ppp"
           >
             <X className="h-4 w-4" />
           </button>
@@ -104,7 +104,7 @@ export function CartPanel() {
                         <button
                           onClick={() => setLineQuantity(line.lineId, line.quantity - 1)}
                           aria-label={t("Decrease quantity", "Diminuer la quantité")}
-                          className="p-2 focus-ppp"
+                          className="flex h-11 w-11 items-center justify-center focus-ppp"
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
@@ -113,7 +113,7 @@ export function CartPanel() {
                           onClick={() => setLineQuantity(line.lineId, line.quantity + 1)}
                           disabled={line.quantity >= 50}
                           aria-label={t("Increase quantity", "Augmenter la quantité")}
-                          className="p-2 focus-ppp disabled:cursor-not-allowed disabled:opacity-40"
+                          className="flex h-11 w-11 items-center justify-center focus-ppp disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
@@ -123,7 +123,7 @@ export function CartPanel() {
                           track("cart_item_removed", { itemId: line.itemId });
                           removeLine(line.lineId);
                         }}
-                        className="ml-auto inline-flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+                        className="ml-auto inline-flex min-h-11 items-center gap-1.5 px-2 text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         {t("Remove", "Retirer")}
@@ -220,7 +220,7 @@ export function CartPanel() {
                     href={c.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="border border-border px-3 py-2.5 text-center text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+                    className="flex min-h-11 items-center justify-center border border-border px-3 py-2.5 text-center text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
                   >
                     {c.label} · {location.neighborhood}
                   </a>
@@ -229,7 +229,7 @@ export function CartPanel() {
             )}
             <button
               onClick={clearCart}
-              className="mt-3 w-full text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+              className="mt-3 min-h-11 w-full text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
             >
               {t("Clear order", "Vider la commande")}
             </button>
