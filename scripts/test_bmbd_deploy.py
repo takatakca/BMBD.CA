@@ -1,3 +1,26 @@
+"""Offline regression tests for the actual BMBD workflow. Run python3 scripts/test_bmbd_deploy.py."""
+import base64
+import json
+import re
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+from html import escape
+import textwrap
+import unittest
+
+from bmbd_menu_verifier import menu_matches
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = (ROOT / ".github/workflows/deploy-bmbd-coolify.yml").read_text(encoding="utf-8")
+
+
+def step(name):
+    section = WORKFLOW.split("      - name: " + name, 1)[1].split("\n      - name: ", 1)[0]
+    return textwrap.dedent(section.split("        run: |\n", 1)[1])
+
+
 class CoolifySync(unittest.TestCase):
     def test_snapshot_is_allowlisted_and_patch_pins_exact_source_without_env_writes(self):
         mock = r"""
@@ -347,6 +370,8 @@ curl() {
         self.assertIn("github.ref == 'refs/heads/main'", WORKFLOW)
         self.assertIn("github.actor == github.repository_owner", WORKFLOW)
         verify = step("Confirm CI verified the current main commit")
+        self.assertIn("REQUESTED_ACTOR", verify)
+        self.assertIn("REPO_OWNER", verify)
         self.assertIn("COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED", verify)
         self.assertIn("LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED", verify)
         self.assertIn("DEPLOY BMBD TO PRODUCTION", verify)
