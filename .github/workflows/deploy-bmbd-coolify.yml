@@ -438,10 +438,18 @@ jobs:
           ]
           if normalise(live_items) != normalise(comparable_snapshot_items):
               raise SystemExit("LIVE Clover items differ from the snapshot beyond the two known retired items.")
-          if len(live_items) != 195:
-              raise SystemExit(f"Unexpected LIVE Clover inventory item count: {len(live_items)}")
+          expected_live_count = len(comparable_snapshot_items)
+          if len(live_items) != expected_live_count:
+              raise SystemExit(
+                  f"Unexpected LIVE Clover inventory item count: {len(live_items)}; "
+                  f"expected {expected_live_count} from the committed snapshot."
+              )
 
-          print(f"LIVE verified: exact SHA {expected}; BMBD pages/assets healthy; 195 live Clover items match the snapshot (2 retired unavailable references excluded).")
+          print(
+              f"LIVE verified: exact SHA {expected}; BMBD pages/assets healthy; "
+              f"{expected_live_count} live Clover items match the committed snapshot "
+              "(2 known retired unavailable references excluded)."
+          )
           print("Checkout page was fetched only; no order or payment was submitted.")
 
           PY
