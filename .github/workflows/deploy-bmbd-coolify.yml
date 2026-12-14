@@ -65,7 +65,7 @@ jobs:
                   break
                 fi
                 ;;
-              .github/workflows/deploy-bmbd-coolify.yml|scripts/test_bmbd_deploy.py)
+              .github/workflows/deploy-bmbd-coolify.yml|scripts/test_bmbd_deploy.py|scripts/bmbd-menu-proof.ts|scripts/bmbd_menu_verifier.py)
                 ;;
               *)
                 deploy_required=true
@@ -80,6 +80,39 @@ jobs:
           else
             echo "Documentation/deploy-workflow regression-test changes only; no production deployment is required."
           fi
+
+      - name: Set up Bun for source-derived BMBD menu proof
+        if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install pinned dependencies for source-derived BMBD menu proof
+        if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
+        run: bun install --frozen-lockfile
+
+      - name: Derive BMBD menu proof from the verified source SHA
+        if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
+        env:
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          bun scripts/bmbd-menu-proof.ts > "${RUNNER_TEMP}/bmbd-menu-proof.json"
+          python3 - "${RUNNER_TEMP}/bmbd-menu-proof.json" "${VERIFIED_SHA}" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          proof = json.loads(Path(sys.argv[1]).read_text())
+          if proof.get("sourceCommit") != sys.argv[2]:
+              raise SystemExit("Menu proof was not derived from the exact CI-verified source SHA.")
+          if not proof.get("variants") or not proof.get("categoryCount") or not proof.get("productCount"):
+              raise SystemExit("Source-derived BMBD menu proof is incomplete.")
+          print(
+              "Source-derived BMBD menu expectation: "
+              f"{proof['categoryCount']} categories, {proof['productCount']} products "
+              f"({proof['availableItemCount']} available + {proof['phoneOfferCount']} phone offers)."
+          )
+          PY
 
       - name: Check Coolify deployment credential
         if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
@@ -249,6 +282,7 @@ jobs:
         env:
           VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
           DEPLOYMENT_UUID: ${{ steps.queue.outputs.deployment_uuid }}
+          MENU_PROOF_FILE: ${{ runner.temp }}/bmbd-menu-proof.json
         shell: bash
         run: |
           set -euo pipefail
@@ -260,6 +294,7 @@ jobs:
           from html import unescape
           import time
           from pathlib import Path
+          from scripts.bmbd_menu_verifier import menu_matches
           from urllib.error import HTTPError, URLError
           from urllib.parse import urlsplit
           from urllib.request import Request, urlopen
@@ -317,18 +352,13 @@ jobs:
 
           status, _, menu_bytes = get("https://bmbd.ca/menu", "text/html")
           menu = unescape(menu_bytes.decode("utf-8", "replace"))
-          # SSR can return the French default or an English request. Require
-          # visible heading and product count in the same language.
-          menu_labels = (
-              ("Le menu BMBD complet", "catégories", "produits"),
-              ("The full BMBD menu", "categories", "products"),
-          )
-          if status != 200 or not any(
-              re.search(rf"<h1\b[^>]*>\s*{heading}\s*</h1>", menu)
-              and re.search(rf"<p\b[^>]*>\s*\d+ {categories}\s*·\s*195 {products}\s*</p>", menu)
-              for heading, categories, products in menu_labels
-          ):
-              raise SystemExit("BMBD menu is not the expected 195-product revision.")
+          menu_proof = json.loads(Path(os.environ["MENU_PROOF_FILE"]).read_text())
+          if menu_proof.get("sourceCommit") != expected:
+              raise SystemExit("Menu expectation was not derived from the exact verified source SHA.")
+          if status != 200 or not menu_matches(menu, menu_proof):
+              raise SystemExit(
+                  "BMBD menu title and category/product count do not match the exact-SHA source-derived expectation."
+              )
           if "The full PPP menu" in menu or "Le menu PPP complet" in menu:
               raise SystemExit("BMBD menu still exposes the stale PPP title.")
 
@@ -408,10 +438,18 @@ jobs:
           ]
           if normalise(live_items) != normalise(comparable_snapshot_items):
               raise SystemExit("LIVE Clover items differ from the snapshot beyond the two known retired items.")
-          if len(live_items) != 195:
-              raise SystemExit(f"Unexpected LIVE Clover inventory item count: {len(live_items)}")
+          expected_live_count = len(comparable_snapshot_items)
+          if len(live_items) != expected_live_count:
+              raise SystemExit(
+                  f"Unexpected LIVE Clover inventory item count: {len(live_items)}; "
+                  f"expected {expected_live_count} from the committed snapshot."
+              )
 
-          print(f"LIVE verified: exact SHA {expected}; BMBD pages/assets healthy; 195 live Clover items match the snapshot (2 retired unavailable references excluded).")
+          print(
+              f"LIVE verified: exact SHA {expected}; BMBD pages/assets healthy; "
+              f"{expected_live_count} live Clover items match the committed snapshot "
+              "(2 known retired unavailable references excluded)."
+          )
           print("Checkout page was fetched only; no order or payment was submitted.")
 
           PY

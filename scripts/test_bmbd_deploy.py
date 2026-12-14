@@ -1,12 +1,16 @@
 """Offline regression tests for the actual BMBD workflow. Run python3 scripts/test_bmbd_deploy.py."""
 import base64
 import json
+import re
 import os
 from pathlib import Path
 import subprocess
 import tempfile
+from html import escape
 import textwrap
 import unittest
+
+from bmbd_menu_verifier import menu_matches
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = (ROOT / ".github/workflows/deploy-bmbd-coolify.yml").read_text(encoding="utf-8")
@@ -92,7 +96,7 @@ git() {
 """
         cases = [
             ("BLOCKERS.md\nNOTES.md\nSTATUS.md", "false"),
-            ("README.md\n.github/workflows/deploy-bmbd-coolify.yml\nscripts/test_bmbd_deploy.py", "false"),
+            ("README.md\n.github/workflows/deploy-bmbd-coolify.yml\nscripts/test_bmbd_deploy.py\nscripts/bmbd-menu-proof.ts\nscripts/bmbd_menu_verifier.py", "false"),
             ("README.md\nsrc/routes/index.tsx", "true"),
             ("src/content/terms.md", "true"),
             ("docs/guide.md", "true"),
@@ -133,32 +137,123 @@ git() {
 
 
 class MenuProof(unittest.TestCase):
-    def test_matched_visible_menu_labels(self):
-        proof = step("Prove exact LIVE SHA")
-        # Execute only the menu predicate, without issuing network requests.
-        predicate = proof[proof.index("menu_labels = "):proof.index("for path in (")]
-        program = compile("import re\n" + predicate, "BMBD menu verifier", "exec")
-        en = "The full BMBD menu"
-        fr = "Le menu BMBD complet"
-        english = "17 categories · 195 products"
-        french = "17 catégories · 195 produits"
-        for title, count, valid in [
-            (fr, french, True), (en, english, True),
-            (fr, english, False), (en, french, False),
-            (fr, "17 catégories · 173 produits", False),
-            (en, "17 categories · 1195 products", False),
-            ("Le menu PPP complet", french, False),
-            ("The full PPP menu", english, False),
-        ]:
-            with self.subTest(title=title, count=count):
-                menu = f'<p class="count">{count}</p><h1 class="title">{title}</h1>'
-                try:
-                    exec(program, {"menu": menu, "status": 200})
-                except SystemExit:
-                    self.assertFalse(valid)
-                else:
-                    self.assertTrue(valid)
+    @classmethod
+    def setUpClass(cls):
+        result = subprocess.run(
+            ["bun", "scripts/bmbd-menu-proof.ts"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            env={**os.environ, "VERIFIED_SHA": "1" * 40},
+        )
+        if result.returncode != 0:
+            raise RuntimeError(result.stderr or result.stdout)
+        cls.expected = json.loads(result.stdout)
 
+    @staticmethod
+    def header(title, count):
+        return (
+            "<main><section>"
+            f"<p>{count}</p><h1>{escape(title)}</h1>"
+            "</section></main>"
+        )
+
+    def test_manifest_is_derived_from_the_exact_candidate_source(self):
+        self.assertEqual(self.expected["sourceCommit"], "1" * 40)
+        self.assertEqual(self.expected["brandId"], "bmbd")
+        self.assertGreater(self.expected["categoryCount"], 0)
+        self.assertEqual(
+            self.expected["productCount"],
+            self.expected["availableItemCount"] + self.expected["phoneOfferCount"],
+        )
+
+    def test_matched_visible_menu_labels_in_all_languages(self):
+        for variant in self.expected["variants"]:
+            html = self.header(variant["heading"], variant["count"])
+            with self.subTest(language=variant["language"]):
+                self.assertTrue(menu_matches(html, self.expected))
+
+    def test_rejects_stale_title_and_product_count(self):
+        french = next(v for v in self.expected["variants"] if v["language"] == "fr")
+        english = next(v for v in self.expected["variants"] if v["language"] == "en")
+        stale_count = re.sub(
+            r"(\d+)\s+produits$",
+            lambda match: f"{int(match.group(1)) - 1} produits",
+            french["count"],
+        )
+        self.assertNotEqual(stale_count, french["count"])
+        self.assertFalse(
+            menu_matches(self.header("Le menu BMBD complet", french["count"]), self.expected)
+        )
+        self.assertFalse(
+            menu_matches(self.header(french["heading"], stale_count), self.expected)
+        )
+        self.assertFalse(
+            menu_matches(self.header(french["heading"], english["count"]), self.expected)
+        )
+
+    def test_rejects_mixed_language_duplicate_and_split_sections(self):
+        french = next(v for v in self.expected["variants"] if v["language"] == "fr")
+        english = next(v for v in self.expected["variants"] if v["language"] == "en")
+        self.assertFalse(
+            menu_matches(self.header(french["heading"], english["count"]), self.expected)
+        )
+
+        duplicate_count = (
+            "<main><section>"
+            f"<p>{french['count']}</p><p>{french['count']}</p>"
+            f"<h1>{escape(french['heading'])}</h1>"
+            "</section></main>"
+        )
+        duplicate_heading = (
+            "<main><section>"
+            f"<p>{french['count']}</p>"
+            f"<h1>{escape(french['heading'])}</h1><h1>{escape(french['heading'])}</h1>"
+            "</section></main>"
+        )
+        split_sections = (
+            "<main>"
+            f"<section><h1>{escape(french['heading'])}</h1></section>"
+            f"<section><p>{french['count']}</p></section>"
+            "</main>"
+        )
+        for html in (duplicate_count, duplicate_heading, split_sections):
+            with self.subTest(html=html):
+                self.assertFalse(menu_matches(html, self.expected))
+
+    def test_rejects_hidden_script_comment_and_non_main_markup(self):
+        french = next(v for v in self.expected["variants"] if v["language"] == "fr")
+        valid = self.header(french["heading"], french["count"])
+        hidden_variants = [
+            valid.replace("<section>", '<section hidden>'),
+            valid.replace("<section>", '<section class="hidden">'),
+            valid.replace("<section>", '<section style="display:none">'),
+            valid.replace("<section>", '<section style="visibility: hidden">'),
+            valid.replace(f"<p>{french['count']}</p>", f'<p aria-hidden="true">{french["count"]}</p>'),
+            valid.replace("<p>", '<p class="sr-only">'),
+            valid.replace("<p>", '<p style="display: none !important">'),
+            "<!--" + valid + "-->",
+            "<script>" + valid + "</script>",
+            valid.replace("<main>", "<div>").replace("</main>", "</div>"),
+        ]
+        for html in hidden_variants:
+            with self.subTest(html=html):
+                self.assertFalse(menu_matches(html, self.expected))
+
+    def test_workflow_uses_source_derived_menu_check_and_preserves_clover_guard(self):
+        self.assertIn("menu_matches(menu, menu_proof)", WORKFLOW)
+        self.assertNotIn("menu_labels = (", WORKFLOW)
+        self.assertNotIn("195 {products}", WORKFLOW)
+        self.assertIn("expected_live_count = len(comparable_snapshot_items)", WORKFLOW)
+        self.assertIn("if len(live_items) != expected_live_count:", WORKFLOW)
+        self.assertNotIn("if len(live_items) != 195:", WORKFLOW)
+        for name in (
+            "Set up Bun for source-derived BMBD menu proof",
+            "Install pinned dependencies for source-derived BMBD menu proof",
+            "Derive BMBD menu proof from the verified source SHA",
+        ):
+            section = WORKFLOW.split("      - name: " + name, 1)[1].split("\n      - name: ", 1)[0]
+            self.assertIn("if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}", section)
 
 
 DOCKERFILE = (ROOT / "Dockerfile").read_text(encoding="utf-8")
