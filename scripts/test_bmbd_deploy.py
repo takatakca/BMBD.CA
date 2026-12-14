@@ -50,7 +50,6 @@ class DedicatedCoolifyCredential(unittest.TestCase):
 class CoolifySync(unittest.TestCase):
     def test_snapshot_is_allowlisted_and_patch_pins_exact_source_without_env_writes(self):
         mock = r"""
-GET_COUNT=0
 curl() {
   local method="GET" output="" data_file="" url=""
   while (($#)); do
@@ -66,7 +65,7 @@ curl() {
   done
   printf '%s %s\n' "$method" "$url" >> "$RUNNER_TEMP/requests"
   if [[ "$url" == */applications/* && "$method" == "GET" ]]; then
-    GET_COUNT=$((GET_COUNT + 1))
+    GET_COUNT="$(grep -c '^GET ' "$RUNNER_TEMP/requests")"
     if [[ "$GET_COUNT" -le 2 ]]; then
       printf '%s' "$APP_RESPONSE" > "$output"
     else
