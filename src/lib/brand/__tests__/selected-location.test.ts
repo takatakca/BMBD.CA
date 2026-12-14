@@ -51,6 +51,7 @@ describe("franchise kitchen selector", () => {
     const poPoulet = getBrand("popoulet");
     expect(brandCanViewLocation(poPoulet, SAINT_LEONARD_LOCATION_ID)).toBe(true);
     expect(brandCanViewLocation(poPoulet, NDG_LOCATION_ID)).toBe(false);
+    expect(brandCanViewLocation(poPoulet, "unregistered-location")).toBe(false);
     expect(brandCanViewLocation(getBrand("bmbd"), NDG_LOCATION_ID)).toBe(true);
   });
 

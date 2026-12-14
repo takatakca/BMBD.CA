@@ -379,7 +379,7 @@ jobs:
               locations_lower = popoulet_locations.lower()
               if (
                   status != 200
-                  or not re.search(r"<title[^>]*>\\s*po poulet locations\\b", locations_lower)
+                  or not re.search(r"<title[^>]*>\s*po poulet locations\b", locations_lower)
                   or "saint-léonard" not in locations_lower
                   or "5839 rue jean-talon e" not in locations_lower
                   or any(fragment in locations_lower for fragment in forbidden_popoulet_copy)
@@ -400,7 +400,7 @@ jobs:
               saint_lower = saint_leonard.lower()
               if (
                   status != 200
-                  or not re.search(r"<title[^>]*>\\s*po poulet\\s*[—-]\\s*saint-léonard", saint_lower)
+                  or not re.search(r"<title[^>]*>\s*po poulet\s*[—-]\s*saint-léonard", saint_lower)
                   or "5839 rue jean-talon e" not in saint_lower
                   or any(fragment in saint_lower for fragment in forbidden_popoulet_copy)
               ):
