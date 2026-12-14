@@ -2,6 +2,7 @@ import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createServer } from "node:net";
 import { describe, expect, it } from "vitest";
 
 type Viewport = { width: number; height: number };
@@ -36,6 +37,24 @@ const viewports: Viewport[] = [
   { width: 360, height: 800 },
   { width: 390, height: 844 },
 ];
+
+async function getAvailablePort(): Promise<number> {
+  const server = createServer();
+  await new Promise<void>((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  const address = server.address();
+  if (!address || typeof address === "string") {
+    server.close();
+    throw new Error("Unable to allocate a local Chrome debugging port");
+  }
+  const port = address.port;
+  await new Promise<void>((resolve, reject) => {
+    server.close((error) => (error ? reject(error) : resolve()));
+  });
+  return port;
+}
 
 function findChrome(): string | null {
   const candidates = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"];
@@ -245,7 +264,7 @@ describe("BMBD public mobile viewport observation", () => {
     }
 
     const userDataDir = await mkdtemp(join(tmpdir(), "bmbd-mobile-proof-"));
-    const port = 9222;
+    const port = await getAvailablePort();
     let chromeProcess: ChildProcess | null = null;
     try {
       chromeProcess = spawn(
@@ -258,7 +277,7 @@ describe("BMBD public mobile viewport observation", () => {
           `--user-data-dir=${userDataDir}`,
           "about:blank",
         ],
-        { stdio: "ignore" },
+        { stdio: "ignore", detached: true },
       );
 
       await waitForJson<{ webSocketDebuggerUrl?: string }>(`http://127.0.0.1:${port}/json/version`);
@@ -285,16 +304,33 @@ describe("BMBD public mobile viewport observation", () => {
         }
       }
     } finally {
-      if (chromeProcess && chromeProcess.exitCode === null) {
-        const exited = new Promise<void>((resolve) => {
-          chromeProcess?.once("exit", () => resolve());
-          setTimeout(resolve, 2000);
-        });
-        chromeProcess.kill("SIGTERM");
-        await exited;
-        if (chromeProcess.exitCode === null) chromeProcess.kill("SIGKILL");
+      if (chromeProcess?.pid) {
+        // Chrome launches renderer/utility children. Kill its detached process group,
+        // not only the browser parent, before removing the temporary profile.
+        try {
+          process.kill(-chromeProcess.pid, "SIGTERM");
+        } catch {
+          // The process group may already have exited.
+        }
+        if (chromeProcess.exitCode === null) {
+          await Promise.race([
+            new Promise<void>((resolve) => chromeProcess?.once("exit", () => resolve())),
+            new Promise<void>((resolve) => setTimeout(resolve, 3000)),
+          ]);
+        }
+        if (chromeProcess.exitCode === null) {
+          try {
+            process.kill(-chromeProcess.pid, "SIGKILL");
+          } catch {
+            // The process group may already have exited.
+          }
+          await Promise.race([
+            new Promise<void>((resolve) => chromeProcess?.once("exit", () => resolve())),
+            new Promise<void>((resolve) => setTimeout(resolve, 3000)),
+          ]);
+        }
       }
-      await rm(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
+      await rm(userDataDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 250 });
     }
   }, 90000);
 });
