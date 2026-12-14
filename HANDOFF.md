@@ -642,3 +642,18 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Aucune commande, aucun paiement, aucun courriel/draft, achat, reset, merge, approbation, workflow_dispatch, lecture de secret, changement DNS, accès/écriture Coolify, mutation Clover ou production.
 
 **Verdict maintenu : NO-GO / NON CERTIFIÉ 100 % LIVE.**
+
+
+## Cycle 4 — clôture des CI et statut final — 14 décembre 2026
+
+- Main HEAD au départ : 5586cc08e425a63c2b437a23a91074c9f731371e. CI #483 / run 49245053465 sur ce SHA : COMPLETED / SUCCESS, 2/2 jobs (PostgreSQL schema/tenant isolation; build Nitro, TypeScript, lint, tests et safeguards Coolify offline). CI #482 / run 49244631756 sur le HEAD précédent a été CANCELLED lors de la mise à jour qui a déclenché #483.
+- CD #421 / run 49245054360 : SKIPPED. CD #423 / run 49245171448 : SUCCESS en mode documentation uniquement; deploy_required=false, credential, synchronisation Coolify, queue, observe et exact-LIVE proof SKIPPED. Aucune mutation ou publication de production.
+- PR #61 : OPEN / DRAFT, zéro review, mergeable=false, HEAD bdfd836f5eb27546ac65f075a209596e39174ccf, base 5f0bd97f4b6b603b2661aa01744d3d6efca9bd77. CI #479 / run 49244036881 : SUCCESS 2/2. Le diff supprime néanmoins des sections de reprise dans HANDOFF.md et BLOCKERS.md; il faut préserver/réconcilier ces notes et réaligner la branche sans reset avant toute revue/approbation. Aucun merge ni rebase fait.
+- PR #64 : OPEN / DRAFT / TEST ONLY, HEAD bcbb0f066b6634a1555affb75dd641560545d1f1, mergeable=true. CI #484 / run 49245104524 sur ce nouveau HEAD : SUCCESS 2/2. L’ancien run #480 / run 49244169231 sur le précédent HEAD d2de5367d1ddae003625cd9cb3cd45da569fcd63 a échoué au lint Prettier dans src/lib/brand/__tests__/bmbd-mobile-catalog-proof.test.ts (lignes 192–193); la branche a ensuite avancé et le nouveau HEAD est vert. Aucun correctif par ce fil sur cette piste test-only distincte.
+- PR #62/#63/#65 restent OPEN / DRAFT, zéro review et mergeable=false; PR #50 reste TEST ONLY / OPEN / DRAFT / mergeable=false. Toutes ces branches sont derrière ou fondées sur des bases antérieures à main; aucune fusion/approbation.
+- Le blocage credential historique #323 reste le message exact : Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. La présence actuelle du secret n’est pas connue; aucune valeur n’a été consultée.
+- Les pages publiques GET montrent accueil 193 articles, menu 17 catégories/196 produits, order 17 catégories/16 desserts; rewards et achat/envoi en ligne de cartes-cadeaux non activés. Ces affichages ne prouvent ni Clover live ni checkout/paiement. Clover 503 (#379) et /terms 404 (#440) sont des mesures historiques; la lecture web courante ne fournit pas de statut HTTP actuel pour /terms.
+- Google Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun connecteur Drive utilisable, aucune synchronisation ni read-back.
+- Aucun email/draft, achat, paiement, commande, reset, merge, approbation, dispatch manuel, lecture/écriture de secret, changement DNS, accès ou modification Coolify/Clover/production.
+
+**Verdict final de ce checkpoint : NO-GO / NON CERTIFIÉ 100 % LIVE.**

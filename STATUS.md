@@ -687,3 +687,15 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Drive : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Sync/read-back non disponibles.
 
 **Statut : NO-GO / NON CERTIFIÉ 100 % LIVE.**
+
+
+## Cycle 4 — validation finale des exécutions — 14 décembre 2026
+
+- Main HEAD : 5586cc08e425a63c2b437a23a91074c9f731371e. CI #483 SUCCESS 2/2; le précédent run main #482 est CANCELLED. CD #421 SKIPPED; CD #423 SUCCESS doc-only, toutes les étapes liées à Coolify/production SKIPPED.
+- PR #61 reste OPEN/DRAFT, base 5f0bd97..., HEAD bdfd836..., mergeable=false, sans revue. CI #479 SUCCESS 2/2, offline seulement. Sa suppression des sections de reprise HANDOFF/BLOCKERS reste un blocage de fusion à résoudre avant revue.
+- PR #64 reste test-only et Draft; son HEAD a avancé à bcbb0f... et CI #484 SUCCESS 2/2. Le précédent CI #480 a échoué au lint sur l’ancien HEAD d2de536... à cause de deux lignes Prettier dans bmbd-mobile-catalog-proof.test.ts (192–193). Ne pas confondre le vieux run rouge avec le nouveau HEAD vert.
+- PR #62/#63/#65 restent non fusionnables, Draft et sans review; PR #50 test-only non fusionnable. Aucun merge ou changement de ces branches dans ce fil.
+- Coolify : erreur historique #323 exacte « Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. »; statut du secret actuel inconnu, non consulté. CD #423 a ignoré credential/sync/queue/observe/proof.
+- LIVE non certifié : pas d’exact-SHA fresh, Clover #379 HTTP 503 et /terms #440 HTTP 404 uniquement historiques; Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false.
+
+**Statut : NO-GO / NON CERTIFIÉ 100 % LIVE.**

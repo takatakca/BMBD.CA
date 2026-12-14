@@ -743,3 +743,20 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - [ ] Ne pas lire le secret app-scoped; l’opérateur autorisé doit traiter séparément le credential, l’accès Coolify et les attestations backup/restore/rollback/exclusivité.
 - Drive bloqué : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation possible.
 - Interdits inchangés : aucun courriel, achat, paiement, commande, reset, secret, DNS, mutation Coolify/Clover/production ou action hors BMBD.
+
+
+## Cycle 4 — queue actualisée — 14 décembre 2026
+
+- [x] CI PR #61 #479 terminée SUCCESS 2/2.
+- [x] CI main #483 terminée SUCCESS 2/2; #482 précédent CANCELLED.
+- [x] CD #421 SKIPPED et CD #423 SUCCESS doc-only, sans étape de production.
+- [x] CI test-only #64 #484 terminée SUCCESS 2/2 sur HEAD bcbb0f066b6634a1555affb75dd641560545d1f1.
+- [x] Noter l’ancien CI #480 en échec Prettier uniquement sur l’ancien HEAD d2de536...; branche test-only plus récente et verte.
+- [ ] Owner : réconcilier les suppressions HANDOFF/BLOCKERS dans PR #61, réaligner sans reset, demander revue et ne considérer merge qu’après approbation explicite.
+- [ ] Owner : réaligner/revoir #62/#63/#65; ne pas les fusionner en l’état.
+- [ ] Obtenir les approbations juridiques et Loi 25, EFVP finale, preuves d’autorité corporative et conditions FR/EN approuvées.
+- [ ] Obtenir preuve réseau fresh et exact-SHA pour health, terms, Clover et catalogue mobile, sans créer de commande/paiement.
+- Drive : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; sync/read-back non disponible.
+- Interdits inchangés : aucun email, achat, paiement, commande, reset, secret, DNS, Coolify/Clover ou production; aucune action hors BMBD.
+
+**À la clôture : aucun exact-SHA LIVE prouvé; pas de certification 100 %.**

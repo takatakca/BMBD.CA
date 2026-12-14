@@ -954,3 +954,17 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - CI PR #61 #479 / `49244036881` sur HEAD `bdfd836f5eb27546ac65f075a209596e39174ccf` : COMPLETED / SUCCESS 2/2; ce résultat valide seulement le harnais et les tests offline.
 - Main au checkpoint : `1bbdfeb80c58bbd2bd4b9daf0b2ceafbc43a81e1`; CI #483 / `49245053465` SUCCESS 2/2. CD #422 / `49245071721` SKIPPED (job deploy sauté, zéro étape). Les CD #419–#421 sur des événements amont annulés ou non admissibles ont aussi été SKIPPED; aucun accès Coolify/secret, synchronisation, déploiement ou preuve LIVE.
 - PR #64 reste non fusionnée et test-only; sa CI verte ne certifie ni commande ni paiement, ni /terms, ni Clover, ni le SHA de production. Aucun merge, dispatch, commande, paiement, email, reset, secret, DNS ou changement production.
+
+
+## Cycle 4 — clôture et preuves terminales — 14 décembre 2026
+
+- HEAD main avant cet append : 5586cc08e425a63c2b437a23a91074c9f731371e. CI #483 / 49245053465 SUCCESS 2/2; CI #482 / 49244631756 CANCELLED. CD #421 / 49245054360 SKIPPED et CD #423 / 49245171448 SUCCESS documentaire uniquement : deploy_required=false, credential, sync, queue, observe et preuve LIVE SKIPPED.
+- PR #61 HEAD bdfd836f5eb27546ac65f075a209596e39174ccf, base 5f0bd97f4b6b603b2661aa01744d3d6efca9bd77, OPEN/DRAFT, zéro review, mergeable=false. CI #479 SUCCESS 2/2. Le patch efface des blocs de HANDOFF.md et BLOCKERS.md; ne pas fusionner sans réconciliation et review.
+- PR #64 test-only : HEAD bcbb0f066b6634a1555affb75dd641560545d1f1, OPEN/DRAFT, mergeable=true; CI #484 SUCCESS 2/2. Run antérieur #480 sur HEAD d2de536... : FAIL Prettier, fichier src/lib/brand/__tests__/bmbd-mobile-catalog-proof.test.ts lignes 192–193; nouveau HEAD vert.
+- PR #62/#63/#65 et #50 restent OPEN/DRAFT et mergeable=false. Aucun merge/rebase/approval effectué.
+- Blocage exact historique credential #323 : Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. Secret actuel non lu, état inconnu.
+- Pages publiques lues en GET : home 193 articles, menu 17 catégories/196 produits, order 17 catégories/16 desserts; rewards non activés; achat/envoi de cartes-cadeaux en ligne non activés. Pas de preuve de paiement ou checkout. Clover HTTP 503 #379 et /terms HTTP 404 #440 restent historiques, pas de nouveaux status HTTP.
+- Google Drive : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun sync/read-back.
+- Aucune commande, aucun paiement, email/draft, achat, reset, secret, DNS, action Coolify/Clover/production ou fusion.
+
+**Conclusion : NO-GO / NON CERTIFIÉ 100 % LIVE.**
