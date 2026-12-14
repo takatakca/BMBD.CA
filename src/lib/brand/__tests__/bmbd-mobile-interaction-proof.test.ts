@@ -97,18 +97,14 @@ class CdpClient {
       }
 
       if (message.method === "Runtime.exceptionThrown") {
-        const params = message.params as
-          | { exceptionDetails?: { text?: string } }
-          | undefined;
+        const params = message.params as { exceptionDetails?: { text?: string } } | undefined;
         if (params?.exceptionDetails?.text) {
           this.exceptions.push(params.exceptionDetails.text);
         }
       }
 
       if (message.method === "Network.requestWillBeSent") {
-        const params = message.params as
-          | { request?: { url?: string; method?: string } }
-          | undefined;
+        const params = message.params as { request?: { url?: string; method?: string } } | undefined;
         const url = params?.request?.url;
         const method = params?.request?.method ?? "GET";
         if (url) this.requests.push({ url, method });
@@ -201,12 +197,7 @@ async function waitForValue<T>(
 }
 
 async function waitForDocumentReady(client: CdpClient, timeoutMs = 15000): Promise<void> {
-  await waitForValue(
-    client,
-    "document.readyState",
-    (value) => value === "complete",
-    timeoutMs,
-  );
+  await waitForValue(client, "document.readyState", (value) => value === "complete", timeoutMs);
 }
 
 async function tap(client: CdpClient, expression: string): Promise<void> {
@@ -250,7 +241,10 @@ describe("BMBD public mobile interaction proof", () => {
     });
 
     const chrome = findChrome();
-    expect(chrome, "A Chrome binary is required for the live mobile interaction proof").not.toBeNull();
+    expect(
+      chrome,
+      "A Chrome binary is required for the live mobile interaction proof",
+    ).not.toBeNull();
     if (!chrome) throw new Error("Chrome binary not present on runner");
 
     const userDataDir = await mkdtemp(join(tmpdir(), "bmbd-mobile-interaction-"));
@@ -276,13 +270,10 @@ describe("BMBD public mobile interaction proof", () => {
       await waitForJson<{ webSocketDebuggerUrl?: string }>(
         "http://127.0.0.1:" + port + "/json/version",
       );
-      const targetResponse = await fetch(
-        "http://127.0.0.1:" + port + "/json/new?about:blank",
-        {
-          method: "PUT",
-          signal: AbortSignal.timeout(3000),
-        },
-      );
+      const targetResponse = await fetch("http://127.0.0.1:" + port + "/json/new?about:blank", {
+        method: "PUT",
+        signal: AbortSignal.timeout(3000),
+      });
       expect(targetResponse.status).toBe(200);
       const target = (await targetResponse.json()) as { webSocketDebuggerUrl?: string };
       expect(target.webSocketDebuggerUrl).toBeTruthy();
@@ -420,5 +411,5 @@ describe("BMBD public mobile interaction proof", () => {
         retryDelay: 100,
       });
     }
-    }, 90000);
+}, 90000);
 });
