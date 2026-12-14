@@ -144,7 +144,7 @@ function MenuPage() {
               </h1>
               <button
                 onClick={() => openSearch()}
-                className="press-tap inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-muted-foreground hover:border-primary hover:text-foreground focus-ppp"
+                className="press-tap inline-flex min-h-11 shrink-0 items-center gap-2 border border-border px-3 py-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-muted-foreground hover:border-primary hover:text-foreground focus-ppp"
               >
                 <Search className="h-3.5 w-3.5" />
                 {t("Search", "Rechercher")}
@@ -171,7 +171,7 @@ function MenuPage() {
                 jumpToCategory(c.id);
               }}
               data-chip={c.id}
-              className={`shrink-0 whitespace-nowrap border px-3 py-1.5 font-display text-xs uppercase leading-none transition-colors focus-ppp ${
+              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap border px-3 py-1.5 font-display text-xs uppercase leading-none transition-colors focus-ppp ${
                 activeCat === c.id
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border text-muted-foreground hover:text-foreground"
