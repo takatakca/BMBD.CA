@@ -10,6 +10,7 @@ import {
   normalizeCloverInventory,
   type CloverInventory,
 } from "@/lib/integration/providers/clover/catalog";
+import { logIntegrationEvent } from "@/lib/integration/core/logging";
 import type { CloverTaxRate, HostedCheckoutRequest } from "./checkout";
 import {
   cloverCheckoutBaseUrl,
@@ -56,34 +57,86 @@ async function rest(
   }
 }
 
-async function restAll(path: string, expand: string): Promise<unknown[] | null> {
+type InventoryResource = "items" | "modifier_groups" | "categories";
+type CollectionResource = InventoryResource | "tax_rates";
+type CollectionFailure = {
+  ok: false;
+  reason: "no_response" | "http_error" | "invalid_payload" | "pagination_limit";
+  status: number;
+};
+type CollectionResult = { ok: true; rows: unknown[] } | CollectionFailure;
+
+const PAGE_SIZE = 1000;
+const MAX_PAGES = 10;
+
+async function restAll(path: CollectionResource, expand: string): Promise<CollectionResult> {
   const out: unknown[] = [];
-  for (let offset = 0; offset < 10_000; offset += 1000) {
+  for (let page = 0; page < MAX_PAGES; page += 1) {
     const r = await rest(path, {
-      query: { limit: "1000", offset: String(offset), ...(expand ? { expand } : {}) },
+      query: {
+        limit: String(PAGE_SIZE),
+        offset: String(page * PAGE_SIZE),
+        ...(expand ? { expand } : {}),
+      },
     });
-    if (r.status !== 200 || !r.json) return null;
-    const rows = Array.isArray(r.json["elements"]) ? (r.json["elements"] as unknown[]) : [];
+    if (r.status !== 200) {
+      return { ok: false, reason: r.status === 0 ? "no_response" : "http_error", status: r.status };
+    }
+    const rows = r.json?.["elements"];
+    if (!Array.isArray(rows) || rows.length > PAGE_SIZE) {
+      return { ok: false, reason: "invalid_payload", status: r.status };
+    }
     out.push(...rows);
-    if (rows.length < 1000) break;
+    if (rows.length < PAGE_SIZE) return { ok: true, rows: out };
   }
-  return out;
+  // A full final page does not prove that the inventory ended here.
+  return { ok: false, reason: "pagination_limit", status: 200 };
 }
 
 let inventoryCache: { at: number; value: CloverInventory } | null = null;
+const lastInventoryWarning = new Map<InventoryResource | "config", number>();
 
-/** Today's Clover menu (same rules as the snapshot), or null without a REST token or when Clover does not answer. */
+function reportInventoryFailure(
+  resource: InventoryResource | "config",
+  reason: CollectionFailure["reason"] | "missing_config",
+  status: number,
+  now: number,
+): void {
+  // The existing bounded integration log is visible only to authorized admins.
+  // Do not record URLs, merchant identifiers, response bodies or credentials.
+  const previous = lastInventoryWarning.get(resource);
+  if (previous !== undefined && now - previous < 60_000) return;
+  lastInventoryWarning.set(resource, now);
+  logIntegrationEvent({
+    provider: "clover",
+    eventType: `inventory_read_${resource}_${reason}_${status}`,
+    status: "error",
+    payloadReference: "inventory-read",
+  });
+}
+
+/** Today's complete Clover menu, or null if any of the three reads is incomplete or unavailable. */
 export async function fetchLiveInventory(now = Date.now()): Promise<CloverInventory | null> {
   if (inventoryCache && now - inventoryCache.at < CACHE_MS) return inventoryCache.value;
-  if (!cloverRestToken() || !cloverMerchantId()) return null;
+  if (!cloverRestToken() || !cloverMerchantId()) {
+    reportInventoryFailure("config", "missing_config", 0, now);
+    return null;
+  }
   const [items, modifierGroups, categories] = await Promise.all([
     restAll("items", "categories,modifierGroups"),
     restAll("modifier_groups", "modifiers"),
     restAll("categories", ""),
   ]);
-  if (!items || !modifierGroups || !categories) return null;
+  for (const [resource, result] of [
+    ["items", items],
+    ["modifier_groups", modifierGroups],
+    ["categories", categories],
+  ] as const) {
+    if (!result.ok) reportInventoryFailure(resource, result.reason, result.status, now);
+  }
+  if (!items.ok || !modifierGroups.ok || !categories.ok) return null;
   const value = normalizeCloverInventory(
-    { items, modifierGroups, categories },
+    { items: items.rows, modifierGroups: modifierGroups.rows, categories: categories.rows },
     { source: "clover-api", now: new Date(now).toISOString() },
   );
   inventoryCache = { at: now, value };
@@ -95,9 +148,9 @@ let taxCache: { at: number; value: CloverTaxRate[] } | null = null;
 /** The merchant's default tax rates ("isDefault"), or null when they cannot be read. */
 export async function fetchDefaultTaxRates(now = Date.now()): Promise<CloverTaxRate[] | null> {
   if (taxCache && now - taxCache.at < CACHE_MS) return taxCache.value;
-  const rows = await restAll("tax_rates", "");
-  if (!rows) return null;
-  const value = rows.flatMap((row) => {
+  const result = await restAll("tax_rates", "");
+  if (!result.ok) return null;
+  const value = result.rows.flatMap((row) => {
     const r = (row ?? {}) as Json;
     const rate = Number(r["rate"]);
     if (r["isDefault"] !== true || !Number.isFinite(rate) || rate <= 0) return [];
@@ -241,6 +294,7 @@ export async function printCloverOrder(orderId: string): Promise<boolean> {
 export function resetCloverCachesForTests(): void {
   inventoryCache = null;
   taxCache = null;
+  lastInventoryWarning.clear();
 }
 
 export type CreateOrderResult = { ok: true; orderId: string } | { ok: false; detail: string };
