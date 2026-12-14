@@ -657,3 +657,13 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Aucun email/draft, achat, paiement, commande, reset, merge, approbation, dispatch manuel, lecture/écriture de secret, changement DNS, accès ou modification Coolify/Clover/production.
 
 **Verdict final de ce checkpoint : NO-GO / NON CERTIFIÉ 100 % LIVE.**
+
+## Successor checkpoint — BMBD — 2026-12-14 07:41 EST / 12:41:09Z (test run #558; current follow-up checkpoint 07:45 EST)
+
+- Main: `240dcb32b4be4fa8e0647c3677d8e38b7ad3116d`; push CI #490 / `49245846662` SUCCESS. Main commit is documentation-only.
+- Fresh TEST-ONLY GET probe: PR #70 head `c1922c6be592ecb75bce9c877906f466b1b2d8e8`, CI #558 / `49288416942` SUCCESS. Both apex/www health 200 but serve `2d547be0f50e200a4da926d0d208ee5696ef772a`, not current main. Mobile API 193/17/18 with online/card/interac false; Clover feed 503; /terms 404; home/menu/order/checkout 200, but titles stale English on menu/order/checkout.
+- Deploy workflow runs #491–#506 for the observed SHA are skipped; no deploy or exact-SHA post-deploy proof. Historic real credential gate #323 failed with missing-token message; current secret state unknown, value not read. GitHub connector cannot retrieve Actions secret metadata; no Coolify connector is available.
+- Drive: google-drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; no sync/read-back.
+- Next: preserve fail-closed state; authorized admin provisions app-scoped token; fix Clover auth/inventory and legal gates, verify DB/backup/rollback, then approved manual deployment + exact-SHA apex/www + Clover and /terms proof. Do not send email, purchase, pay, order, reset, sign out, read secrets, merge draft PRs or change another project.
+- Certification remaining: 100% of the 100%-LIVE release sign-off; no defensible project-wide weighted percentage exists.
+
