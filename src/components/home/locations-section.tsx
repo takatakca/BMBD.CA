@@ -227,7 +227,7 @@ export function LocationsSection() {
           {/* Mobile map lives behind a disclosure so it never eats the viewport */}
           {google.embedUrl && (
             <details className="mt-4 border border-border lg:hidden">
-              <summary className="cursor-pointer list-none px-4 py-3 text-[0.65rem] font-bold uppercase tracking-[0.25em] text-muted-foreground focus-ppp">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center px-4 py-3 text-[0.65rem] font-bold uppercase tracking-[0.25em] text-muted-foreground focus-ppp">
                 {t("Show map", "Voir la carte")}
               </summary>
               <iframe
