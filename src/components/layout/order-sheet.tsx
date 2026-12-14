@@ -58,7 +58,7 @@ export function OrderSheet() {
           <button
             onClick={closeOrderSheet}
             aria-label={t("Close", "Fermer")}
-            className="border border-border p-2 focus-ppp"
+            className="inline-flex h-11 w-11 items-center justify-center border border-border focus-ppp"
           >
             <X className="h-4 w-4" />
           </button>
@@ -122,7 +122,7 @@ export function OrderSheet() {
                     openLocationSheet();
                   }
                 }}
-                className="mt-2 flex w-full items-center gap-2 border border-dashed border-border px-4 py-2.5 text-left text-[0.62rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
+                className="mt-2 flex min-h-11 w-full items-center gap-2 border border-dashed border-border px-4 py-2.5 text-left text-[0.62rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
               >
                 <MapPin className="h-3.5 w-3.5 text-primary" />
                 <span className="truncate">
@@ -186,7 +186,7 @@ export function OrderSheet() {
                   closeOrderSheet();
                   openLocationSheet();
                 }}
-                className="mt-3 underline focus-ppp"
+                className="mt-3 inline-flex min-h-11 items-center underline focus-ppp"
               >
                 {t("Change location", "Changer de succursale", "Cambiar de sucursal")}
               </button>
