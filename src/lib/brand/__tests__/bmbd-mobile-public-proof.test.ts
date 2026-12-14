@@ -333,5 +333,4 @@ describe("BMBD public mobile viewport observation", () => {
       await rm(userDataDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 250 });
     }
   }, 90000);
-
 });
