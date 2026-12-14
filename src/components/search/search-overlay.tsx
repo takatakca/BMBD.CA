@@ -118,7 +118,7 @@ export function SearchOverlay() {
         aria-hidden
         className="red-light pointer-events-none absolute left-1/2 top-0 h-72 w-[36rem] -translate-x-1/2"
       />
-      <div className="sheet-up relative mx-auto flex w-full max-w-4xl flex-1 flex-col overflow-hidden px-4 pb-8 pt-6 sm:px-6">
+      <div className="sheet-up relative mx-auto flex w-full max-w-4xl flex-1 flex-col overflow-hidden px-4 pt-6 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6">
         <div className="flex items-center gap-3">
           <div className="flex min-w-0 flex-1 items-center gap-2 border border-border bg-card px-2 py-2 sm:gap-3 sm:px-4 sm:py-3">
             <Search className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
