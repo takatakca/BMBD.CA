@@ -371,7 +371,7 @@ describe("BMBD public mobile interaction proof", () => {
       );
 
       const productPoint =
-        "(() => { const matches = [...document.querySelectorAll('button.food-motion')].filter((button) => { const text = button.textContent || ''; return text.includes('Pepsi') && !text.includes('Diet Pepsi'); }); if (matches.length !== 1) return null; const element = matches[0]; element.scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = element.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
+        "(() => { const matches = [...document.querySelectorAll('ul.mt-3.grid button.food-motion')].filter((button) => { const text = button.textContent || ''; return text.includes('Pepsi') && !text.includes('Diet Pepsi'); }); if (matches.length !== 1) return null; const element = matches[0]; element.scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = element.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
       await tap(client, productPoint);
       await waitForValue(
         client,
