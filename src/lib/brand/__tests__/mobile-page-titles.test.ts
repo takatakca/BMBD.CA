@@ -24,9 +24,7 @@ describe("BMBD localized mobile page titles", () => {
     expect(bmbdPageTitle("/order/", "fr")).toBe(
       "Commander en ligne | Bin Molle & Bin Dure — Cueillette et livraison",
     );
-    expect(bmbdPageTitle("/", "fr")).toBe(
-      "Bin Molle & Bin Dure | Gaufres et desserts à Montréal",
-    );
+    expect(bmbdPageTitle("/", "fr")).toBe("Bin Molle & Bin Dure | Gaufres et desserts à Montréal");
     expect(bmbdPageTitle("/menu", "fr")).toBe("Menu complet | Bin Molle & Bin Dure Montréal");
     expect(bmbdPageTitle("/support", "fr")).toBeUndefined();
   });
