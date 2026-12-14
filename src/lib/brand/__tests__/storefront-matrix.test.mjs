@@ -5,6 +5,7 @@
  */
 import { createHash } from "node:crypto";
 import { resolve4 } from "node:dns/promises";
+import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 
 const names = {
@@ -203,6 +204,136 @@ it("fingerprints complete business fields and rejects incomplete or inconsistent
   expect(catalogFingerprint({ items: [a] }).reason).toBe("missing-arrays");
 });
 
+const bmbdHosts = ["bmbd.ca", "www.bmbd.ca"];
+const snapshot = JSON.parse(readFileSync("src/data/clover/inventory.snapshot.json", "utf8"));
+const retiredIds = new Set(["6W5G1JHJB5P8P", "XKXMJ1EQ0XT9T"]);
+const cakeIds = ["gateau-entier-au-choix", "cheesecake-entier-au-choix"];
+
+function cakeFacts(data) {
+  if (!Array.isArray(data?.items)) return null;
+  return cakeIds.map((id) => {
+    const rows = data.items.filter((item) => item?.id === id);
+    if (rows.length !== 1) return { id, matches: rows.length };
+    const item = rows[0];
+    return {
+      id,
+      matches: 1,
+      price: validPrice(item.price) ? item.price : null,
+      orderable: bool(item.orderable),
+      groups: size(item.modifierGroups),
+    };
+  });
+}
+
+function menuFacts(html) {
+  const text = clean(html);
+  const title = clean(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
+  const heading = clean(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "");
+  const count = text.match(
+    /\b(\d+)\s+(?:catégories|categories|categorías)\s*·\s*(\d+)\s+(?:produits|products|productos)\b/i,
+  );
+  return {
+    title: title.slice(0, 180) || null,
+    heading: heading.slice(0, 180) || null,
+    categories: count ? Number(count[1]) : null,
+    displayedProducts: count ? Number(count[2]) : null,
+  };
+}
+
+// Same allowances as the reviewed CD candidate: two explicitly retired,
+// unavailable entries only. Compare all normalized fields, not just counts.
+function normalizeInventory(value) {
+  if (Array.isArray(value)) {
+    const values = value.map(normalizeInventory);
+    if (values.length && values.every((v) => v && typeof v.id === "string")) {
+      return values.sort(byId);
+    }
+    if (values.every((v) => typeof v === "string")) return values.sort();
+    return values;
+  }
+  if (value && typeof value === "object") {
+    const keys = Object.keys(value).filter((k) => !["generatedAt", "source"].includes(k));
+    return Object.fromEntries(keys.sort().map((k) => [k, normalizeInventory(value[k])]));
+  }
+  return value;
+}
+
+function compareMerchant(feed, expected = snapshot) {
+  const sections = ["items", "categories", "modifierGroups"];
+  const results = {};
+  for (const section of sections) {
+    const live = feed?.[section];
+    const reference = expected?.[section];
+    if (!Array.isArray(live) || !Array.isArray(reference)) {
+      results[section] = { valid: false, reason: "missing-array" };
+      continue;
+    }
+    const unique = (rows) =>
+      rows.every((row) => validId(row?.id)) && new Set(rows.map((r) => r.id)).size === rows.length;
+    if (!unique(live) || !unique(reference)) {
+      results[section] = { valid: false, reason: "invalid-or-duplicate-id" };
+      continue;
+    }
+    if (
+      section === "items" &&
+      [...retiredIds].some((id) => reference.find((r) => r.id === id)?.available !== false)
+    ) {
+      results[section] = { valid: false, reason: "invalid-retired-reference" };
+      continue;
+    }
+    const wanted =
+      section === "items" ? reference.filter((r) => !retiredIds.has(r.id)) : reference;
+    const liveIds = new Set(live.map((r) => r.id));
+    const wantedIds = new Set(wanted.map((r) => r.id));
+    const missing = wanted.filter((r) => !liveIds.has(r.id)).length;
+    const unexpected = live.filter((r) => !wantedIds.has(r.id)).length;
+    const equal =
+      JSON.stringify(normalizeInventory(live)) === JSON.stringify(normalizeInventory(wanted));
+    results[section] = {
+      valid: true,
+      equal,
+      expected: wanted.length,
+      actual: live.length,
+      missing,
+      unexpected,
+    };
+  }
+  return {
+    match: sections.every((section) => results[section].valid && results[section].equal),
+    sections: results,
+  };
+}
+
+it("checks the exact merchant snapshot separately from public menu counts", () => {
+  const feed = {
+    ...snapshot,
+    items: snapshot.items.filter((r) => !retiredIds.has(r.id)).reverse(),
+    categories: [...snapshot.categories].reverse(),
+    modifierGroups: [...snapshot.modifierGroups].reverse(),
+  };
+  expect(compareMerchant(feed).match).toBe(true);
+  const item = feed.items[0];
+  expect(
+    compareMerchant({ ...feed, items: [{ ...item, price: item.price + 1 }, ...feed.items.slice(1)] })
+      .match,
+  ).toBe(false);
+  expect(compareMerchant({ ...feed, items: feed.items.slice(1) }).sections.items.missing).toBe(1);
+  expect(compareMerchant({ ...feed, items: [...feed.items, item] }).sections.items.valid).toBe(
+    false,
+  );
+  expect(compareMerchant({ ...feed, modifierGroups: null }).match).toBe(false);
+  expect(cakeFacts({ items: [] })).toEqual(cakeIds.map((id) => ({ id, matches: 0 })));
+  expect(cakeFacts(null)).toBeNull();
+  const html =
+    "<title>Menu</title><h1>Bin Molle &amp; Bin Dure</h1><p>17 catégories · 196 produits</p>";
+  expect(menuFacts(html)).toEqual({
+    title: "Menu",
+    heading: "Bin Molle & Bin Dure",
+    categories: 17,
+    displayedProducts: 196,
+  });
+});
+
 async function get(host, path) {
   try {
     const res = await fetch("https://" + host + path, {
@@ -241,6 +372,7 @@ async function observe([host, brand]) {
     } else if (path === "/api/mobile/v1/catalog") {
       row.items = size(data?.items);
       row.categories = size(data?.categories);
+      if (bmbdHosts.includes(host)) row.wholeCakeOptions = cakeFacts(data);
       row.catalogFingerprint =
         status === 200 ? catalogFingerprint(data) : { valid: false, reason: "http-unavailable" };
       row.checkout = ["onlineOrdering", "card", "interac"].map((field) =>
@@ -252,7 +384,10 @@ async function observe([host, brand]) {
         row.nameInHtmlText = key(text).includes(key(names[brand]));
         row.homeCount = text.match(/\b(\d{2,3})\s+(?:articles|items)\b/i)?.[1] ?? null;
       }
-      if (path === "/menu") row.menuPrice = /434[.,]88/.test(text);
+      if (path === "/menu") {
+        row.menuPrice = /434[.,]88/.test(text);
+        if (bmbdHosts.includes(host)) row.menuHeader = menuFacts(html);
+      }
       if (brand !== "bmbd" && /\bBMBD\b/i.test(text)) (row.bmbdText ??= []).push(path);
       if (brand !== "ppp" && /\bPPP (Pizzeria|Direct)\b/i.test(text))
         (row.pppText ??= []).push(path);
@@ -273,7 +408,8 @@ async function inventory(host, pass) {
     : null;
   const at = new Date().toISOString();
   const ms = Date.now() - started;
-  console.log("MENU_FEED " + JSON.stringify({ host, pass, at, ms, http, counts, digest }));
+  const parity = bmbdHosts.includes(host) && http === 200 ? compareMerchant(feed) : null;
+  console.log("MENU_FEED " + JSON.stringify({ host, pass, at, ms, http, counts, digest, parity }));
 }
 
 it("observes every approved storefront and checks undelegated aliases via DNS only", async () => {
