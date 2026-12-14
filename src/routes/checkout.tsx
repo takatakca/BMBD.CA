@@ -380,7 +380,7 @@ function CheckoutPage() {
       <main className="mx-auto max-w-6xl px-4 pt-20 pb-36 sm:px-6 lg:pt-28 lg:pb-24">
         <Link
           to="/order"
-          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+          className="inline-flex min-h-11 items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           {t("Back to menu", "Retour au menu", "Volver al menú")}
@@ -547,7 +547,7 @@ function CheckoutPage() {
                   {accountsAvailable && !customer && (
                     <Link
                       to="/account/sign-in"
-                      className="text-xs uppercase tracking-widest text-muted-foreground underline-offset-4 hover:underline focus-ppp"
+                      className="inline-flex min-h-11 items-center text-xs uppercase tracking-widest text-muted-foreground underline-offset-4 hover:underline focus-ppp"
                     >
                       {t(
                         "Have an account? Sign in",
@@ -572,7 +572,7 @@ function CheckoutPage() {
                     </span>
                     <a
                       href="/auth/signout?next=/checkout"
-                      className="text-xs uppercase tracking-widest text-muted-foreground underline-offset-4 hover:underline focus-ppp"
+                      className="inline-flex min-h-11 items-center text-xs uppercase tracking-widest text-muted-foreground underline-offset-4 hover:underline focus-ppp"
                     >
                       {t("Sign out", "Se déconnecter", "Salir")}
                     </a>
@@ -785,7 +785,7 @@ function CheckoutPage() {
               {location?.links.phoneOrderNumber && (
                 <a
                   href={`tel:${location.links.phoneOrderNumber}`}
-                  className="mt-3 flex items-center justify-center gap-2 px-4 py-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+                  className="mt-3 flex min-h-11 items-center justify-center gap-2 px-4 py-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
                 >
                   <Phone className="h-3.5 w-3.5 text-primary" />
                   {t(
