@@ -1,3 +1,86 @@
+## PPP franchise clones — successor finalization audit (2026-12-14)
+
+**Scope:** content, media, menus, admin management, brand isolation and deployment evidence across the PPP/Quadro 18-franchise fleet. This is a documentation-only checkpoint on branch `docs/ppp-clones-finalization-20261214`, based on BMBD main `fea42c0d65ad962fe8734bd994b183201f8bbcb3`. It is deliberately NOT merged to main: the current main CI has a lint failure and no owner-approved release was available. No application code, visual UI, DNS, Coolify configuration, secret, account, merchant, payment, order, email or production data was changed.
+
+### Source-of-truth reconciliation
+
+- `takatakca/BMBD.CA` is the current shared multi-brand runtime repository explicitly identified by `POPOULET.CA/README.md` and `POPOULET.CA/LIVE-STATUS-2026-12-14.md` as the source serving `popoulet.ca`. Do not deploy the POPOULET documentation repository as the runtime.
+- `takatakca/pppmtl` is the PPP application/template and contains the franchise configuration/history. Its README/docs describe a shared franchise application, but the Po Poulet production handover explicitly identifies BMBD.CA as the actual shared runtime. Treat BMBD as the current production-source candidate; do not overwrite it with the older PPP tree.
+- `takatakca/BOLON.CA` is a separate Café Bolon app clone (TanStack Start/React/Vite/Clover/PostgreSQL), not a metadata-only repo.
+- `takatakca/deli-aden-online` is a separate Deli Aden app with its own menu/customer/order code and extensive admin routes.
+- Brand repos vary: several are documentation-only; O'Crêpe, Nutrition Shake and Pizza Inntime have static/site code; Café Bolon and Deli Aden have full app code. Repo existence is not proof of a deployed storefront.
+
+### Exact main snapshots — 18 repositories / 18 franchise records
+
+| Franchise | Repository | main SHA | Observed repository role |
+|---|---|---|---|
+| PPP Pizzeria | `pppmtl` | `c7e740d319d35094b2c2a1bf31846f14b2ca836c` | PPP app/template; 72-location overlay; CI green |
+| Po Poulet | `POPOULET.CA` | `adc59b6ad145de4232079769395d67eb41a6e9dd` | Brand docs; production runtime is BMBD |
+| OOEUF déjeuner | `OOEUF.CA` | `1d12d0b73f9d42d66493e1827f8a72277ba74654` | Brand docs |
+| Pi Pita | `PIPITA.CA` | `32bcdaa9dad7fff7b8e5af17aa933c87200bf9d2` | Brand docs |
+| Viennoise / Gâteaux Montréal | `VIENNOISE.CA` | `9bae5c4c23a362141e3e88456ab7eea32a59bc90` | Brand docs; open P0 vhost/tenant issue |
+| BMBD | `BMBD.CA` | `fea42c0d65ad962fe8734bd994b183201f8bbcb3` | Shared multi-brand runtime source |
+| Taco Montréal | `TACOMONTREAL.CA` | `b5ab6edbfebfeab904ab5f062cef05a818d7c02e` | Brand docs; clone PR open |
+| O'Crêpe | `OCREPE.CA` | `1cc9985a69431cb79a7434d3bef78f2de393fbc7` | Static React/Vite site; no admin route/media files in tree |
+| Nutrition Shake | `NUTRISHAKE.CA` | `2e51347286421a88886fd4dd450d793a8cafa49a` | Static catalogue site; schema for future ordering; no admin route/media files in tree |
+| Café Bolon | `BOLON.CA` | `10e475be8f06959cbf3a546385d4b4cb3fc59e99` | Full PPP-derived app clone; CI run `49016247667` SUCCESS |
+| Mythos & Go | `MYTHOS2GO.CA` | `d2cd3c8f70067b0c978f1ef9c0d8fb45d2a8d8b0` | Brand docs; clone PR open |
+| Délices d'Aden | `deli-aden-online` | `a1062a0431fd315cd8b65de81e01d2a545ab46cf` | Separate app; 240 paths; menu/cart/customer and admin board/menu/inventory/kitchen/settings routes |
+| Pizza Inntime | `INNTIME.CA` | `16820b857f63a83523f9ff3ddc5e425f7f6462ae` | Static site/data repo; clone PR open |
+| Pita Libanais | `pitalibanais.ca` | `9b25bc27db4a623df35bf5b8526d9b40a192f105` | Brand docs; clone PR open |
+| Poulet Express | `POULETEXPRESS.CA` | `5e648a47cc6de002e43697f433f18e0cccf289de` | Brand docs/content calendar |
+| Pizza Algérie | `PIZZAALGERIE.CA` | `d7502ea55b0e94a069f3f01abba31d3a683f0c5a` | Two-file company/brand info repo; README says domain not purchased |
+| Place Afrique | `PLACEDAFRIQUE.CA` | `4bc1d1a181b8cedffecd128e56391ecaf29ab28c` | Brand docs |
+| Déjeuner Montréal | `DEJETDINNER.CA` | `a96e4ba269dcf25e62f5ae92e88fefe5c7b5d239` | Two-file documentation repo |
+
+### Content, menu and media model — BMBD shared app
+
+- Brand configuration: `src/config/brands.ts`; host resolution and brand presentation are code/config driven. Menu selections are per brand and use Clover item IDs; `src/config/clover-item-map.ts` maps those IDs.
+- Menu/catalogue: `src/data/menu.ts`, `src/data/bmbd-v3.ts`, `src/data/catalog.generated.ts`, `src/data/collections.generated.ts`, `src/data/clover/overlay.ts` and `src/data/clover/inventory.snapshot.json`. This is repository/generated-file based, not an editable content CMS.
+- Media: current BMBD tree contains 364 public image assets, including 354 files under `public/menu/clover/`; `src/data/clover/photos.generated.ts` is generated from real Clover photo files. PPP template tree has 340 Clover menu image files. `src/data/menu.ts` still contains empty image placeholders for nine general image slots; official per-brand image completion is not established.
+- 72 shopping-centre overlay: PPP main includes `src/data/locations-72.json`, `src/config/locations-72.ts` and a locations section; documented count is 67 displayed addresses and 5 future locations without invented addresses. BMBD has the equivalent overlay and a commit explicitly says it is already the advanced shared clone; do not overwrite its app tree with PPP.
+- Content/menu/media are static or generated source files. No verified admin UI/API exists to CRUD brand copy, menu items, prices, categories, image assets, upload media, or publish content.
+
+### Admin, auth, permissions and isolation
+
+- BMBD admin route inventory is exactly `/admin/sign-in`, `/admin/orders`, `/admin/dispatch`, `/admin/interac`, `/admin/integrations`. No `/admin/menu`, `/admin/media`, `/admin/brands` or content-upload route was found in the current source tree.
+- `src/lib/security/admin.server.ts` implements a temporary server-only bootstrap credential and signed HMAC session cookie (8-hour lifetime, HttpOnly, Secure in production, SameSite strict); `requireAdmin()` protects admin server operations. The code itself says replace the bootstrap with TAKATAK Auth roles. No owner/editor/menu-manager/media-manager role matrix or brand-scoped content permissions are evidenced.
+- Database migrations `db/migrations/0001_ppp_orders.sql` through `0004_ppp_integration_tokens.sql` cover order/payment/fulfillment/integration persistence, not a content/media CMS. CI's PostgreSQL job successfully applied schema, created a limited test role and passed tenant isolation / atomic-payment / fenced-worker tests on ephemeral PostgreSQL. This is not production DB/backup/restore proof.
+- Brand host routing and location allowlists/tests exist, but current configuration reconciliation remains necessary. BMBD `BrandId` includes `cubafood` and a `pouletpoulet` alias/domain; the official 18-franchise Company Information list instead names Délices d'Aden and Poulet Express. Reconcile the canonical 18 list against `src/config/brands.ts`, aliases and per-brand domains before claiming complete isolation. The official Pizza Algérie README says `pizzaalgerie.ca` is not yet purchased, while the shared app maps its current public subdomain under `on2go.ca`.
+
+### CI, deployment, PRs and issues
+
+- BMBD main `fea42c0d65ad962fe8734bd994b183201f8bbcb3`: CI run `49422519231` FAILED. Server build and TypeScript passed; PostgreSQL schema/tenant-isolation job passed. Lint failed one Prettier error at `src/lib/brand/__tests__/canonical-on2go.test.ts:49`; application tests and offline deployment-safety tests were skipped. Main is reported `protected=false`.
+- PPP main `c7e740d319d35094b2c2a1bf31846f14b2ca836c`: CI run `49422683699` SUCCESS; Coolify diagnostic `49422683798` SUCCESS. This is source/CI evidence, not proof PPP is the current production runtime.
+- Bolon main `10e475be8f06959cbf3a546385d4b4cb3fc59e99`: CI run `49016247667` SUCCESS. Its open issue #3 still requests exact-SHA LIVE certification.
+- BMBD has 22 open PRs (#34, #36, #50, #52–#53, #61–#77) and open issue #20, “P0 — Autoriser le déploiement Coolify BMBD puis certifier le LIVE.” Key clone issues include #77 O'Crêpe demo removal, #76 Po Poulet sitemap isolation, #53 Pi Pita host-brand checkout metadata, #52 Café Bolon legal/name routing and mobile/metadata drafts #62–#74. No PR was merged in this audit.
+- PPPMTL has 18 open PRs (#45, #79, #83–#85, #88–#95, #97–#102, #105) and open issue #37. These include checkout/location guards, multilingual franchise behavior, Clover availability, Loi 25 and LIVE proof drafts.
+- Clone overlay PRs found: POPOULET.CA #3, OOEUF.CA #3, pitalibanais.ca #3, INNTIME.CA #5, TACOMONTREAL.CA #5 and MYTHOS2GO.CA #2. They remain open; no merge/deploy was performed. Other open issues include VIENNOISE.CA #2/#3, TACOMONTREAL.CA #3, PIZZAALGERIE.CA #3 and deli-aden-online #2/#3/#4/#10.
+
+### LIVE vs source vs documentation
+
+- The latest Drive surveillance note at 18:29 EST reports BMBD production on `3eb25f2b7e9f68342f9fd2d461a626fcfd32b02d` across the checked hosts, but deep health was HTTP 503 “degraded”, `tablesReady=false`, `reason=query_failed`, and production certification remained 0/6. This predates current BMBD main `fea42c0d...` and current PPP main `c7e740d...`.
+- Direct HTTP reads of `/healthz` on bmbd.ca, popoulet.ca, pppmtl.com and bolon.ca were inaccessible through this session's web reader. Therefore current deployed SHA, exact host-to-runtime mapping, live media/menu parity and Coolify native deployment state are **UNVERIFIED**. Do not treat the 18:29 historical runtime snapshot as current proof.
+- No exact current-SHA Coolify release proof, production PostgreSQL readiness, backup/restore evidence, Clover durable order/payment proof, signed webhook/replay proof, refund proof, exactly-once print/recovery proof or delivered SMTP proof was established here.
+
+### Completion / blockers / owners
+
+- Repository inventory and main SHA identification: 100% (18/18).
+- Shared BMBD/PPP content-menu-media source audit: 100% of the identified primary source paths inspected; implementation is static/config-generated rather than admin-editable.
+- Brand identity and clone mapping: 70% verified; canonical mismatch remains (CubaFood/Poulet Poulet vs official Délices d'Aden/Poulet Express, plus unpurchased domains/subdomain aliases).
+- Media inventory: 100% file-count inventory for BMBD/PPP; per-brand official-photo approval/completeness not certified.
+- Admin CRUD for brand/content/menu/media: 0% evidenced in BMBD; no verified upload or publishing controls.
+- Auth/permissions: 60% source implementation (temporary single-admin session exists); TAKATAK Auth and role/brand-scoped permissions are not integrated.
+- DB/isolation: 70% source/CI evidence (order schema and ephemeral PostgreSQL tenant tests); production DB, CMS schema and backup/restore remain unverified.
+- CI: BMBD current main 0% green at exact HEAD due lint; PPP main and Bolon exact observed runs green.
+- Deployment/LIVE: 0% current exact-SHA proof for this audit; prior 18:29 report is historical and degraded.
+- Overall project completion: no approved weighted acceptance model exists; do not invent a single 100% or completion score.
+
+**Owner/operator blockers:** Matt/admin must authorize the release path and reconcile the official 18-brand list/domains; authorized operator must provide a redacted read-only Coolify resource/image/SHA/events/readiness/rollback snapshot and read-only production PostgreSQL readiness/backup evidence; Workspace admin must retain Drive access; engineering must fix the exact Prettier lint error, reconcile clone PRs and implement approved CMS/admin CRUD with TAKATAK Auth roles before content/media can be managed safely.
+
+**Successor instruction:** Continue from BMBD.CA main `fea42c0d...` and PPPMTL main `c7e740d...`; first re-read this WORKLOG entry and Drive PPP handover, verify latest main heads/CI/PRs/issues, resolve the brand registry against the official 18-franchise master, inspect the exact current Coolify/live SHA and PostgreSQL readiness read-only, then propose a tenant/brand-scoped content/menu/media CMS and role matrix. Do not merge clone PRs, deploy, restart, alter DNS/secrets, edit Clover, create orders/payments, send email, or change visual output without Matt's explicit approval.
+
+
 ## Mise à jour post-fusion et gate LIVE — 2026-12-12 (ChatGPT)
 
 **Fusion :** PR #51 fusionnée, merge commit `018b120dbccfb715d2624807d9859f2361b704ff`; PR #51 fermée/merged=true. La CI post-fusion main run `49013699681` (#277) est COMPLETED/SUCCESS, 2/2 : qualité/build/typecheck/lint/tests/garde-fous Coolify hors ligne et PostgreSQL 16/migrations/isolation/commandes durables.
