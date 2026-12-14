@@ -5,34 +5,41 @@ import { canonicalUrl } from "@/config/site";
 import {
   BMBD_TERMS_MANIFEST,
   isBmbdTermsManifestStructurallyApproved,
+  verifyBmbdTermsManifest,
   type ApprovedBmbdTermsManifest,
 } from "@/lib/legal/bmbd-terms-manifest";
 
-const approvedTerms = isBmbdTermsManifestStructurallyApproved(BMBD_TERMS_MANIFEST)
-  ? BMBD_TERMS_MANIFEST
-  : null;
-
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: [
-      { title: "Conditions d’utilisation — Bin Molle & Bin Dure" },
-      {
-        name: "description",
-        content: approvedTerms
-          ? `Version ${approvedTerms.version} — entrée en vigueur ${approvedTerms.effectiveAt}.`
-          : "Brouillon interne des rubriques à valider avant la publication des conditions d’utilisation de Bin Molle & Bin Dure.",
-      },
-      { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Conditions d’utilisation — Bin Molle & Bin Dure" },
-      {
-        property: "og:description",
-        content: approvedTerms
-          ? `Conditions d’utilisation version ${approvedTerms.version} — Bin Molle & Bin Dure.`
-          : "Brouillon interne non approuvé. Ne constitue pas des conditions applicables.",
-      },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/terms") }],
-  }),
+  loader: async () => {
+    if (!isBmbdTermsManifestStructurallyApproved(BMBD_TERMS_MANIFEST)) {
+      return { approvedTerms: null };
+    }
+    const verified = await verifyBmbdTermsManifest(BMBD_TERMS_MANIFEST);
+    return { approvedTerms: verified ? BMBD_TERMS_MANIFEST : null };
+  },
+  head: ({ loaderData }) => {
+    const approvedTerms = loaderData?.approvedTerms ?? null;
+    return {
+      meta: [
+        { title: "Conditions d’utilisation — Bin Molle & Bin Dure" },
+        {
+          name: "description",
+          content: approvedTerms
+            ? `Version ${approvedTerms.version} — entrée en vigueur ${approvedTerms.effectiveAt}.`
+            : "Brouillon interne des rubriques à valider avant la publication des conditions d’utilisation de Bin Molle & Bin Dure.",
+        },
+        { name: "robots", content: "noindex, nofollow" },
+        { property: "og:title", content: "Conditions d’utilisation — Bin Molle & Bin Dure" },
+        {
+          property: "og:description",
+          content: approvedTerms
+            ? `Conditions d’utilisation version ${approvedTerms.version} — Bin Molle & Bin Dure.`
+            : "Brouillon interne non approuvé. Ne constitue pas des conditions applicables.",
+        },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/terms") }],
+    };
+  },
   component: TermsPage,
 });
 
@@ -45,6 +52,7 @@ export const Route = createFileRoute("/terms")({
  */
 function TermsPage() {
   const brand = useBrand();
+  const { approvedTerms } = Route.useLoaderData();
 
   if (brand.id !== "bmbd") {
     return (
