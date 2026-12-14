@@ -214,7 +214,7 @@ async function waitForDevToolsPort(
   while (Date.now() < deadline) {
     try {
       const contents = await readFile(portFile, "utf8");
-      const port = Number(contents.split(/\\r?\\n/)[0]);
+      const port = Number(contents.split(/\r?\n/)[0]);
       if (Number.isInteger(port) && port > 0) return port;
     } catch (error) {
       lastError = error;
