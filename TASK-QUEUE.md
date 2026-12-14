@@ -558,3 +558,26 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 ### P2 — après backend et validation
 8. Rewards/cartes-cadeaux/traiteur/ramassage planifié seulement après backend, règles, conditions, capacité et consentements approuvés.
 9. Domaine aliases .ca et fuites Place Afrique/Po Poulet restent tâches multi-marques séparées.
+
+
+## BMBD — file actualisée après contrôle public — 14 décembre 2026 (06:06–06:07 UTC)
+
+### P0 — publication / intégrations
+1. Main `de49859ff134013be00147c92ac01e9a49c52c7f` CI #396 SUCCESS; Deploy #49224487957 SKIPPED. Le SHA public apex + www est encore `2d547be0f50e200a4da926d0d208ee5696ef772a`, pas le dernier code applicatif fusionné `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`. Pas de certification LIVE.
+2. PR #61 reste Draft, 14 ahead / 3 behind, CI #398 SUCCESS. Faire la revue indépendante, synchroniser après décision, puis seulement envisager une release manuelle après attestations pré-vol; main conserve l'ancien workflow automatique. Aucun dispatch/merge/déploiement.
+3. Administrateur : provisionner un credential Coolify strictement limité à l'application BMBD `td7hwku7bjyfq5gb82fotapc`. Sa présence actuelle est inconnue; le dernier contrôle actif historique échouait au credential gate. Ne jamais lire, copier ou consigner la valeur.
+4. Opérateur : pré-vol read-only de l'application Coolify, image/digest, PostgreSQL, migrations, backup, restauration isolée et rollback. Aucun appel Coolify effectué dans la dernière passe.
+5. Marchand / administrateur Clover : rétablir `/api/public/clover-menu` (HTTP 503 observé) et obtenir items/categories/modifier_groups HTTP 200; valider IDs, prix, options obligatoires et parité complète. Ne pas créer de nouveaux articles ou groupes sans preuve marchande.
+6. Ne pas certifier le catalogue mobile à partir du JSON tronqué (1 000 000 / 1 162 594 caractères). Réconcilier 193 annoncés sur l'accueil, 196 sur /menu et le payload API complet; vérifier onlineOrdering/card/interac avant toute affirmation checkout.
+
+### P1 — légal / marque / parcours
+7. Obtenir conditions FR/EN approuvées, délégation Loi 25, inventaire des collectes/tiers et EFVP avant de publier `/terms` (HTTP 404).
+8. Vérifier les boutons EN/ES : les routes directes `/en` et `/es` sont 404, mais les boutons n'ont pas été testés.
+9. Arbitrer l'écart homepage : description SEO desserts vs hero visible poulet/pizza/poutine, alors que la fiche maître décrit BMBD comme crèmerie. Aucun changement visuel sans approbation par item.
+10. Rewards et achat/envoi de cartes-cadeaux restent désactivés; ne pas les activer avant backend, règles, conditions et paiements réellement prêts.
+11. Confirmer 6280 vs ancienne référence 6284 auprès du marchand avant toute modification d'adresse.
+
+### PR de métadonnées existantes — ne pas dupliquer
+- #62 menu/commande : Draft, CI #49223648740 SUCCESS.
+- #63 succursales/récompenses/cartes-cadeaux : Draft, CI #49224579883 SUCCESS.
+- Les deux sont des changements de métadonnées seulement, sans activation de fonctionnalités ni déploiement.
