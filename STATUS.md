@@ -483,3 +483,27 @@ Dockerfile exact-SHA déjà correct; runbook corrigé et test de régression ajo
 
 ## Correction de référence GitHub — après miroir des notes
 Le SHA `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27` est le dernier SHA applicatif fusionné et testé par le CD #323; il demeure le candidat applicatif non déployé. Le commit `bfbb6a1cb9a03b4452616ba97f11e3cec0b93ed1` est un commit documentation-only de miroir des notes sur main, sans changement applicatif ni déploiement. Ne pas interpréter c392a comme la tête Git main après le commit documentaire.
+
+
+## BMBD — continuation / contrôle de finalisation — 14 décembre 2026
+
+**VERDICT : NON CERTIFIÉ 100 % LIVE / NO-GO production.**
+
+- Dépôt : `takatakca/BMBD.CA`, branche `main` = `718baf0afe18f3f9d93be12ad70061378272fc2c` (documentation-only). Dernier SHA applicatif fusionné connu : `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`; il n'est pas prouvé en production.
+- CI main #386 / run [49213401948](https://github.com/takatakca/BMBD.CA/actions/runs/49213401948) : SUCCESS. Deploy #330 / run [49219737482](https://github.com/takatakca/BMBD.CA/actions/runs/49219737482) : SKIPPED; aucun déploiement. Le dernier CD applicatif #323 / run [49212454408](https://github.com/takatakca/BMBD.CA/actions/runs/49212454408) a échoué au credential gate avec `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` La présence actuelle du secret n'a pas été vérifiée; sa valeur n'a jamais été lue.
+- PR [#61](https://github.com/takatakca/BMBD.CA/pull/61) : OPEN / DRAFT / non fusionnée / mergeable=true, HEAD `3e8a8315ca657547cdb0cd913c681e565750d282`, base main `718baf0...`; aucune review enregistrée. CI #391 / run [49219651878](https://github.com/takatakca/BMBD.CA/actions/runs/49219651878) : SUCCESS, 2/2 jobs. Le dernier commit PR ne change que le test `scripts/test_bmbd_deploy.py`; il ne crée pas la route légale et ne déploie rien.
+- Le workflow de release manuel existe seulement dans la PR #61 non fusionnée. Il exige le SHA exact de main, la CI push réussie, les confirmations pré-vol Coolify/DB/backup/restore/rollback, l'approbation légale FR/EN/Loi 25/EFVP et une confirmation explicite de release. Son pré-vol exige aussi un feed Clover complet (items/categories/modifierGroups) et le checkout mobile `onlineOrdering=true` / `card=true` avant toute écriture Coolify.
+- Contrôle du code sur HEAD PR #61 : aucun fichier de route `terms` dans `src/routes`, aucune entrée correspondante dans `src/routeTree.gen.ts`. Le workflow vérifie la présence de `createFileRoute("/terms")` dans le candidat; le candidat actuel échoue donc aussi à ce contrôle. Les textes légaux FR/EN approuvés et les pièces Loi 25/EFVP ne sont pas fournis.
+- Production publique : `https://bmbd.ca/` et `/menu` sont lisibles. La page d'accueil annonce 193 articles; `/menu` affiche 17 catégories / 196 produits. Rewards indiquées en préparation; l'achat en ligne de cartes-cadeaux est indisponible. Ces pages ne prouvent ni la santé API, ni le feed Clover, ni le checkout, ni la parité.
+- Les GET bruts de `/healthz`, `/api/public/clover-menu` et `/terms` n'ont pas pu être remesurés dans cette passe (lecteur web inaccessible; curl runtime DNS exit 6 / HTTP 000, qui n'est pas un statut HTTP serveur). Dernière preuve HTTP brute conservée dans le journal à 00 h 09 HNE : apex/www `/healthz` 200 mais ancien SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`; Clover 503; `/terms` 404. Ne pas présenter ces anciens codes comme une mesure fraîche.
+- Aucun avis/review opérationnel n'est apparu : PR #61 sans review; aucun workflow_dispatch de release; aucun déploiement.
+
+### Blocages et suite exacte
+1. Administrateur GitHub : provisionner directement un secret Coolify limité à l'application BMBD `td7hwku7bjyfq5gb82fotapc`; ne jamais lire, demander ou consigner sa valeur.
+2. Opérateur Coolify autorisé : confirmer l'application, image/digest, variables runtime (présence booléenne seulement), PostgreSQL/migrations, sauvegarde, restauration isolée et rollback.
+3. Admin/marchand Clover : rétablir items/categories/modifier_groups à HTTP 200, vérifier inventaire et parité complète; confirmer groupes/options/prix des deux gâteaux, adresse 6280 vs ancienne référence 6284 et succursales. Aucune commande ni paiement de test.
+4. Propriétaire/responsable vie privée : fournir et approuver les conditions FR/EN, délégation Loi 25, inventaire des collectes/tiers/durées et EFVP; ajouter ensuite la route `/terms` au code avec contenu approuvé.
+5. Faire revoir et approuver la PR #61; après les prérequis et une autorisation explicite de release, exécuter le workflow manuel sur le SHA exact de main, puis prouver apex/www, SHA complet, health, Clover 200 + parité, catalogue mobile, checkout et `/terms`. Arrêter avant toute soumission de commande.
+6. Rewards, cartes-cadeaux, checkout/paiement et validation mobile réelle restent non certifiés.
+
+Aucun merge/fermeture/review, déploiement, rerun manuel, migration, lecture/modification de secret, mutation DNS/Coolify/Clover, commande, achat, paiement, reset, courriel ou envoi externe effectué dans cette continuation. Les seules écritures de cette passe sont les notes GitHub et Drive.

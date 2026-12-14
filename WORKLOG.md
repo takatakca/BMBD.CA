@@ -729,3 +729,17 @@ Les pages ci-dessous ont été récupérées par le lecteur Web durant ce contr�
 5. Contrôle de production #322 et #323 : les deux échouent au credential gate Coolify; aucun PATCH/POST Coolify, sync ou queue. #323 prouve aussi que le health public sert encore `2d547be0...`, pas `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`.
 6. Sonde publique GET-only #379 / 49210321320 : health apex/www 200, Clover 503, /terms 404, catalogue 193/17, flags checkout false, menu 17/196, deux gâteaux avec zéro groupe dans la projection publique. Aucune commande/paiement.
 7. Aucune correction autonome ne peut rendre le site LIVE sans provisioning admin Coolify et rétablissement Clover. Les prochains gestes sont listés dans TASK-QUEUE et HANDOFF.
+
+
+## BMBD — WORKLOG continuation / vérification PR #61 — 14 décembre 2026
+
+- Relu le journal Drive BMBD et le checkpoint GitHub issue #20 avant toute action; confirmé le dépôt `takatakca/BMBD.CA` et la branche `main`.
+- Vérifié main `718baf0afe18f3f9d93be12ad70061378272fc2c` (notes-only), CI push #386 SUCCESS 2/2, dernier code applicatif fusionné connu `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`. Deploy #330 / 49219737482 = SKIPPED; CD applicatif #323 / 49212454408 = FAILED au credential gate avec le message exact de secret Coolify manquant. Présence actuelle du secret non vérifiée.
+- Recontrôlé PR #61 : OPEN/DRAFT, non fusionnée, HEAD `3e8a8315ca657547cdb0cd913c681e565750d282`, base `718baf0...`, aucune review; CI #391 / 49219651878 SUCCESS 2/2. Le dernier commit ne modifie que le test de déploiement. Aucune approbation opérationnelle n'est apparue.
+- Lu le workflow de release manuel sur la branche PR #61 et la liste des routes : le workflow exige pré-vol Coolify/DB/backup/restore/rollback, documents légaux approuvés, Clover complet et checkout mobile actif avant toute écriture Coolify; il vérifie une route candidate `/terms`, absente de `src/routes` et de `src/routeTree.gen.ts`. Le workflow n'est pas sur main tant que la PR reste Draft/non fusionnée.
+- Contrôle public en lecture seule : accueil BMBD accessible (193 articles annoncés); `/menu` accessible (17 catégories / 196 produits). Rewards en préparation et achat en ligne des cartes-cadeaux indisponible. Ces lectures ne prouvent pas Clover/checkout.
+- Tentatives de lecture publique de `/healthz`, `/api/public/clover-menu` et `/terms` non concluantes dans cette passe : lecteur web inaccessible; curl runtime DNS exit 6 / HTTP 000. Dernière preuve HTTP brute antérieure au journal, 00 h 09 HNE : health 200 sur ancien SHA `2d547be0...`, Clover 503, `/terms` 404; état non remesuré.
+- Aucun changement applicatif, aucun merge/review, aucun dispatch, aucun déploiement, aucun rerun manuel, aucun secret lu/modifié, aucune migration, mutation DNS/Coolify/Clover, commande, achat, paiement, reset, courriel ou envoi externe. Aucune modification à d'autres projets.
+- Prochaine reprise : obtenir le secret app-scoped via administrateur, pré-vol Coolify/DB/backup/rollback, rétablir Clover et la parité, obtenir les textes et validations Loi 25/EFVP puis ajouter `/terms`, faire examiner PR #61, et seulement ensuite effectuer une release explicitement autorisée avec preuve exact-SHA apex/www et vérification sans soumission de commande.
+
+**Verdict de la phase : BMBD reste NON CERTIFIÉ 100 % LIVE / NO-GO production.**
