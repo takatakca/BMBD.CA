@@ -31,7 +31,7 @@ export const Route = createFileRoute("/menu")({
     const { title, openGraphTitle } = menuPageTitles(brand);
     const description =
       brand.id === "bmbd"
-        ? "Explore waffles, crêpes, cheesecakes, slush and the full Bin Molle & Bin Dure menu in Notre-Dame-de-Grâce and Saint-Léonard."
+        ? "Découvrez les gaufres, crêpes, gâteaux au fromage et le menu complet de Bin Molle & Bin Dure à Notre-Dame-de-Grâce et à Saint-Léonard."
         : brand.description.fr;
     return {
       meta: [
