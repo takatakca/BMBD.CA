@@ -244,7 +244,9 @@ class MenuProof(unittest.TestCase):
         self.assertIn("menu_matches(menu, menu_proof)", WORKFLOW)
         self.assertNotIn("menu_labels = (", WORKFLOW)
         self.assertNotIn("195 {products}", WORKFLOW)
-        self.assertIn("if len(live_items) != 195:", WORKFLOW)
+        self.assertIn("expected_live_count = len(comparable_snapshot_items)", WORKFLOW)
+        self.assertIn("if len(live_items) != expected_live_count:", WORKFLOW)
+        self.assertNotIn("if len(live_items) != 195:", WORKFLOW)
         for name in (
             "Set up Bun for source-derived BMBD menu proof",
             "Install pinned dependencies for source-derived BMBD menu proof",
