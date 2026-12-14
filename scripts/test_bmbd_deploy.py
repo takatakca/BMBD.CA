@@ -78,7 +78,7 @@ class PublicProofFallback(unittest.TestCase):
         self.assertIn("5839 rue jean-talon e", WORKFLOW.lower())
 
     def test_public_proof_runs_even_when_deploy_is_blocked(self):
-        marker = "      - name: Prove exact LIVE SHA, BMBD pages, assets and Clover inventory"
+        marker = "      - name: Prove exact LIVE SHA, BMBD + Po Poulet pages, assets and Clover inventory"
         section = WORKFLOW.split(marker, 1)[1].split("\n      - name: ", 1)[0]
         self.assertIn("if: ${{ always() && steps.source_scope.outputs.deploy_required == 'true' }}", section)
         self.assertIn("DEPLOYMENT_UUID: ${{ steps.queue.outputs.deployment_uuid }}", section)
@@ -136,7 +136,7 @@ git() {
             section = WORKFLOW.split("      - name: " + name, 1)[1].split("\\n      - name: ", 1)[0]
             self.assertIn("steps.source_scope.outputs.deploy_required == 'true'", section)
         proof = WORKFLOW.split(
-            "      - name: Prove exact LIVE SHA, BMBD pages, assets and Clover inventory", 1
+            "      - name: Prove exact LIVE SHA, BMBD + Po Poulet pages, assets and Clover inventory", 1
         )[1].split("\\n      - name: ", 1)[0]
         self.assertIn("always()", proof)
         self.assertIn("steps.source_scope.outputs.deploy_required == 'true'", proof)
