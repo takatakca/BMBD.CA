@@ -197,7 +197,7 @@ function OrderPage() {
                   "Chercher gaufres, gâteaux, boissons…",
                   "Buscar gofres, pasteles, bebidas…",
                 )}
-                className="h-12 min-w-0 flex-1 bg-transparent text-sm outline-none"
+                className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none sm:text-sm"
               />
               {query && (
                 <button
