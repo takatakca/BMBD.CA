@@ -642,3 +642,22 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Aucun courriel/draft, achat, paiement, commande, login, reset, merge, approbation, workflow_dispatch, déploiement, migration, secret lu/modifié, DNS/Coolify/Clover muté, ni action sur inntime.ca ou Délices d'Aden.
 
 **Verdict : NO-GO / NON CERTIFIÉ 100 % LIVE.** Les tests mobiles montrent un rendu sans overflow sur deux viewports simulés; ils ne réparent pas les défauts de checkout/Clover/terms et ne prouvent pas le candidat app LIVE.
+
+## Cycle 3 — relevé public indépendant et limites réseau — 14 décembre 2026
+
+### Pages lisibles en GET anonyme
+- https://bmbd.ca/ : page lisible. Titre HTML encore « Bin Molle & Bin Dure : desserts à NDG, ouvert jusqu’à 23 h »; H1 « Envie de BMBD? »; l'accueil annonce 193 articles et 17 catégories (lecture web du 14 décembre 2026, refs turn575235view0, lignes 11–15 et 61–65).
+- https://bmbd.ca/menu : page lisible, 17 catégories / 196 produits; titre HTML encore anglais « Full menu | Bin Molle & Bin Dure Montréal » (ref turn575235view1, lignes 8–13). Écart affiché 193 vs 196 non résolu; aucune modification de catalogue effectuée.
+- https://bmbd.ca/order : page lisible, H1 « Commander NDG », interface FR, 17 catégories et 16 desserts exposés dans le premier bloc; titre HTML anglais « Order online | Bin Molle & Bin Dure — Pickup & Delivery » (ref turn575235view2, lignes 7–18). PR #62 demeure brouillon; texte commercial non changé.
+- /rewards : le site indique qu'aucun point n'est accumulé et que l'inscription n'est pas disponible (ref turn575235view3, lignes 8–13).
+- /gift-cards : l'achat et l'envoi en ligne ne sont pas actifs; l'aperçu précise qu'aucun paiement n'est perçu et qu'aucune carte n'est envoyée (ref turn575235view4, lignes 8–13 et 31–43).
+- Aucune navigation par clic, aucun formulaire, commande, panier soumis, achat ou paiement n'a été effectué.
+
+### Endpoints / vérifiabilité
+- Depuis le runtime de cette session, curl GET sur bmbd.ca et www.bmbd.ca a échoué avant HTTP : curl: (6) Could not resolve host, code HTTP 000. C'est un blocage DNS du runtime, pas une preuve que l'origine HTTP est hors service.
+- Le lecteur web n'a pas pu ouvrir /healthz, /api/public/clover-menu, /api/mobile/v1/catalog, /checkout ni /terms; il n'en dérive aucun statut HTTP frais.
+- Dernière preuve CI préexistante sur ces endpoints demeure celle documentée à 07:29 UTC (run #440) : /checkout 200 et /terms 404 sur apex/www, mais elle est historique et ne remplace pas une nouvelle sonde runtime. Le dernier feed Clover détaillé documenté demeure 503. Aucun exact-SHA LIVE actuel ne peut être revendiqué.
+
+### Décision
+- Conserver les écarts à corriger après revue éditoriale/propriétaire; ne pas éditer le catalogue, les prix, les fonctionnalités de récompenses/cartes-cadeaux ou le checkout sur la base de ces seules observations.
+- Verdict maintenu : NO-GO / NON CERTIFIÉ 100 % LIVE.
