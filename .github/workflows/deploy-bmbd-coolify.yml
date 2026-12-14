@@ -1,11 +1,8 @@
 name: Deploy BMBD to Coolify
 
 # Fail-closed delivery for the existing source-less BMBD Coolify application.
-# It runs only after a successful push CI on the current main revision.
+# Production releases are manual-only and require exact-SHA CI plus explicit attestations.
 on:
-  workflow_run:
-    workflows: ["PPPMTL CI"]
-    types: [completed]
   workflow_dispatch:
     inputs:
       release_sha:
@@ -35,7 +32,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.coolify_preflight == 'COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED' && inputs.legal_preflight == 'LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED' && inputs.release_confirmation == 'DEPLOY BMBD TO PRODUCTION') }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.coolify_preflight == 'COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED' && inputs.legal_preflight == 'LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED' && inputs.release_confirmation == 'DEPLOY BMBD TO PRODUCTION' }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -54,31 +51,31 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "${EVENT_NAME}" == "workflow_dispatch" ]]; then
-            if [[ "${REQUESTED_REF}" != "refs/heads/main" ]]; then
-              echo "::error::Manual BMBD recovery releases are allowed from main only."
-              exit 1
-            fi
-            if [[ "${COOLIFY_PREFLIGHT}" != "COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED" ]]; then
-              echo "::error::Coolify/PostgreSQL/backup/restore/rollback preflight confirmation is missing."
-              exit 1
-            fi
-            if [[ "${LEGAL_PREFLIGHT}" != "LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED" ]]; then
-              echo "::error::Owner/privacy legal preflight confirmation is missing."
-              exit 1
-            fi
-            if [[ "${RELEASE_CONFIRMATION}" != "DEPLOY BMBD TO PRODUCTION" ]]; then
-              echo "::error::Explicit BMBD production release confirmation is missing."
-              exit 1
-            fi
-            if [[ ! "${INPUT_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
-              echo "::error::Manual release SHA must be a full 40-character lowercase commit SHA."
-              exit 1
-            fi
-            VERIFIED_SHA="${INPUT_SHA}"
-          else
-            VERIFIED_SHA="${WORKFLOW_SHA}"
+          if [[ "${EVENT_NAME}" != "workflow_dispatch" ]]; then
+            echo "::error::BMBD production releases must be manually dispatched with explicit attestations."
+            exit 1
           fi
+          if [[ "${REQUESTED_REF}" != "refs/heads/main" ]]; then
+            echo "::error::Manual BMBD recovery releases are allowed from main only."
+            exit 1
+          fi
+          if [[ "${COOLIFY_PREFLIGHT}" != "COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED" ]]; then
+            echo "::error::Coolify/PostgreSQL/backup/restore/rollback preflight confirmation is missing."
+            exit 1
+          fi
+          if [[ "${LEGAL_PREFLIGHT}" != "LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED" ]]; then
+            echo "::error::Owner/privacy legal preflight confirmation is missing."
+            exit 1
+          fi
+          if [[ "${RELEASE_CONFIRMATION}" != "DEPLOY BMBD TO PRODUCTION" ]]; then
+            echo "::error::Explicit BMBD production release confirmation is missing."
+            exit 1
+          fi
+          if [[ ! "${INPUT_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Manual release SHA must be a full 40-character lowercase commit SHA."
+            exit 1
+          fi
+          VERIFIED_SHA="${INPUT_SHA}"
 
           MAIN_SHA="$(curl --fail --silent --show-error --header "Authorization: Bearer ${GH_TOKEN}" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/branches/main" | python3 -c 'import sys,json; print(json.load(sys.stdin)["commit"]["sha"])')"
           if [ "${VERIFIED_SHA}" != "${MAIN_SHA}" ]; then
@@ -273,6 +270,22 @@ jobs:
             exit 1
           fi
 
+      - name: Reconfirm exact main SHA before Coolify mutation
+        if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ steps.verify.outputs.verified_sha }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          MAIN_SHA="$(curl --fail --silent --show-error --header "Authorization: Bearer ${GH_TOKEN}" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/branches/main" | python3 -c 'import sys,json; print(json.load(sys.stdin)["commit"]["sha"])')"
+          if [ "${VERIFIED_SHA}" != "${MAIN_SHA}" ]; then
+            echo "::error::main changed after preflight; refusing the first Coolify mutation."
+            exit 1
+          fi
+          echo "Exact main SHA rechecked immediately before Coolify mutation."
+
       - name: Synchronize BMBD inline Dockerfile and exact source revision
         if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
         env:
@@ -350,6 +363,22 @@ jobs:
             exit 1
           fi
           echo "Coolify BMBD configuration synchronized to the CI-verified source revision."
+
+      - name: Reconfirm exact main SHA before queueing Coolify deployment
+        if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ steps.verify.outputs.verified_sha }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          MAIN_SHA="$(curl --fail --silent --show-error --header "Authorization: Bearer ${GH_TOKEN}" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}/branches/main" | python3 -c 'import sys,json; print(json.load(sys.stdin)["commit"]["sha"])')"
+          if [ "${VERIFIED_SHA}" != "${MAIN_SHA}" ]; then
+            echo "::error::main changed after Coolify synchronization; refusing to queue a stale deployment."
+            exit 1
+          fi
+          echo "Exact main SHA rechecked immediately before Coolify deployment queue."
 
       - name: Queue forced BMBD deployment
         if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}

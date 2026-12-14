@@ -143,6 +143,30 @@ git() {
 
 
 class ManualRecoveryRelease(unittest.TestCase):
+
+    def test_production_deployment_is_manual_only_and_has_no_automatic_workflow_run(self):
+        self.assertIn("workflow_dispatch:", WORKFLOW)
+        self.assertNotIn("workflow_run:", WORKFLOW)
+        self.assertIn("github.event_name == 'workflow_dispatch'", WORKFLOW)
+        self.assertIn("inputs.coolify_preflight == 'COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED'", WORKFLOW)
+        self.assertIn("inputs.legal_preflight == 'LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED'", WORKFLOW)
+        self.assertIn("inputs.release_confirmation == 'DEPLOY BMBD TO PRODUCTION'", WORKFLOW)
+
+    def test_exact_main_sha_is_rechecked_before_coolify_mutation_and_queue(self):
+        mutation = step("Reconfirm exact main SHA before Coolify mutation")
+        queue = step("Reconfirm exact main SHA before queueing Coolify deployment")
+        for section in (mutation, queue):
+            self.assertIn("/branches/main", section)
+            self.assertIn("VERIFIED_SHA", section)
+            self.assertIn("refusing", section)
+        self.assertLess(
+            WORKFLOW.index("Reconfirm exact main SHA before Coolify mutation"),
+            WORKFLOW.index("Synchronize BMBD inline Dockerfile and exact source revision"),
+        )
+        self.assertLess(
+            WORKFLOW.index("Reconfirm exact main SHA before queueing Coolify deployment"),
+            WORKFLOW.index("Queue forced BMBD deployment"),
+        )
     def test_manual_dispatch_requires_exact_sha_preflight_and_typed_release_confirmation(self):
         self.assertIn("workflow_dispatch:", WORKFLOW)
         self.assertIn("release_sha:", WORKFLOW)
