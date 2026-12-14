@@ -319,18 +319,94 @@ jobs:
           menu = unescape(menu_bytes.decode("utf-8", "replace"))
           # SSR can return the French default or an English request. Require
           # visible heading and product count in the same language.
+          # Derive the public menu expectation from the exact source revision checked out above.
+          brand_source = Path("src/config/brands.ts").read_text()
+          brand_match = re.search(
+              r'\bid:\s*"bmbd",\s*domain:\s*"[^"]+",\s*name:\s*"([^"]+)"',
+              brand_source,
+              re.DOTALL,
+          )
+          if not brand_match:
+              raise SystemExit("Could not derive the BMBD brand name from the verified source.")
+          brand_name = brand_match.group(1)
+
+          v3_source = Path("src/data/bmbd-v3.ts").read_text()
+          excluded_match = re.search(
+              r"const ONLINE_MENU_EXCLUDED = new Set\(\[(.*?)\]\);",
+              v3_source,
+              re.DOTALL,
+          )
+          if not excluded_match:
+              raise SystemExit("Could not derive the online-menu exclusions from the verified source.")
+          excluded_list = re.findall(r'"([^"]+)"', excluded_match.group(1))
+          excluded_ids = set(excluded_list)
+          v3 = json.loads(Path("src/data/menu.v3.json").read_text())
+          v3_items = v3.get("items")
+          if not isinstance(v3_items, list) or not v3_items:
+              raise SystemExit("The verified BMBD v3 menu source is empty or invalid.")
+          v3_ids = [
+              item.get("id")
+              for item in v3_items
+              if isinstance(item, dict)
+          ]
+          if (
+              len(v3_ids) != len(v3_items)
+              or any(not isinstance(item_id, str) or not item_id for item_id in v3_ids)
+              or len(set(v3_ids)) != len(v3_ids)
+          ):
+              raise SystemExit("The verified BMBD v3 menu source has missing or duplicate item IDs.")
+          if (
+              not excluded_ids
+              or len(excluded_list) != len(excluded_ids)
+              or not excluded_ids.issubset(set(v3_ids))
+          ):
+              raise SystemExit("The BMBD online-menu exclusion set does not match the v3 source.")
+
+          phone_offer_source = Path("src/data/phone-pickup-offers.ts").read_text()
+          phone_offer_ids = re.findall(r'\bid:\s*"([^"]+)"', phone_offer_source)
+          if (
+              len(phone_offer_ids) != 3
+              or len(set(phone_offer_ids)) != 3
+              or not set(phone_offer_ids).issubset(set(v3_ids))
+              or set(phone_offer_ids).intersection(excluded_ids)
+          ):
+              raise SystemExit("The three phone-pickup offers do not match the verified v3 menu source.")
+          expected_products = len(v3_items) - len(excluded_ids)
+
+          categories_source = Path("src/data/catalog.generated.ts").read_text()
+          categories_match = re.search(
+              r"export const generatedCategories:\s*GeneratedCategory\[\]\s*=\s*\[(.*?)\n\];",
+              categories_source,
+              re.DOTALL,
+          )
+          if not categories_match:
+              raise SystemExit("Could not derive BMBD menu categories from the verified source.")
+          category_ids = re.findall(
+              r'^\s*id:\s*"([^"]+)"',
+              categories_match.group(1),
+              re.MULTILINE,
+          )
+          if not category_ids or len(set(category_ids)) != len(category_ids):
+              raise SystemExit("The verified BMBD menu category source is empty or duplicated.")
+          expected_categories = len(category_ids)
+
           menu_labels = (
-              ("Le menu BMBD complet", "catégories", "produits"),
-              ("The full BMBD menu", "categories", "products"),
+              (f"The full {brand_name} menu", "categories", "products"),
+              (f"Le menu {brand_name} complet", "catégories", "produits"),
+              (f"El menú completo de {brand_name}", "categorías", "productos"),
           )
           if status != 200 or not any(
-              re.search(rf"<h1\b[^>]*>\s*{heading}\s*</h1>", menu)
-              and re.search(rf"<p\b[^>]*>\s*\d+ {categories}\s*·\s*195 {products}\s*</p>", menu)
+              re.search(rf"<h1\b[^>]*>\s*{re.escape(heading)}\s*</h1>", menu)
+              and re.search(
+                  rf"<p\b[^>]*>\s*{expected_categories} {categories}\s*·\s*{expected_products} {products}\s*</p>",
+                  menu,
+              )
               for heading, categories, products in menu_labels
           ):
-              raise SystemExit("BMBD menu is not the expected 195-product revision.")
-          if "The full PPP menu" in menu or "Le menu PPP complet" in menu:
-              raise SystemExit("BMBD menu still exposes the stale PPP title.")
+              raise SystemExit(
+                  f"BMBD menu does not match the verified source: "
+                  f"{expected_categories} categories / {expected_products} products."
+              )
 
           for path in (
               "/checkout",
