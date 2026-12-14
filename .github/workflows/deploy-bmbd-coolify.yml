@@ -470,8 +470,12 @@ jobs:
               "inject_build_args_to_dockerfile": settings.get("inject_build_args_to_dockerfile"),
               "disable_build_cache": settings.get("disable_build_cache"),
           }
-          if observed != expected:
-              raise SystemExit("Coolify application configuration does not match the exact allowlisted PATCH after write; refusing deployment queue.")
+          mismatches = [key for key in expected if observed.get(key) != expected[key]]
+          if mismatches:
+              raise SystemExit(
+                  "Coolify application configuration does not match the exact allowlisted PATCH after write "
+                  f"({', '.join(mismatches)}); refusing deployment queue."
+              )
           PY
           rm -f "${POSTPATCH_CONFIG}"
           echo "Coolify BMBD build configuration synchronized and read back exactly. Runtime environment variables were not read or changed; the Dockerfile embeds the checked-out commit during build."
