@@ -787,3 +787,16 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - [ ] Review Draft PR #61–#72 under their current conditions; do not merge a Draft on offline CI alone.
 - Live certification remaining: 100% of required sign-off remains; no weighted whole-project percentage is available.
 
+## Cycle 8 — source diagnosis of Clover 503 and queue — 14 December 2026
+
+- [x] Compare the Clover route/config/API on exact served SHA 2d547be0f50e200a4da926d0d208ee5696ef772a against current main.
+- [x] Confirm public route maps fetchLiveInventory() returning null to HTTP 503.
+- [x] Confirm null conditions: missing CLOVER_MERCHANT_ID or CLOVER_API_TOKEN/CLOVER_API_KEY, OR non-200/no response/timeout/invalid payload for any of items, modifier_groups, categories reads. Public 503 does not distinguish.
+- [x] Confirm current main has sanitized internal failure-class logging, but older LIVE API does not; this improvement is not deployed.
+- [ ] Authorized operator: read only non-secret credential-presence flags and sanitized internal events in BMBD Coolify to disambiguate configuration from Clover authorization/upstream/network failures.
+- [ ] If settings are missing, authorized admin/merchant provisions least-privilege production values in Coolify without exposing secrets. Otherwise perform read-only GET against items, modifier_groups and categories.
+- [ ] Approved controlled deployment of diagnostics-enabled SHA after required credential, backup/restore/rollback and release gates pass; verify exact SHA apex/www and feed 200.
+- [ ] Keep checkout false until PostgreSQL durability, Hosted Checkout private key/webhook secret, NDG mapping and provider-read readiness are verified.
+- Drive remains admin-disabled; no sync/read-back. No orders, payments, purchases, email, sign-out, reset, secret access, deployment or production mutation occurred.
+
+**Verdict stays NO-GO / NON CERTIFIÉ 100% LIVE.**
