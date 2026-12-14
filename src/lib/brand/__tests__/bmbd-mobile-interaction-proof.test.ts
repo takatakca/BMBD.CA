@@ -667,8 +667,7 @@ describe("BMBD public mobile interaction proof", () => {
         "(() => ({ lang: document.documentElement.lang, searchLabel: document.querySelector('input')?.getAttribute('aria-label') ?? '' }))()",
       );
 
-      const closeMobileMenuPoint =
-        "(() => { const button = document.querySelector('header button[aria-expanded=\\\"true\\\"][aria-label=\\\"Fermer le menu\\\"]'); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
+      const closeMobileMenuPoint = `(() => { const button = document.querySelector("header button[aria-expanded='true'][aria-label='Fermer le menu']"); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()`;
       const closePoint = await evaluateValue<ClickPoint>(client, closeMobileMenuPoint);
       expect(closePoint).not.toBeNull();
       if (!closePoint) throw new Error("Mobile menu close button point missing");
