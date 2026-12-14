@@ -609,6 +609,22 @@ describe("BMBD public mobile interaction proof", () => {
         JSON.stringify(label) +
         "); if (matches.length !== 1) return null; matches[0].scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = matches[0].getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
 
+      const cartPanelOpenExpression =
+        `Boolean(document.querySelector('aside[role="dialog"][aria-label="Votre commande"]'))`;
+      const closeCartPanelPoint = `(() => { const panel = document.querySelector('aside[role="dialog"][aria-label="Votre commande"]'); const button = panel?.querySelector('button[aria-label="Fermer"]'); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()`;
+      const closeCartPanelIfOpen = async (language: string) => {
+        const panelOpen = await evaluateValue<boolean>(client, cartPanelOpenExpression);
+        if (!panelOpen) return false;
+        await tap(client, closeCartPanelPoint);
+        await waitForValue(
+          client,
+          `document.querySelector('aside[role="dialog"][aria-label="Votre commande"]') === null`,
+          (closed) => closed === true,
+        );
+        console.log("BMBD_MOBILE_CART_OVERLAY_RECOVERY", JSON.stringify({ language, panelClosed: true }));
+        return true;
+      };
+
       const englishPoint = await evaluateValue<ClickPoint>(client, languageButtonPoint("English"));
       expect(englishPoint).not.toBeNull();
       if (!englishPoint) throw new Error("English language button point missing");
@@ -648,6 +664,7 @@ describe("BMBD public mobile interaction proof", () => {
       if (englishState.lang !== "en-CA" || englishState.searchLabel !== "Search the menu") {
         languageFailures.push("English language selection was intercepted or not applied");
       }
+      await closeCartPanelIfOpen("English");
 
       await tap(client, languageButtonPoint("Español"));
       await new Promise((resolve) => setTimeout(resolve, 500));
@@ -659,6 +676,7 @@ describe("BMBD public mobile interaction proof", () => {
       if (spanishState.lang !== "es" || spanishState.searchLabel !== "Buscar en el menú") {
         languageFailures.push("Spanish language selection was intercepted or not applied");
       }
+      await closeCartPanelIfOpen("Spanish");
 
       await tap(client, languageButtonPoint("Français"));
       await new Promise((resolve) => setTimeout(resolve, 500));
@@ -666,6 +684,7 @@ describe("BMBD public mobile interaction proof", () => {
         client,
         "(() => ({ lang: document.documentElement.lang, searchLabel: document.querySelector('input')?.getAttribute('aria-label') ?? '' }))()",
       );
+      await closeCartPanelIfOpen("French");
 
       const closeMobileMenuPoint = `(() => { const button = document.querySelector("header button[aria-expanded='true']"); if (!button) return null; const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()`;
       const closePoint = await evaluateValue<ClickPoint>(client, closeMobileMenuPoint);
@@ -685,7 +704,7 @@ describe("BMBD public mobile interaction proof", () => {
           closePoint.x +
           ", " +
           closePoint.y +
-          "); const button = document.querySelector('header button[aria-expanded=\\\"true\\\"][aria-label=\\\"Ouvrir le menu\\\"]'); const hitButton = target?.closest('button'); const targetPath = []; let node = target; for (let i = 0; node && i < 5; i++, node = node.parentElement) targetPath.push(node.tagName + (node.getAttribute('aria-label') ? '[' + node.getAttribute('aria-label') + ']' : '') + (node.className && typeof node.className === 'string' ? '.' + node.className.split(' ').slice(0, 2).join('.') : '')); const candidates = [...document.querySelectorAll('button[aria-expanded]')].map((node) => { const rect = node.getBoundingClientRect(); return { label: node.getAttribute('aria-label') ?? node.textContent?.trim() ?? '', expanded: node.getAttribute('aria-expanded') ?? '', rect: [rect.x, rect.y, rect.width, rect.height].join(',') }; }); return { targetTag: target?.tagName ?? '', targetText: target?.textContent?.trim() ?? '', targetPath, selectedLabel: button?.getAttribute('aria-label') ?? '', hitButtonLabel: hitButton?.getAttribute('aria-label') ?? '', hitIsSelectedButton: Boolean(button && hitButton === button), candidates }; })()",
+          "); const button = document.querySelector('header button[aria-expanded=\\\"true\\\"]'); const hitButton = target?.closest('button'); const targetPath = []; let node = target; for (let i = 0; node && i < 5; i++, node = node.parentElement) targetPath.push(node.tagName + (node.getAttribute('aria-label') ? '[' + node.getAttribute('aria-label') + ']' : '') + (node.className && typeof node.className === 'string' ? '.' + node.className.split(' ').slice(0, 2).join('.') : '')); const candidates = [...document.querySelectorAll('button[aria-expanded]')].map((node) => { const rect = node.getBoundingClientRect(); return { label: node.getAttribute('aria-label') ?? node.textContent?.trim() ?? '', expanded: node.getAttribute('aria-expanded') ?? '', rect: [rect.x, rect.y, rect.width, rect.height].join(',') }; }); return { targetTag: target?.tagName ?? '', targetText: target?.textContent?.trim() ?? '', targetPath, selectedLabel: button?.getAttribute('aria-label') ?? '', hitButtonLabel: hitButton?.getAttribute('aria-label') ?? '', hitIsSelectedButton: Boolean(button && hitButton === button), candidates }; })()",
       );
       console.log("BMBD_MOBILE_MENU_CLOSE_HIT_TEST", JSON.stringify({ closePoint, closeHitTest }));
       if (!closeHitTest.hitIsSelectedButton) {
