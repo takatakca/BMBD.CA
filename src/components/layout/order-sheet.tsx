@@ -49,7 +49,7 @@ export function OrderSheet() {
       <div
         role="dialog"
         aria-label={t("Order your way", "Commandez à votre façon")}
-        className="w-full max-w-xl border border-border bg-card promo-in"
+        className="w-full max-w-xl border border-border bg-card pb-[env(safe-area-inset-bottom)] promo-in"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="font-display text-2xl uppercase leading-none">
