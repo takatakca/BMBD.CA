@@ -251,7 +251,7 @@ function MenuPage() {
                       index={i}
                       onOpen={setActive}
                       fluid
-                      viewOnly={brand.id !== "bmbd"}
+                      viewOnly={!canUseCart}
                     />
                   ))}
                 </ul>
