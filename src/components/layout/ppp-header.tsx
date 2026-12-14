@@ -299,7 +299,7 @@ export function PPPHeader() {
                 rel="noopener noreferrer"
                 onClick={() => trackExternalOrder(c.id)}
                 aria-label={c.labelEn}
-                className="flex h-full items-center justify-center border border-border p-2 focus-ppp"
+                className="flex min-h-11 h-full items-center justify-center border border-border p-2 focus-ppp"
               >
                 <img src={c.logo ?? ""} alt={c.name} className="h-6 w-auto" />
               </a>
@@ -320,7 +320,7 @@ export function PPPHeader() {
                 rel="noopener noreferrer"
                 onClick={() => trackSocialLink(s.id)}
                 aria-label={`Visit Bin Molle & Bin Dure on ${s.name}`}
-                className="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
+                className="inline-flex min-h-11 items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
               >
                 <s.Icon className="h-3.5 w-3.5 text-primary" />
                 {s.name}
