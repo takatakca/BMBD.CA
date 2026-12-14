@@ -1109,3 +1109,12 @@ Verdict: NO-GO / NON CERTIFIÉ 100% LIVE. No weighted whole-project percentage i
 - **Drive :** `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; synchronisation et read-back impossibles.
 - **PR / approbations :** #61 Draft, non mergeable/dirty; #70 Draft test-only. Aucune approbation juridique de `/terms` attestée. Checkout demeure fail-closed jusqu'à preuve d'inventaire, de stockage durable, de secrets et de sécurité opérationnelle.
 - **Aucune mutation production, aucun secret consulté, aucun envoi, aucune commande/paiement.**
+
+## Cycle 12 — BMBD Deployment Recovery — 14 décembre 2026 — reprise suivante
+
+- **Fresh LIVE unavailable:** direct Web open on apex/www healthz, Clover feed, mobile catalog and /terms returned inaccessible-tool errors. These are not HTTP codes and do not prove site downtime. Last usable read-only probe remains #558 (Cycle 11).
+- **Latest automation:** CI #632 pending/no jobs exposed, CI #631 in progress with its PostgreSQL job cancelled, preceding doc commits canceled; deploy #568–#570 skipped. No deployment SHA or production verification.
+- **Governance:** issue #20 open (123 comments); PR #61 and #70 remain drafts; no new release approval confirmed. Keep all drafts unmerged.
+- **Coolify:** no Coolify connector surfaced. Alternative hosting plugins are not the existing Coolify account and must not be substituted. Current Actions secret presence unknown; no secret was read.
+- **Drive:** Google Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; sync/read-back blocked by admin policy.
+- **Clover and legal blockers remain unresolved:** route 503 root cause not isolated; `/terms` approval/status not freshly checked; checkout remains fail-closed. No production, secret, DNS, Clover, payment or DB changes.

@@ -751,3 +751,12 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - Déblocages requis : administrateur autorisé décide et configure lui-même credential Coolify app-scoped; opérateur Clover/merchant diagnostique seulement par GET les ressources items, modifier_groups et categories; propriétaire/juridique approuve textes FR/EN et conformité; ops prouve PostgreSQL, backups/restore et rollback; ensuite release autorisée, exact-SHA GET health et Clover HTTP 200 + parité sur apex/www, /terms, pages/assets, flags checkout.
 - Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; administrateur d'espace doit rétablir disponibilité avant toute sync/read-back.
 - Ne pas merger #61 (Draft, mergeable=false/dirty) ni #70 (TEST ONLY / DO NOT MERGE OR DEPLOY). Pas de release implicite, aucune approbation de Matt supposée.
+
+## Cycle 12 — BMBD Deployment Recovery — 14 décembre 2026 — reprise suivante
+
+- HEAD main unchanged at `35e7f804fb8f10fd8271e2eb3aa48ba8f6c395b0`. Latest CI #632 is pending and #631 is still in progress/partially cancelled; #568–#570 deployments are skipped (docs-only). Do not report a deployment.
+- Public endpoints could not be fetched again through the current Web reader; its errors are not HTTP results. Last usable production probe is still the historical GET-only #558 recorded in Cycle 11.
+- Issue #20 OPEN / 123 comments. PR #61 and #70 are still Draft; do not merge or dispatch. PR #73–#75 remain Draft, and PR #76/#77 are separate Po Poulet/O'Crêpe scope.
+- No Coolify connector/API or account connection is available; do not route production to a different hosting provider. Admin-only secret configuration remains blocked and secret state unknown.
+- Google Drive still disabled by admin. Admin must restore connector availability before any Drive sync/read-back.
+- Continue only with authorized, non-secret readiness/event inspection and read-only Clover checks when a legitimate access route is supplied. Keep checkout fail-closed until Clover, legal, durable DB, backup/restore/rollback and exact-SHA proof are met.

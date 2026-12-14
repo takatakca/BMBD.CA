@@ -757,3 +757,12 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - Dernière observation production disponible : GET-only #558 / [49288416942](https://github.com/takatakca/BMBD.CA/actions/runs/49288416942), 12:41:09Z : health 200 mais ancien SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`; Clover 503; mobile catalogue 193 / 17 / 18 avec onlineOrdering/card/interac=false; `/terms` 404. Aucun GET frais disponible depuis cette session (DNS local échoue); ne pas présenter cette observation antérieure comme mesure instantanée.
 - Main possède un logger Clover assaini mais pas de preuve qu'il est en production. Drive toujours `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; pas de sync/read-back.
 - Les blocs P0 restent credential/autorisation Coolify, diagnostic Clover, textes légaux approuvés, checkout/DB/backup/rollback et exact-SHA live. Voir WORKLOG.md et BLOCKERS.md Cycle 11.
+
+## Cycle 12 — BMBD Deployment Recovery — 14 décembre 2026 — reprise suivante
+
+- HEAD main inchangé depuis Cycle 11 : `35e7f804fb8f10fd8271e2eb3aa48ba8f6c395b0`; aucun SHA récent démontré en production.
+- CI #632 / [49352677127](https://github.com/takatakca/BMBD.CA/actions/runs/49352677127) toujours PENDING au dernier contrôle; CI #631 / [49352665740](https://github.com/takatakca/BMBD.CA/actions/runs/49352665740) en cours pour le job qualité, PostgreSQL annulé. Déploiements #568–#570 SKIPPED.
+- Aucun nouvel accès public aux endpoints `/healthz`, Clover, catalogue mobile et `/terms`; le lecteur Web ne les a pas ouverts. La dernière preuve réseau disponible reste le run GET-only #558 (référence Cycle 11), pas une mesure du Cycle 12.
+- PR #61/#70 restent OPEN/DRAFT; aucune approbation de release visible dans l'issue #20 (OPEN, 123 commentaires). PR #73–#75 non fusionnées. Aucun changement de portée BMBD.
+- Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune synchro ni read-back.
+- **NON FINALISÉ / NO-GO — 100 % LIVE non certifié.**

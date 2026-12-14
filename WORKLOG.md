@@ -1052,3 +1052,15 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - Aucune lecture de secret, opération Coolify, écriture production, commande, paiement, reset, déconnexion, courriel ou envoi externe.
 
 **Verdict : NON FINALISÉ / NO-GO / 100 % LIVE non certifié.** Le succès CI ne vaut pas déploiement ni certification. Le statut courant des secrets Coolify est inconnu : le run #565 les a ignorés car le commit était documentaire; l'ancien échec credential demeure historique, non une preuve de la valeur actuelle.
+
+## Cycle 12 — BMBD Deployment Recovery — 14 décembre 2026 — reprise suivante
+
+- Contrôle GitHub suivant le Cycle 11 : `main` est toujours `35e7f804fb8f10fd8271e2eb3aa48ba8f6c395b0`; aucun nouveau commit d'application ou déploiement constaté.
+- CI #632 / run [49352677127](https://github.com/takatakca/BMBD.CA/actions/runs/49352677127) est toujours `pending` au dernier GET (aucun job encore exposé). CI #631 / [49352665740](https://github.com/takatakca/BMBD.CA/actions/runs/49352665740) reste `in_progress` au niveau du job qualité et son job PostgreSQL a été `cancelled`; les CI intermédiaires #628–#630 ont été annulés lors des commits docs successifs. CD #568, #569, #570 sont `skipped` sur le SHA documentaire; aucun déploiement.
+- Relecture PR / gouvernance : issue #20 toujours OPEN (123 commentaires); PR #61 et #70 toujours OPEN/DRAFT, sans nouvelle autorisation de release constatée. PR #73/#74/#75 sont aussi en Draft sur des bases main antérieures; aucune fusion/réconciliation entreprise. PR #76/#77 concernent Po Poulet/O'Crêpe et ne sont pas touchées dans cette reprise BMBD.
+- GET Web frais essayé sur `/healthz` (apex + www), `/api/public/clover-menu`, `/api/mobile/v1/catalog` et `/terms`: les cinq URLs n'ont pas été accessibles au lecteur Web. Aucun code HTTP n'est déduit de l'erreur d'accès. Aucun nouvel état LIVE certifiable.
+- Recherche d'intégration Coolify : aucune connexion/action Coolify disponible dans les connecteurs proposés; les alternatives listées (Railway, Render, Floot, etc.) ne sont pas le déploiement Coolify existant et ne seront pas utilisées comme substitut. Aucun accès API/panneau disponible.
+- Recontrôle plugin Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`. Pas de sync/read-back possible; l'administrateur d'espace doit rendre le connecteur disponible.
+- Les notes du Cycle 11 restent valides : le CD « success » doc-only ignorait toutes les étapes production; le statut actuel du secret Coolify reste inconnu; le 503 Clover n'est pas isolé; /terms et checkout ne sont pas certifiés. Aucun code, production, Coolify, DNS, Clover ou DB modifié.
+
+**Résultat Cycle 12 : NON FINALISÉ / NO-GO / 100 % LIVE non certifié.** Pas d'email, envoi externe, achat, paiement, commande, reset, déconnexion, secret lu, merge ou mutation production.

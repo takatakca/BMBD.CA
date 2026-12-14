@@ -863,3 +863,14 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 7. [P1] Réconcilier contenu/comptes 193 vs 196, NAP/heures, pages et métadonnées après validation propriétaire; ne pas modifier tarifs/articles légalement sans validation.
 
 État final de ce cycle : NON FINALISÉ / NO-GO / 100 % LIVE non certifié. Aucun email, achat, paiement, commande, reset, déconnexion, secret consulté ou mutation de production.
+
+## Cycle 12 — BMBD Deployment Recovery — 14 décembre 2026 — reprise suivante
+
+1. [P0] Get a fresh network runner/authorized access for GET-only healthz, mobile catalog, Clover feed and /terms on apex + www; record exact UTC timestamp and served SHA. Current Web reader errors are not HTTP statuses.
+2. [P0] Obtain release decision and app-scoped Coolify credential provisioning from an authorized admin. Do not read, expose or copy secret values; no alternate hosting migration.
+3. [P0] Once authorized internal access exists, inspect Clover non-secret readiness flags and sanitized per-resource events; test only GETs to items, modifier_groups and categories. Resolve 503 and parity.
+4. [P0] Retain legal owner/privacy approval for /terms and disclosures, plus durable PostgreSQL, backup/restore/rollback evidence. Do not enable checkout until all acceptance conditions are proven.
+5. [P0] Re-enable Google Drive connector through workspace admin; only then sync and read-back the canonical notes.
+6. [P1] Reconcile open BMBD PR #73/#74/#75 with current main under their owners; keep #61/#70 Draft and all unrelated brand PRs untouched.
+
+Cycle 12 outcome: NON FINALISÉ / NO-GO / 100 % LIVE non certifié. No email, external send, purchase, payment, order, reset, logout, secret read, merge or production mutation.
