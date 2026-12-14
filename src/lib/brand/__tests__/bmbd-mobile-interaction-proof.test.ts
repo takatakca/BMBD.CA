@@ -596,8 +596,7 @@ describe("BMBD public mobile interaction proof", () => {
         "); if (matches.length !== 1) return null; matches[0].scrollIntoView({ block: 'center', behavior: 'instant' }); const rect = matches[0].getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()";
 
       const englishPoint = await evaluateValue<ClickPoint>(
-        client,
-        languageButtonPoint("English"),
+        client, languageButtonPoint("English"),
       );
       expect(englishPoint).not.toBeNull();
       if (!englishPoint) throw new Error("English language button point missing");
