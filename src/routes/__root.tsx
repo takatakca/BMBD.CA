@@ -20,11 +20,7 @@ import { isPoPouletSensitivePath } from "../lib/security/po-poulet-sensitive-pat
 import { htmlLangFor } from "../i18n/types";
 import { BrandProvider, useBrand } from "../context/brand";
 import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
-import {
-  brandLogoPngSrc,
-  brandOgImageSrc,
-  brandMarkDataUrl,
-} from "../components/brand/brand-mark";
+import { brandLogoPngSrc, brandOgImageSrc, brandMarkDataUrl } from "../components/brand/brand-mark";
 import { brandSeo } from "../lib/brand/facts";
 import type { Brand, BrandId } from "../config/brands";
 
