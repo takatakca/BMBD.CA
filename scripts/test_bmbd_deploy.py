@@ -1,73 +1,196 @@
-"""Offline regression tests for the actual BMBD workflow. Run python3 scripts/test_bmbd_deploy.py."""
-import base64
-import json
-import re
-import os
-from pathlib import Path
-import subprocess
-import tempfile
-from html import escape
-import textwrap
-import unittest
-
-from bmbd_menu_verifier import menu_matches
-
-ROOT = Path(__file__).resolve().parents[1]
-WORKFLOW = (ROOT / ".github/workflows/deploy-bmbd-coolify.yml").read_text(encoding="utf-8")
-
-
-def step(name):
-    section = WORKFLOW.split("      - name: " + name, 1)[1].split("\n      - name: ", 1)[0]
-    return textwrap.dedent(section.split("        run: |\n", 1)[1])
-
-
 class CoolifySync(unittest.TestCase):
-    def test_exact_source_and_safe_create(self):
-        # Keep all shell responses local. Only the explicit missing-key response permits a POST.
+    def test_snapshot_is_allowlisted_and_patch_pins_exact_source_without_env_writes(self):
         mock = r"""
 curl() {
-  local method output
-  while (( $# > 1 )); do
+  local method="GET" output="" data_file="" url=""
+  while (($#)); do
     case "$1" in
       --request) method="$2"; shift 2;;
       --output) output="$2"; shift 2;;
+      --write-out|--header|--connect-timeout|--max-time) shift 2;;
+      --data-binary) data_file="${2#@}"; shift 2;;
+      --fail|--silent|--show-error) shift;;
+      https://*) url="$1"; shift;;
       *) shift;;
     esac
   done
-  printf '%s\n' "$method" >> "$RUNNER_TEMP/methods"
-  if [[ "$1" != */envs ]]; then printf '200'; return; fi
-  if [[ "$method" == POST ]]; then printf '201'; return; fi
-  printf '%s' "$REPLY_BODY" > "$output"
-  printf '%s' "$REPLY_CODE"
+  printf '%s %s\n' "$method" "$url" >> "$RUNNER_TEMP/requests"
+  if [[ "$url" == */applications/* && "$method" == "GET" ]]; then
+    printf '%s' "$APP_RESPONSE" > "$output"
+    printf '200'
+    return 0
+  fi
+  if [[ "$url" == */applications/* && "$method" == "PATCH" ]]; then
+    cp "$data_file" "$RUNNER_TEMP/app-patch.json"
+    printf '{}' > "$output"
+    printf '200'
+    return 0
+  fi
+  return 97
 }
 """
-        script = mock + step("Synchronize BMBD inline Dockerfile")
-        missing = '{"message":"Environment variable not found."}'
-        cases = [
-            (201, "{}", True, False),
-            (404, missing, True, True),
-            (404, '{"message":"Application not found."}', False, False),
-            (404, "malformed", False, False),
-            (403, missing, False, False),
-            (500, missing, False, False),
-        ]
         sha = "1" * 40
-        for code, body, success, create in cases:
-            with self.subTest(code=code, body=body), tempfile.TemporaryDirectory() as tmp:
-                result = subprocess.run(
-                    ["bash", "-c", script], cwd=ROOT, capture_output=True, text=True,
-                    env={"PATH": os.environ["PATH"], "RUNNER_TEMP": tmp, "BMBD_TOKEN": "offline",
-                         "VERIFIED_SHA": sha, "REPLY_CODE": str(code), "REPLY_BODY": body},
-                )
-                self.assertEqual(result.returncode == 0, success, result.stderr)
-                requests = (Path(tmp) / "methods").read_text().splitlines()
-                self.assertEqual(requests, ["PATCH", "PATCH"] + (["POST"] if create else []))
-                app = json.loads((Path(tmp) / "bmbd-app-patch.json").read_bytes())
-                self.assertEqual(app["git_commit_sha"], sha)
-                self.assertEqual(base64.b64decode(app["dockerfile"], validate=True),
-                                 (ROOT / "Dockerfile").read_bytes())
-                env = json.loads((Path(tmp) / "bmbd-source-env.json").read_bytes())
-                self.assertEqual((env["key"], env["value"]), ("SOURCE_COMMIT", sha))
+        previous_sha = "2d547be0f50e200a4da926d0d208ee5696ef772a"
+        response = json.dumps({
+            "uuid": "td7hwku7bjyfq5gb82fotapc",
+            "build_pack": "dockerfile",
+            "dockerfile": "PREVIOUS_INLINE_DOCKERFILE",
+            "dockerfile_location": "/Dockerfile",
+            "git_commit_sha": previous_sha,
+            "settings": {
+                "include_source_commit_in_build": True,
+                "inject_build_args_to_dockerfile": True,
+                "disable_build_cache": False,
+            },
+            "http_basic_auth_password": "must-not-be-snapshotted",
+            "manual_webhook_secret_github": "must-not-be-snapshotted",
+        })
+        script = mock + step("Synchronize BMBD inline Dockerfile")
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                ["bash", "-c", script], cwd=ROOT, capture_output=True, text=True,
+                env={
+                    "PATH": os.environ["PATH"],
+                    "RUNNER_TEMP": tmp,
+                    "BMBD_TOKEN": "offline",
+                    "VERIFIED_SHA": sha,
+                    "APP_RESPONSE": response,
+                },
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            restore_path = Path(tmp) / "bmbd-app-restore.json"
+            self.assertTrue(restore_path.exists())
+            restore = json.loads(restore_path.read_text())
+            self.assertEqual(set(restore), {
+                "build_pack", "dockerfile", "dockerfile_location", "git_commit_sha",
+                "include_source_commit_in_build", "inject_build_args_to_dockerfile", "disable_build_cache",
+            })
+            self.assertEqual(restore["git_commit_sha"], previous_sha)
+            self.assertNotIn("must-not-be-snapshotted", json.dumps(restore))
+            self.assertFalse((Path(tmp) / "bmbd-app-current.json").exists())
+            self.assertTrue((Path(tmp) / "bmbd-app-patch-attempted").exists())
+            patch = json.loads((Path(tmp) / "app-patch.json").read_text())
+            self.assertEqual(patch["git_commit_sha"], sha)
+            self.assertEqual(base64.b64decode(patch["dockerfile"], validate=True),
+                             (ROOT / "Dockerfile").read_bytes())
+            self.assertNotIn("/envs", script)
+            requests = (Path(tmp) / "requests").read_text().splitlines()
+            self.assertEqual(len(requests), 2)
+            self.assertTrue(requests[0].startswith("GET https://coolify.takatak.ca/api/v1/applications/"))
+            self.assertTrue(requests[1].startswith("PATCH https://coolify.takatak.ca/api/v1/applications/"))
+
+    def test_sync_refuses_unrecognized_coolify_baseline_before_patch(self):
+        mock = r"""
+curl() {
+  local method="GET" output="" url=""
+  while (($#)); do
+    case "$1" in
+      --request) method="$2"; shift 2;;
+      --output) output="$2"; shift 2;;
+      --write-out|--header|--connect-timeout|--max-time) shift 2;;
+      --fail|--silent|--show-error) shift;;
+      https://*) url="$1"; shift;;
+      *) shift;;
+    esac
+  done
+  printf '%s %s\n' "$method" "$url" >> "$RUNNER_TEMP/requests"
+  printf '%s' "$APP_RESPONSE" > "$output"
+  printf '200'
+}
+"""
+        response = json.dumps({
+            "uuid": "td7hwku7bjyfq5gb82fotapc",
+            "build_pack": "nixpacks",
+            "dockerfile": "not-the-documented-dockerfile",
+            "dockerfile_location": "/Dockerfile",
+            "git_commit_sha": "2d547be0f50e200a4da926d0d208ee5696ef772a",
+            "settings": {
+                "include_source_commit_in_build": True,
+                "inject_build_args_to_dockerfile": True,
+                "disable_build_cache": True,
+            },
+        })
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                ["bash", "-c", mock + step("Synchronize BMBD inline Dockerfile")],
+                cwd=ROOT, capture_output=True, text=True,
+                env={"PATH": os.environ["PATH"], "RUNNER_TEMP": tmp, "BMBD_TOKEN": "offline",
+                     "VERIFIED_SHA": "1" * 40, "APP_RESPONSE": response},
+            )
+            self.assertNotEqual(result.returncode, 0)
+            requests = (Path(tmp) / "requests").read_text().splitlines()
+            self.assertEqual(len(requests), 1)
+            self.assertFalse((Path(tmp) / "bmbd-app-patch-attempted").exists())
+
+
+class CoolifyRollback(unittest.TestCase):
+    def test_restores_allowlisted_configuration_when_queue_was_not_attempted(self):
+        mock = r"""
+curl() {
+  local method="GET" output="" data_file="" url=""
+  while (($#)); do
+    case "$1" in
+      --request) method="$2"; shift 2;;
+      --output) output="$2"; shift 2;;
+      --write-out|--header|--connect-timeout|--max-time) shift 2;;
+      --data-binary) data_file="${2#@}"; shift 2;;
+      --silent|--show-error) shift;;
+      https://*) url="$1"; shift;;
+      *) shift;;
+    esac
+  done
+  printf '%s %s\n' "$method" "$url" >> "$RUNNER_TEMP/requests"
+  cp "$data_file" "$RUNNER_TEMP/rollback.json"
+  printf '{}' > "$output"
+  printf '200'
+}
+"""
+        snapshot = {
+            "build_pack": "dockerfile",
+            "dockerfile": "PREVIOUS_INLINE_DOCKERFILE",
+            "dockerfile_location": "/Dockerfile",
+            "git_commit_sha": "2d547be0f50e200a4da926d0d208ee5696ef772a",
+            "include_source_commit_in_build": True,
+            "inject_build_args_to_dockerfile": True,
+            "disable_build_cache": False,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "bmbd-app-restore.json").write_text(json.dumps(snapshot))
+            Path(tmp, "bmbd-app-patch-attempted").write_text("attempted")
+            result = subprocess.run(
+                ["bash", "-c", mock + step("Restore BMBD Coolify configuration when release is not queued")],
+                cwd=ROOT, capture_output=True, text=True,
+                env={"PATH": os.environ["PATH"], "RUNNER_TEMP": tmp, "BMBD_TOKEN": "offline"},
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(Path(tmp, "rollback.json").read_text()), snapshot)
+            self.assertFalse(Path(tmp, "bmbd-app-patch-attempted").exists())
+            self.assertFalse(Path(tmp, "bmbd-app-restore.json").exists())
+
+    def test_does_not_rollback_after_ambiguous_deployment_post(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "bmbd-app-restore.json").write_text("{}")
+            Path(tmp, "bmbd-app-patch-attempted").write_text("attempted")
+            Path(tmp, "bmbd-deploy-request-attempted").write_text("attempted")
+            result = subprocess.run(
+                ["bash", "-c", step("Restore BMBD Coolify configuration when release is not queued")],
+                cwd=ROOT, capture_output=True, text=True,
+                env={"PATH": os.environ["PATH"], "RUNNER_TEMP": tmp, "BMBD_TOKEN": "offline"},
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("acceptance may be ambiguous", result.stdout)
+            self.assertTrue(Path(tmp, "bmbd-app-patch-attempted").exists())
+            self.assertTrue(Path(tmp, "bmbd-app-restore.json").exists())
+
+    def test_noop_when_no_application_patch_was_attempted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                ["bash", "-c", step("Restore BMBD Coolify configuration when release is not queued")],
+                cwd=ROOT, capture_output=True, text=True,
+                env={"PATH": os.environ["PATH"], "RUNNER_TEMP": tmp, "BMBD_TOKEN": "offline"},
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("no rollback is necessary", result.stdout)
 
 
 class PublicProofFallback(unittest.TestCase):
@@ -131,6 +254,7 @@ git() {
             "Check Coolify deployment credential",
             "Synchronize BMBD inline Dockerfile and exact source revision",
             "Queue forced BMBD deployment",
+            "Restore BMBD Coolify configuration when release is not queued",
             "Observe Coolify deployment when token has read permission",
         ):
             section = WORKFLOW.split("      - name: " + name, 1)[1].split("\\n      - name: ", 1)[0]
@@ -148,6 +272,7 @@ class ManualRecoveryRelease(unittest.TestCase):
         self.assertIn("workflow_dispatch:", WORKFLOW)
         self.assertNotIn("workflow_run:", WORKFLOW)
         self.assertIn("github.event_name == 'workflow_dispatch'", WORKFLOW)
+        self.assertIn("github.actor == github.repository_owner", WORKFLOW)
         self.assertIn("inputs.coolify_preflight == 'COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED'", WORKFLOW)
         self.assertIn("inputs.legal_preflight == 'LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED'", WORKFLOW)
         self.assertIn("inputs.release_confirmation == 'DEPLOY BMBD TO PRODUCTION'", WORKFLOW)
@@ -220,6 +345,7 @@ curl() {
         self.assertIn("legal_preflight:", WORKFLOW)
         self.assertIn("release_confirmation:", WORKFLOW)
         self.assertIn("github.ref == 'refs/heads/main'", WORKFLOW)
+        self.assertIn("github.actor == github.repository_owner", WORKFLOW)
         verify = step("Confirm CI verified the current main commit")
         self.assertIn("COOLIFY APP, DATABASE, BACKUP, RESTORE AND ROLLBACK VERIFIED", verify)
         self.assertIn("LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED", verify)
@@ -258,7 +384,7 @@ curl() {
 """
         sha = "a" * 40
 
-        def run_case(main_sha, input_sha, ci_success, confirmation="DEPLOY BMBD TO PRODUCTION", requested_ref="refs/heads/main"):
+        def run_case(main_sha, input_sha, ci_success, confirmation="DEPLOY BMBD TO PRODUCTION", requested_ref="refs/heads/main", requested_actor="takatakca"):
             with tempfile.TemporaryDirectory() as tmp:
                 output = Path(tmp) / "github-output"
                 result = subprocess.run(
@@ -278,6 +404,8 @@ curl() {
                         "LEGAL_PREFLIGHT": "LEGAL TERMS FR/EN, LOI 25 DELEGATION AND EFVP APPROVED",
                         "RELEASE_CONFIRMATION": confirmation,
                         "REQUESTED_REF": requested_ref,
+                        "REQUESTED_ACTOR": requested_actor,
+                        "REPO_OWNER": "takatakca",
                         "REPO": "takatakca/BMBD.CA",
                         "MAIN_SHA": main_sha,
                         "CI_SHA": main_sha,
@@ -300,6 +428,9 @@ curl() {
         self.assertNotEqual(result.returncode, 0)
 
         result, _ = run_case(sha, sha, True, requested_ref="refs/heads/feature")
+        self.assertNotEqual(result.returncode, 0)
+
+        result, _ = run_case(sha, sha, True, requested_actor="another-maintainer")
         self.assertNotEqual(result.returncode, 0)
 
     def test_manual_recovery_requires_live_clover_mobile_checkout_and_candidate_terms_route_before_coolify(self):
@@ -492,11 +623,12 @@ class DockerfileSourcePinning(unittest.TestCase):
         self.assertIn('test "$actual" = "$SOURCE_COMMIT"', DOCKERFILE)
         self.assertIn('RUN SOURCE_COMMIT="$(git rev-parse --verify HEAD)" bun run build', DOCKERFILE)
 
-    def test_coolify_workflow_passes_the_verified_sha_as_build_source(self):
+    def test_coolify_workflow_pins_build_sha_without_reading_or_mutating_runtime_envs(self):
         self.assertIn('"git_commit_sha": os.environ["VERIFIED_SHA"]', WORKFLOW)
-        self.assertIn('"key": "SOURCE_COMMIT"', WORKFLOW)
-        self.assertIn('"value": os.environ["VERIFIED_SHA"]', WORKFLOW)
+        self.assertNotIn('"key": "SOURCE_COMMIT"', WORKFLOW)
+        self.assertNotIn("/envs", WORKFLOW)
         self.assertIn('"disable_build_cache": True', WORKFLOW)
+        self.assertIn('RUN SOURCE_COMMIT="$(git rev-parse --verify HEAD)" bun run build', DOCKERFILE)
 
 if __name__ == "__main__":
     unittest.main()
