@@ -277,7 +277,7 @@ jobs:
           done
           echo "Deployment status did not finish in the observation window; continuing to public proof."
 
-      - name: Prove exact LIVE SHA, BMBD pages, assets and Clover inventory
+      - name: Prove exact LIVE SHA, BMBD + Po Poulet pages, assets and Clover inventory
         if: ${{ always() && steps.source_scope.outputs.deploy_required == 'true' }}
         env:
           VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
@@ -309,7 +309,7 @@ jobs:
               req = Request(url, headers=h)
               with urlopen(req, timeout=timeout, context=ssl.create_default_context()) as res:
                   final = urlsplit(res.geturl())
-                  if (final.scheme != "https" or final.netloc not in {"bmbd.ca", "www.bmbd.ca"}
+                  if (final.scheme != "https" or final.netloc not in {"bmbd.ca", "www.bmbd.ca", "popoulet.ca", "www.popoulet.ca"}
                           or final.path.rstrip("/") != urlsplit(url).path.rstrip("/")):
                       raise SystemExit(f"Unexpected redirect while verifying {url}")
                   return res.status, res.geturl(), res.read()
@@ -332,7 +332,7 @@ jobs:
           else:
               raise SystemExit(f"bmbd.ca never served verified SHA {expected}; last health={last!r}")
 
-          for host in ("bmbd.ca", "www.bmbd.ca"):
+          for host in ("bmbd.ca", "www.bmbd.ca", "popoulet.ca", "www.popoulet.ca"):
               status, final_url, body = get(f"https://{host}/healthz")
               health = json.loads(body)
               if status != 200 or health.get("status") != "ok" or health.get("service") != "bmbd" or health.get("commit") != expected:
@@ -349,6 +349,42 @@ jobs:
               raise SystemExit("BMBD homepage still contains stale PPP branding/SEO or is unavailable.")
           if not re.search(r'<a\b[^>]*\bhref="https://www\.clover\.com/online-ordering/[^"]+"', home):
               raise SystemExit("BMBD homepage does not expose the direct Clover ordering link.")
+
+          # Po Poulet is served by this same application, but its public
+          # identity and kitchen must remain isolated to Saint-Léonard.
+          forbidden_popoulet_copy = (
+              "po poulet ndg",
+              "ndg sur somerled",
+              "notre-dame-de-grâce",
+              "6280 av. somerled",
+              "appeler bmbd",
+              "call bmbd",
+              "bin molle & bin dure locations",
+          )
+          for host in ("popoulet.ca", "www.popoulet.ca"):
+              status, _, popoulet_home_bytes = get(f"https://{host}/", "text/html")
+              popoulet_home = unescape(popoulet_home_bytes.decode("utf-8", "replace"))
+              home_lower = popoulet_home.lower()
+              if (
+                  status != 200
+                  or "po poulet" not in home_lower
+                  or "saint-léonard" not in home_lower
+                  or "5839 rue jean-talon e" not in home_lower
+                  or any(fragment in home_lower for fragment in forbidden_popoulet_copy)
+              ):
+                  raise SystemExit(f"{host} homepage is missing Po Poulet/Saint-Léonard identity or contains cross-brand/NDG residue.")
+
+              status, _, popoulet_locations_bytes = get(f"https://{host}/locations", "text/html")
+              popoulet_locations = unescape(popoulet_locations_bytes.decode("utf-8", "replace"))
+              locations_lower = popoulet_locations.lower()
+              if (
+                  status != 200
+                  or not re.search(r"<title[^>]*>\s*po poulet locations\b", locations_lower)
+                  or "saint-léonard" not in locations_lower
+                  or "5839 rue jean-talon e" not in locations_lower
+                  or any(fragment in locations_lower for fragment in forbidden_popoulet_copy)
+              ):
+                  raise SystemExit(f"{host}/locations is not isolated to the Po Poulet Saint-Léonard location.")
 
           status, _, menu_bytes = get("https://bmbd.ca/menu", "text/html")
           menu = unescape(menu_bytes.decode("utf-8", "replace"))
