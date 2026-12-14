@@ -150,6 +150,14 @@ class MenuProof(unittest.TestCase):
             raise RuntimeError(result.stderr or result.stdout)
         cls.expected = json.loads(result.stdout)
 
+    @staticmethod
+    def header(title, count):
+        return (
+            "<main><section>"
+            f"<p>{count}</p><h1>{escape(title)}</h1>"
+            "</section></main>"
+        )
+
     def test_manifest_is_derived_from_the_exact_candidate_source(self):
         self.assertEqual(self.expected["sourceCommit"], "1" * 40)
         self.assertEqual(self.expected["brandId"], "bmbd")
@@ -161,15 +169,13 @@ class MenuProof(unittest.TestCase):
 
     def test_matched_visible_menu_labels_in_all_languages(self):
         for variant in self.expected["variants"]:
-            html = (
-                f'<p class="count">{variant["count"]}</p>'
-                f"<h1>{escape(variant['heading'])}</h1>"
-            )
+            html = self.header(variant["heading"], variant["count"])
             with self.subTest(language=variant["language"]):
                 self.assertTrue(menu_matches(html, self.expected))
 
     def test_rejects_stale_title_and_product_count(self):
         french = next(v for v in self.expected["variants"] if v["language"] == "fr")
+        english = next(v for v in self.expected["variants"] if v["language"] == "en")
         stale_count = re.sub(
             r"(\d+)\s+produits$",
             lambda match: f"{int(match.group(1)) - 1} produits",
@@ -177,33 +183,62 @@ class MenuProof(unittest.TestCase):
         )
         self.assertNotEqual(stale_count, french["count"])
         self.assertFalse(
-            menu_matches(
-                f'<p>{stale_count}</p><h1>{escape(french["heading"])}</h1>',
-                self.expected,
-            )
+            menu_matches(self.header("Le menu BMBD complet", french["count"]), self.expected)
         )
         self.assertFalse(
-            menu_matches(
-                f'<p>{french["count"]}</p><h1>Le menu BMBD complet</h1>',
-                self.expected,
-            )
+            menu_matches(self.header(french["heading"], stale_count), self.expected)
+        )
+        self.assertFalse(
+            menu_matches(self.header(french["heading"], english["count"]), self.expected)
         )
 
-    def test_rejects_mixed_language_duplicate_and_ambiguous_markup(self):
+    def test_rejects_mixed_language_duplicate_and_split_sections(self):
         french = next(v for v in self.expected["variants"] if v["language"] == "fr")
         english = next(v for v in self.expected["variants"] if v["language"] == "en")
-        mixed = f'<p>{english["count"]}</p><h1>{escape(french["heading"])}</h1>'
-        self.assertFalse(menu_matches(mixed, self.expected))
+        self.assertFalse(
+            menu_matches(self.header(french["heading"], english["count"]), self.expected)
+        )
+
         duplicate_count = (
-            f'<p>{french["count"]}</p><p>{french["count"]}</p>'
-            f'<h1>{escape(french["heading"])}</h1>'
+            "<main><section>"
+            f"<p>{french['count']}</p><p>{french['count']}</p>"
+            f"<h1>{escape(french['heading'])}</h1>"
+            "</section></main>"
         )
-        self.assertFalse(menu_matches(duplicate_count, self.expected))
         duplicate_heading = (
-            f'<p>{french["count"]}</p><h1>{escape(french["heading"])}</h1>'
-            f'<h1>{escape(french["heading"])}</h1>'
+            "<main><section>"
+            f"<p>{french['count']}</p>"
+            f"<h1>{escape(french['heading'])}</h1><h1>{escape(french['heading'])}</h1>"
+            "</section></main>"
         )
-        self.assertFalse(menu_matches(duplicate_heading, self.expected))
+        split_sections = (
+            "<main>"
+            f"<section><h1>{escape(french['heading'])}</h1></section>"
+            f"<section><p>{french['count']}</p></section>"
+            "</main>"
+        )
+        for html in (duplicate_count, duplicate_heading, split_sections):
+            with self.subTest(html=html):
+                self.assertFalse(menu_matches(html, self.expected))
+
+    def test_rejects_hidden_script_comment_and_non_main_markup(self):
+        french = next(v for v in self.expected["variants"] if v["language"] == "fr")
+        valid = self.header(french["heading"], french["count"])
+        hidden_variants = [
+            valid.replace("<section>", '<section hidden>'),
+            valid.replace("<section>", '<section class="hidden">'),
+            valid.replace("<section>", '<section style="display:none">'),
+            valid.replace("<section>", '<section style="visibility: hidden">'),
+            valid.replace(f"<p>{french['count']}</p>", f'<p aria-hidden="true">{french["count"]}</p>'),
+            valid.replace("<p>", '<p class="sr-only">'),
+            valid.replace("<p>", '<p style="display: none !important">'),
+            "<!--" + valid + "-->",
+            "<script>" + valid + "</script>",
+            valid.replace("<main>", "<div>").replace("</main>", "</div>"),
+        ]
+        for html in hidden_variants:
+            with self.subTest(html=html):
+                self.assertFalse(menu_matches(html, self.expected))
 
     def test_workflow_uses_source_derived_menu_check_and_preserves_clover_guard(self):
         self.assertIn("menu_matches(menu, menu_proof)", WORKFLOW)
@@ -216,7 +251,7 @@ class MenuProof(unittest.TestCase):
             "Derive BMBD menu proof from the verified source SHA",
         ):
             section = WORKFLOW.split("      - name: " + name, 1)[1].split("\n      - name: ", 1)[0]
-            self.assertIn("if: ${{ steps.source_scope.outputs.deploy_required == 'true' }}", section)
+            self.assertIn("if: \${{ steps.source_scope.outputs.deploy_required == 'true' }}", section)
 
 
 DOCKERFILE = (ROOT / "Dockerfile").read_text(encoding="utf-8")
