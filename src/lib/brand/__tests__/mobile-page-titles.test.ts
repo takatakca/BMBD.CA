@@ -15,27 +15,17 @@ describe("BMBD localized mobile page titles", () => {
   });
 
   it("localizes the checkout page in English, French and Spanish", () => {
-    expect(bmbdPageTitle("/checkout", "en")).toBe(
-      "Checkout | Bin Molle & Bin Dure NDG",
-    );
-    expect(bmbdPageTitle("/checkout", "fr")).toBe(
-      "Paiement | Bin Molle & Bin Dure NDG",
-    );
-    expect(bmbdPageTitle("/checkout", "es")).toBe(
-      "Pago | Bin Molle & Bin Dure NDG",
-    );
+    expect(bmbdPageTitle("/checkout", "en")).toBe("Checkout | Bin Molle & Bin Dure NDG");
+    expect(bmbdPageTitle("/checkout", "fr")).toBe("Paiement | Bin Molle & Bin Dure NDG");
+    expect(bmbdPageTitle("/checkout", "es")).toBe("Pago | Bin Molle & Bin Dure NDG");
   });
 
   it("normalizes trailing slashes and preserves existing home and menu titles", () => {
     expect(bmbdPageTitle("/order/", "fr")).toBe(
       "Commander en ligne | Bin Molle & Bin Dure — Cueillette et livraison",
     );
-    expect(bmbdPageTitle("/", "fr")).toBe(
-      "Bin Molle & Bin Dure | Gaufres et desserts à Montréal",
-    );
-    expect(bmbdPageTitle("/menu", "fr")).toBe(
-      "Menu complet | Bin Molle & Bin Dure Montréal",
-    );
+    expect(bmbdPageTitle("/", "fr")).toBe("Bin Molle & Bin Dure | Gaufres et desserts à Montréal");
+    expect(bmbdPageTitle("/menu", "fr")).toBe("Menu complet | Bin Molle & Bin Dure Montréal");
     expect(bmbdPageTitle("/support", "fr")).toBeUndefined();
   });
 });
