@@ -189,8 +189,8 @@ async function observeCatalog(host: string): Promise<CatalogObservation> {
     catalog.brands.every(
       (brand) =>
         brand.heroItemIds.every((id) => itemIds.includes(id)) &&
-        brand.rails.every((rail) =>
-          rail.itemIds.every((id) => itemIds.includes(id)) && Array.isArray(rail.extras),
+        brand.rails.every(
+          (rail) => rail.itemIds.every((id) => itemIds.includes(id)) && Array.isArray(rail.extras),
         ),
     ),
   ).toBe(true);
