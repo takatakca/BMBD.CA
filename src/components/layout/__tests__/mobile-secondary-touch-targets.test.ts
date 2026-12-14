@@ -39,4 +39,10 @@ describe("BMBD mobile secondary touch targets", () => {
     expect(checkout).toContain("inline-flex min-h-11 items-center text-xs uppercase");
     expect(checkout).toContain("mt-3 flex min-h-11 items-center justify-center");
   });
+  it("keeps the fixed mobile checkout action bar above the device safe area", () => {
+    expect(checkout).toContain(
+      "pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden",
+    );
+  });
+
 });
