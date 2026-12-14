@@ -17,6 +17,10 @@ describe("BMBD terms draft and mobile safety contracts", () => {
     expect(terms).toContain('href="/privacy.html"');
     expect(terms).toContain('href="/data-deletion.html"');
     expect(terms).not.toContain("placeOrder");
+    expect(terms).not.toContain("PPPHeader");
+    expect(terms).not.toContain("PPPFooter");
+    expect(terms).not.toContain("MobileOrderBar");
+    expect(terms).not.toContain("openOrderSheet");
     expect(terms).not.toContain('type="checkbox"');
   });
 

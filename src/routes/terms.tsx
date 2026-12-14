@@ -1,8 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { PPPFooter } from "@/components/layout/ppp-footer";
-import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
-import { PPPHeader } from "@/components/layout/ppp-header";
 import { useBrand } from "@/context/brand";
 import { canonicalUrl } from "@/config/site";
 
@@ -48,9 +45,8 @@ function TermsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-20 text-foreground lg:pb-0">
-      <PPPHeader />
-      <main className="mx-auto max-w-4xl px-4 pb-16 pt-20 sm:px-6 lg:pt-28">
+    <div className="min-h-screen bg-background text-foreground">
+      <main className="mx-auto max-w-4xl px-4 pb-16 pt-10 sm:px-6 lg:pt-12">
         <div
           role="alert"
           aria-live="assertive"
@@ -284,8 +280,6 @@ function TermsPage() {
           evidence until formally approved and released.
         </p>
       </main>
-      <MobileOrderBar />
-      <PPPFooter />
     </div>
   );
 }
