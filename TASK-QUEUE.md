@@ -581,3 +581,21 @@ VERDICT : NON CERTIFIÉ 100 % LIVE. Actions : admin GitHub configure le secret B
 - #62 menu/commande : Draft, CI #49223648740 SUCCESS.
 - #63 succursales/récompenses/cartes-cadeaux : Draft, CI #49224579883 SUCCESS.
 - Les deux sont des changements de métadonnées seulement, sans activation de fonctionnalités ni déploiement.
+
+
+## BMBD — actualisation de synchronisation après correction PR #61 — 14 décembre 2026 (06:19 UTC)
+
+- Main courant au contrôle : `4a907679c73756b6f61536e99386cced1af41ecf`. Ce commit modifie uniquement `NOTES.md`; dernier code applicatif fusionné toujours `c392a7812bf3ffc2a3f499fd7e687c26b0d94c27`.
+- CI main #? / run [49225926000](https://github.com/takatakca/BMBD.CA/actions/runs/49225926000) : SUCCESS. Deploy [49226027007](https://github.com/takatakca/BMBD.CA/actions/runs/49226027007) : SUCCESS documentaire seulement; `deploy_required=false`, credential, synchronisation, queue, observation Coolify et preuve LIVE SKIPPED. Aucun déploiement applicatif.
+- PR [#61](https://github.com/takatakca/BMBD.CA/pull/61) : OPEN / DRAFT / non fusionnée, HEAD `2132d6558faf47ae9cc70dfe6673c74ecc5efe48`, base `718baf0afe18f3f9d93be12ad70061378272fc2c`; comparaison avec main courant : 18 ahead / 7 behind. CI [49225900506](https://github.com/takatakca/BMBD.CA/actions/runs/49225900506) : SUCCESS 2/2 (qualité/build/tests + PostgreSQL/isolation). La branche candidate est manuelle seulement, n'accepte que `BMBD_COOLIFY_API_TOKEN` (pas de fallback générique), et le rollback revalide la configuration avant PATCH. Le paramètre `cancel_previous=queued` est absent de la branche candidate. Aucune review ni release.
+- PR [#62](https://github.com/takatakca/BMBD.CA/pull/62) : OPEN / DRAFT / non fusionnée, HEAD `acc9a65f93ddbdb692eab688faf0881e3b6753c5`, 4 ahead / 4 behind main courant; CI [49223648740](https://github.com/takatakca/BMBD.CA/actions/runs/49223648740) SUCCESS.
+- PR [#63](https://github.com/takatakca/BMBD.CA/pull/63) : OPEN / DRAFT / non fusionnée, HEAD `3ca5bb657ea7b3297c1445a90f6f5865441f97cb`, 6 ahead / 4 behind main courant; CI [49224579883](https://github.com/takatakca/BMBD.CA/actions/runs/49224579883) SUCCESS.
+- Les trois PR sont sans reviewer demandé. Les branches #62/#63 et #61 doivent être examinées/synchronisées avant toute fusion; aucune CI verte ne constitue une preuve de production.
+- Le contrôle public précédent (06:06 UTC) demeure la dernière preuve directe : health apex/www retourne l'ancien SHA `2d547be0...`; Clover 503; `/terms` 404; catalogue mobile tronqué. Aucun déploiement applicatif n'a eu lieu depuis ce contrôle.
+
+### Prochaines actions inchangées
+1. Revue indépendante des trois brouillons; synchroniser chaque branche avec main selon le diff réel et résoudre les conflits sans écraser le travail existant.
+2. Administrateur : provisionner le secret dédié à portée minimale; sa présence actuelle reste inconnue. Opérateur : pré-vol Coolify/PostgreSQL/migrations/backup/restore/rollback.
+3. Marchand/admin Clover : rétablir les GET items/categories/modifier_groups HTTP 200 et la parité complète; confirmer checkout sans commande ni paiement.
+4. Propriétaire/responsable vie privée : conditions FR/EN, délégation Loi 25, inventaire et EFVP approuvés; publier /terms seulement après.
+5. Recette mobile/langues, arbitrage du texte hero, puis release autorisée et preuve exacte-SHA apex/www.
