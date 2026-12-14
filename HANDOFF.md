@@ -667,3 +667,12 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Next: preserve fail-closed state; authorized admin provisions app-scoped token; fix Clover auth/inventory and legal gates, verify DB/backup/rollback, then approved manual deployment + exact-SHA apex/www + Clover and /terms proof. Do not send email, purchase, pay, order, reset, sign out, read secrets, merge draft PRs or change another project.
 - Certification remaining: 100% of the 100%-LIVE release sign-off; no defensible project-wide weighted percentage exists.
 
+## Successor checkpoint — BMBD Cycle 8 — 14 December 2026
+
+- Current main: 68b7f59bdf41b8c4cdb5832c2600d94b49623c0d (documentation-only); CI #574 pending at last read; deploy runs #509–#516 skipped.
+- Fresh PR #70 / CI #558 GET-only proof: apex/www health 200 but old LIVE SHA 2d547be0f50e200a4da926d0d208ee5696ef772a; mobile catalog 193/17/18; online/card/Interac false; Clover 503; /terms 404.
+- Clover source diagnosis: public route maps null inventory to 503. The served API returns null if CLOVER_MERCHANT_ID or CLOVER_API_TOKEN/CLOVER_API_KEY is missing, or if any items/modifier_groups/categories read fails, times out or returns invalid data. Public response hides the exact class; no single underlying cause is proven.
+- Current main adds sanitized internal failure-event classes, but that code is not deployed. Obtain authorized non-secret readiness-presence flags and sanitized event details, then check Clover with read-only GETs.
+- If settings are missing, authorized admin/merchant provisions least-privilege values directly in Coolify. Then use approved controlled release and exact-SHA proof. Keep checkout disabled until PostgreSQL durability, Clover hosted checkout/webhook config and NDG mapping are verified.
+- Drive remains DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; no sync/read-back.
+- No emails, purchases, payments, orders, sign-outs, resets, secret access, merges, deployments or production mutations were performed.
