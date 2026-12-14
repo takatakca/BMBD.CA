@@ -18,6 +18,7 @@ import {
 import { canonicalUrl } from "@/config/site";
 import { currentBrand } from "@/lib/brand/current";
 import { brandKitchenOptions } from "@/lib/brand/selected-location";
+import { Locations72Section } from "@/components/locations/locations-72-section";
 
 export const Route = createFileRoute("/locations/")({
   head: () => {
@@ -93,6 +94,7 @@ function LocationsPage() {
           locations={brandPastLocations}
           badgeClass="border-border text-muted-foreground"
         />
+        <Locations72Section />
       </main>
       <PPPFooter />
       <MobileOrderBar />
