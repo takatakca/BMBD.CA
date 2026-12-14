@@ -178,7 +178,7 @@ export function PPPHeader() {
           {isPPP ? (
             <button
               onClick={openLocationSheet}
-              className="flex min-w-0 items-center gap-1.5 border border-border px-2 py-1.5 text-left lg:hidden focus-ppp"
+              className="flex min-h-11 min-w-0 items-center gap-1.5 border border-border px-2 py-1.5 text-left lg:hidden focus-ppp"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
               <span className="truncate text-[0.65rem] font-bold uppercase tracking-widest">
@@ -195,7 +195,7 @@ export function PPPHeader() {
             <button
               onClick={() => openSearch()}
               aria-label={t("Search the menu", "Rechercher au menu", "Buscar en el menú")}
-              className="inline-flex h-9 items-center gap-2 border border-border px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp lg:h-10 lg:px-3"
+              className="inline-flex h-11 items-center gap-2 border border-border px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp lg:h-10 lg:px-3"
             >
               <Search className="h-4 w-4" />
               <span className="hidden lg:inline">{t("Search food", "Chercher", "Buscar")}</span>
@@ -229,7 +229,7 @@ export function PPPHeader() {
               }
               aria-expanded={open}
               aria-controls="mobile-navigation"
-              className="inline-flex h-9 w-9 items-center justify-center border border-border focus-ppp lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center border border-border focus-ppp lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
