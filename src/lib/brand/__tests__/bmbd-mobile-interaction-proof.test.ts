@@ -319,12 +319,12 @@ async function verifyDialogKeyboard(client: CdpClient, label: string): Promise<v
   const labelLiteral = JSON.stringify(label);
   const focusableSelector =
     'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-  const dialogStateExpression = \`(() => {
+  const dialogStateExpression = `(() => {
     const dialog = [...document.querySelectorAll('[role="dialog"]')].find(
-      (node) => node.getAttribute("aria-label") === \${labelLiteral},
+      (node) => node.getAttribute("aria-label") === ${labelLiteral},
     );
     if (!dialog) return null;
-    const nodes = [...dialog.querySelectorAll(\${JSON.stringify(focusableSelector)})].filter(
+    const nodes = [...dialog.querySelectorAll(${JSON.stringify(focusableSelector)})].filter(
       (element) => !element.closest("[hidden], [inert]") && element.getAttribute("aria-hidden") !== "true",
     );
     return {
@@ -333,7 +333,7 @@ async function verifyDialogKeyboard(client: CdpClient, label: string): Promise<v
       bodyOverflow: document.body.style.overflow,
       focusableCount: nodes.length,
     };
-  })()\`;
+  })()`;
   const state = await waitForValue<DialogKeyboardState | null>(
     client,
     dialogStateExpression,
@@ -346,49 +346,49 @@ async function verifyDialogKeyboard(client: CdpClient, label: string): Promise<v
   expect(state.bodyOverflow).toBe("hidden");
   expect(state.focusableCount).toBeGreaterThan(1);
 
-  const focusLastExpression = \`(() => {
+  const focusLastExpression = `(() => {
     const dialog = [...document.querySelectorAll('[role="dialog"]')].find(
-      (node) => node.getAttribute("aria-label") === \${labelLiteral},
+      (node) => node.getAttribute("aria-label") === ${labelLiteral},
     );
     if (!dialog) return false;
-    const nodes = [...dialog.querySelectorAll(\${JSON.stringify(focusableSelector)})].filter(
+    const nodes = [...dialog.querySelectorAll(${JSON.stringify(focusableSelector)})].filter(
       (element) => !element.closest("[hidden], [inert]") && element.getAttribute("aria-hidden") !== "true",
     );
     if (nodes.length < 2) return false;
     nodes[nodes.length - 1].focus();
     return document.activeElement === nodes[nodes.length - 1];
-  })()\`;
+  })()`;
   expect(await evaluateValue<boolean>(client, focusLastExpression)).toBe(true);
   await pressKey(client, "Tab");
-  const firstFocusedExpression = \`(() => {
+  const firstFocusedExpression = `(() => {
     const dialog = [...document.querySelectorAll('[role="dialog"]')].find(
-      (node) => node.getAttribute("aria-label") === \${labelLiteral},
+      (node) => node.getAttribute("aria-label") === ${labelLiteral},
     );
     if (!dialog) return false;
-    const nodes = [...dialog.querySelectorAll(\${JSON.stringify(focusableSelector)})].filter(
+    const nodes = [...dialog.querySelectorAll(${JSON.stringify(focusableSelector)})].filter(
       (element) => !element.closest("[hidden], [inert]") && element.getAttribute("aria-hidden") !== "true",
     );
     return nodes.length > 1 && document.activeElement === nodes[0];
-  })()\`;
+  })()`;
   await waitForValue(client, firstFocusedExpression, (value) => value === true);
 
   await pressKey(client, "Tab", true);
-  const lastFocusedExpression = \`(() => {
+  const lastFocusedExpression = `(() => {
     const dialog = [...document.querySelectorAll('[role="dialog"]')].find(
-      (node) => node.getAttribute("aria-label") === \${labelLiteral},
+      (node) => node.getAttribute("aria-label") === ${labelLiteral},
     );
     if (!dialog) return false;
-    const nodes = [...dialog.querySelectorAll(\${JSON.stringify(focusableSelector)})].filter(
+    const nodes = [...dialog.querySelectorAll(${JSON.stringify(focusableSelector)})].filter(
       (element) => !element.closest("[hidden], [inert]") && element.getAttribute("aria-hidden") !== "true",
     );
     return nodes.length > 1 && document.activeElement === nodes[nodes.length - 1];
-  })()\`;
+  })()`;
   await waitForValue(client, lastFocusedExpression, (value) => value === true);
 
   await pressKey(client, "Escape");
-  const closedExpression = \`!([...document.querySelectorAll('[role="dialog"]')].some(
-    (node) => node.getAttribute("aria-label") === \${labelLiteral},
-  ))\`;
+  const closedExpression = `!([...document.querySelectorAll('[role="dialog"]')].some(
+    (node) => node.getAttribute("aria-label") === ${labelLiteral},
+  ))`;
   await waitForValue(client, closedExpression, (value) => value === true);
   const restoredOverflow = await evaluateValue<string>(
     client,
