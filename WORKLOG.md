@@ -754,3 +754,14 @@ Les pages ci-dessous ont été récupérées par le lecteur Web durant ce contr�
 - Aucun review/merge, workflow_dispatch, déploiement, secret lu/modifié, migration, mutation DNS/Coolify/Clover, commande, achat, paiement, reset, courriel ou envoi externe. Aucun autre projet touché.
 
 **Résultat : hardening de la voie de release préparé et CI verte; BMBD reste NON CERTIFIÉ 100 % LIVE.**
+
+## BMBD — WORKLOG CI #394 / #395 et synchronisation finale — 14 décembre 2026
+
+- PR #61 a avancé de `f0272045a86e483e72bcb0c7958727b7baa85909` à `8726160afbe97bc3d08e319f2213325e9c41a9a1`; ajout de tests offline fail-closed pour dérive SHA, réponse GitHub malformée, SHA absent et erreur réseau avant mutation/queue. CI PR #394 / 49221622440 SUCCESS 2/2.
+- Vérification PR : toujours OPEN/DRAFT, non fusionnée, aucune review; workflow branch contient `workflow_dispatch` seulement, aucun `workflow_run`, et deux gardes SHA. Aucun run Deploy pour la tête PR.
+- Main notes-only `df298247a9a671473fa3f51daa2ae7271c51c156`; CI #395 / 49221717639 SUCCESS 2/2. Deploy #334 / 49221835143 SUCCESS documentaire, mais credential/sync/queue/observe/proof exact-LIVE SKIPPED. Aucun déploiement.
+- Main conserve l'ancien workflow automatique jusqu'à revue/merge de PR #61. La PR Draft ne peut pas être fusionnée ni mise en production sans décision/review propriétaire. Aucun avis opérationnel n'est apparu.
+- Live demeure non certifié : public accueil/menu lisibles seulement; API brutes non remesurées (dernière sonde 00:36:32 HNE DNS/timeout, HTTP 000); anciens statuts 00:09 health ancien SHA 200, Clover 503, terms 404. Route /terms absente; Clover, checkout, conformité et preuve exacte-SHA restent bloqués.
+- Aucune action de production, aucun secret lu/modifié, aucun email, envoi externe, commande, achat, paiement, reset ou intervention sur un autre projet.
+
+**Verdict : hardening et CI terminés sur la branche Draft; BMBD reste NON CERTIFIÉ 100 % LIVE.**
