@@ -50,6 +50,7 @@ class DedicatedCoolifyCredential(unittest.TestCase):
 class CoolifySync(unittest.TestCase):
     def test_snapshot_is_allowlisted_and_patch_pins_exact_source_without_env_writes(self):
         mock = r"""
+GET_COUNT=0
 curl() {
   local method="GET" output="" data_file="" url=""
   while (($#)); do
@@ -65,11 +66,15 @@ curl() {
   done
   printf '%s %s\n' "$method" "$url" >> "$RUNNER_TEMP/requests"
   if [[ "$url" == */applications/* && "$method" == "GET" ]]; then
-    printf '%s' "$APP_RESPONSE" > "$output"
+    GET_COUNT=$((GET_COUNT + 1))
+    if [[ "$GET_COUNT" -le 2 ]]; then
+      printf '%s' "$APP_RESPONSE" > "$output"
+    else
+      printf '%s' "$POSTPATCH_RESPONSE" > "$output"
+    fi
     printf '200'
     return 0
-  fi
-  if [[ "$url" == */applications/* && "$method" == "PATCH" ]]; then
+  fi  if [[ "$url" == */applications/* && "$method" == "PATCH" ]]; then
     cp "$data_file" "$RUNNER_TEMP/app-patch.json"
     printf '{}' > "$output"
     printf '200'
@@ -94,6 +99,18 @@ curl() {
             "http_basic_auth_password": "must-not-be-snapshotted",
             "manual_webhook_secret_github": "must-not-be-snapshotted",
         })
+        patched_response = json.dumps({
+            "uuid": "td7hwku7bjyfq5gb82fotapc",
+            "build_pack": "dockerfile",
+            "dockerfile": (ROOT / "Dockerfile").read_text(encoding="utf-8"),
+            "dockerfile_location": "/Dockerfile",
+            "git_commit_sha": sha,
+            "settings": {
+                "include_source_commit_in_build": True,
+                "inject_build_args_to_dockerfile": True,
+                "disable_build_cache": True,
+            },
+        })
         script = mock + step("Synchronize BMBD inline Dockerfile")
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(
@@ -104,6 +121,7 @@ curl() {
                     "BMBD_TOKEN": "offline",
                     "VERIFIED_SHA": sha,
                     "APP_RESPONSE": response,
+                    "POSTPATCH_RESPONSE": patched_response,
                 },
             )
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -124,11 +142,19 @@ curl() {
                              (ROOT / "Dockerfile").read_bytes())
             self.assertNotIn("/envs", script)
             requests = (Path(tmp) / "requests").read_text().splitlines()
-            self.assertEqual(len(requests), 3)
+            self.assertEqual(len(requests), 4)
             self.assertTrue(requests[0].startswith("GET https://coolify.takatak.ca/api/v1/applications/"))
             self.assertTrue(requests[1].startswith("GET https://coolify.takatak.ca/api/v1/applications/"))
             self.assertTrue(requests[2].startswith("PATCH https://coolify.takatak.ca/api/v1/applications/"))
+            self.assertTrue(requests[3].startswith("GET https://coolify.takatak.ca/api/v1/applications/"))
 
+
+    def test_sync_requires_exact_postpatch_readback_before_reporting_success(self):
+        script = step("Synchronize BMBD inline Dockerfile")
+        self.assertIn("POSTPATCH_CONFIG=", script)
+        self.assertIn("does not match the exact allowlisted PATCH after write", script)
+        self.assertLess(script.index("app_code"), script.index("POSTPATCH_CONFIG"))
+        self.assertLess(script.index("POSTPATCH_CONFIG"), script.index("Coolify BMBD build configuration synchronized and read back exactly"))
 
     def test_sync_refuses_first_patch_when_coolify_changes_after_initial_snapshot(self):
         mock = r"""
