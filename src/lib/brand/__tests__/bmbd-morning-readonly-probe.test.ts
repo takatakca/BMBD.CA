@@ -50,12 +50,16 @@ async function readPublic(host: (typeof hosts)[number], path: (typeof paths)[num
       };
     }
     const title = body.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "";
+    const normalisedTitle = title
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
     return {
       host,
       path,
       httpStatus: response.status,
       bytes: body.length,
-      title: title.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180) || null,
+      title: normalisedTitle.slice(0, 180) || null,
       hasBmbdBrand: /Bin Molle & Bin Dure/i.test(body),
       redirect: response.status >= 300 && response.status < 400,
     };
@@ -66,7 +70,9 @@ async function readPublic(host: (typeof hosts)[number], path: (typeof paths)[num
 
 describe("BMBD public production snapshot — GET only", () => {
   it("probes apex and www health and homepage without following redirects", async () => {
-    const results = await Promise.all(\n      hosts.flatMap((host) => paths.map((path) => readPublic(host, path))),\n    );
+    const results = await Promise.all(
+      hosts.flatMap((host) => paths.map((path) => readPublic(host, path))),
+    );
     console.log(
       "BMBD_MORNING_GET_ONLY " +
         JSON.stringify({ observedAt: new Date().toISOString(), methods: ["GET"], results }),
