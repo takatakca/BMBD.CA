@@ -1,11 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getBrand } from "@/config/brands";
-import {
-  giftCardsPageMeta,
-  locationsPageMeta,
-  rewardsPageMeta,
-} from "@/lib/brand/public-page-seo";
+import { giftCardsPageMeta, locationsPageMeta, rewardsPageMeta } from "@/lib/brand/public-page-seo";
 
 describe("BMBD French-first secondary page metadata", () => {
   it("localizes locations while preserving the two verified neighborhoods", () => {
