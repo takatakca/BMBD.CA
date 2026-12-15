@@ -66,7 +66,7 @@ async function readPublic(host: (typeof hosts)[number], path: (typeof paths)[num
 
 describe("BMBD public production snapshot — GET only", () => {
   it("probes apex and www health and homepage without following redirects", async () => {
-    const results = await Promise.all(hosts.flatMap((host) => paths.map((path) => readPublic(host, path))));
+    const results = await Promise.all(\n      hosts.flatMap((host) => paths.map((path) => readPublic(host, path))),\n    );
     console.log(
       "BMBD_MORNING_GET_ONLY " +
         JSON.stringify({ observedAt: new Date().toISOString(), methods: ["GET"], results }),
