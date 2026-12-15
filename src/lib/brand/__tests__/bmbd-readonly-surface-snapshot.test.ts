@@ -34,12 +34,18 @@ function count(value: unknown): number | null {
 }
 
 function htmlTitle(body: string): string | null {
-  const raw = body.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] ?? "";
-  return raw
+  const lower = body.toLowerCase();
+  const titleStart = lower.indexOf("<title");
+  const titleOpenEnd = lower.indexOf(">", titleStart);
+  const titleEnd = lower.indexOf("</title>", titleOpenEnd + 1);
+  if (titleStart < 0 || titleOpenEnd < 0 || titleEnd < 0) return null;
+  return body
+    .slice(titleOpenEnd + 1, titleEnd)
     .replace(/<[^>]*>/g, " ")
     .replace(/&amp;/gi, "&")
-    .replace(/\\s+/g, " ")
-    .trim()
+    .split(" ")
+    .filter(Boolean)
+    .join(" ")
     .slice(0, 180) || null;
 }
 
