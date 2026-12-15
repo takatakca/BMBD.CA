@@ -46,7 +46,15 @@ describe("ON2GO public canonical origin", () => {
       .map(([alias]) => alias)
       .sort();
     expect(actualMismatches).toEqual(
-      [...oldCanonicalDomains.map(([alias]) => alias), "pppmtl", "gateaumontreal", "cremerie", "dejetdinner", "pouletpoulet", "cubafood"].sort(),
+      [
+        ...oldCanonicalDomains.map(([alias]) => alias),
+        "pppmtl",
+        "gateaumontreal",
+        "cremerie",
+        "dejetdinner",
+        "pouletpoulet",
+        "cubafood",
+      ].sort(),
     );
 
     for (const [alias, legacy] of oldCanonicalDomains) {
