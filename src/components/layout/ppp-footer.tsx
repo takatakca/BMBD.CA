@@ -85,7 +85,7 @@ function PPPOwnFooter() {
               {location.phone ? (
                 <a
                   href={`tel:${location.phone.e164}`}
-                  className="flex items-center gap-2 hover:text-foreground focus-ppp"
+                  className="flex min-h-11 items-center gap-2 hover:text-foreground focus-ppp"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-primary" />
                   {location.phone.display}
@@ -135,7 +135,7 @@ function PPPOwnFooter() {
                       rel="noopener noreferrer"
                       onClick={() => trackSocialLink(s.id)}
                       aria-label={`Visit Bin Molle & Bin Dure on ${s.name}`}
-                      className="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground transition-transform duration-200 hover:scale-[1.08] hover:text-foreground focus-ppp"
+                      className="inline-flex min-h-11 items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground transition-transform duration-200 hover:scale-[1.08] hover:text-foreground focus-ppp"
                     >
                       <s.Icon className="h-3.5 w-3.5 text-primary" aria-hidden />
                       {s.name}
@@ -150,7 +150,7 @@ function PPPOwnFooter() {
                     rel="noopener noreferrer"
                     onClick={() => trackSocialLink("google")}
                     aria-label="View Bin Molle & Bin Dure on Google"
-                    className="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground transition-transform duration-200 hover:scale-[1.08] hover:text-foreground focus-ppp"
+                    className="inline-flex min-h-11 items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground transition-transform duration-200 hover:scale-[1.08] hover:text-foreground focus-ppp"
                   >
                     <GoogleGlyph className="h-3.5 w-3.5 text-primary" />
                     Google
@@ -170,7 +170,7 @@ function PPPOwnFooter() {
                   <li>
                     <Link
                       to="/order"
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
+                      className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
                     >
                       {t("BMBD Direct", "BMBD Direct")}
                     </Link>
@@ -186,7 +186,7 @@ function PPPOwnFooter() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => trackExternalOrder(c.id)}
-                          className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
+                          className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
                         >
                           {meta?.name ?? c.id}
                         </a>
@@ -210,7 +210,7 @@ function PPPOwnFooter() {
                   <li key={i.key}>
                     <Link
                       to={i.to}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
+                      className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
                     >
                       {tr(i.key)}
                     </Link>
@@ -228,7 +228,7 @@ function PPPOwnFooter() {
                   <li key={i.key}>
                     <a
                       href={i.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
+                      className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
                     >
                       {tr(i.key)}
                     </a>
@@ -246,7 +246,7 @@ function PPPOwnFooter() {
                   <li key={i.key}>
                     <a
                       href={i.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
+                      className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
                     >
                       {tr(i.key)}
                     </a>
