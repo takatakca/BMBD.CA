@@ -125,7 +125,7 @@ export interface Brand {
   keywords: string[];
   /** Home-page headline after the name, e.g. ["Craving a", "pita?"]. */
   hook: { en: [string, string]; fr: [string, string] };
-  description: BrandText;
+  description: BrandText & { es?: string };
   about: { en: string[]; fr: string[] };
   menu: BrandRail[];
   /** Clover item ids shown in the hero composition (first three). */
@@ -1697,6 +1697,7 @@ export const GROUP_BRANDS: Brand[] = [
     hook: { en: ["Craving", "empanadas?"], fr: ["Envie", "d’empanadas ?"] },
     description: {
       fr: `Café Bolon propose des bouchées d’inspiration latino-américaine : empanadas, quesadillas, nachos, burritos et tacos au bœuf, au steak ou aux haricots noirs, pita et poutine tacos, ${KITCHENS_FR}.`,
+      es: "Café Bolon ofrece bocados de inspiración latinoamericana en sus cocinas de Notre-Dame-de-Grâce (NDG) y Saint-Léonard, en Montreal. El menú incluye empanadas, quesadillas, nachos, burritos y tacos de res, bistec o frijoles negros, además de pita y poutine con carne de taco.",
       en: `Café Bolon offers Latin American-inspired bites: empanadas, quesadillas, nachos, burritos and tacos with beef, steak or black beans, taco pita and taco poutine, ${KITCHENS_EN}.`,
     },
     about: {

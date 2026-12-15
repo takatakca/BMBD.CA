@@ -1,3 +1,4 @@
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { Lock } from "lucide-react";
 import { Field } from "@/components/account/field";
@@ -43,8 +44,8 @@ export function PreferredNameStep() {
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">
         {t(
-          "This is the name on your BMBD greetings, receipts and pickup orders.",
-          "C'est le nom utilisé pour vos accueils BMBD, vos reçus et vos commandes à emporter.",
+          `This is the name on your ${storefrontName()} greetings, receipts and pickup orders.`,
+          `C'est le nom utilisé pour vos accueils ${storefrontName()}, vos reçus et vos commandes à emporter.`,
         )}
       </p>
 
@@ -57,8 +58,8 @@ export function PreferredNameStep() {
           <p className="mt-1 font-display text-4xl uppercase leading-none">{clean}</p>
           <p className="mt-3 text-[0.75rem] text-muted-foreground">
             {t(
-              "This name is set once. After you confirm it, BMBD support has to change it for you.",
-              "Ce nom est défini une seule fois. Après confirmation, le soutien BMBD doit le modifier pour vous.",
+              `This name is set once. After you confirm it, ${storefrontName()} support has to change it for you.`,
+              `Ce nom est défini une seule fois. Après confirmation, le soutien ${storefrontName()} doit le modifier pour vous.`,
             )}
           </p>
           <div className="mt-4 grid gap-2 sm:grid-cols-2">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, MapPin, Menu, Mic, Search, User, X } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
@@ -47,6 +47,9 @@ export function PPPHeader() {
   const [scrolled, setScrolled] = useState(false);
   const brand = useBrand();
   const isPPP = brand.id === "bmbd";
+  const bolon = brand.id === "bolon";
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const menuId = bolon && open ? "bolon-mobile-navigation" : undefined;
   const { lang } = usePPP();
   const orderingChannels = useOrderingChannels(lang, location);
   const kitchenLabel = isPPP
@@ -61,7 +64,15 @@ export function PPPHeader() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[60]">
+    <header
+      className="fixed inset-x-0 top-0 z-[60]"
+      onKeyDown={(event) => {
+        if (!bolon || !open || event.key !== "Escape" || event.defaultPrevented) return;
+        event.preventDefault();
+        setOpen(false);
+        menuToggle.current?.focus();
+      }}
+    >
       {/* Utility strip — location + mode always visible, marketplaces secondary */}
       <div className="hidden border-b border-border bg-background lg:block">
         <div className="mx-auto flex h-8 max-w-[110rem] items-center gap-4 px-4 text-[0.65rem] font-bold uppercase tracking-[0.22em] text-muted-foreground sm:px-6">
@@ -77,7 +88,7 @@ export function PPPHeader() {
             </button>
           ) : (
             <a
-              href="/#a-propos"
+              href={bolon ? "/locations" : "/#a-propos"}
               className="flex items-center gap-1.5 hover:text-foreground focus-ppp"
             >
               <MapPin className="h-3 w-3 text-primary" />
@@ -167,6 +178,10 @@ export function PPPHeader() {
                 {location?.neighborhood ?? t("Location", "Emplacement", "Sucursal")}
               </span>
             </button>
+          ) : bolon ? (
+            <div className="flex justify-center lg:hidden">
+              <LanguageSwitcher variant="compact" />
+            </div>
           ) : (
             <span className="min-w-0 truncate font-display text-base uppercase leading-none sm:hidden">
               {brand.name}
@@ -203,7 +218,13 @@ export function PPPHeader() {
             </button>
             <button
               onClick={() => setOpen((v) => !v)}
-              aria-label={t("Open menu", "Ouvrir le menu", "Abrir el menú")}
+              ref={menuToggle}
+              aria-controls={menuId}
+              aria-label={
+                bolon && open
+                  ? t("Close menu", "Fermer le menu", "Cerrar el menú")
+                  : t("Open menu", "Ouvrir le menu", "Abrir el menú")
+              }
               aria-expanded={open}
               className="inline-flex h-9 w-9 items-center justify-center border border-border focus-ppp lg:hidden"
             >
@@ -214,7 +235,11 @@ export function PPPHeader() {
       </div>
 
       {open && (
-        <nav className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 pt-4 lg:hidden">
+        <nav
+          id={menuId}
+          aria-label={bolon ? t("Mobile menu", "Menu mobile", "Menú móvil") : undefined}
+          className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 pt-4 lg:hidden"
+        >
           <button
             onClick={() => {
               setOpen(false);
