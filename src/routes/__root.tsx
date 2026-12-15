@@ -18,6 +18,7 @@ import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
 import { PoPouletFraudAlert } from "../components/security/po-poulet-fraud-alert";
 import { isPoPouletSensitivePath } from "../lib/security/po-poulet-sensitive-path";
 import { htmlLangFor } from "../i18n/types";
+import { bmbdPageTitle } from "../lib/brand/mobile-page-titles";
 import { BrandProvider, useBrand } from "../context/brand";
 import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
 import { brandLogoPngSrc, brandOgImageSrc, brandMarkDataUrl } from "../components/brand/brand-mark";
@@ -245,18 +246,6 @@ function RootComponent() {
  * Keeps <html lang> in sync with the active app language. Runs client-side only
  * (after hydration) so SSR output stays deterministic ("en") and hydration-safe.
  */
-const LOCALIZED_TITLES: Record<string, Record<"en" | "fr" | "es", string>> = {
-  "/": {
-    en: "Bin Molle & Bin Dure | Waffles & desserts in Montréal",
-    fr: "Bin Molle & Bin Dure | Gaufres et desserts à Montréal",
-    es: "Bin Molle & Bin Dure | Gofres y postres en Montreal",
-  },
-  "/menu": {
-    en: "Full menu | Bin Molle & Bin Dure Montréal",
-    fr: "Menu complet | Bin Molle & Bin Dure Montréal",
-    es: "Menú completo | Bin Molle & Bin Dure Montreal",
-  },
-};
 
 function HtmlLangSync() {
   const { lang } = usePPP();
@@ -265,11 +254,10 @@ function HtmlLangSync() {
 
   // Le titre d'onglet suit la langue choisie (pages listées ci-dessus ; les autres gardent leur titre).
   useEffect(() => {
-    const titles = LOCALIZED_TITLES[pathname.replace(/\/+$/, "") || "/"];
+    const title = bmbdPageTitle(pathname, lang as "en" | "fr" | "es");
     // Franchise titles already use the resolved brand in their route head.
-    // Never replace them with the BMBD-only localized title map after hydration.
-    if (brand.id === "bmbd" && titles)
-      document.title = titles[lang as "en" | "fr" | "es"] ?? titles.en;
+    // Only explicitly mapped BMBD pages receive a localized browser-tab title.
+    if (brand.id === "bmbd" && title) document.title = title;
   }, [lang, pathname, brand.id]);
 
   useEffect(() => {

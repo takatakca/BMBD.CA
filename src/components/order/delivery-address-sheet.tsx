@@ -20,7 +20,7 @@ export function DeliveryAddressSheet({
       <div
         role="dialog"
         aria-label={t("Delivery address", "Adresse de livraison")}
-        className="sheet-up flex max-h-[88dvh] w-full max-w-lg flex-col border border-border bg-card"
+        className="sheet-up flex max-h-[88dvh] w-full max-w-lg flex-col border border-border bg-card pb-[env(safe-area-inset-bottom)]"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="inline-flex items-center gap-2 font-display text-2xl uppercase leading-none">
@@ -30,7 +30,7 @@ export function DeliveryAddressSheet({
           <button
             onClick={onClose}
             aria-label={t("Close", "Fermer")}
-            className="border border-border p-2 focus-ppp"
+            className="inline-flex h-11 w-11 items-center justify-center border border-border focus-ppp"
           >
             <X className="h-4 w-4" />
           </button>
