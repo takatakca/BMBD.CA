@@ -241,7 +241,7 @@ export function PPPHeader() {
         id="mobile-navigation"
         hidden={!open}
         className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 pt-4 lg:hidden"
-    >
+      >
         <button
           onClick={() => {
             setOpen(false);
