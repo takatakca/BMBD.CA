@@ -33,20 +33,28 @@ function count(value: unknown): number | null {
   return Array.isArray(value) ? value.length : null;
 }
 
+function parseJsonObject(body: string): Record<string, unknown> | null {
+  try {
+    return asObject(JSON.parse(body) as unknown);
+  } catch {
+    return null;
+  }
+}
+
 function htmlTitle(body: string): string | null {
   const lower = body.toLowerCase();
   const titleStart = lower.indexOf("<title");
   const titleOpenEnd = lower.indexOf(">", titleStart);
   const titleEnd = lower.indexOf("</title>", titleOpenEnd + 1);
   if (titleStart < 0 || titleOpenEnd < 0 || titleEnd < 0) return null;
-  return body
+  const title = body
     .slice(titleOpenEnd + 1, titleEnd)
     .replace(/<[^>]*>/g, " ")
     .replace(/&amp;/gi, "&")
     .split(" ")
     .filter(Boolean)
-    .join(" ")
-    .slice(0, 180) || null;
+    .join(" ");
+  return title.slice(0, 180) || null;
 }
 
 async function probe(host: (typeof hosts)[number], target: (typeof targets)[number]) {
@@ -71,13 +79,7 @@ async function probe(host: (typeof hosts)[number], target: (typeof targets)[numb
     };
 
     if (target.path === "/healthz") {
-      const data = asObject((() => {
-        try {
-          return JSON.parse(body) as unknown;
-        } catch {
-          return null;
-        }
-      })());
+      const data = parseJsonObject(body);
       return {
         ...base,
         serviceStatus: data?.["status"] ?? null,
@@ -87,13 +89,7 @@ async function probe(host: (typeof hosts)[number], target: (typeof targets)[numb
     }
 
     if (target.path === "/api/public/clover-menu" || target.path === "/api/mobile/v1/catalog") {
-      const data = asObject((() => {
-        try {
-          return JSON.parse(body) as unknown;
-        } catch {
-          return null;
-        }
-      })());
+      const data = parseJsonObject(body);
       if (target.path === "/api/public/clover-menu") {
         return {
           ...base,
