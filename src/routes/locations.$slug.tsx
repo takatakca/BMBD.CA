@@ -16,17 +16,14 @@ import {
   restaurantLocations,
 } from "@/config/locations";
 import { currentBrand } from "@/lib/brand/current";
-import { brandKitchenOptions } from "@/lib/brand/selected-location";
+import { brandCanViewLocation } from "@/lib/brand/selected-location";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/locations/$slug")({
   loader: ({ params }) => {
     const brand = currentBrand();
-    const visibleLocationIds = new Set(
-      brandKitchenOptions(brand).map((option) => option.locationId),
-    );
     const loc = locationBySlug(params.slug);
-    if (!loc || !visibleLocationIds.has(loc.id)) throw notFound();
+    if (!loc || !brandCanViewLocation(brand, loc.id)) throw notFound();
     return loc;
   },
   head: ({ loaderData }) => {

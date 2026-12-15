@@ -728,3 +728,36 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Aucun courriel/draft, achat, paiement, commande, login, reset, merge, approbation, workflow_dispatch, déploiement, migration, secret lu/modifié, DNS/Coolify/Clover muté, ni action sur inntime.ca ou Délices d'Aden.
 
 **Verdict : NO-GO / NON CERTIFIÉ 100 % LIVE.** Les tests mobiles montrent un rendu sans overflow sur deux viewports simulés; ils ne réparent pas les défauts de checkout/Clover/terms et ne prouvent pas le candidat app LIVE.
+
+ 
+## Angle B — 14 décembre 2026 — rapport de contrôle public
+Rapport complet : `PUBLIC-AUDIT-ANGLE-B-2026-12-14.md`.
+- 10 cycles en lecture seule; pages, liens, canonical/robots/sitemap source, metadata, header helper, accessibilité/performance source, cohérence mobile/contenu et queue priorisée.
+- Main au début `187046c6c61ef1856f1e21f04b423d5f8f4ef0e0`; CI #612 success 2/2; deploy #552 failed au credential gate; healthz public dans son log a servi ancien SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`.
+- A : PR #73/#74/#75, Draft et non modifiées. B ne duplique pas leur portée.
+- Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune synchronisation.
+- Site non certifié 100% LIVE; détails, URLs et limites exactes dans le rapport.
+
+
+## BMBD LIVE — Cycle 10 / angle C — rapport canonique — 14 décembre 2026
+Le claim existant et sa seconde passe sont consignés dans PUBLIC-AUDIT-ANGLE-C-2026-12-14.md (20 cycles indépendants). Main avant ce pointeur 4a721eb8e683ec62bc5b5e6798c9f414d70c51fb; CI #624 49302663458 SUCCESS 2/2; CD #564 49302846771 SUCCESS documentaire seulement, étapes Coolify et exact-SHA SKIPPED. P0 issue #20 OPEN; aucune décision de Matt supposée. Drive indisponible. NON FINALISÉ / NO-GO.
+
+## Cycle 13 — fleet supervisor / deployment recovery — 14 décembre 2026, 17 h 48 HNE
+
+- Reprise supervisée : relecture GitHub faite; Drive indisponible `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`.
+- Main `3078b9a5675c6e3d44b508593b9dbc1ead813792`, CI #634 SUCCESS 2/2; CD #574 doc-only SUCCESS, production steps skipped.
+- Sonde GET-only la plus fraîche: run #605 / 49292687608 attempt 2 à 22:50:25.776860Z; apex et www identiques : health 200 ancien SHA 2d547be..., mobile 193/17/18, checkout flags false, Clover 503, /terms 404, pages clés 200 et titles /menu /order /checkout EN. GET test passé; job overall échoue ensuite sur deux marqueurs offline obsolètes de l'ancien SHA testé.
+- PR #75 Draft branch current head 5a8827ec contient marker fix; aucune CI fraîche attachée à ce nouveau head, mergeable=false/dirty. #61/#70 Draft, leurs anciennes checks CI vertes ne valent pas revue/autorisation de production.
+- Coolify exact error historique #552 : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` L'étape actuelle a été ignorée par CD #574, donc secret actuel non revalidé.
+- Clover internal readiness inaccessible; public 503 only. Legal /terms 404; checkout disabled. **NO-GO.**
+
+## Cycle 13 — clôture CI/CD et read-back — 14 décembre 2026, 17 h 52 HNE
+
+- Main Cycle 13 notes commit `7bf9119ece7696638c4f4b04e1c6239ff55dc490` successfully read back from all six files (HANDOFF, STATUS, BLOCKERS, TASK-QUEUE, WORKLOG, NOTES).
+- CI #635 / [49413197601](https://github.com/takatakca/BMBD.CA/actions/runs/49413197601), exact SHA `7bf9119ece7696638c4f4b04e1c6239ff55dc490`: COMPLETED / SUCCESS, 2/2. Quality job and PostgreSQL schema/tenant isolation both success; offline Coolify safeguard tests success.
+- CD #576 / [49413344739](https://github.com/takatakca/BMBD.CA/actions/runs/49413344739), same SHA: COMPLETED / SUCCESS documentary-only. Coolify credential check, sync, deploy queue, observation and exact LIVE proof all SKIPPED; documentation-only record succeeded. No production deployment.
+- Latest production probe remains the single GET-only attempt #605 attempt 2 at `2026-12-14T22:50:25.7768600Z` (details immediately above). Exact-SHA LIVE remains NO-GO.
+- Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; no read/write sync/read-back. Coolify/Clover internal read-only access unavailable; current secret status not checked. Exact historical credential error from #552 retained verbatim above.
+- No merge, deployment, checkout enablement, order, payment, email, external send, purchase, reset, logout, secret read, or production mutation.
+
+**Final status: NON FINALISÉ / NO-GO / 100 % LIVE non certifié.**
