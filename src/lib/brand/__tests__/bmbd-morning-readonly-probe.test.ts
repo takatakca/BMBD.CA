@@ -49,13 +49,13 @@ async function readPublic(host: (typeof hosts)[number], path: (typeof paths)[num
         redirect: response.status >= 300 && response.status < 400,
       };
     }
-    const title = body.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] ?? "";
+    const title = body.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "";
     return {
       host,
       path,
       httpStatus: response.status,
       bytes: body.length,
-      title: title.replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 180) || null,
+      title: title.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180) || null,
       hasBmbdBrand: /Bin Molle & Bin Dure/i.test(body),
       redirect: response.status >= 300 && response.status < 400,
     };
