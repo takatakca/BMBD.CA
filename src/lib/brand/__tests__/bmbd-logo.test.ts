@@ -24,7 +24,25 @@ describe("Logos officiels par marque", () => {
     expect(brandLogoPngSrc({ id: "popoulet" })).toBe(POPOULET_LOGO_PNG);
     expect(brandOgImageSrc({ id: "popoulet" })).toBe(POPOULET_OG_IMAGE);
     expect(hasLogoArtwork({ id: "popoulet" })).toBe(true);
-    expect(hasLogoArtwork({ id: "ppp" })).toBe(false);
+    // 15 logos réels posés (2026-12-16); sans fichier réel = marque texte, jamais un logo IA.
+    for (const id of [
+      "ppp",
+      "ooeuf",
+      "dejeuner",
+      "pipita",
+      "pitalibanais",
+      "mythos",
+      "nutrishake",
+      "ocrepe",
+      "viennoise",
+      "tacomontreal",
+      "inntime",
+      "bolon",
+      "placeafrique",
+    ] as const)
+      expect(hasLogoArtwork({ id }), id).toBe(true);
+    for (const id of ["pizzaalgerie", "pouletpoulet", "cubafood"] as const)
+      expect(hasLogoArtwork({ id }), id).toBe(false);
   });
 
   it("a tous ses fichiers dans public/", () => {

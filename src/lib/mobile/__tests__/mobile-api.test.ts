@@ -35,8 +35,9 @@ describe("MontrealHub app catalog", () => {
     const ids = new Set(catalog.items.map((i) => i.id));
     for (const brand of catalog.brands) {
       for (const rail of brand.rails) for (const id of rail.itemIds) expect(ids.has(id)).toBe(true);
-      if (brand.id === "bmbd" || brand.id === "popoulet") {
-        expect(brand.logo).toMatch(/^https:\/\/.+\/brand\//);
+      // 15 marques avec logo réel; pizzaalgerie/pouletpoulet/cubafood = marque texte (pas de logo IA).
+      if (!["pizzaalgerie", "pouletpoulet", "cubafood"].includes(brand.id)) {
+        expect(brand.logo).toMatch(/^(https:\/\/.+\/brand\/|data:image\/png;base64,)/);
         expect(brand.markSvg).toBeNull();
       } else {
         expect(brand.markSvg).toContain("<svg");
