@@ -116,7 +116,7 @@ async function probe(host: (typeof hosts)[number], target: (typeof targets)[numb
     return {
       ...base,
       title: htmlTitle(body),
-      hasBmbdBrand: /Bin Molle & Bin Dure/i.test(body),
+      hasBmbdBrand: /Bin Molle (?:&|&amp;) Bin Dure/i.test(htmlTitle(body) ?? ""),
     };
   } catch (error: unknown) {
     return { host, path: target.path, error: safeError(error) };
@@ -128,10 +128,46 @@ describe("BMBD public surfaces — GET-only apex/www snapshot", () => {
     const results = await Promise.all(
       hosts.flatMap((host) => targets.map((target) => probe(host, target))),
     );
+    const blockers: string[] = [];
+    const revisions = new Set<string>();
+    for (const result of results) {
+      const key = result.host + result.path;
+      if (!("status" in result)) throw new Error(key + " did not respond");
+      expect(result.redirect, key).toBe(false);
+      expect(result.bytes, key).toBeGreaterThan(0);
+      // A snapshot may document unavailable services. Never treat that as checkout readiness.
+      if (result.status !== 200) {
+        blockers.push(key + " HTTP " + result.status);
+        continue;
+      }
+      if ("servedCommit" in result) {
+        expect(result.service, key).toBe("bmbd");
+        expect(result.serviceStatus, key).toBe("ok");
+        expect(result.servedCommit, key).toMatch(/^[a-f0-9]{40}$/);
+        revisions.add(String(result.servedCommit));
+      } else if ("checkout" in result) {
+        expect(result.items, key).toBeGreaterThan(0);
+        for (const [name, enabled] of Object.entries(result.checkout)) {
+          expect(typeof enabled, key + " " + name).toBe("boolean");
+          if (!enabled) blockers.push(key + " " + name + " disabled");
+        }
+      } else if ("modifierGroups" in result) {
+        expect(result.items, key).toBeGreaterThan(0);
+      } else {
+        expect(result.hasBmbdBrand, key).toBe(true);
+      }
+    }
     console.log(
       "BMBD_READONLY_SURFACE_SNAPSHOT " +
-        JSON.stringify({ observedAt: new Date().toISOString(), method: "GET", results }),
+        JSON.stringify({ observedAt: new Date().toISOString(), method: "GET", blockers, results }),
     );
     expect(results).toHaveLength(hosts.length * targets.length);
+    expect(revisions.size, "apex/www release mismatch or unavailable").toBe(1);
+    for (const host of hosts) {
+      expect(results.find((r) => r.host === host && r.path === "/healthz")).toMatchObject({
+        status: 200,
+      });
+    }
+    expect(blockers, "BMBD public readiness blockers").toEqual([]);
   }, 90_000);
 });
