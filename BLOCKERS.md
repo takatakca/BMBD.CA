@@ -1207,3 +1207,17 @@ Verdict: NO-GO / NON CERTIFIÉ 100% LIVE. No weighted whole-project percentage i
 - Attribution : ChatGPT (assistant), audit/checkpoint automatisé, horodatage par commits et runs GitHub Actions/sonde. Attribution non cryptographique; ne vaut ni signature personnelle de Matt, ni approbation du propriétaire, du marchand, ni avis juridique.
 
 **Verdict : CODE main + CI validés; NON CERTIFIÉ / NO-GO / 100 % LIVE non atteint.** Le déploiement exige un jeton Coolify autorisé provisionné par un administrateur dans le secret Actions dédié, sans jamais le coller dans le chat; Clover, approbations légales et conditions de vente doivent ensuite être traités indépendamment.
+
+## Taktak — reprise 2026-12-16 04:30 HNE (AVANT / PENDANT / APRÈS)
+
+**AVANT.** Relu : BLOCKERS.md, PR #3 (fusionnée, tête 4eaa61c, contient bd18731), notes Drive. Aucune nouvelle décision documentée de Matt pour : texte des Conditions, documents Loi 25, logo officiel (déjà dans main, PR #4 du 12-10), accès Coolify. Les « 19 articles Clover » : les relèves du 12-10 (PR #12) confirment qu'ils existent déjà dans Clover — rien à créer (corrige ma note « 25/19 à créer »).
+
+**PENDANT (lecture seule, GET).**
+- main = 837ff34, 17 commits au-delà du code servi. CI de main verte selon les relèves.
+- LIVE bmbd.ca : /healthz service bmbd, commit fea42c0d (dans main, contient mes correctifs bd18731). Chaînes « PPP » : 0 sur /, /menu, /connect, /checkout, /about. Titre d'accueil BMBD ; /menu et /connect en anglais en SSR. Bouton Commander → Clover. /privacy.html 200 avec lien de pied de page.
+- /terms 404. /api/public/clover-menu 503.
+- Infolettre : le composant n'est rendu que si marketingPersistenceEnabled — absent du live ; la case de consentement obligatoire est en place dans le code si on l'active.
+- Local (main) : typecheck OK ; vitest 421 réussis / 14 ignorés (58 fichiers).
+- Navigateur : /connect rendu, lang fr-CA, aucune case (composant masqué, normal).
+
+**APRÈS — reste.** Aucun code modifié. Fusion/déploiement : le code live est déjà celui de la PR #3 ; main a 17 commits de plus non déployés (secret Actions Coolify absent : CD échoue sur « Missing BMBD_COOLIFY_API_TOKEN ») — je n'ai aucun accès Coolify. À fournir par Matt : texte validé des Conditions (puis /terms), pièces Loi 25 (délégation, inventaire, EFVP), jeton Coolify dans le secret Actions, Clover feed 503 à rétablir. Aucun courriel, achat, reset, fusion ni déploiement. Signé Taktak.
