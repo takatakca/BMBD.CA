@@ -100,8 +100,8 @@ export function Hero() {
             >
               {brand.id === "bmbd"
                 ? t(
-                    `Chicken · pizza · poutine, from our NDG kitchen — ${itemCount} items, pickup or delivery.`,
-                    `Poulet · pizza · poutine, de notre cuisine NDG — ${itemCount} articles, cueillette ou livraison.`,
+                    `Icy desserts · waffles · slush, from our NDG and Saint-Léonard kitchens — ${itemCount} items, pickup or delivery.`,
+                    `Desserts glacés · gaufres · slush, de nos cuisines NDG et Saint-Léonard — ${itemCount} articles, cueillette ou livraison.`,
                   )
                 : t(
                     `Explore ${itemCount} menu items. Pickup or delivery where available.`,

@@ -1570,9 +1570,9 @@ export const GROUP_BRANDS: Brand[] = [
   {
     id: "pouletpoulet",
     domain: "pouletexpress.on2go.ca",
-    name: "Poulet Poulet",
+    name: "Poulet Express",
     // Never advertise "24/7": the kitchens close at 3:15 at NDG and 23:00 at Saint-Léonard.
-    alternateNames: ["Poulet Express"],
+    alternateNames: ["Poulet Poulet"],
     icon: "drumstick",
     primary: "#b45309",
     accent: "#fde047",
@@ -1599,8 +1599,8 @@ export const GROUP_BRANDS: Brand[] = [
     seoDish: { fr: "ailes de poulet et croquettes", en: "chicken wings and nuggets" },
     hook: { en: ["Craving", "wings?"], fr: ["Envie", "d’ailes ?"] },
     description: {
-      fr: `Poulet Poulet, ce sont les ailes de poulet et les croquettes avec frites, sauce et Pepsi, de 6 à 25 morceaux, et les trios burger ou cheeseburger avec ailes, ${KITCHENS_FR}.`,
-      en: `Poulet Poulet is chicken wings and nuggets with fries, sauce and Pepsi, from 6 to 25 pieces, plus burger or cheeseburger combos with wings, ${KITCHENS_EN}.`,
+      fr: `Poulet Express, ce sont les ailes de poulet et les croquettes avec frites, sauce et Pepsi, de 6 à 25 morceaux, et les trios burger ou cheeseburger avec ailes, ${KITCHENS_FR}.`,
+      en: `Poulet Express is chicken wings and nuggets with fries, sauce and Pepsi, from 6 to 25 pieces, plus burger or cheeseburger combos with wings, ${KITCHENS_EN}.`,
     },
     about: {
       fr: [

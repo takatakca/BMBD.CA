@@ -118,8 +118,17 @@ function franchiseHead(brand: Brand, preview: boolean, host: string) {
       ...(ogImage
         ? [
             { property: "og:image", content: `https://${brand.domain}${ogImage}` },
-            { property: "og:image:width", content: brand.id === "popoulet" ? "1200" : "1024" },
-            { property: "og:image:height", content: brand.id === "popoulet" ? "630" : "1024" },
+            ...(brand.id === "popoulet"
+              ? [
+                  { property: "og:image:width", content: "1200" },
+                  { property: "og:image:height", content: "630" },
+                ]
+              : brand.id === "bmbd"
+                ? [
+                    { property: "og:image:width", content: "1024" },
+                    { property: "og:image:height", content: "1024" },
+                  ]
+                : []),
             { property: "og:image:alt", content: brand.name },
           ]
         : []),

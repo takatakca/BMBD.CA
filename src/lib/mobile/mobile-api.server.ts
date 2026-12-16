@@ -99,7 +99,7 @@ function brandView(brand: Brand, origin: string) {
     url: `https://${brand.domain}`,
     icon: brand.icon,
     // Return the approved artwork for each brand, otherwise the same text mark as the website.
-    logo: brandLogoPngSrc(brand) ? `https://${brand.domain}${brandLogoPngSrc(brand)}` : null,
+    logo: brandLogoPngSrc(brand)?.startsWith("/") ? `https://${brand.domain}${brandLogoPngSrc(brand)}` : (brandLogoPngSrc(brand) ?? null),
     markSvg: brandLogoPngSrc(brand) ? null : brandMarkSvg(brand),
     colors: {
       primary: brand.primary || "#d61f1f",
