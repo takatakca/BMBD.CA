@@ -33,7 +33,8 @@ export type BrandId =
   | "pouletpoulet"
   | "bolon"
   | "placeafrique"
-  | "cubafood";
+  | "cubafood"
+  | "delicesaden";
 
 export type KitchenId = "ndg" | "st-leonard";
 
@@ -1892,6 +1893,70 @@ export const GROUP_BRANDS: Brand[] = [
     phone: null,
     email: null,
   },
+  {
+    id: "delicesaden",
+    domain: "delicesaden.on2go.ca",
+    name: "Délices d'Aden",
+    icon: "flame",
+    primary: "#14532d",
+    accent: "#d4af37",
+    accent2: "#ffffff",
+    cuisine: { en: ["Algerian", "Halal", "Grill"], fr: ["Algérien", "Halal", "Grillades"] },
+    titleHead: "cuisine algérienne",
+    keywords: [
+      "délices d'aden",
+      "delices aden",
+      "cuisine algérienne montréal",
+      "restaurant algérien ndg",
+      "restaurant algérien saint-léonard",
+      "halal montréal",
+      "couscous montréal",
+      "brochettes halal",
+      "assiette algérienne",
+      "délices d'aden livraison",
+    ],
+    seoDish: {
+      fr: "cuisine algérienne et grillades halal",
+      en: "Algerian cuisine and halal grills",
+    },
+    hook: { en: ["Craving", "Algerian?"], fr: ["Envie d’", "algérien ?"] },
+    description: {
+      fr: `Délices d'Aden propose cuisine algérienne, grillades halal et assiettes généreuses, préparées ${KITCHENS_FR}.`,
+      en: `Délices d'Aden offers Algerian cuisine, halal grills and generous plates, made ${KITCHENS_EN}.`,
+    },
+    about: {
+      fr: [
+        "Saveurs d'Algérie à Montréal : grillades, assiettes généreuses et spécialités maison.",
+        "À côté : frites maison, salade de chou et breuvages bien froids.",
+      ],
+      en: [
+        "Flavours of Algeria in Montréal: grills, generous plates and house specialties.",
+        "On the side: house fries, coleslaw and ice-cold drinks.",
+      ],
+    },
+    menu: [
+      {
+        title: { fr: "Grillades et assiettes", en: "Grills and plates" },
+        items: [
+          "H5QAG8XDM7KC0",
+          "D74FME072WNFE",
+          "93A61ZY15KTWY",
+          "DMC178ED7GTPC",
+          "YR956YC5NHQQG",
+          "N27C2RAXVV4Y8",
+          "Z98BT09DS5GRT",
+        ],
+      },
+      {
+        title: { fr: "Bouchées", en: "Snacks" },
+        items: ["RGHG7YHPHPY1A", "0WJWVRF0E30HY", "GRY1026TH1T6M"],
+      },
+    ],
+    heroItems: ["H5QAG8XDM7KC0", "RGHG7YHPHPY1A", "0WJWVRF0E30HY"],
+    kitchens: both([], []),
+    phone: null,
+    email: null,
+  },
 ];
 
 /** Clone PPP partout (ordre Matt 2026-12-10) : ce site sert toutes les marques, le domaine choisit la marque. */
@@ -1936,6 +2001,8 @@ export const ON2GO_SUBDOMAIN_BRANDS: Record<string, BrandId> = {
   dejetdinner: "dejeuner",
   pouletpoulet: "pouletpoulet",
   cubafood: "cubafood",
+  delicesaden: "delicesaden",
+  deliaden: "delicesaden",
 };
 
 /** Alias .ca (ordre Matt 2026-12-11, clones PPP partout) : domaine .ca -> marque, + www. inntime.ca exclu/intouché. */

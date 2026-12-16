@@ -30,13 +30,14 @@ describe("MontrealHub app catalog", () => {
 
   it("shows every brand, BMBD first, with rails pointing to menu items", () => {
     expect(catalog.brands[0]?.id).toBe("bmbd");
-    // 18 marques depuis l'entrée cubafood (clone PPP partout, ordre Matt 2026-12-10).
-    expect(catalog.brands.length).toBe(18);
+    // 19 marques depuis l'entrée Délices d'Aden (ordre Matt 2026-12-16).
+    expect(catalog.brands.length).toBe(19);
+    expect(catalog.brands.find((brand) => brand.id === "delicesaden")?.domain).toBe("delicesaden.on2go.ca");
     const ids = new Set(catalog.items.map((i) => i.id));
     for (const brand of catalog.brands) {
       for (const rail of brand.rails) for (const id of rail.itemIds) expect(ids.has(id)).toBe(true);
-      // 15 marques avec logo réel; pizzaalgerie/pouletpoulet/cubafood = marque texte (pas de logo IA).
-      if (!["pizzaalgerie", "pouletpoulet", "cubafood"].includes(brand.id)) {
+      // 15 marques avec logo réel; pizzaalgerie/pouletpoulet/cubafood/delicesaden = marque texte (pas de logo IA).
+      if (!["pizzaalgerie", "pouletpoulet", "cubafood", "delicesaden"].includes(brand.id)) {
         expect(brand.logo).toMatch(/^(https:\/\/.+\/brand\/|data:image\/png;base64,)/);
         expect(brand.markSvg).toBeNull();
       } else {
