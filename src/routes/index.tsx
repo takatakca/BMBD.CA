@@ -14,6 +14,7 @@ import { DealBanner } from "@/components/marketing/deal-banner";
 import { StickyOrderCTA } from "@/components/layout/sticky-order-cta";
 import { AccountModule } from "@/components/home/account-module";
 import { AppPreview } from "@/components/home/app-preview";
+import { showsDemoAppPreview } from "@/lib/brand/demo-app-preview";
 import { GiftCardBlock } from "@/components/home/gift-card-block";
 import { OrderYourWay } from "@/components/home/order-your-way";
 import { FreshFromPPP } from "@/components/home/fresh-from-ppp";
@@ -87,7 +88,7 @@ function PPPIndex() {
         <OrderYourWay />
         <Rewards />
         <AccountModule />
-        <AppPreview />
+        {showsDemoAppPreview(brand.id) && <AppPreview />}
         <GiftCardBlock />
         <LocationsSection />
         <LocationStrip />

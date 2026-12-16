@@ -20,10 +20,10 @@ import { isPoPouletSensitivePath } from "../lib/security/po-poulet-sensitive-pat
 import { htmlLangFor } from "../i18n/types";
 import { bmbdPageTitle } from "../lib/brand/mobile-page-titles";
 import { BrandProvider, useBrand } from "../context/brand";
-import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
+import { currentBrand, currentBrandId, currentHost, currentIsPreview } from "../lib/brand/current";
 import { brandLogoPngSrc, brandOgImageSrc, brandMarkDataUrl } from "../components/brand/brand-mark";
 import { brandSeo } from "../lib/brand/facts";
-import type { Brand, BrandId } from "../config/brands";
+import { facebookDomainVerificationForHost, type Brand, type BrandId } from "../config/brands";
 
 function NotFoundComponent() {
   return (
@@ -95,7 +95,8 @@ function brandCss(brand: Brand): string {
 }
 
 /** Head of a franchise brand (PPP keeps its own head, pppHead below). */
-function franchiseHead(brand: Brand, preview: boolean) {
+function franchiseHead(brand: Brand, preview: boolean, host: string) {
+  const facebookDomainVerification = facebookDomainVerificationForHost(host);
   const { title, description } = brandSeo(brand);
   const logoPng = brandLogoPngSrc(brand);
   const ogImage = brandOgImageSrc(brand);
@@ -103,6 +104,9 @@ function franchiseHead(brand: Brand, preview: boolean) {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      ...(facebookDomainVerification
+        ? [{ name: "facebook-domain-verification", content: facebookDomainVerification }]
+        : []),
       { title },
       { name: "description", content: description },
       { name: "author", content: brand.name },
@@ -152,7 +156,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; bran
   headers: () => (currentIsPreview() ? { "X-Robots-Tag": "noindex, nofollow" } : undefined),
   head: () => {
     const brand = currentBrand();
-    if (brand.id !== "ppp") return franchiseHead(brand, currentIsPreview());
+    if (brand.id !== "ppp") return franchiseHead(brand, currentIsPreview(), currentHost());
     return pppHead();
   },
   shellComponent: RootShell,
