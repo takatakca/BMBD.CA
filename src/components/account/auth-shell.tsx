@@ -1,3 +1,5 @@
+import { currentBrand } from "@/lib/brand/current";
+import { storefrontName } from "@/lib/brand/storefront-name";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { usePPP } from "@/context/ppp-store";
@@ -24,15 +26,28 @@ export function AuthShell({
   children: ReactNode;
 }) {
   const { lang, locationId, t } = usePPP();
+  const bolon = currentBrand().id === "bolon";
   const showcase = menuRepository.getPopularItems(locationId, 3);
 
   const benefits = [
-    t("Order faster", "Commandez plus vite"),
-    t("Save your favourites", "Enregistrez vos favoris"),
-    t("Reorder past meals", "Recommandez vos repas"),
-    t("Keep your rewards", "Conservez vos points"),
-    t("Save delivery addresses", "Enregistrez vos adresses"),
-    t("Get member offers", "Recevez les offres membres"),
+    t("Order faster", "Commandez plus vite", bolon ? "Pide más rápido" : undefined),
+    t(
+      "Save your favourites",
+      "Enregistrez vos favoris",
+      bolon ? "Guarda tus favoritos" : undefined,
+    ),
+    t("Reorder past meals", "Recommandez vos repas", bolon ? "Repite tus pedidos" : undefined),
+    t("Keep your rewards", "Conservez vos points", bolon ? "Conserva tus puntos" : undefined),
+    t(
+      "Save delivery addresses",
+      "Enregistrez vos adresses",
+      bolon ? "Guarda tus direcciones" : undefined,
+    ),
+    t(
+      "Get member offers",
+      "Recevez les offres membres",
+      bolon ? "Recibe ofertas para miembros" : undefined,
+    ),
   ];
 
   return (
@@ -42,12 +57,20 @@ export function AuthShell({
         {/* Desktop brand panel */}
         <aside className="relative hidden overflow-hidden bg-primary p-10 lg:block">
           <p className="font-display text-[0.65rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-            BMBD {pppBusiness.shortLocationName}
+            {storefrontName()} {pppBusiness.shortLocationName}
           </p>
           <h2 className="mt-2 font-display text-6xl uppercase leading-[0.85] text-primary-foreground">
-            {t("Your BMBD.", "Votre BMBD.")}
+            {t(
+              `Your ${storefrontName()}.`,
+              `Votre ${storefrontName()}.`,
+              bolon ? "Tu Café Bolon." : undefined,
+            )}
             <br />
-            {t("Ready when you are.", "Prêt quand vous l'êtes.")}
+            {t(
+              "Ready when you are.",
+              "Prêt quand vous l'êtes.",
+              bolon ? "Cuando quieras." : undefined,
+            )}
           </h2>
           <ul className="mt-6 grid gap-1.5 text-sm text-primary-foreground/90">
             {benefits.map((b) => (
@@ -83,7 +106,11 @@ export function AuthShell({
           <div className="mt-5 max-w-md">{children}</div>
           <p className="mt-6 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
             <Link to="/" className="focus-ppp underline">
-              {t("Back to BMBD", "Retour à BMBD")}
+              {t(
+                `Back to ${storefrontName()}`,
+                `Retour à ${storefrontName()}`,
+                bolon ? "Volver a Café Bolon" : undefined,
+              )}
             </Link>
           </p>
         </section>

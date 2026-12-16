@@ -1,3 +1,6 @@
+import { bolonHeadingEs } from "@/lib/brand/bolon-headings";
+import { currentBrand } from "@/lib/brand/current";
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MailCheck } from "lucide-react";
@@ -20,16 +23,17 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/account_/sign-up")({
   head: () => ({
     meta: [
-      { title: "Create your BMBD account | Bin Molle & Bin Dure NDG" },
+      {
+        title: `Create your ${storefrontName()} account | ${storefrontName("Bin Molle & Bin Dure")} NDG`,
+      },
       {
         name: "description",
-        content:
-          "Create a BMBD account to order faster, save favourites, reorder past meals and keep your rewards at Bin Molle & Bin Dure in Notre-Dame-de-Grâce.",
+        content: `Create a ${storefrontName()} account to order faster, save favourites, reorder past meals and keep your rewards at ${storefrontName("Bin Molle & Bin Dure")} in Notre-Dame-de-Grâce.`,
       },
-      { property: "og:title", content: "Create your BMBD account" },
+      { property: "og:title", content: `Create your ${storefrontName()} account` },
       {
         property: "og:description",
-        content: "Order faster, save favourites and keep your BMBD rewards.",
+        content: `Order faster, save favourites and keep your ${storefrontName()} rewards.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -91,23 +95,36 @@ function SignUpPage() {
   // Accounts are not open yet (TAKATAK identity API pending). Never show a
   // form that cannot succeed: point people to guest ordering instead.
   if (!backendEnabled) {
+    const bolon = currentBrand().id === "bolon";
     return (
       <AuthShell
-        eyebrow={t("BMBD customer account", "Compte client BMBD")}
-        title={t("Accounts open soon", "Comptes bientôt ouverts")}
+        eyebrow={t(
+          `${storefrontName()} customer account`,
+          `Compte client ${storefrontName()}`,
+          bolon ? "Cuenta de cliente de Café Bolon" : undefined,
+        )}
+        title={t("Accounts open soon", "Comptes bientôt ouverts", bolonHeadingEs("accountsSoon"))}
       >
         <div className="rise-in border border-border bg-card p-5">
           <p className="text-sm text-muted-foreground">
-            {t(
-              "You don't need an account: ordering, pickup and delivery all work right now as a guest.",
-              "Pas besoin de compte : la commande, la cueillette et la livraison fonctionnent déjà sans compte.",
-            )}
+            {bolon
+              ? t(
+                  "You can browse the menu or contact a restaurant without an account.",
+                  "Vous pouvez consulter le menu ou joindre un restaurant sans compte.",
+                  "Puedes consultar el menú o contactar con un restaurante sin una cuenta.",
+                )
+              : t(
+                  "You don't need an account: ordering, pickup and delivery all work right now as a guest.",
+                  "Pas besoin de compte : la commande, la cueillette et la livraison fonctionnent déjà sans compte.",
+                )}
           </p>
           <Link
-            to="/order"
+            to={bolon ? "/menu" : "/order"}
             className="press-tap mt-4 inline-flex bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
           >
-            {t("Order now", "Commander")}
+            {bolon
+              ? t("View the menu", "Voir le menu", "Ver el menú")
+              : t("Order now", "Commander")}
           </Link>
         </div>
       </AuthShell>
@@ -133,12 +150,14 @@ function SignUpPage() {
 
   return (
     <AuthShell
-      eyebrow={t("BMBD customer account", "Compte client BMBD")}
+      eyebrow={t(`${storefrontName()} customer account`, `Compte client ${storefrontName()}`)}
       title={
         <>
           {t("Create your", "Créez votre")}
           <br />
-          <span className="text-flame">{t("BMBD account", "compte BMBD")}</span>
+          <span className="text-flame">
+            {t(`${storefrontName()} account`, `compte ${storefrontName()}`)}
+          </span>
         </>
       }
       intro={t(
@@ -229,7 +248,7 @@ function SignUpPage() {
           disabled={pending}
           className="press-tap mt-1 bg-primary py-3.5 font-display text-xl uppercase leading-none text-primary-foreground disabled:opacity-60 focus-ppp"
         >
-          {t("Create my BMBD account", "Créer mon compte BMBD")}
+          {t(`Create my ${storefrontName()} account`, `Créer mon compte ${storefrontName()}`)}
         </button>
 
         <p className="text-center text-[0.65rem] uppercase tracking-widest text-muted-foreground">

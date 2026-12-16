@@ -1,3 +1,6 @@
+import { bolonHeadingEs } from "@/lib/brand/bolon-headings";
+import { currentBrand } from "@/lib/brand/current";
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AuthShell } from "@/components/account/auth-shell";
@@ -15,13 +18,16 @@ export const Route = createFileRoute("/account_/sign-in")({
   }),
   head: () => ({
     meta: [
-      { title: "Sign in to BMBD | Bin Molle & Bin Dure NDG" },
+      { title: `Sign in to ${storefrontName()} | ${storefrontName("Bin Molle & Bin Dure")} NDG` },
       {
         name: "description",
-        content: "Sign in to your BMBD account to reorder faster from Bin Molle & Bin Dure in NDG.",
+        content: `Sign in to your ${storefrontName()} account to reorder faster from ${storefrontName("Bin Molle & Bin Dure")} in NDG.`,
       },
-      { property: "og:title", content: "Sign in to BMBD" },
-      { property: "og:description", content: "Reorder faster with your BMBD account." },
+      { property: "og:title", content: `Sign in to ${storefrontName()}` },
+      {
+        property: "og:description",
+        content: `Reorder faster with your ${storefrontName()} account.`,
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -56,23 +62,36 @@ function SignInPage() {
   // Accounts are not open yet (TAKATAK identity API pending). Never show a
   // form that cannot succeed: point people to guest ordering instead.
   if (!backendEnabled) {
+    const bolon = currentBrand().id === "bolon";
     return (
       <AuthShell
-        eyebrow={t("BMBD customer account", "Compte client BMBD")}
-        title={t("Accounts open soon", "Comptes bientôt ouverts")}
+        eyebrow={t(
+          `${storefrontName()} customer account`,
+          `Compte client ${storefrontName()}`,
+          bolon ? "Cuenta de cliente de Café Bolon" : undefined,
+        )}
+        title={t("Accounts open soon", "Comptes bientôt ouverts", bolonHeadingEs("accountsSoon"))}
       >
         <div className="rise-in border border-border bg-card p-5">
           <p className="text-sm text-muted-foreground">
-            {t(
-              "You don't need an account: ordering, pickup and delivery all work right now as a guest.",
-              "Pas besoin de compte : la commande, la cueillette et la livraison fonctionnent déjà sans compte.",
-            )}
+            {bolon
+              ? t(
+                  "You can browse the menu or contact a restaurant without an account.",
+                  "Vous pouvez consulter le menu ou joindre un restaurant sans compte.",
+                  "Puedes consultar el menú o contactar con un restaurante sin una cuenta.",
+                )
+              : t(
+                  "You don't need an account: ordering, pickup and delivery all work right now as a guest.",
+                  "Pas besoin de compte : la commande, la cueillette et la livraison fonctionnent déjà sans compte.",
+                )}
           </p>
           <Link
-            to="/order"
+            to={bolon ? "/menu" : "/order"}
             className="press-tap mt-4 inline-flex bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
           >
-            {t("Order now", "Commander")}
+            {bolon
+              ? t("View the menu", "Voir le menu", "Ver el menú")
+              : t("Order now", "Commander")}
           </Link>
         </div>
       </AuthShell>
@@ -86,7 +105,7 @@ function SignInPage() {
         <>
           {t("Sign in to", "Connectez-vous à")}
           <br />
-          <span className="text-flame">BMBD</span>
+          <span className="text-flame">{storefrontName()}</span>
         </>
       }
       intro={t(
