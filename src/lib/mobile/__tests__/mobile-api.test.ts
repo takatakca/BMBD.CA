@@ -30,8 +30,8 @@ describe("MontrealHub app catalog", () => {
 
   it("shows every brand, BMBD first, with rails pointing to menu items", () => {
     expect(catalog.brands[0]?.id).toBe("bmbd");
-    // 18 marques depuis l'entrée cubafood (clone PPP partout, ordre Matt 2026-12-10).
-    expect(catalog.brands.length).toBe(18);
+    // 19 marques depuis l'entrée Délices d'Aden (ordre Matt 2026-12-16).
+    expect(catalog.brands.length).toBe(19);
     const ids = new Set(catalog.items.map((i) => i.id));
     for (const brand of catalog.brands) {
       for (const rail of brand.rails) for (const id of rail.itemIds) expect(ids.has(id)).toBe(true);
