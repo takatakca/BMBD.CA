@@ -7,3 +7,5 @@ que du UTF-8. Dès qu'un push git binaire authentifié est disponible, remplacer
 src/assets/*.jpg et public/brand/<id>-logo.png (commit local équivalent 60fb787).
 Pizza Algérie, Poulet Express, Cuba Food : aucun logo réel, marque texte, jamais d'IA.
 Po Poulet : Saint-Léonard seul.
+
+CI PostgreSQL: échec Initialize containers (infra GitHub), aucun code exécuté; relance.
