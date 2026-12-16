@@ -52,7 +52,7 @@ export function DeliveryAddressForm({
         value={draft[key]}
         onChange={(e) => set(key, e.target.value)}
         autoComplete={autoComplete}
-        className="mt-1.5 h-12 w-full border border-border bg-background px-3 text-sm outline-none focus-ppp"
+        className="mt-1.5 h-12 w-full border border-border bg-background px-3 text-base outline-none focus-ppp sm:text-sm"
       />
     </label>
   );
@@ -89,7 +89,7 @@ export function DeliveryAddressForm({
           rows={2}
           maxLength={200}
           placeholder={t("Buzz 302, side door…", "Sonnez 302, porte de côté…")}
-          className="mt-1.5 w-full resize-none border border-border bg-background px-3 py-2 text-sm outline-none focus-ppp"
+          className="mt-1.5 w-full resize-none border border-border bg-background px-3 py-2 text-base outline-none focus-ppp sm:text-sm"
         />
       </label>
 

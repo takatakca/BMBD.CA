@@ -37,7 +37,7 @@ export function LocationSheet() {
         role="dialog"
         aria-modal="true"
         aria-label={t("Choose a location", "Choisir un emplacement")}
-        className="max-h-[90dvh] w-full max-w-lg overflow-y-auto surface-panel p-6 rise-in"
+        className="max-h-[90dvh] w-full max-w-lg overflow-y-auto surface-panel px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] rise-in"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -55,7 +55,7 @@ export function LocationSheet() {
             ref={closeButtonRef}
             onClick={closeLocationSheet}
             aria-label={t("Close", "Fermer")}
-            className="rounded-lg border border-border p-2 focus-ppp"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border focus-ppp"
           >
             <X className="h-4 w-4" />
           </button>
@@ -66,7 +66,7 @@ export function LocationSheet() {
             <button
               key={m}
               onClick={() => setMode(m)}
-              className={`rounded-lg px-5 py-2 text-xs font-bold uppercase tracking-widest transition-colors focus-ppp ${
+              className={`min-h-11 rounded-lg px-5 py-2 text-xs font-bold uppercase tracking-widest transition-colors focus-ppp ${
                 mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground"
               }`}
             >
@@ -195,7 +195,7 @@ function LocationRow({
                 setSelectedLocationId(loc.id);
                 closeLocationSheet();
               }}
-              className="flex-1 bg-primary px-3 py-2 text-center text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
+              className="flex min-h-11 flex-1 items-center justify-center bg-primary px-3 py-2 text-center text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
             >
               {orderable
                 ? t("Order", "Commander", "Pedir")
@@ -206,7 +206,7 @@ function LocationRow({
                 href={loc.google.directionsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 border border-border px-3 py-2 text-center text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
+                className="flex min-h-11 flex-1 items-center justify-center border border-border px-3 py-2 text-center text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
               >
                 {t("Directions", "Itinéraire")}
               </a>
@@ -217,7 +217,7 @@ function LocationRow({
             to="/locations/$slug"
             params={{ slug: loc.slug }}
             onClick={closeLocationSheet}
-            className="flex flex-1 items-center justify-center gap-1.5 border border-border px-3 py-2 text-center text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
+            className="flex min-h-11 flex-1 items-center justify-center gap-1.5 border border-border px-3 py-2 text-center text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
           >
             <Bell className="h-3.5 w-3.5 text-accent" />
             {t("Get updates", "Recevoir les nouvelles")}
@@ -230,7 +230,7 @@ function LocationRow({
             <Link
               to="/locations"
               onClick={closeLocationSheet}
-              className="flex flex-1 items-center justify-center gap-1.5 border border-border px-3 py-2 text-center text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
+              className="flex min-h-11 flex-1 items-center justify-center gap-1.5 border border-border px-3 py-2 text-center text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
             >
               {t("Find another", "Trouver un autre")}
               <ArrowUpRight className="h-3.5 w-3.5" />

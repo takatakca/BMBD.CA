@@ -18,12 +18,13 @@ import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
 import { PoPouletFraudAlert } from "../components/security/po-poulet-fraud-alert";
 import { isPoPouletSensitivePath } from "../lib/security/po-poulet-sensitive-path";
 import { htmlLangFor } from "../i18n/types";
-import { BrandProvider, useBrand } from "../context/brand";
-import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
-import { brandLogoPngSrc, brandOgImageSrc, brandMarkDataUrl } from "../components/brand/brand-mark";
 import { bolonTabTitle } from "../lib/brand/bolon-tab-title";
+import { bmbdPageTitle } from "../lib/brand/mobile-page-titles";
+import { BrandProvider, useBrand } from "../context/brand";
+import { currentBrand, currentBrandId, currentHost, currentIsPreview } from "../lib/brand/current";
+import { brandLogoPngSrc, brandOgImageSrc, brandMarkDataUrl } from "../components/brand/brand-mark";
 import { brandSeo } from "../lib/brand/facts";
-import type { Brand, BrandId } from "../config/brands";
+import { facebookDomainVerificationForHost, type Brand, type BrandId } from "../config/brands";
 
 function NotFoundComponent() {
   return (
@@ -95,7 +96,8 @@ function brandCss(brand: Brand): string {
 }
 
 /** Head of a franchise brand (PPP keeps its own head, pppHead below). */
-function franchiseHead(brand: Brand, preview: boolean) {
+function franchiseHead(brand: Brand, preview: boolean, host: string) {
+  const facebookDomainVerification = facebookDomainVerificationForHost(host);
   const { title, description } = brandSeo(brand);
   const logoPng = brandLogoPngSrc(brand);
   const ogImage = brandOgImageSrc(brand);
@@ -103,6 +105,9 @@ function franchiseHead(brand: Brand, preview: boolean) {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      ...(facebookDomainVerification
+        ? [{ name: "facebook-domain-verification", content: facebookDomainVerification }]
+        : []),
       { title },
       { name: "description", content: description },
       { name: "author", content: brand.name },
@@ -152,7 +157,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; bran
   headers: () => (currentIsPreview() ? { "X-Robots-Tag": "noindex, nofollow" } : undefined),
   head: () => {
     const brand = currentBrand();
-    if (brand.id !== "ppp") return franchiseHead(brand, currentIsPreview());
+    if (brand.id !== "ppp") return franchiseHead(brand, currentIsPreview(), currentHost());
     return pppHead();
   },
   shellComponent: RootShell,
@@ -246,18 +251,6 @@ function RootComponent() {
  * Keeps <html lang> in sync with the active app language. Runs client-side only
  * (after hydration) so SSR output stays deterministic ("en") and hydration-safe.
  */
-const LOCALIZED_TITLES: Record<string, Record<"en" | "fr" | "es", string>> = {
-  "/": {
-    en: "Bin Molle & Bin Dure | Waffles & desserts in Montréal",
-    fr: "Bin Molle & Bin Dure | Gaufres et desserts à Montréal",
-    es: "Bin Molle & Bin Dure | Gofres y postres en Montreal",
-  },
-  "/menu": {
-    en: "Full menu | Bin Molle & Bin Dure Montréal",
-    fr: "Menu complet | Bin Molle & Bin Dure Montréal",
-    es: "Menú completo | Bin Molle & Bin Dure Montreal",
-  },
-};
 
 function HtmlLangSync() {
   const { lang } = usePPP();
@@ -277,11 +270,10 @@ function HtmlLangSync() {
       document.title = bolonTitle;
       return;
     }
-    const titles = LOCALIZED_TITLES[pathname.replace(/\/+$/, "") || "/"];
+    const title = bmbdPageTitle(pathname, lang as "en" | "fr" | "es");
     // Franchise titles already use the resolved brand in their route head.
-    // Never replace them with the BMBD-only localized title map after hydration.
-    if (brand.id === "bmbd" && titles)
-      document.title = titles[lang as "en" | "fr" | "es"] ?? titles.en;
+    // Only explicitly mapped BMBD pages receive a localized browser-tab title.
+    if (brand.id === "bmbd" && title) document.title = title;
   }, [lang, pathname, brand]);
 
   useEffect(() => {
