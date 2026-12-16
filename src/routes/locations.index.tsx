@@ -1,3 +1,4 @@
+import { bolonHeadingEs } from "@/lib/brand/bolon-headings";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
@@ -59,8 +60,11 @@ function LocationsPage() {
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
-        <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Our locations", "Nos emplacements")}
+        <h1
+          className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl"
+          style={brand.id === "bolon" ? { overflowWrap: "anywhere" } : undefined}
+        >
+          {t("Our locations", "Nos emplacements", bolonHeadingEs("locations"))}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(

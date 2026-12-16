@@ -48,6 +48,7 @@ export function PPPHeader() {
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const wasMenuOpen = useRef(false);
   const brand = useBrand();
+  const bolon = brand.id === "bolon";
   const isPPP = brand.id === "bmbd";
   const { lang } = usePPP();
   const orderingChannels = useOrderingChannels(lang, location);
@@ -95,7 +96,7 @@ export function PPPHeader() {
             </button>
           ) : (
             <a
-              href="/#a-propos"
+              href={bolon ? "/locations" : "/#a-propos"}
               className="flex items-center gap-1.5 hover:text-foreground focus-ppp"
             >
               <MapPin className="h-3 w-3 text-primary" />
@@ -185,6 +186,10 @@ export function PPPHeader() {
                 {location?.neighborhood ?? t("Location", "Emplacement", "Sucursal")}
               </span>
             </button>
+          ) : bolon ? (
+            <div className="flex justify-center lg:hidden">
+              <LanguageSwitcher variant="compact" />
+            </div>
           ) : (
             <span className="min-w-0 truncate font-display text-base uppercase leading-none sm:hidden">
               {brand.name}
@@ -239,6 +244,7 @@ export function PPPHeader() {
 
       <nav
         id="mobile-navigation"
+        aria-label={bolon ? t("Mobile menu", "Menu mobile", "Menú móvil") : undefined}
         hidden={!open}
         className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-4 pb-8 pt-4 lg:hidden"
       >

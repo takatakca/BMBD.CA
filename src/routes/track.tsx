@@ -1,3 +1,4 @@
+import { bolonHeadingEs } from "@/lib/brand/bolon-headings";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink, Phone } from "lucide-react";
@@ -64,12 +65,19 @@ function TrackPage() {
         <PPPHeader />
         <main className="mx-auto max-w-[70rem] px-3 pt-24 pb-24 sm:px-6 lg:pt-32">
           <h1 className="font-display text-4xl uppercase leading-none sm:text-6xl">
-            {t(`Track a ${brand.name} order`, `Suivre une commande ${brand.name}`)}
+            {t(
+              `Track a ${brand.name} order`,
+              `Suivre une commande ${brand.name}`,
+              bolonHeadingEs("track"),
+            )}
           </h1>
           <p className="mt-4 max-w-xl text-sm text-muted-foreground">
             {t(
               `Online order lookup is not connected for ${brand.name} yet. Check the delivery app you ordered with, or contact the restaurant directly.`,
               `Le suivi en ligne n'est pas encore relié pour ${brand.name}. Consultez l'application utilisée pour commander ou contactez directement le restaurant.`,
+              brand.id === "bolon"
+                ? `El seguimiento en línea aún no está disponible para ${brand.name}. Consulta la aplicación donde hiciste el pedido o llama al restaurante.`
+                : undefined,
             )}
           </p>
           <a
@@ -81,7 +89,7 @@ function TrackPage() {
           </a>
           <div className="mt-5">
             <Link to="/menu" className="underline">
-              {t("View the menu", "Voir le menu")}
+              {t("View the menu", "Voir le menu", brand.id === "bolon" ? "Ver el menú" : undefined)}
             </Link>
           </div>
         </main>
