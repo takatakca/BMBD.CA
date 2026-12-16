@@ -1928,6 +1928,13 @@ export const ON2GO_SUBDOMAIN_BRANDS: Record<string, BrandId> = {
   pouletexpress: "pouletpoulet",
   bolon: "bolon",
   placeafrique: "placeafrique",
+  // Alias noms DoorDash (ordre Matt 2026-12-14 : chaque nom a son lien on2go.ca qui marche)
+  pppmtl: "ppp",
+  gateaumontreal: "viennoise",
+  cremerie: "bmbd",
+  dejetdinner: "dejeuner",
+  pouletpoulet: "pouletpoulet",
+  cubafood: "cubafood",
 };
 
 /** Alias .ca (ordre Matt 2026-12-11, clones PPP partout) : domaine .ca -> marque, + www. inntime.ca exclu/intouché. */

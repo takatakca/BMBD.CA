@@ -118,7 +118,7 @@ export function SearchOverlay() {
         aria-hidden
         className="red-light pointer-events-none absolute left-1/2 top-0 h-72 w-[36rem] -translate-x-1/2"
       />
-      <div className="sheet-up relative mx-auto flex w-full max-w-4xl flex-1 flex-col overflow-hidden px-4 pb-8 pt-6 sm:px-6">
+      <div className="sheet-up relative mx-auto flex w-full max-w-4xl flex-1 flex-col overflow-hidden px-4 pt-6 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6">
         <div className="flex items-center gap-3">
           <div className="flex min-w-0 flex-1 items-center gap-2 border border-border bg-card px-2 py-2 sm:gap-3 sm:px-4 sm:py-3">
             <Search className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -152,7 +152,7 @@ export function SearchOverlay() {
               <button
                 onClick={() => setQuery("")}
                 aria-label={t("Clear search", "Effacer la recherche", "Borrar búsqueda")}
-                className="rounded-md p-1 text-muted-foreground hover:text-foreground focus-ppp"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-ppp"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -168,7 +168,7 @@ export function SearchOverlay() {
               }}
               disabled={!voice.supported}
               aria-label={t("Search by voice", "Recherche vocale", "Buscar por voz")}
-              className={`inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors focus-ppp ${
+              className={`inline-flex h-11 w-11 shrink-0 items-center justify-center transition-colors focus-ppp ${
                 voice.status === "listening"
                   ? "listening-ring bg-primary text-primary-foreground"
                   : "bg-secondary text-foreground disabled:opacity-40"
@@ -220,7 +220,7 @@ export function SearchOverlay() {
                   setQuery(label);
                   track("quick_craving_selected", { craving: c.en });
                 }}
-                className="shrink-0 border border-border bg-card px-4 py-2 text-sm font-semibold transition-colors hover:border-primary focus-ppp"
+                className="min-h-11 shrink-0 border border-border bg-card px-4 py-2 text-sm font-semibold transition-colors hover:border-primary focus-ppp"
               >
                 {label}
               </button>
@@ -237,7 +237,7 @@ export function SearchOverlay() {
                 </h2>
                 <button
                   onClick={clearRecentSearches}
-                  className="text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+                  className="inline-flex min-h-11 items-center px-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
                 >
                   {t("Clear", "Effacer", "Borrar")}
                 </button>
@@ -247,7 +247,7 @@ export function SearchOverlay() {
                   <li key={r}>
                     <button
                       onClick={() => setQuery(r)}
-                      className="w-full rounded-lg px-3 py-2 text-left text-sm text-muted-foreground hover:bg-secondary hover:text-foreground focus-ppp"
+                      className="min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm text-muted-foreground hover:bg-secondary hover:text-foreground focus-ppp"
                     >
                       {r}
                     </button>

@@ -55,10 +55,10 @@ export const Route = createFileRoute("/checkout")({
   head: () => {
     const brand = currentBrand();
     const title =
-      brand.id === "bmbd" ? "Checkout | Bin Molle & Bin Dure NDG" : `Checkout | ${brand.name}`;
+      brand.id === "bmbd" ? "Paiement | Bin Molle & Bin Dure NDG" : `Checkout | ${brand.name}`;
     const description =
       brand.id === "bmbd"
-        ? "Review your BMBD order, choose pickup or delivery and confirm your details before finishing your order with the Notre-Dame-de-Grâce kitchen."
+        ? "Vérifiez votre commande BMBD, choisissez la cueillette ou la livraison et confirmez vos coordonnées avant de terminer votre commande avec la cuisine de Notre-Dame-de-Grâce."
         : `Review your ${brand.name} order and confirm the available pickup or delivery options before continuing.`;
     return {
       meta: [
@@ -441,7 +441,7 @@ function IntegratedCheckoutPage() {
       <main className="mx-auto max-w-6xl px-4 pt-20 pb-36 sm:px-6 lg:pt-28 lg:pb-24">
         <Link
           to="/order"
-          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+          className="inline-flex min-h-11 items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           {t("Back to menu", "Retour au menu", "Volver al menú")}
@@ -608,7 +608,7 @@ function IntegratedCheckoutPage() {
                   {accountsAvailable && !customer && (
                     <Link
                       to="/account/sign-in"
-                      className="text-xs uppercase tracking-widest text-muted-foreground underline-offset-4 hover:underline focus-ppp"
+                      className="inline-flex min-h-11 items-center text-xs uppercase tracking-widest text-muted-foreground underline-offset-4 hover:underline focus-ppp"
                     >
                       {t(
                         "Have an account? Sign in",
@@ -633,7 +633,7 @@ function IntegratedCheckoutPage() {
                     </span>
                     <a
                       href="/auth/signout?next=/checkout"
-                      className="text-xs uppercase tracking-widest text-muted-foreground underline-offset-4 hover:underline focus-ppp"
+                      className="inline-flex min-h-11 items-center text-xs uppercase tracking-widest text-muted-foreground underline-offset-4 hover:underline focus-ppp"
                     >
                       {t("Sign out", "Se déconnecter", "Salir")}
                     </a>
@@ -846,7 +846,7 @@ function IntegratedCheckoutPage() {
               {location?.links.phoneOrderNumber && (
                 <a
                   href={`tel:${location.links.phoneOrderNumber}`}
-                  className="mt-3 flex items-center justify-center gap-2 px-4 py-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
+                  className="mt-3 flex min-h-11 items-center justify-center gap-2 px-4 py-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
                 >
                   <Phone className="h-3.5 w-3.5 text-primary" />
                   {t(
@@ -862,7 +862,7 @@ function IntegratedCheckoutPage() {
       </main>
 
       {cart.length > 0 && ready && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 py-3 backdrop-blur lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
           {statusMessage && (
             <p role="status" className="mb-2 text-center text-xs">
               {statusMessage}
