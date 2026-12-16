@@ -112,7 +112,7 @@ export function ProductCard({
           if (favourited) removeFavourite(item.id);
           else addFavourite(item.id);
         }}
-        className="absolute right-[calc(0.5rem+1px)] top-[calc(0.5rem+1px)] z-20 flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white backdrop-blur-sm transition-all duration-300 ease-out group-hover:-translate-y-1.5 hover:scale-110 focus-ppp active:scale-95"
+        className="absolute right-[calc(0.5rem+1px)] top-[calc(0.5rem+1px)] z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white backdrop-blur-sm transition-all duration-300 ease-out group-hover:-translate-y-1.5 hover:scale-110 focus-ppp active:scale-95"
       >
         <Heart
           className={`h-3.5 w-3.5 transition-all duration-200 ${

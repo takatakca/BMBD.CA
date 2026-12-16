@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getBrand } from "@/config/brands";
 import { brandCanViewLocation, brandKitchenOptions } from "@/lib/brand/selected-location";
+import { locationsPageMeta } from "@/lib/brand/public-page-seo";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 const homeLocations = read("../locations-section.tsx");
@@ -33,9 +34,14 @@ describe("Po Poulet brand isolation on shared location surfaces", () => {
     expect(locationsIndex).toContain("openLocations.filter");
     expect(locationsIndex).toContain("comingSoonLocations.filter");
     expect(locationsIndex).toContain("pastLocations.filter");
-    expect(locationsIndex).toContain(
-      'const name = brand.id === "bmbd" ? "Bin Molle & Bin Dure" : brand.name;',
-    );
+    expect(locationsIndex).toContain("locationsPageMeta(brand)");
+    const brand = getBrand("popoulet");
+    expect(locationsPageMeta(brand)).toEqual({
+      title: `${brand.name} Locations | Montréal & Area`,
+      description: `Find ${brand.name} in Montréal: location details, hours and available ordering options.`,
+      openGraphTitle: `${brand.name} Locations`,
+      openGraphDescription: `Find an open ${brand.name} location in Montréal.`,
+    });
   });
 
   it("rejects non-owned location URLs and renders brand-specific titles and ordering links", () => {
