@@ -146,7 +146,7 @@ describe("domain → brand", () => {
     expect(isPreviewHost("bmbd.ca")).toBe(false);
   });
 
-  it("resolves the 23 on2go.ca franchise subdomains (décision Matt 2026-12-11)", () => {
+  it("resolves the 25 on2go.ca franchise subdomains (décision Matt 2026-12-11)", () => {
     const cases: Array<[string, string]> = [
       ["ppp.on2go.ca", "ppp"],
       ["ooeuf.on2go.ca", "ooeuf"],
@@ -171,8 +171,10 @@ describe("domain → brand", () => {
       ["dejetdinner.on2go.ca", "dejeuner"],
       ["pouletpoulet.on2go.ca", "pouletpoulet"],
       ["cubafood.on2go.ca", "cubafood"],
+      ["delicesaden.on2go.ca", "delicesaden"],
+      ["deliaden.on2go.ca", "delicesaden"],
     ];
-    expect(cases).toHaveLength(23);
+    expect(cases).toHaveLength(25);
     for (const [host, id] of cases) {
       expect(resolveBrandId(host), host).toBe(id);
       expect(resolveBrandId(`www.${host}`), `www.${host}`).toBe(id);
