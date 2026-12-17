@@ -18,12 +18,13 @@ import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
 import { PoPouletFraudAlert } from "../components/security/po-poulet-fraud-alert";
 import { isPoPouletSensitivePath } from "../lib/security/po-poulet-sensitive-path";
 import { htmlLangFor } from "../i18n/types";
+import { bolonTabTitle } from "../lib/brand/bolon-tab-title";
 import { bmbdPageTitle } from "../lib/brand/mobile-page-titles";
 import { BrandProvider, useBrand } from "../context/brand";
-import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
+import { currentBrand, currentBrandId, currentHost, currentIsPreview } from "../lib/brand/current";
 import { brandLogoPngSrc, brandOgImageSrc, brandMarkDataUrl } from "../components/brand/brand-mark";
 import { brandSeo } from "../lib/brand/facts";
-import type { Brand, BrandId } from "../config/brands";
+import { facebookDomainVerificationForHost, type Brand, type BrandId } from "../config/brands";
 
 function NotFoundComponent() {
   return (
@@ -95,7 +96,8 @@ function brandCss(brand: Brand): string {
 }
 
 /** Head of a franchise brand (PPP keeps its own head, pppHead below). */
-function franchiseHead(brand: Brand, preview: boolean) {
+function franchiseHead(brand: Brand, preview: boolean, host: string) {
+  const facebookDomainVerification = facebookDomainVerificationForHost(host);
   const { title, description } = brandSeo(brand);
   const logoPng = brandLogoPngSrc(brand);
   const ogImage = brandOgImageSrc(brand);
@@ -103,6 +105,9 @@ function franchiseHead(brand: Brand, preview: boolean) {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      ...(facebookDomainVerification
+        ? [{ name: "facebook-domain-verification", content: facebookDomainVerification }]
+        : []),
       { title },
       { name: "description", content: description },
       { name: "author", content: brand.name },
@@ -114,8 +119,17 @@ function franchiseHead(brand: Brand, preview: boolean) {
       ...(ogImage
         ? [
             { property: "og:image", content: `https://${brand.domain}${ogImage}` },
-            { property: "og:image:width", content: brand.id === "popoulet" ? "1200" : "1024" },
-            { property: "og:image:height", content: brand.id === "popoulet" ? "630" : "1024" },
+            ...(brand.id === "popoulet"
+              ? [
+                  { property: "og:image:width", content: "1200" },
+                  { property: "og:image:height", content: "630" },
+                ]
+              : brand.id === "bmbd"
+                ? [
+                    { property: "og:image:width", content: "1024" },
+                    { property: "og:image:height", content: "1024" },
+                  ]
+                : []),
             { property: "og:image:alt", content: brand.name },
           ]
         : []),
@@ -152,7 +166,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; bran
   headers: () => (currentIsPreview() ? { "X-Robots-Tag": "noindex, nofollow" } : undefined),
   head: () => {
     const brand = currentBrand();
-    if (brand.id !== "ppp") return franchiseHead(brand, currentIsPreview());
+    if (brand.id !== "ppp") return franchiseHead(brand, currentIsPreview(), currentHost());
     return pppHead();
   },
   shellComponent: RootShell,
@@ -250,15 +264,26 @@ function RootComponent() {
 function HtmlLangSync() {
   const { lang } = usePPP();
   const brand = useBrand();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Wait for the committed route head before localizing its title on client navigation.
+  const pathname = useRouterState({
+    select: (s) =>
+      brand.id === "bolon"
+        ? (s.matches.at(-1)?.pathname ?? s.location.pathname)
+        : s.location.pathname,
+  });
 
   // Le titre d'onglet suit la langue choisie (pages listées ci-dessus ; les autres gardent leur titre).
   useEffect(() => {
+    const bolonTitle = bolonTabTitle(brand, pathname, lang);
+    if (bolonTitle) {
+      document.title = bolonTitle;
+      return;
+    }
     const title = bmbdPageTitle(pathname, lang as "en" | "fr" | "es");
     // Franchise titles already use the resolved brand in their route head.
     // Only explicitly mapped BMBD pages receive a localized browser-tab title.
     if (brand.id === "bmbd" && title) document.title = title;
-  }, [lang, pathname, brand.id]);
+  }, [lang, pathname, brand]);
 
   useEffect(() => {
     document.documentElement.lang = htmlLangFor(lang);

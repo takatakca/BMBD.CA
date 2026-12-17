@@ -28,9 +28,9 @@ const oldCanonicalDomains = [
 ] as const;
 
 describe("ON2GO public canonical origin", () => {
-  it("keeps every one of the 23 registered ON2GO domains canonical on itself", () => {
+  it("keeps every one of the 25 registered ON2GO domains canonical on itself", () => {
     const cases = Object.entries(ON2GO_SUBDOMAIN_BRANDS);
-    expect(cases).toHaveLength(23);
+    expect(cases).toHaveLength(25);
     for (const [alias, brandId] of cases) {
       const host = `${alias}.on2go.ca`;
       expect(resolveBrandId(host), host).toBe(brandId);
@@ -54,6 +54,7 @@ describe("ON2GO public canonical origin", () => {
         "dejetdinner",
         "pouletpoulet",
         "cubafood",
+        "deliaden",
       ].sort(),
     );
 
@@ -64,7 +65,7 @@ describe("ON2GO public canonical origin", () => {
       expect(brandOrigin(brand)).toBe(`https://${legacy}`);
       expect(canonicalOriginForHost(host)).toBe(`https://${host}`);
     }
-    expect(BRANDS).toHaveLength(18);
+    expect(BRANDS).toHaveLength(19);
   });
 
   it("preserves direct brand domains and the distinct Cuba Food exception", () => {

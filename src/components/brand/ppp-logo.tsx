@@ -2,8 +2,8 @@ import { useBrand } from "@/context/brand";
 import { brandLogoSrc, brandMarkSvg } from "@/components/brand/brand-mark";
 
 /**
- * The brand mark of the site being visited. BMBD and Po Poulet show their approved artwork;
- * other franchise brands show their text-logo mark until their own artwork is approved.
+ * The brand mark of the site being visited. brands with a real logo file show it;
+ * Pizza Algérie, Poulet Express and Cuba Food keep the text-logo mark (no real file yet, no AI logo).
  */
 
 export type PPPLogoVariant = "header" | "footer" | "appIcon" | "promo" | "account";

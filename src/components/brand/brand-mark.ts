@@ -1,8 +1,11 @@
 import type { Brand, BrandIcon } from "@/config/brands";
+import { REAL_LOGO_DATA } from "./real-logos-data";
 
 /**
- * Official brand artwork. BMBD and Po Poulet have owner-approved, brand-specific files;
- * all other franchise brands keep the text-logo mark until their own artwork is approved.
+ * Official brand artwork — real logos only (owner's order 2026-12-16: no AI-generated logo).
+ * 15 real logos found (Drive brand folders / on2goca, inventory 2026-12-16) are posed below.
+ * Pizza Algérie, Poulet Express and Cuba Food have no real logo file yet: they keep the
+ * text-logo mark until a real file is supplied — never an AI substitute.
  */
 export const BMBD_LOGO_SRC = "/brand/bmbd-logo-badge-256.webp";
 export const BMBD_LOGO_PNG = "/brand/bmbd-logo-badge-512.png";
@@ -11,25 +14,42 @@ export const POPOULET_LOGO_SRC = "/brand/po-poulet-logo-256.webp";
 export const POPOULET_LOGO_PNG = "/brand/po-poulet-logo-256.png";
 export const POPOULET_OG_IMAGE = "/brand/po-poulet-og-1200x630.jpg";
 
-/** Optimized display artwork for brands with an approved logo. */
+/** Real logo per brand (data-URI, see real-logos-data.ts). */
+const REAL_LOGOS: Partial<Record<Brand["id"], string>> = {
+  ppp: REAL_LOGO_DATA.ppp,
+  ooeuf: REAL_LOGO_DATA.ooeuf,
+  dejeuner: REAL_LOGO_DATA.dejeuner,
+  pipita: REAL_LOGO_DATA.pipita,
+  pitalibanais: REAL_LOGO_DATA.pitalibanais,
+  mythos: REAL_LOGO_DATA.mythos,
+  nutrishake: REAL_LOGO_DATA.nutrishake,
+  bmbd: BMBD_LOGO_SRC,
+  ocrepe: REAL_LOGO_DATA.ocrepe,
+  viennoise: REAL_LOGO_DATA.viennoise,
+  tacomontreal: REAL_LOGO_DATA.tacomontreal,
+  inntime: REAL_LOGO_DATA.inntime,
+  popoulet: POPOULET_LOGO_SRC,
+  bolon: REAL_LOGO_DATA.bolon,
+  placeafrique: REAL_LOGO_DATA.placeafrique,
+};
+
+/** Optimized display artwork for brands with a real logo. */
 export function brandLogoSrc(brand: Pick<Brand, "id">): string | null {
-  if (brand.id === "bmbd") return BMBD_LOGO_SRC;
-  if (brand.id === "popoulet") return POPOULET_LOGO_SRC;
-  return null;
+  return REAL_LOGOS[brand.id] ?? null;
 }
 
 /** PNG artwork for mobile catalog and touch icons. */
 export function brandLogoPngSrc(brand: Pick<Brand, "id">): string | null {
   if (brand.id === "bmbd") return BMBD_LOGO_PNG;
   if (brand.id === "popoulet") return POPOULET_LOGO_PNG;
-  return null;
+  return REAL_LOGOS[brand.id] ?? null;
 }
 
-/** Wide social-preview artwork when a brand has an approved Open Graph image. */
+/** Social-preview artwork: wide OG file when one exists, otherwise the real logo. */
 export function brandOgImageSrc(brand: Pick<Brand, "id">): string | null {
   if (brand.id === "bmbd") return BMBD_LOGO_ORIGINAL;
   if (brand.id === "popoulet") return POPOULET_OG_IMAGE;
-  return null;
+  return REAL_LOGOS[brand.id] ?? null;
 }
 
 export function hasLogoArtwork(brand: Pick<Brand, "id">): boolean {

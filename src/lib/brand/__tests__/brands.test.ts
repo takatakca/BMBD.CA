@@ -11,6 +11,7 @@ import {
   formatTime,
   listKitchens,
   defaultKitchen,
+  facebookDomainVerificationForHost,
 } from "@/config/brands";
 import { cloverPhotoIds } from "@/data/clover/photos.generated";
 import {
@@ -145,7 +146,7 @@ describe("domain → brand", () => {
     expect(isPreviewHost("bmbd.ca")).toBe(false);
   });
 
-  it("resolves the 23 on2go.ca franchise subdomains (décision Matt 2026-12-11)", () => {
+  it("resolves the 25 on2go.ca franchise subdomains (décision Matt 2026-12-11)", () => {
     const cases: Array<[string, string]> = [
       ["ppp.on2go.ca", "ppp"],
       ["ooeuf.on2go.ca", "ooeuf"],
@@ -170,8 +171,10 @@ describe("domain → brand", () => {
       ["dejetdinner.on2go.ca", "dejeuner"],
       ["pouletpoulet.on2go.ca", "pouletpoulet"],
       ["cubafood.on2go.ca", "cubafood"],
+      ["delicesaden.on2go.ca", "delicesaden"],
+      ["deliaden.on2go.ca", "delicesaden"],
     ];
-    expect(cases).toHaveLength(23);
+    expect(cases).toHaveLength(25);
     for (const [host, id] of cases) {
       expect(resolveBrandId(host), host).toBe(id);
       expect(resolveBrandId(`www.${host}`), `www.${host}`).toBe(id);
@@ -202,6 +205,31 @@ describe("domain → brand", () => {
     expect(resolveBrandId("")).toBe("bmbd");
     expect(resolveBrandId("evil.example.com")).toBe("bmbd");
     expect(resolveBrandId("ooeuf.ca.evil.example.com")).toBe("bmbd");
+  });
+});
+
+describe("Meta domain verification", () => {
+  it("returns each domain's exact token, www included, and nothing for aliases", () => {
+    const cases: Array<[string, string]> = [
+      ["nutrishake.ca", "o3nlkhjz1m40tbeos4kg95yizmye7w"],
+      ["bmbd.ca", "nz4xsgxi1zr1dwqskl3l06jjqqd4l8"],
+      ["viennoise.ca", "mlwxkgo9mzri4ri366nsqwy45orkr2"],
+      ["bolon.ca", "b4tuciszwr0fseyg9ven7edvy4i53z"],
+      ["ocrepe.ca", "06gr9k6mebe0stf1736kwwn600kk5k"],
+      ["tacomontreal.ca", "ke0zkrzwpnv00nfdko4xir4hiq6fsn"],
+      ["pipita.ca", "7j4i83dzey5ubst1z23bx745wujt8l"],
+      ["ooeuf.ca", "5xupiwp6spyd95eidvubs8xnlszqcs"],
+      ["popoulet.ca", "fvx7cbl7l5gxznzrtu15jsjp6q9lfv"],
+    ];
+    for (const [host, token] of cases) {
+      expect(facebookDomainVerificationForHost(host), host).toBe(token);
+      expect(facebookDomainVerificationForHost(`www.${host}`), `www.${host}`).toBe(token);
+    }
+    expect(facebookDomainVerificationForHost("bmbd.on2go.ca")).toBeUndefined();
+    expect(facebookDomainVerificationForHost("nutritionshake.ca")).toBeUndefined();
+    expect(facebookDomainVerificationForHost("preview.bmbd.ca")).toBeUndefined();
+    expect(facebookDomainVerificationForHost("bmbd.ca.evil.example.com")).toBeUndefined();
+    expect(facebookDomainVerificationForHost("")).toBeUndefined();
   });
 });
 

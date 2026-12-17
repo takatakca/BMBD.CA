@@ -1,4 +1,5 @@
 import "./lib/error-capture";
+import { publicBrandPage } from "./lib/brand/public-pages.server";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -68,6 +69,8 @@ export default {
       if (isProtectedDevPath(new URL(request.url).pathname) && !devRequestAuthorized(request)) {
         return applyHttpSecurityHeaders(request, devUnauthorizedResponse());
       }
+      const page = publicBrandPage(request);
+      if (page) return applyHttpSecurityHeaders(request, page);
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return applyHttpSecurityHeaders(request, await normalizeCatastrophicSsrResponse(response));
