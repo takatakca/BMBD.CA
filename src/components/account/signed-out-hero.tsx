@@ -1,3 +1,4 @@
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { Link } from "@tanstack/react-router";
 import { Clock, Gift, Heart, MapPin, ShieldCheck, Star } from "lucide-react";
 import { GoogleButton } from "@/components/auth/google-button";
@@ -12,7 +13,7 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
     return (
       <section className="border border-border bg-card p-6 sm:p-10">
         <h1 className="font-display text-5xl uppercase leading-none">
-          {t("My BMBD", "Mon BMBD", "Mi BMBD")}
+          {t(`My ${storefrontName()}`, `Mon ${storefrontName()}`, `Mi ${storefrontName()}`)}
         </h1>
         <p className="mt-3 max-w-xl text-muted-foreground">
           {t(
@@ -41,7 +42,7 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
       icon: Clock,
       title: t("One-tap reorder", "Recommander en une touche"),
       body: t(
-        "Your last BMBD order, ready to send again.",
+        `Your last ${storefrontName()} order, ready to send again.`,
         "Votre dernière commande, prête à repartir.",
       ),
     },
@@ -70,22 +71,22 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
       <section className="relative overflow-hidden border border-border bg-primary p-6 sm:p-10">
         <div className="stagger">
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-            BMBD {pppBusiness.shortLocationName}
+            {storefrontName()} {pppBusiness.shortLocationName}
           </p>
           <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-primary-foreground sm:text-7xl">
-            {t("My BMBD", "Mon BMBD")}
+            {t(`My ${storefrontName()}`, `Mon ${storefrontName()}`)}
           </h1>
           <p className="mt-3 font-display text-2xl uppercase leading-[0.95] text-primary-foreground/90 sm:text-3xl">
             {t("Your orders.", "Vos commandes.")}
             <br />
             {t("Your favourites.", "Vos favoris.")}
             <br />
-            {t("Your BMBD experience.", "Votre expérience BMBD.")}
+            {t(`Your ${storefrontName()} experience.`, `Votre expérience ${storefrontName()}.`)}
           </p>
           <p className="mt-3 max-w-xl text-sm text-primary-foreground/90">
             {t(
-              "Order faster, find your favourites again, and keep your BMBD details in one place — or order as a guest any time.",
-              "Commandez plus vite, retrouvez vos favoris et gardez vos infos BMBD au même endroit — ou commandez sans compte quand vous voulez.",
+              `Order faster, find your favourites again, and keep your ${storefrontName()} details in one place — or order as a guest any time.`,
+              `Commandez plus vite, retrouvez vos favoris et gardez vos infos ${storefrontName()} au même endroit — ou commandez sans compte quand vous voulez.`,
             )}
           </p>
 
@@ -95,7 +96,7 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
               to="/account/sign-up"
               className="lift-btn press-tap bg-background py-3.5 text-center font-display text-xl uppercase leading-none focus-ppp"
             >
-              {t("Create my BMBD account", "Créer mon compte BMBD")}
+              {t(`Create my ${storefrontName()} account`, `Créer mon compte ${storefrontName()}`)}
             </Link>
             <Link
               to="/account/sign-in"
@@ -143,7 +144,7 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
             "Consulta con el restaurante la disponibilidad y las condiciones de las tarjetas de regalo.",
           )}{" "}
           <Link to="/gift-cards" className="text-accent underline focus-ppp">
-            {t("BMBD gift cards", "Cartes-cadeaux BMBD")}
+            {t(`${storefrontName()} gift cards`, `Cartes-cadeaux ${storefrontName()}`)}
           </Link>
         </p>
       </section>

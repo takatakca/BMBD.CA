@@ -34,10 +34,12 @@ import {
   kitchenNames,
   primaryOrderUrl,
 } from "@/lib/brand/facts";
-import { BMBD_LOGO_SRC, brandMarkSvg, hasLogoArtwork } from "@/components/brand/brand-mark";
+import { brandLogoSrc, brandMarkSvg } from "@/components/brand/brand-mark";
 import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { ItemSheet } from "@/components/order/item-sheet";
 import { cartTotals } from "@/lib/cart";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
+import { selectedBrandLocationId } from "@/lib/brand/selected-location";
 import { trackExternalOrder } from "@/lib/analytics";
 import type { MenuItem } from "@/data/menu";
 
@@ -45,10 +47,11 @@ const CHANNEL_ID = { ubereats: "uber_eats", doordash: "doordash", skip: "skip" }
 
 /** Square brand mark (the logo) of any brand, not only the site's own. */
 export function BrandMark({ brand, className = "" }: { brand: Brand; className?: string }) {
-  if (hasLogoArtwork(brand)) {
+  const logoSrc = brandLogoSrc(brand);
+  if (logoSrc) {
     return (
       <img
-        src={BMBD_LOGO_SRC}
+        src={logoSrc}
         alt={brand.name}
         width={256}
         height={256}
@@ -213,6 +216,9 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
   const banner = bannerItem(brand);
   const kitchens = brand.kitchens.map((k) => KITCHENS[k.kitchen]);
   const phone = brandPhone(brand);
+  const selectedStore = useSelectedRestaurantLocation();
+  const brandLocationId = selectedBrandLocationId(brand, selectedStore.id);
+  const canUseCart = canUseIntegratedCart(brand.id, brandLocationId);
   const hasNdg = brand.kitchens.some((k) => k.kitchen === "ndg");
   const rails = brand.menu.map((rail, i) => ({
     rail,
@@ -438,7 +444,7 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
         item={active}
         onClose={() => setActive(null)}
         onSelectItem={setActive}
-        {...(hasNdg
+        {...(canUseCart
           ? {}
           : {
               orderAlternative: {
@@ -451,7 +457,7 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
               },
             })}
       />
-      <CartBar />
+      {canUseCart && <CartBar />}
     </div>
   );
 }
@@ -559,6 +565,9 @@ export function CartBar() {
  */
 export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options: KitchenId[] }) {
   const { t, lang } = usePPP();
+  const site = useBrand();
+  const selectedStore = useSelectedRestaurantLocation();
+  const canUseCart = canUseIntegratedCart(site.id, selectedStore.id);
   const brands = brandsInKitchen(kitchen);
   const k = KITCHENS[kitchen];
   const l = lang === "fr" ? "fr" : "en";
@@ -673,7 +682,7 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
           );
         })}
       </ul>
-      <CartBar />
+      {canUseCart && <CartBar />}
     </div>
   );
 }

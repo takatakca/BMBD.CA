@@ -76,7 +76,7 @@ export function ItemSheet({
         role="dialog"
         aria-modal="true"
         aria-label={name}
-        className="flex max-h-[92dvh] w-full max-w-2xl flex-col border border-border bg-card promo-in"
+        className="flex max-h-[92dvh] w-full max-w-2xl flex-col border border-border bg-card pb-[env(safe-area-inset-bottom)] promo-in"
       >
         <div className="relative min-h-14">
           <MenuImage
@@ -98,7 +98,7 @@ export function ItemSheet({
                 if (favourited) removeFavourite(item.id);
                 else addFavourite(item.id);
               }}
-              className="flex h-9 w-9 items-center justify-center border border-border bg-background/85 backdrop-blur-sm focus-ppp hover:border-primary"
+              className="flex h-11 w-11 items-center justify-center border border-border bg-background/85 backdrop-blur-sm focus-ppp hover:border-primary"
             >
               <Heart
                 className={`h-4 w-4 transition-all duration-200 ${
@@ -110,7 +110,7 @@ export function ItemSheet({
               ref={closeButton}
               onClick={onClose}
               aria-label={t("Close", "Fermer")}
-              className="border border-border bg-background/85 p-2 focus-ppp"
+              className="inline-flex h-11 w-11 items-center justify-center border border-border bg-background/85 focus-ppp"
             >
               <X className="h-4 w-4" />
             </button>
@@ -166,7 +166,7 @@ export function ItemSheet({
                             type="button"
                             aria-pressed={active}
                             onClick={() => setSelections((s) => toggleChoice(s, group, choice.id))}
-                            className={`flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors focus-ppp ${
+                            className={`flex min-h-11 w-full items-center gap-3 px-3 py-2.5 text-left transition-colors focus-ppp ${
                               active ? "bg-primary/10" : "hover:bg-muted/50"
                             }`}
                           >
@@ -218,10 +218,10 @@ export function ItemSheet({
             rows={2}
             maxLength={200}
             placeholder={t("No pickles, extra sauce…", "Sans cornichons, extra sauce…")}
-            className="mt-2 w-full resize-none border border-border bg-background px-3 py-2 text-sm focus-ppp"
+            className="mt-2 w-full resize-none border border-border bg-background px-3 py-2 text-base focus-ppp sm:text-sm"
           />
 
-          {pairings.length > 0 && (
+          {pairings.length > 0 && !orderAlternative && (
             <div className="mt-7">
               <h3 className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
                 {t("Complete your order", "Complétez votre commande")}
@@ -267,7 +267,7 @@ export function ItemSheet({
                           }
                           addToCart(p.id, 1, "", {});
                         }}
-                        className="press-tap flex w-full items-center justify-center gap-1 border-t border-border bg-primary py-1.5 font-display text-xs uppercase leading-none text-primary-foreground focus-ppp"
+                        className="press-tap flex min-h-11 w-full items-center justify-center gap-1 border-t border-border bg-primary py-1.5 font-display text-xs uppercase leading-none text-primary-foreground focus-ppp"
                       >
                         <Plus className="h-3 w-3" />
                         {(p.modifierGroups ?? []).some((g) => g.required)
@@ -298,7 +298,7 @@ export function ItemSheet({
               <button
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
                 aria-label={t("Decrease quantity", "Diminuer la quantité")}
-                className="p-3 focus-ppp"
+                className="flex h-11 w-11 items-center justify-center focus-ppp"
               >
                 <Minus className="h-4 w-4" />
               </button>
@@ -311,7 +311,7 @@ export function ItemSheet({
               <button
                 onClick={() => setQty((q) => Math.min(20, q + 1))}
                 aria-label={t("Increase quantity", "Augmenter la quantité")}
-                className="p-3 focus-ppp"
+                className="flex h-11 w-11 items-center justify-center focus-ppp"
               >
                 <Plus className="h-4 w-4" />
               </button>

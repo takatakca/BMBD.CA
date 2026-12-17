@@ -136,6 +136,12 @@ export function toView(order: InternalOrder): OrderView {
 export const checkOrder = createServerFn({ method: "POST" })
   .inputValidator((input: PlaceOrderInput) => input)
   .handler(async ({ data }): Promise<{ valid: boolean; errors: OrderError[] }> => {
+    const { orderError } = await import("./errors");
+    const { currentBrandId } = await import("@/lib/brand/current");
+    const { canUseIntegratedCart } = await import("@/lib/brand/checkout-availability");
+    if (!canUseIntegratedCart(currentBrandId(), data.locationId)) {
+      return { valid: false, errors: [orderError("provider_unavailable")] };
+    }
     const { validateOrder } = await import("./order-service");
     return validateOrder(data);
   });
@@ -147,6 +153,13 @@ export const placeOrder = createServerFn({ method: "POST" })
     const { checkoutBrowserNonce, grantOrderAccess, orderAccessConfigured } =
       await import("@/lib/security/order-access.server");
     const { orderError } = await import("./errors");
+    const { currentBrandId } = await import("@/lib/brand/current");
+    const { canUseIntegratedCart } = await import("@/lib/brand/checkout-availability");
+    // Server-side brand/store guard: only brands with an approved NDG kitchen may
+    // create an integrated Clover order; Saint-Léonard must fail closed.
+    if (!canUseIntegratedCart(currentBrandId(), data.locationId)) {
+      return { ok: false, order: null, error: orderError("provider_unavailable") };
+    }
     // Without a stable signing key the customer could pay but never read a protected receipt.
     if (!orderAccessConfigured()) {
       return { ok: false, order: null, error: orderError("provider_unavailable") };

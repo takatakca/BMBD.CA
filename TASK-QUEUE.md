@@ -713,3 +713,260 @@ Horodatage de la sonde : `2026-12-14T07:29:12Z`; navigateur Chrome headless, And
 - Aucun courriel/draft, achat, paiement, commande, login, reset, merge, approbation, workflow_dispatch, déploiement, migration, secret lu/modifié, DNS/Coolify/Clover muté, ni action sur inntime.ca ou Délices d'Aden.
 
 **Verdict : NO-GO / NON CERTIFIÉ 100 % LIVE.** Les tests mobiles montrent un rendu sans overflow sur deux viewports simulés; ils ne réparent pas les défauts de checkout/Clover/terms et ne prouvent pas le candidat app LIVE.
+ 
+
+## Cycle 2 — file d'attente et prochaines actions — 14 décembre 2026 — vérification du checkpoint 08:xx UTC
+
+- [x] Relire les quatre notes de continuité et l'addendum Cycle 1 du WORKLOG; vérifier HEAD main et CI/CD.
+- [x] Vérifier en lecture seule les pages publiques home/menu/order/rewards/gift-cards, sans clic ni interaction.
+- [x] Confirmer le statut Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun sync possible.
+- [ ] Suivre CI PR #61 #479 / run `49244036881` sur HEAD `bdfd836f5eb27546ac65f075a209596e39174ccf` jusqu'à une conclusion terminale; corriger uniquement les tests offline si nécessaire. PR reste Draft, sans merge/review/dispatch.
+- [ ] Obtenir des responsables la preuve corporative de l'autorité de signature, l'approbation juridique des conditions FR/EN, la délégation Loi 25, l'inventaire des données/tiers et l'EFVP finale; aucun brouillon n'est publiable en l'état.
+- [ ] L'opérateur autorisé devra traiter séparément le secret app-scoped `BMBD_COOLIFY_API_TOKEN`, l'accès Coolify, le pré-vol PostgreSQL/sauvegarde/restauration/rollback, l'exclusivité et la validation du checkout/Clover. Ne jamais lire ni afficher un secret dans ce flux.
+- [ ] Obtenir un probe réseau GET autorisé, actuel et exact-SHA sur apex/www, /healthz, /terms, Clover (items/categories/modifierGroups) et le catalogue mobile; aucune commande ni paiement ne doit être créé.
+- [ ] Ne pas fusionner PR #61/#62/#63/#65; ne pas sortir du Draft avant review/approbation distincte et preuves requises.
+
+**Hors périmètre inchangé : aucun email, achat, paiement, commande, reset, DNS, mutation production, accès secret ou action sur d'autres projets.**
+
+
+## Cycle 3 — file de travail — 14 décembre 2026
+
+- [x] Vérifier le résultat de CI PR #61 #479 : SUCCESS, 2/2 sur HEAD bdfd836f5eb27546ac65f075a209596e39174ccf.
+- [x] Examiner le diff de PR #61 : sections de continuité supprimées dans HANDOFF.md et BLOCKERS.md; base stale et mergeable=false. Aucun merge/rebase effectué.
+- [x] Vérifier les PR #62/#63/#64/#65/#50, leurs états Draft, reviews et mergeability.
+- [x] Vérifier CD #419 sur le HEAD main : SKIPPED. Aucun déploiement.
+- [ ] Suivre CI main #482 / run 49244631756 jusqu’à conclusion terminale.
+- [ ] Suivre CI test-only PR #64 #480 / run 49244169231 jusqu’à conclusion terminale.
+- [ ] Réconcilier le diff de PR #61 avec les notes actuelles, conserver les sections de HANDOFF/BLOCKERS, réaligner la branche sans reset puis demander une revue propriétaire avant fusion.
+- [ ] Obtenir les pièces de gouvernance et d’approbation : autorité corporative, délégation Loi 25, textes FR/EN approuvés, inventaire des données/tiers, EFVP finale.
+- [ ] Obtenir une preuve GET fraîche et autorisée pour health exact-SHA, /terms, feed Clover et catalogue mobile; aucune commande ni paiement.
+- [ ] Ne pas lire le secret app-scoped; l’opérateur autorisé doit traiter séparément le credential, l’accès Coolify et les attestations backup/restore/rollback/exclusivité.
+- Drive bloqué : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation possible.
+- Interdits inchangés : aucun courriel, achat, paiement, commande, reset, secret, DNS, mutation Coolify/Clover/production ou action hors BMBD.
+
+
+## Cycle 4 — queue actualisée — 14 décembre 2026
+
+- [x] CI PR #61 #479 terminée SUCCESS 2/2.
+- [x] CI main #483 terminée SUCCESS 2/2; #482 précédent CANCELLED.
+- [x] CD #421 SKIPPED et CD #423 SUCCESS doc-only, sans étape de production.
+- [x] CI test-only #64 #484 terminée SUCCESS 2/2 sur HEAD bcbb0f066b6634a1555affb75dd641560545d1f1.
+- [x] Noter l’ancien CI #480 en échec Prettier uniquement sur l’ancien HEAD d2de536...; branche test-only plus récente et verte.
+- [ ] Owner : réconcilier les suppressions HANDOFF/BLOCKERS dans PR #61, réaligner sans reset, demander revue et ne considérer merge qu’après approbation explicite.
+- [ ] Owner : réaligner/revoir #62/#63/#65; ne pas les fusionner en l’état.
+- [ ] Obtenir les approbations juridiques et Loi 25, EFVP finale, preuves d’autorité corporative et conditions FR/EN approuvées.
+- [ ] Obtenir preuve réseau fresh et exact-SHA pour health, terms, Clover et catalogue mobile, sans créer de commande/paiement.
+- Drive : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; sync/read-back non disponible.
+- Interdits inchangés : aucun email, achat, paiement, commande, reset, secret, DNS, Coolify/Clover ou production; aucune action hors BMBD.
+
+**À la clôture : aucun exact-SHA LIVE prouvé; pas de certification 100 %.**
+
+
+## Cycle 6 — vérification connecteur Google Drive et clôture BMBD — 14 décembre 2026
+
+- Nouvelle recherche du catalogue des connecteurs « Google Drive » : `google-drive`, ID `plugin_connector_1p_ab21a553bfbc81919ea8fd1858e3ffa7`, statut exact `DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`. Aucun outil Drive correspondant n'est exposé dans les outils accessibles à cette session.
+- Blocage exact : le connecteur Google Drive est désactivé par l'administrateur et sa politique d'installation est `NOT_AVAILABLE`; l'installation/la connexion ne sont pas proposées à ce compte. Aucune lecture, écriture, synchronisation ou relecture Drive n'a été effectuée. Ne pas prétendre que les notes GitHub sont miroirées dans Drive.
+- Prochaine étape précise : administrateur de l'espace doit rendre le connecteur Google Drive disponible/activé. Après activation par l'administrateur et connexion explicite autorisée, synchroniser les quatre notes de continuité `HANDOFF.md`, `STATUS.md`, `TASK-QUEUE.md`, `WORKLOG.md`, puis effectuer un read-back Drive. Aucun contournement via Gmail ou un autre projet.
+- Main HEAD au contrôle : `537d3467d85e2f8877df597f2edbbe248bc60c74`; CI #488 / `49245570351` COMPLETED / SUCCESS 2/2. CD #427 / `49245632116` COMPLETED / SKIPPED, aucune étape de déploiement.
+- PR #64 test-only reste OPEN / DRAFT, HEAD `a2d56670fbeac9682d6806a6647e006b43944626`; CI exacte #489 / `49245699260` COMPLETED / SUCCESS 2/2 (build, TypeScript, lint, tests et garde-fous offline + PostgreSQL).
+- Aucune connexion/permission Drive modifiée, aucune fusion, aucun déploiement, aucune lecture/écriture de secret, aucun courriel, achat, paiement, commande, reset, DNS ou mutation de production.
+- Statut global inchangé : NO-GO / NON CERTIFIÉ 100 % LIVE; aucune preuve exacte du SHA en production, Clover et checkout non certifiés par une sonde actuelle, /terms et approbations légales manquantes.
+
+## Cycle 7 — queue from fresh public GET evidence — 2026-12-14 07:41 EST / 12:41:09Z (test run #558; current follow-up checkpoint 07:45 EST)
+
+- [x] Verify current GitHub `main` SHA and push CI: `240dcb32b4be4fa8e0647c3677d8e38b7ad3116d`; CI #490 / `49245846662` SUCCESS; commit changed only TASK-QUEUE.md.
+- [x] Execute/read current test-only public snapshot: PR #70 CI #558 / `49288416942` SUCCESS; apex/www health 200 but old SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`; mobile API 193 items / 17 categories / 18 brands; checkout online/card/interac false; Clover 503; /terms 404; public pages home/menu/order/checkout 200.
+- [x] Confirm deployment workflow runs #491–#506 skipped; no exact-SHA deploy occurred.
+- [x] Recheck Google Drive plugin: DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; no connector available.
+- [ ] Authorized admin: provision the least-privilege Coolify BMBD secret directly in Actions; never disclose or retrieve the value in chat.
+- [ ] Merchant/operator: restore Clover inventory API authorization, return HTTP 200 and validate item/category/modifier parity; resolve 6280/6284 mapping without real orders/payments.
+- [ ] Verify database migrations, production DB adapter, tenant controls, backup, restore and rollback; keep checkout fail-closed until provider readiness is real.
+- [ ] Responsible legal/corporate/privacy owners: approve legal authority, Loi 25 delegation, final EFVP, data/vendor inventory and FR/EN/ES terms; reconcile privacy-officer name and Clover payment representation. Do not publish PR #65 draft.
+- [ ] After gates are truly ready: approved production release, exact live SHA on apex + www, Clover parity, versioned /terms, no order/payment test unless separately authorized.
+- [ ] Space administrator: enable Google Drive connector; after authorized connection, sync HANDOFF / STATUS / TASK-QUEUE / WORKLOG / BLOCKERS and read back.
+- [ ] Review Draft PR #61–#72 under their current conditions; do not merge a Draft on offline CI alone.
+- Live certification remaining: 100% of required sign-off remains; no weighted whole-project percentage is available.
+
+## Cycle 8 — source diagnosis of Clover 503 and queue — 14 December 2026
+
+- [x] Compare the Clover route/config/API on exact served SHA 2d547be0f50e200a4da926d0d208ee5696ef772a against current main.
+- [x] Confirm public route maps fetchLiveInventory() returning null to HTTP 503.
+- [x] Confirm null conditions: missing CLOVER_MERCHANT_ID or CLOVER_API_TOKEN/CLOVER_API_KEY, OR non-200/no response/timeout/invalid payload for any of items, modifier_groups, categories reads. Public 503 does not distinguish.
+- [x] Confirm current main has sanitized internal failure-class logging, but older LIVE API does not; this improvement is not deployed.
+- [ ] Authorized operator: read only non-secret credential-presence flags and sanitized internal events in BMBD Coolify to disambiguate configuration from Clover authorization/upstream/network failures.
+- [ ] If settings are missing, authorized admin/merchant provisions least-privilege production values in Coolify without exposing secrets. Otherwise perform read-only GET against items, modifier_groups and categories.
+- [ ] Approved controlled deployment of diagnostics-enabled SHA after required credential, backup/restore/rollback and release gates pass; verify exact SHA apex/www and feed 200.
+- [ ] Keep checkout false until PostgreSQL durability, Hosted Checkout private key/webhook secret, NDG mapping and provider-read readiness are verified.
+- Drive remains admin-disabled; no sync/read-back. No orders, payments, purchases, email, sign-out, reset, secret access, deployment or production mutation occurred.
+
+**Verdict stays NO-GO / NON CERTIFIÉ 100% LIVE.**
+
+## BMBD — queue successor slot 5/15, angle A — 2026-12-14
+
+- [x] Relire HANDOFF/STATUS/TASK-QUEUE/WORKLOG; relever que main a dépassé l'ancien SHA 240dcb32b4be4fa8e0647c3677d8e38b7ad3116d; main courant pré-append : 187046c6c61ef1856f1e21f04b423d5f8f4ef0e0.
+- [x] Rechercher les marqueurs slot 5/15 / angle A / parallèle : aucun claim exact trouvé dans le code search GitHub.
+- [x] Détecter le claim parallèle existant : issue #20 comment #7699865936 couvre les travaux mobiles #73/#74/#75; ne pas redoubler ces correctifs.
+- [x] Revalider Google Drive : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; pas de sync ni read-back.
+- [x] Main CI #612 / 49297102635 success 2/2; CD #552 / 49297518670 failed au gate secret, message exact dans HANDOFF; aucune étape Coolify/deploy effectuée.
+- [x] CI par SHA : #73 #601 lint fail (1 Prettier); #74 #603 lint fail (3 Prettier); #75 #605 offline verifier fail (IndexError); #64 #544 interaction mobile fail; #61 #479 success mais PR non mergeable.
+- [ ] Mainteneur : corriger Prettier #73/#74, test offline #75 et interaction #64; relancer CI sur têtes actuelles.
+- [ ] Owner : revue des diffs, réalignement sans reset si nécessaire, décision écrite sur merge des Draft; maintenir #66–#72 superseded.
+- [ ] Admin/Matt selon délégation : traiter le credential app-scoped; pas de valeur lue/consignée.
+- [ ] Opérateur autorisé : Clover 200/parité, /terms approuvée, flags checkout réellement habilités, preuve DB/backup/rollback puis autorisation release et exact-SHA apex/www.
+- [ ] Administrateur espace : rendre Google Drive activable, puis sync + read-back des journaux.
+- [ ] Finalisation : seulement après toutes ces preuves; aucun poids de complétude global défini.
+
+NON FINALISÉ / NO-GO / 100 % LIVE non certifié. Pas d'email, paiement, commande, reset, logout, secret, merge ou mutation de production.
+
+## Angle A — vérification finale post-écriture — 2026-12-14
+- Commit documentaire précédent confirmé sur main : 9e1e90b95efbb5cb56e93eb10681da634c9f3863, parent 187046c6c61ef1856f1e21f04b423d5f8f4ef0e0; seuls HANDOFF.md, STATUS.md, TASK-QUEUE.md, WORKLOG.md modifiés, additions uniquement (34/10/17/15 lignes, aucune suppression).
+- Read-back des quatre fichiers effectué après le commit : contenu angle A et queue présents; blobs : HANDOFF 28f3d30424685b1e78221c1818469b4a89a70a3b; STATUS b4291d2e6517594cfbc51e7d82106eb7c3bf6903; TASK-QUEUE 582ddf83846f8262fec2bb7a09ecfce339add77f; WORKLOG 3e17bd0cb7b59e27c10fe1b93916ebf8c6fb5714.
+- Le push CI déclenché par l'append documentaire est run #613 / 49300238535, status queued au moment de la vérification; aucun résultat n'est présumé.
+- HEAD main relu à 9e1e90b95efbb5cb56e93eb10681da634c9f3863; 20 PR toujours ouvertes dans le dernier snapshot; issue #20 reste la piste P0 de gouvernance et source du workstream mobile parallèle. Google Drive toujours non disponible dans le catalogue de cette session.
+- Cet append de vérification ne modifie pas le code, workflow, production ni Coolify. NON FINALISÉ / NO-GO maintenu.
+
+
+## Précision de périmètre — supersession des PR mobiles — 2026-12-14
+Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, #69, #70, #71 et #72 comme « superseded ». Il n'inclut pas la PR #67; ne pas la regrouper avec cette liste sans autre preuve. Cette précision prévaut sur toute formulation abrégée « #66–#72 » dans les entrées précédentes.
+
+ 
+## Queue — angle B public site / security / SEO / accessibility / performance — 14 December 2026
+1. **P0 release gate (existing, not angle-A duplication):** wait for authorized admin to restore the least-privilege Actions credential; do not bypass. After approved release only, obtain exact-SHA health proof on apex and www.
+2. **P1 BMBD ordering/provider consistency:** Matt/operator confirms whether BMBD Direct has a real web checkout or currently means browse + phone/marketplace; reconcile site against Uber Eats hours (site 11–23 vs listing 16:30–03:15), postal code (H3X 2B6 vs H4B 2V5) and delivery availability. No real order or payment.
+3. **P1 privacy/legal NAP:** verify whether 5837 Jean-Talon is company/legal office and 5839 is store location; re-approve Clover card-payment/privacy wording against actual production state before editing.
+4. **P2 sitemap inventory:** decide indexability, then consider adding /offers, /rewards, /faq and /help to `sitemap.xml`; retain private/account/order/checkout controls.
+5. **P2 metadata:** after #73 angle-A resolution, review French-first title/description/OG for /about, /contact, /rewards and /gift-cards. Do not duplicate /, /menu, /order, /checkout scope of #73.
+6. **P2 brand identity:** obtain Matt decision on dessert-counter positioning vs homepage chicken/pizza/poutine presentation before changing copy/schema/categories.
+7. **P2 edge security:** obtain actual apex/www response headers through authorized read-only edge access; confirm HSTS, Permissions-Policy and CSP at edge; no guessed server/header change.
+8. **P3 accessibility:** after PR #74, full WCAG/axe, keyboard, reader, zoom and form/error-state audit; do not duplicate its mobile target/focus work.
+9. **P3 performance:** collect Lighthouse/CrUX/Core Web Vitals and mobile transfer budgets before optimization.
+10. Verify /support/ vs /support trailing-slash redirect/canonical and www vs apex via actual GET/HEAD. Audit report: `PUBLIC-AUDIT-ANGLE-B-2026-12-14.md`.
+
+
+## Continuité — Cycle 10 / angle C — pointeur — 14 décembre 2026
+1. Reprendre le rapport PUBLIC-AUDIT-ANGLE-C-2026-12-14.md comme source canonique; il contient déjà 20 cycles, la seconde passe, les limites et la queue P0–P3.
+2. P0: Matt / admin autorisé décide séparément du credential Coolify dédié et de l'autorisation de release; aucune décision ou valeur de secret présumée.
+3. P1: marchand/opérateur résout feed Clover 503, flags checkout, DB/backup/restore/rollback; garder fail-closed et aucun test de commande/paiement réel.
+4. P1: responsable corporatif/légal/privacy fournit délégation signée, inventaire final, EFVP et conditions FR/EN approuvées avant /terms.
+5. P2: revue humaine des PR #73/#74; #75 reste TEST ONLY; aucune fusion des drafts sans autorisation explicite.
+6. P2/P3: valider routes SEO/robots/sitemap et headers edge; audit WCAG et mesures Lighthouse/Core Web Vitals à effectuer uniquement avec accès autorisé.
+7. Admin: activer Drive avant sync/read-back.
+
+## Cycle 11 — BMBD Deployment Recovery — 14 décembre 2026, 12 h 46 HNE
+
+1. [P0] **Runner réseau / preuve fraîche :** réexécuter GET-only healthz, catalogue mobile, Clover feed et /terms sur bmbd.ca + www avec horodatage; noter le SHA exact servi. Échec DNS du lecteur local n'est pas une réponse HTTP de production.
+2. [P0] **Autorisation/credential Coolify :** administrateur autorisé doit confirmer/provisionner lui-même un credential app-scoped minimum. Le statut courant est inconnu : le CD #565 doc-only a sauté son contrôle; ne jamais lire/copier le secret dans Chat ou les notes.
+3. [P0] **Clover :** après accès app autorisé, consulter seulement présence non secrète merchant/token et événements sanitized; puis GET items, modifier_groups, categories. Résoudre 503 et parité avant d'activer checkout.
+4. [P0] **Release :** uniquement après décision/approbation requise, exécuter la voie de déploiement approuvée; vérifier health exact-SHA apex/www, Clover 200 + parity, catalogue et /terms. Un CI vert ou un CD doc-only vert n'est pas une preuve LIVE.
+5. [P0] **Légal/checkout/DB :** owner/privacy approbation des Conditions FR/EN et disclosures; maintenir flags fermés tant que Clover, Hosted Checkout/webhook, mapping, stockage PostgreSQL durable, backups/restore et rollback ne sont pas prouvés.
+6. [P0] **Google Drive :** administrateur d'espace réactive/autorise le connecteur; ensuite sync et read-back des notes canoniques. Aucun substitut Box/Dropbox choisi.
+7. [P1] Réconcilier contenu/comptes 193 vs 196, NAP/heures, pages et métadonnées après validation propriétaire; ne pas modifier tarifs/articles légalement sans validation.
+
+État final de ce cycle : NON FINALISÉ / NO-GO / 100 % LIVE non certifié. Aucun email, achat, paiement, commande, reset, déconnexion, secret consulté ou mutation de production.
+
+## Cycle 12 — BMBD Deployment Recovery — 14 décembre 2026 — reprise suivante
+
+1. [P0] Get a fresh network runner/authorized access for GET-only healthz, mobile catalog, Clover feed and /terms on apex + www; record exact UTC timestamp and served SHA. Current Web reader errors are not HTTP statuses.
+2. [P0] Obtain release decision and app-scoped Coolify credential provisioning from an authorized admin. Do not read, expose or copy secret values; no alternate hosting migration.
+3. [P0] Once authorized internal access exists, inspect Clover non-secret readiness flags and sanitized per-resource events; test only GETs to items, modifier_groups and categories. Resolve 503 and parity.
+4. [P0] Retain legal owner/privacy approval for /terms and disclosures, plus durable PostgreSQL, backup/restore/rollback evidence. Do not enable checkout until all acceptance conditions are proven.
+5. [P0] Re-enable Google Drive connector through workspace admin; only then sync and read-back the canonical notes.
+6. [P1] Reconcile open BMBD PR #73/#74/#75 with current main under their owners; keep #61/#70 Draft and all unrelated brand PRs untouched.
+
+Cycle 12 outcome: NON FINALISÉ / NO-GO / 100 % LIVE non certifié. No email, external send, purchase, payment, order, reset, logout, secret read, merge or production mutation.
+
+## Cycle 12 — précision des preuves — 14 décembre 2026
+
+1. [P0] Obtain new GET-only production probe after authorized network access; #605 at `2026-12-14T13:12:06Z` remains the newest usable proof and shows stale SHA, Clover 503, terms 404 and checkout disabled.
+2. [P0] Resolve Coolify access/credential with an authorized admin; current secret state unknown; CI/CD doc-only success is not a deploy.
+3. [P0] Diagnose Clover using non-secret readiness/events and GET-only items/modifier_groups/categories; repair feed and prove parity.
+4. [P0] Obtain legal approval for /terms; maintain fail-closed checkout until production integration and DB restore/rollback are proven.
+5. [P0] Restore Google Drive availability via workspace admin, then sync/read-back.
+6. [P1] PR #75 has two offline workflow-marker fixes on Draft branch; verify its next CI, reconcile base, and keep it TEST ONLY / DO NOT MERGE OR DEPLOY unless an owner separately approves.
+
+Count note: 193 Clover-linked available items + three phone-only promos = 196 menu entries; the difference is explained, not missing products.
+
+## Cycle 13 — fleet supervisor / deployment recovery — 14 décembre 2026, 17 h 48 HNE
+
+1. [P0] Matt/admin: authorize the existing Coolify delivery path and have the authorized administrator provision the app-scoped credential; current workflow last recorded exact gate `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.`; do not expose/read secret values.
+2. [P0] Authorized runner: after a separately approved app release, repeat exact-SHA GET health + catalogue + Clover + /terms on apex/www; current 17:50:25 HNE probe confirms old SHA `2d547be...`, Clover 503, /terms 404, checkout flags false.
+3. [P0] Merchant/Clover administrator: provide access to non-secret readiness and sanitized integration events; none is available in this session. Diagnose feed with GET only; resolve 503 + inventory parity.
+4. [P0] Owner/legal: approve correct FR/EN legal terms and disclosures before publishing /terms.
+5. [P0] Keep checkout fail-closed until Clover, Hosted Checkout/webhook/mapping, PostgreSQL durability, backup/restore and rollback are verified.
+6. [P0] Workspace administrator: restore Google Drive connection. Exact state `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; then sync and read back notes.
+7. [P1] PR #75: corrected two offline test markers on Draft head `5a8827ec...`; current check-runs zero. Obtain a fresh CI on that head only after a supported trigger; do not merge or deploy. #61/#70 remain Draft.
+8. [P1] Keep menu counts interpretation: 193 Clover-linked available items + three phone-only promos = 196 menu entries.
+
+Cycle 13 outcome: NON FINALISÉ / NO-GO / 100 % LIVE non certifié.
+
+## Cycle 13 — clôture CI/CD et read-back — 14 décembre 2026, 17 h 52 HNE
+
+- Main Cycle 13 notes commit `7bf9119ece7696638c4f4b04e1c6239ff55dc490` successfully read back from all six files (HANDOFF, STATUS, BLOCKERS, TASK-QUEUE, WORKLOG, NOTES).
+- CI #635 / [49413197601](https://github.com/takatakca/BMBD.CA/actions/runs/49413197601), exact SHA `7bf9119ece7696638c4f4b04e1c6239ff55dc490`: COMPLETED / SUCCESS, 2/2. Quality job and PostgreSQL schema/tenant isolation both success; offline Coolify safeguard tests success.
+- CD #576 / [49413344739](https://github.com/takatakca/BMBD.CA/actions/runs/49413344739), same SHA: COMPLETED / SUCCESS documentary-only. Coolify credential check, sync, deploy queue, observation and exact LIVE proof all SKIPPED; documentation-only record succeeded. No production deployment.
+- Latest production probe remains the single GET-only attempt #605 attempt 2 at `2026-12-14T22:50:25.7768600Z` (details immediately above). Exact-SHA LIVE remains NO-GO.
+- Drive remains `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; no read/write sync/read-back. Coolify/Clover internal read-only access unavailable; current secret status not checked. Exact historical credential error from #552 retained verbatim above.
+- No merge, deployment, checkout enablement, order, payment, email, external send, purchase, reset, logout, secret read, or production mutation.
+
+**Final status: NON FINALISÉ / NO-GO / 100 % LIVE non certifié.**
+
+## Cycle 14 — AVANT intervention / Fleet continuation — 15 décembre 2026
+
+- **Référence de départ main:** `f3d61954bb458e9a1d957f804b48da31f5c90d83` (relevé GitHub 15 déc. 2026, dernier commit signé « Taktak »). CI #641 run [49455027519](https://github.com/takatakca/BMBD.CA/actions/runs/49455027519) SUCCESS; le CD #584 run [49488998532](https://github.com/takatakca/BMBD.CA/actions/runs/49488998532) SKIPPED (doc-only). Les PR #78 et #79 sont intégrées au main; aucune modification BMBD additionnelle n'est supposée publiée.
+- **Blocage déploiement actuel confirmé par CD #582** run [49455144449](https://github.com/takatakca/BMBD.CA/actions/runs/49455144449): étape credential échoue exactement sur `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.`; sync et queue sautées. La preuve publique du même run indique que le main attendu `f3d61954bb458e9a1d957f804b48da31f5c90d83` n'est pas servi; dernier `/healthz` dans ce contrôle = `fea42c0d65ad962fe8734bd994b183201f8bbcb3`.
+- **Sonde anonyme GET fraîche** via PR #75 CI #644 / run [49510261571](https://github.com/takatakca/BMBD.CA/actions/runs/49510261571), horodatage `2026-12-15T09:41:35.362Z`: apex `bmbd.ca` et `www.bmbd.ca` identiques. `/healthz` 200, service bmbd, SHA `fea42c0d65ad962fe8734bd994b183201f8bbcb3` (différent du main `f3d61954bb458e9a1d957f804b48da31f5c90d83`); catalogue mobile 200, 193 items / 17 catégories / 18 marques; flags `onlineOrdering=false`, `card=false`, `interac=false`; Clover feed 503 `Live Clover menu unavailable`; `/terms` 404; `/`, `/menu`, `/order`, `/checkout` 200, `lang=fr-CA`; titres SSR /menu, /order, /checkout en anglais.
+- **PR de travail:** #75 reste OPEN/DRAFT / TEST ONLY, head resynchronisé `2f2f23e61f34318ac64d395cbbf7c7ace8bf2157`, base actuelle `f3d61954bb458e9a1d957f804b48da31f5c90d83`, un seul fichier GET-only ajouté; CI #644 SUCCESS 2/2. #73 et #74 restent Draft et en conflit avec le main actualisé; leurs anciens CI échouaient à Prettier (PR73 : une erreur dans `menu-seo.ts`; PR74 : deux erreurs dans le test mobile et une indentation dans `ppp-header.tsx`). Aucune revue approuvante publiée. #61/#70 sont aussi Draft/test-only. #80 Café Bolon et les PR d'autres marques restent hors périmètre.
+- **Drive:** recontrôle Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun outil Drive et aucun fichier Drive lisible/écrivable dans cette session. Aucune synchronisation/lecture retour n'est revendiquée.
+- **Coolify/Clover interne:** aucun connecteur/action/API autorisé en lecture seule n'est exposé. Aucun secret ne sera lu ou copié. Les logs de test d'intégration simulés ne sont pas une preuve d'événement production.
+- **Garde-fous:** aucun merge, déploiement, activation de checkout, commande, paiement, achat, courriel, envoi externe, reset, déconnexion, mutation de secret, DNS, Coolify, Clover ou DB à ce stade.
+- **Attribution d'audit:** ChatGPT (assistant) — note de continuité automatisée, horodatée par les preuves GitHub; attribution non cryptographique, ne constitue ni signature personnelle de Matt ni approbation du propriétaire/marchand/juridique.
+
+**État avant intervention : NON FINALISÉ / NO-GO / 100 % LIVE non certifié.**
+
+## Cycle 14 — PENDANT / APRÈS intervention — 15 décembre 2026, 04 h 54 HNE
+
+- **Fusion applicative autorisée, contrôlée et confirmée :** PR #82 [consolidated current-main French metadata and mobile accessibility](https://github.com/takatakca/BMBD.CA/pull/82), 29 fichiers, 403 ajouts / 186 suppressions. Exact head `2556ca5b63616fcf24fb892c03b4bdde645ab0b1`, CI PR #648 / [49511904884](https://github.com/takatakca/BMBD.CA/actions/runs/49511904884) SUCCESS 2/2; merge squash le 15 déc. à 09:51:19Z, merge SHA `a186a6bf05a57df98e62b2bc44cd5e3cdd11a554`. PR #82 est CLOSED/MERGED. Le diff consolidé ne contient ni workflow Coolify, ni scripts de déploiement, ni code Clover/checkout transactionnel; garde les contrôles fail-closed et les autres marques.
+- **Main après fusion :** `a186a6bf05a57df98e62b2bc44cd5e3cdd11a554`. CI push #649 / [49512143882](https://github.com/takatakca/BMBD.CA/actions/runs/49512143882) SUCCESS 2/2 (quality + PostgreSQL). Build, TypeScript, Prettier/lint, tests de sécurité/marque/intégration et guards offline verts; migrations/isolation PostgreSQL, paiements atomiques et fulfillment leases testés en DB CI seulement.
+- **CD main exact-SHA #591 :** [49512296164](https://github.com/takatakca/BMBD.CA/actions/runs/49512296164) COMPLETED / FAILURE. L'étape Coolify échoue exactement sur `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.`; synchronisation Coolify, queue deploy et observation SKIPPED. La preuve de livraison a été tentée et a retourné : `bmbd.ca never served verified SHA a186a6bf05a57df98e62b2bc44cd5e3cdd11a554; last health={'status': 'ok', 'service': 'bmbd', 'commit': 'fea42c0d65ad962fe8734bd994b183201f8bbcb3'}`. Aucun déploiement effectif.
+- **Sonde GET-only après fusion :** PR #75 / CI #650 / [49512491797](https://github.com/takatakca/BMBD.CA/actions/runs/49512491797), tête test-only resynchronisée `20d42467cabf8a5716207f1dcf5b83f31736f0a6`, SUCCESS 2/2. Observation `2026-12-15T09:53:57.224Z` : apex et www identiques; `/healthz` 200, status ok/service bmbd, SHA servi `fea42c0d65ad962fe8734bd994b183201f8bbcb3` (ancien par rapport au main `a186a6...`); catalogue mobile 200, 193 items / 17 catégories / 18 marques; `onlineOrdering=false`, `card=false`, `interac=false`; Clover feed 503 `Live Clover menu unavailable`; `/terms` 404; /, /menu, /order, /checkout 200, `lang=fr-CA`; titres SSR /menu, /order et /checkout en anglais. La sonde utilise GET anonyme sans cookies/credentials ni soumission.
+- **PR de sonde #75** reste OPEN/DRAFT/TEST ONLY, resynchronisée sur main après fusion; ne pas fusionner (outil de preuve seulement). PR #73/#74 sont remplacées par la PR consolidée #82, dont le code est désormais dans main. #61 et #70 restent Draft; aucune approbation de release supplémentaire.
+- **Google Drive :** toujours `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun outil Drive n'est disponible. Les notes GitHub sont actualisées, mais le journal Drive n'a pas été lu ni écrit et aucun read-back Drive n'est revendiqué.
+- **Accès interne :** aucun connecteur/API Coolify ou Clover autorisé en lecture seule n'est exposé. L'état du credential ne doit pas être contourné ni sa valeur lue; le gate exact ci-dessus est la preuve courante. L'erreur Clover public 503 persiste; les journaux d'intégration internes ne sont pas accessibles dans cette session.
+- **Garde-fous respectés :** aucun achat, envoi externe, courriel, reset, déconnexion, commande réelle, paiement réel, activation checkout, mutation Clover/DNS/DB ou lecture/modification de secret. La fusion #82 n'a modifié aucun comportement transactionnel; le checkout reste fail-closed.
+- **Attribution de note :** ChatGPT (assistant), audit/checkpoint automatisé, horodatage par runs GitHub et probes CI. Attribution non cryptographique; ne vaut ni signature personnelle de Matt ni approbation du marchand/propriétaire/juridique.
+
+**État après intervention : CODE main + CI validés, mais NON FINALISÉ / NO-GO / 100 % LIVE non certifié.** Le seul bloqueur de livraison immédiat est le credential Coolify manquant; Clover HTTP 503 et /terms HTTP 404 restent des gates de production indépendants.
+
+
+## Cycle 15 — 2026-12-15 07:57 HNE — métadonnées françaises fusionnées, LIVE toujours NO-GO
+
+### AVANT
+- `main` avant checkpoint applicatif : `f166326909a66731768783d4b67ed36350aed061`.
+- Dernier runtime public vérifié : `fea42c0d65ad962fe8734bd994b183201f8bbcb3`, déjà obsolète par rapport au code fusionné `a186a6bf05a57df98e62b2bc44cd5e3cdd11a554`.
+- Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`. Aucun outil Drive connecté dans cette session; aucune lecture, écriture ou relecture Drive possible.
+
+### PENDANT
+- PR #83, `fix/bmbd-secondary-page-metadata-current-main-20261215`, créée depuis le SHA exact `f166326...`, validée puis fusionnée par squash le 15 décembre à 07:54 HNE. Merge SHA : `2ffb36db5ccb9792fe95d9fffa7975011ba1751f`.
+- Portée stricte de PR #83 : titres, descriptions et Open Graph français pour `/locations`, `/rewards`, `/gift-cards`; tests de non-régression BMBD / PPP / Place Afrique / Inntime. L’overlay courant de 72 emplacements a été conservé. Aucun prix, contenu transactionnel, panier, checkout, commande, paiement, Clover ou configuration serveur modifié.
+- CI PR #653 / run `49544494267` : SUCCESS 2/2 sur le head exact `8a6184b6af1da14a20f51b6d8a44995fb06a4141`.
+- CI main push #654 / run `49544739545` : première tentative bloquée avant les dépendances par HTTP 403 lors du téléchargement public de Bun v1.4.5; relance de ce seul job, tentative 2 : SUCCESS 2/2 sur merge SHA `2ffb36db...`. Build Nitro, TypeScript, lint, tests, garde-fous Coolify offline et tests PostgreSQL/isolement réussis.
+- Preuve menu dérivée du source dans CD #598 : 17 catégories, 196 produits source (193 disponibles + 3 offres téléphoniques). Ce chiffre est une attente dérivée du dépôt, pas une lecture Clover LIVE.
+- CD #598 / run `49545105341`, sur le SHA exact `2ffb36db...` : FAILURE au contrôle d’identifiants. Message exact : `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.` Les trois variables d’environnement du job sont vides. Synchronisation Coolify, queue de déploiement et observation Coolify : SKIPPED. La preuve post-déploiement a également échoué : `bmbd.ca never served verified SHA 2ffb36db...; last health ... commit fea42c0d65ad962fe8734bd994b183201f8bbcb3`. Aucun changement Coolify ni déploiement effectif.
+- Sonde publique GET-only, PR de test #75 / CI #650 / run `49512491797`, tentative 3 SUCCESS 2/2. Observation horodatée `2026-12-15T12:57:37.707Z` (07:57:37 HNE), anonyme, sans cookies/credentials, aucun POST ni soumission; les valeurs sont identiques sur `bmbd.ca` et `www.bmbd.ca` :
+  - `/healthz` HTTP 200, `status=ok`, `service=bmbd`, SHA servi `fea42c0d65ad962fe8734bd994b183201f8bbcb3`, pas `2ffb36db...`.
+  - `/api/mobile/v1/catalog` HTTP 200 : 193 articles, 17 catégories, 18 marques; `onlineOrdering=false`, `card=false`, `interac=false`; livraison NDG seulement, frais 500 cents.
+  - `/api/public/clover-menu` HTTP 503, message `Live Clover menu unavailable`.
+  - `/terms` HTTP 404.
+  - `/`, `/menu`, `/order`, `/checkout` HTTP 200, `lang=fr-CA`; titres SSR de `/menu`, `/order`, `/checkout` encore en anglais.
+- Revue des brouillons bloquants : PR #61 (workflow manuel de récupération) demeure Draft/stale et non fusionnable lors du dernier contrôle. Son pré-vol exige notamment Clover HTTP 200 et `onlineOrdering/card=true` avant d’écrire dans Coolify, conditions actuellement non satisfaites; ne pas fusionner ce candidat tel quel. PR #65 reste un canevas `/terms` noindex avec avertissement non approuvé et champs juridiques; ne pas publier ni retirer les avertissements sans approbation corporative/juridique/vie privée.
+- L’ancien brouillon #63 de métadonnées secondaires n’a pas été fusionné; PR #83 est le successeur propre basé sur current main.
+
+### APRÈS
+- `main` confirmé par relecture au SHA `2ffb36db5ccb9792fe95d9fffa7975011ba1751f`; PR #83 CLOSED/MERGED. CI push #654 tentative 2 SUCCESS 2/2.
+- Code des métadonnées secondaires désormais dans main, mais NON LIVE : le runtime public sert encore `fea42c0d...`.
+- Bloqueurs indépendants toujours ouverts : secret Actions Coolify dédié absent; Clover public 503; route publique `/terms` 404 et texte juridique non approuvé; checkout / paiements désactivés; preuve exacte-SHA LIVE échouée; absence de recette mobile réelle.
+- Google Drive toujours `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; seule la mise à jour GitHub peut être revendiquée ici. Aucun read-back ni miroir Drive.
+- Garde-fous : aucun secret lu ou divulgué; aucun workflow_dispatch manuel; aucun PATCH/POST Coolify; aucune mutation DNS/Clover/DB; aucune commande ou paiement réel; aucun achat, email, envoi externe, reset, logout ou activation de checkout.
+- Attribution : ChatGPT (assistant), audit/checkpoint automatisé, horodatage par commits et runs GitHub Actions/sonde. Attribution non cryptographique; ne vaut ni signature personnelle de Matt, ni approbation du propriétaire, du marchand, ni avis juridique.
+
+**Verdict : CODE main + CI validés; NON CERTIFIÉ / NO-GO / 100 % LIVE non atteint.** Le déploiement exige un jeton Coolify autorisé provisionné par un administrateur dans le secret Actions dédié, sans jamais le coller dans le chat; Clover, approbations légales et conditions de vente doivent ensuite être traités indépendamment.

@@ -1,3 +1,4 @@
+import { bolonHeadingEs } from "@/lib/brand/bolon-headings";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
@@ -17,28 +18,20 @@ import {
 } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 import { currentBrand } from "@/lib/brand/current";
+import { locationsPageMeta } from "@/lib/brand/public-page-seo";
 import { brandKitchenOptions } from "@/lib/brand/selected-location";
+import { Locations72Section } from "@/components/locations/locations-72-section";
 
 export const Route = createFileRoute("/locations/")({
   head: () => {
     const brand = currentBrand();
-    const name = brand.id === "bmbd" ? "Bin Molle & Bin Dure" : brand.name;
-    const description =
-      brand.id === "bmbd"
-        ? "Every Bin Molle & Bin Dure location: open restaurants in Notre-Dame-de-Grâce and Saint-Léonard."
-        : `Find ${name} in Montréal: location details, hours and available ordering options.`;
+    const { title, description, openGraphTitle, openGraphDescription } = locationsPageMeta(brand);
     return {
       meta: [
-        { title: `${name} Locations | Montréal & Area` },
+        { title },
         { name: "description", content: description },
-        { property: "og:title", content: `${name} Locations` },
-        {
-          property: "og:description",
-          content:
-            brand.id === "bmbd"
-              ? "Find an open BMBD, see what's coming soon, and read our location history."
-              : `Find an open ${name} location in Montréal.`,
-        },
+        { property: "og:title", content: openGraphTitle },
+        { property: "og:description", content: openGraphDescription },
         { property: "og:type", content: "website" },
         { property: "og:url", content: canonicalUrl("/locations") },
         { name: "twitter:card", content: "summary" },
@@ -67,8 +60,11 @@ function LocationsPage() {
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
-        <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Our locations", "Nos emplacements")}
+        <h1
+          className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl"
+          style={brand.id === "bolon" ? { overflowWrap: "anywhere" } : undefined}
+        >
+          {t("Our locations", "Nos emplacements", bolonHeadingEs("locations"))}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
@@ -93,6 +89,7 @@ function LocationsPage() {
           locations={brandPastLocations}
           badgeClass="border-border text-muted-foreground"
         />
+        <Locations72Section />
       </main>
       <PPPFooter />
       <MobileOrderBar />

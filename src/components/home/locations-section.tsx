@@ -9,11 +9,12 @@ import {
   Tv,
   Wifi,
 } from "lucide-react";
-const storefront = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
+const storefront =
+  "https://raw.githubusercontent.com/takatakca/pppmtl/3569fd580ee84d69941e248d56e3a58cc8f4a5d7/src/assets/storefront-night.jpg"; // photo réelle PPP (raw épinglé, binaire non poussable via connecteur)
 import { usePPP } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
 import { externalPresence } from "@/config/external-presence";
-import { canOrder } from "@/config/locations";
+import { canOrder, dailySchedule } from "@/config/locations";
 import { Reveal } from "@/components/motion/reveal";
 import { useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
 
@@ -159,12 +160,14 @@ export function LocationsSection() {
 
           <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
             <Clock className="h-4 w-4 shrink-0 text-primary" />
-            {store.statusNote
-              ? t(
+            {dailySchedule(store)
+              ? lang === "fr"
+                ? dailySchedule(store)!.fr
+                : dailySchedule(store)!.en
+              : t(
                   "Confirm current hours with the restaurant",
                   "Confirmer les horaires actuels auprès du restaurant",
-                )
-              : t("Hours available in the ordering experience", "Heures affichées à la commande")}
+                )}
           </p>
           {googleProfile.priceRange && (
             <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
@@ -227,7 +230,7 @@ export function LocationsSection() {
           {/* Mobile map lives behind a disclosure so it never eats the viewport */}
           {google.embedUrl && (
             <details className="mt-4 border border-border lg:hidden">
-              <summary className="cursor-pointer list-none px-4 py-3 text-[0.65rem] font-bold uppercase tracking-[0.25em] text-muted-foreground focus-ppp">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center px-4 py-3 text-[0.65rem] font-bold uppercase tracking-[0.25em] text-muted-foreground focus-ppp">
                 {t("Show map", "Voir la carte")}
               </summary>
               <iframe

@@ -30,6 +30,14 @@ export function brandKitchenOptions(brand: Pick<Brand, "kitchens">): BrandKitche
 }
 
 /**
+ * A public location detail route is visible only when the location maps to a
+ * kitchen explicitly declared by the brand.
+ */
+export function brandCanViewLocation(brand: Pick<Brand, "kitchens">, locationId: string): boolean {
+  return brandKitchenOptions(brand).some((option) => option.locationId === locationId);
+}
+
+/**
  * Resolve a persisted shared-store selection to a kitchen actually declared
  * for this brand. If it does not belong to the brand, use its first declared
  * kitchen; if no kitchen is declared, retain the current value and fail closed
@@ -46,4 +54,18 @@ export function selectedBrandLocationId(
     options[0]?.locationId ??
     selectedLocationId
   );
+}
+
+/**
+ * Public location cards must follow the same brand kitchen allowlist as the
+ * selector and /locations. BMBD/PPP retain the shared registry; franchises
+ * fail closed to only their explicitly declared kitchens.
+ */
+export function locationsForBrand<T extends { id: string }>(
+  brand: Pick<Brand, "id" | "kitchens">,
+  locations: readonly T[],
+): T[] {
+  if (brand.id === "bmbd" || brand.id === DEFAULT_BRAND_ID) return [...locations];
+  const allowed = new Set(brandKitchenOptions(brand).map((option) => option.locationId));
+  return locations.filter((location) => allowed.has(location.id));
 }

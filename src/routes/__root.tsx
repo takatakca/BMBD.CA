@@ -15,16 +15,16 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PPPProvider, usePPP } from "../context/ppp-store";
 import { CustomerSessionProvider } from "../lib/customer/session";
 import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
+import { PoPouletFraudAlert } from "../components/security/po-poulet-fraud-alert";
+import { isPoPouletSensitivePath } from "../lib/security/po-poulet-sensitive-path";
 import { htmlLangFor } from "../i18n/types";
+import { bolonTabTitle } from "../lib/brand/bolon-tab-title";
+import { bmbdPageTitle } from "../lib/brand/mobile-page-titles";
 import { BrandProvider, useBrand } from "../context/brand";
-import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
-import {
-  BMBD_LOGO_ORIGINAL,
-  brandMarkDataUrl,
-  hasLogoArtwork,
-} from "../components/brand/brand-mark";
+import { currentBrand, currentBrandId, currentHost, currentIsPreview } from "../lib/brand/current";
+import { brandLogoPngSrc, brandOgImageSrc, brandMarkDataUrl } from "../components/brand/brand-mark";
 import { brandSeo } from "../lib/brand/facts";
-import type { Brand, BrandId } from "../config/brands";
+import { facebookDomainVerificationForHost, type Brand, type BrandId } from "../config/brands";
 
 function NotFoundComponent() {
   return (
@@ -96,12 +96,18 @@ function brandCss(brand: Brand): string {
 }
 
 /** Head of a franchise brand (PPP keeps its own head, pppHead below). */
-function franchiseHead(brand: Brand, preview: boolean) {
+function franchiseHead(brand: Brand, preview: boolean, host: string) {
+  const facebookDomainVerification = facebookDomainVerificationForHost(host);
   const { title, description } = brandSeo(brand);
+  const logoPng = brandLogoPngSrc(brand);
+  const ogImage = brandOgImageSrc(brand);
   return {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      ...(facebookDomainVerification
+        ? [{ name: "facebook-domain-verification", content: facebookDomainVerification }]
+        : []),
       { title },
       { name: "description", content: description },
       { name: "author", content: brand.name },
@@ -110,11 +116,20 @@ function franchiseHead(brand: Brand, preview: boolean) {
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "fr_CA" },
-      ...(hasLogoArtwork(brand)
+      ...(ogImage
         ? [
-            { property: "og:image", content: `https://${brand.domain}${BMBD_LOGO_ORIGINAL}` },
-            { property: "og:image:width", content: "1024" },
-            { property: "og:image:height", content: "1024" },
+            { property: "og:image", content: `https://${brand.domain}${ogImage}` },
+            ...(brand.id === "popoulet"
+              ? [
+                  { property: "og:image:width", content: "1200" },
+                  { property: "og:image:height", content: "630" },
+                ]
+              : brand.id === "bmbd"
+                ? [
+                    { property: "og:image:width", content: "1024" },
+                    { property: "og:image:height", content: "1024" },
+                  ]
+                : []),
             { property: "og:image:alt", content: brand.name },
           ]
         : []),
@@ -127,13 +142,18 @@ function franchiseHead(brand: Brand, preview: boolean) {
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      ...(hasLogoArtwork(brand)
+      ...(brand.id === "bmbd"
         ? [
             { rel: "icon", type: "image/png", sizes: "64x64", href: "/favicon.png" },
             { rel: "apple-touch-icon", sizes: "180x180", href: "/brand/apple-touch-icon.png" },
             { rel: "manifest", href: "/manifest.webmanifest" },
           ]
-        : [{ rel: "icon", type: "image/svg+xml", href: brandMarkDataUrl(brand) }]),
+        : logoPng
+          ? [
+              { rel: "icon", type: "image/png", sizes: "256x256", href: logoPng },
+              { rel: "apple-touch-icon", sizes: "256x256", href: logoPng },
+            ]
+          : [{ rel: "icon", type: "image/svg+xml", href: brandMarkDataUrl(brand) }]),
     ],
     styles: [{ children: brandCss(brand) }],
   };
@@ -146,7 +166,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; bran
   headers: () => (currentIsPreview() ? { "X-Robots-Tag": "noindex, nofollow" } : undefined),
   head: () => {
     const brand = currentBrand();
-    if (brand.id !== "ppp") return franchiseHead(brand, currentIsPreview());
+    if (brand.id !== "ppp") return franchiseHead(brand, currentIsPreview(), currentHost());
     return pppHead();
   },
   shellComponent: RootShell,
@@ -208,6 +228,13 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function BrandSecurityAlerts() {
+  const brand = useBrand();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  if (brand.id !== "popoulet" || !isPoPouletSensitivePath(pathname)) return null;
+  return <PoPouletFraudAlert />;
+}
+
 function RootComponent() {
   const { queryClient, brandId } = Route.useRouteContext();
 
@@ -219,6 +246,7 @@ function RootComponent() {
             <HtmlLangSync />
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
+            <BrandSecurityAlerts />
             {/* BMBD sign-up popup (trilingue, sans montant de rabais : aucun montant canonique trouvé). */}
             {(brandId ?? "bmbd") === "bmbd" && <AcquisitionPopup />}
           </CustomerSessionProvider>
@@ -232,32 +260,30 @@ function RootComponent() {
  * Keeps <html lang> in sync with the active app language. Runs client-side only
  * (after hydration) so SSR output stays deterministic ("en") and hydration-safe.
  */
-const LOCALIZED_TITLES: Record<string, Record<"en" | "fr" | "es", string>> = {
-  "/": {
-    en: "Bin Molle & Bin Dure | Waffles & desserts in Montréal",
-    fr: "Bin Molle & Bin Dure | Gaufres et desserts à Montréal",
-    es: "Bin Molle & Bin Dure | Gofres y postres en Montreal",
-  },
-  "/menu": {
-    en: "Full menu | Bin Molle & Bin Dure Montréal",
-    fr: "Menu complet | Bin Molle & Bin Dure Montréal",
-    es: "Menú completo | Bin Molle & Bin Dure Montreal",
-  },
-};
 
 function HtmlLangSync() {
   const { lang } = usePPP();
   const brand = useBrand();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Wait for the committed route head before localizing its title on client navigation.
+  const pathname = useRouterState({
+    select: (s) =>
+      brand.id === "bolon"
+        ? (s.matches.at(-1)?.pathname ?? s.location.pathname)
+        : s.location.pathname,
+  });
 
   // Le titre d'onglet suit la langue choisie (pages listées ci-dessus ; les autres gardent leur titre).
   useEffect(() => {
-    const titles = LOCALIZED_TITLES[pathname.replace(/\/+$/, "") || "/"];
+    const bolonTitle = bolonTabTitle(brand, pathname, lang);
+    if (bolonTitle) {
+      document.title = bolonTitle;
+      return;
+    }
+    const title = bmbdPageTitle(pathname, lang as "en" | "fr" | "es");
     // Franchise titles already use the resolved brand in their route head.
-    // Never replace them with the BMBD-only localized title map after hydration.
-    if (brand.id === "bmbd" && titles)
-      document.title = titles[lang as "en" | "fr" | "es"] ?? titles.en;
-  }, [lang, pathname, brand.id]);
+    // Only explicitly mapped BMBD pages receive a localized browser-tab title.
+    if (brand.id === "bmbd" && title) document.title = title;
+  }, [lang, pathname, brand]);
 
   useEffect(() => {
     document.documentElement.lang = htmlLangFor(lang);

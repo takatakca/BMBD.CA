@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-const crew = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
-const storefront = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
+const crew =
+  "https://raw.githubusercontent.com/takatakca/pppmtl/3569fd580ee84d69941e248d56e3a58cc8f4a5d7/src/assets/team-crew.jpg"; // photo réelle PPP (raw épinglé, binaire non poussable via connecteur)
+const storefront =
+  "https://raw.githubusercontent.com/takatakca/pppmtl/3569fd580ee84d69941e248d56e3a58cc8f4a5d7/src/assets/storefront-night.jpg"; // photo réelle PPP (raw épinglé, binaire non poussable via connecteur)
 import { usePPP } from "@/context/ppp-store";
 import { useBrand } from "@/context/brand";
 import { Reveal } from "@/components/motion/reveal";

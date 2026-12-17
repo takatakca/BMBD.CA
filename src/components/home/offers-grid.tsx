@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { BadgePercent } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import { getDiscountedItems } from "@/lib/promotions";
 import { MenuRail } from "@/components/menu/menu-rail";
 import { ProductCard } from "@/components/menu/product-card";
@@ -11,7 +12,8 @@ import type { MenuItem } from "@/data/menu";
 /** Only real catalog discounts (compare-at price published) are shown. */
 export function OffersGrid() {
   const { locationId, t } = usePPP();
-  const deals = getDiscountedItems(locationId);
+  const brand = useBrand();
+  const deals = brand.id === "bmbd" ? getDiscountedItems(locationId) : [];
   const [active, setActive] = useState<MenuItem | null>(null);
   if (deals.length === 0) return null;
 
