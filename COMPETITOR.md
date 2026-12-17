@@ -147,3 +147,27 @@ BMBD se différencie par son menu multi-cuisine (17 catégories), deux succursal
 Source concurrente : [La Diperie — menu officiel](https://ladiperie.com/menu/). Le parcours public demande de choisir le produit, le trempage « DIP » et la garniture; le menu couvre glaces molles/dures, sorbets, Razzle, sundae, milkshakes, sandwichs glacés, donuts, gâteaux, cheesecakes, cookies, gaufres/crêpes, vegan pops et boissons. Le site expose aussi commande en ligne, fidélité, cartes-cadeaux et traiteur; le ramassage peut être planifié.
 
 BMBD garde un avantage distinct : 17 catégories multi-cuisine, deux succursales et 16 articles dans la section Desserts placée en premier dans /order. Les améliorations à retenir sont les variantes de desserts réellement définies dans Clover et la transparence produit validée. La sonde #379 indique que les deux produits gâteau entier ont zéro groupe dans la projection publique, tandis que le feed Clover reste HTTP 503; aucune saveur ou modificateur ne doit être inventé. Ne pas activer fidélité, cartes-cadeaux, vegan, nutrition, allergènes ou traiteur sans backend, données marchandes et conditions approuvées.
+
+
+## Recontrôle officiel — 14 décembre 2026
+
+Source officielle relue : [La Diperie — menu français](https://ladiperie.com/fr/menu/), page publique consultée le 14 décembre 2026.
+
+- La proposition dessert est structurée autour de trois choix explicites : le délice de base, le trempage « DIP » et les garnitures.
+- Le menu officiel présente crème molle, crème glacée dure et sorbet, Softly, Razzle, sundae/coupes, laits frappés, sandwichs glacés, beignes, pâte à biscuit, gâteaux glacés, gâteaux décadents, cheesecakes, biscuits, gaufres/crêpes/fondant, pops véganes et boissons.
+- La navigation officielle expose aussi commande en ligne, cartes-cadeaux, programme de loyauté, succursales, traiteur et informations nutritionnelles. La page décrit le ramassage planifiable et les options de livraison via partenaires.
+- Les prix affichés sur cette page sont des prix de référence de chaîne et peuvent varier selon les succursales; ne pas les reprendre comme prix BMBD.
+
+### BMBD — observation publique du 14 décembre
+
+- Accueil public : 193 articles annoncés; restauration multi-cuisine.
+- Menu public : 17 catégories / 196 entrées.
+- Parcours /order : 16 desserts présentés en premier, avec deux formats entiers affichés.
+- Rewards et achat en ligne de cartes-cadeaux BMBD restent explicitement indisponibles dans le contenu public.
+- Cette lecture de contenu ne prouve pas que Clover est joignable, que le checkout fonctionne ou qu'une commande peut être soumise. Le dernier GET technique documenté dans le journal BMBD indiquait Clover HTTP 503, checkout mobile désactivé et /terms HTTP 404.
+
+### Décision concurrentielle sans dénaturation
+
+BMBD se différencie par un menu multi-cuisine et un parcours repas complet; La Diperie domine l'expérience de dessert personnalisable et l'écosystème dessert dédié. L'amélioration sûre est de rendre les desserts BMBD configurables uniquement à partir de groupes/modificateurs réellement présents et confirmés dans Clover, puis d'afficher les choix de façon claire sur mobile. Les gâteaux entiers du snapshot maître ont actuellement des listes de groupes modificateurs vides : leurs saveurs mentionnées dans les descriptions ne doivent pas être présentées comme choix interactifs tant que le marchand ne les a pas configurées et confirmées. Ne pas copier les prix, allégations nutritionnelles, options véganes, programme de fidélité ou conditions du concurrent.
+
+Sources : https://ladiperie.com/fr/menu/ ; https://ladiperie.com/fr/cartes-cadeaux/ ; https://ladiperie.com/fr/traiteur-formulaire/ ; BMBD https://bmbd.ca/ , https://bmbd.ca/menu , https://bmbd.ca/order .
