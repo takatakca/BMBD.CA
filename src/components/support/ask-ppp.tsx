@@ -58,13 +58,13 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
         )}
       </p>
 
-      <label className="mt-4 flex items-center gap-2 border border-border bg-background px-3 py-2.5 focus-within:border-primary">
+      <label className="mt-4 flex min-h-11 items-center gap-2 border border-border bg-background px-3 py-2.5 focus-within:border-primary">
         <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("How can I track my order?", "Comment suivre ma commande?")}
-          className="w-full bg-transparent text-sm outline-none"
+          className="w-full bg-transparent text-base outline-none sm:text-sm"
           aria-label={t("Ask BMBD a question", "Posez une question à BMBD")}
         />
       </label>
@@ -99,7 +99,7 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
                       <a
                         href={r.ctaHref}
                         rel={r.ctaExternal ? "noreferrer" : undefined}
-                        className="mt-2 inline-flex items-center gap-1 text-xs uppercase tracking-widest text-accent underline focus-ppp"
+                        className="mt-2 inline-flex min-h-11 items-center gap-1 text-xs uppercase tracking-widest text-accent underline focus-ppp"
                       >
                         {lang === "fr" ? r.ctaFr : r.ctaEn}
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -123,7 +123,7 @@ export function AskPPP({ onEscalate }: { onEscalate?: () => void }) {
             <button
               type="button"
               onClick={onEscalate}
-              className="press-tap mt-1 w-full border border-border py-2.5 font-display text-sm uppercase leading-none text-foreground transition-colors hover:border-primary focus-ppp"
+              className="press-tap mt-1 min-h-11 w-full border border-border py-2.5 font-display text-sm uppercase leading-none text-foreground transition-colors hover:border-primary focus-ppp"
             >
               {t(
                 "Still need help? Use the support router",

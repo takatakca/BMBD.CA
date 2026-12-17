@@ -33,7 +33,8 @@ export type BrandId =
   | "pouletpoulet"
   | "bolon"
   | "placeafrique"
-  | "cubafood";
+  | "cubafood"
+  | "delicesaden";
 
 export type KitchenId = "ndg" | "st-leonard";
 
@@ -125,7 +126,7 @@ export interface Brand {
   keywords: string[];
   /** Home-page headline after the name, e.g. ["Craving a", "pita?"]. */
   hook: { en: [string, string]; fr: [string, string] };
-  description: BrandText;
+  description: BrandText & { es?: string };
   about: { en: string[]; fr: string[] };
   menu: BrandRail[];
   /** Clover item ids shown in the hero composition (first three). */
@@ -1570,9 +1571,9 @@ export const GROUP_BRANDS: Brand[] = [
   {
     id: "pouletpoulet",
     domain: "pouletexpress.on2go.ca",
-    name: "Poulet Poulet",
+    name: "Poulet Express",
     // Never advertise "24/7": the kitchens close at 3:15 at NDG and 23:00 at Saint-Léonard.
-    alternateNames: ["Poulet Express"],
+    alternateNames: ["Poulet Poulet"],
     icon: "drumstick",
     primary: "#b45309",
     accent: "#fde047",
@@ -1599,8 +1600,8 @@ export const GROUP_BRANDS: Brand[] = [
     seoDish: { fr: "ailes de poulet et croquettes", en: "chicken wings and nuggets" },
     hook: { en: ["Craving", "wings?"], fr: ["Envie", "d’ailes ?"] },
     description: {
-      fr: `Poulet Poulet, ce sont les ailes de poulet et les croquettes avec frites, sauce et Pepsi, de 6 à 25 morceaux, et les trios burger ou cheeseburger avec ailes, ${KITCHENS_FR}.`,
-      en: `Poulet Poulet is chicken wings and nuggets with fries, sauce and Pepsi, from 6 to 25 pieces, plus burger or cheeseburger combos with wings, ${KITCHENS_EN}.`,
+      fr: `Poulet Express, ce sont les ailes de poulet et les croquettes avec frites, sauce et Pepsi, de 6 à 25 morceaux, et les trios burger ou cheeseburger avec ailes, ${KITCHENS_FR}.`,
+      en: `Poulet Express is chicken wings and nuggets with fries, sauce and Pepsi, from 6 to 25 pieces, plus burger or cheeseburger combos with wings, ${KITCHENS_EN}.`,
     },
     about: {
       fr: [
@@ -1697,6 +1698,7 @@ export const GROUP_BRANDS: Brand[] = [
     hook: { en: ["Craving", "empanadas?"], fr: ["Envie", "d’empanadas ?"] },
     description: {
       fr: `Café Bolon propose des bouchées d’inspiration latino-américaine : empanadas, quesadillas, nachos, burritos et tacos au bœuf, au steak ou aux haricots noirs, pita et poutine tacos, ${KITCHENS_FR}.`,
+      es: "Café Bolon ofrece bocados de inspiración latinoamericana en sus cocinas de Notre-Dame-de-Grâce (NDG) y Saint-Léonard, en Montreal. El menú incluye empanadas, quesadillas, nachos, burritos y tacos de res, bistec o frijoles negros, además de pita y poutine con carne de taco.",
       en: `Café Bolon offers Latin American-inspired bites: empanadas, quesadillas, nachos, burritos and tacos with beef, steak or black beans, taco pita and taco poutine, ${KITCHENS_EN}.`,
     },
     about: {
@@ -1891,6 +1893,70 @@ export const GROUP_BRANDS: Brand[] = [
     phone: null,
     email: null,
   },
+  {
+    id: "delicesaden",
+    domain: "delicesaden.on2go.ca",
+    name: "Délices d'Aden",
+    icon: "flame",
+    primary: "#14532d",
+    accent: "#d4af37",
+    accent2: "#ffffff",
+    cuisine: { en: ["Algerian", "Halal", "Grill"], fr: ["Algérien", "Halal", "Grillades"] },
+    titleHead: "cuisine algérienne",
+    keywords: [
+      "délices d'aden",
+      "delices aden",
+      "cuisine algérienne montréal",
+      "restaurant algérien ndg",
+      "restaurant algérien saint-léonard",
+      "halal montréal",
+      "couscous montréal",
+      "brochettes halal",
+      "assiette algérienne",
+      "délices d'aden livraison",
+    ],
+    seoDish: {
+      fr: "cuisine algérienne et grillades halal",
+      en: "Algerian cuisine and halal grills",
+    },
+    hook: { en: ["Craving", "Algerian?"], fr: ["Envie d’", "algérien ?"] },
+    description: {
+      fr: `Délices d'Aden propose cuisine algérienne, grillades halal et assiettes généreuses, préparées ${KITCHENS_FR}.`,
+      en: `Délices d'Aden offers Algerian cuisine, halal grills and generous plates, made ${KITCHENS_EN}.`,
+    },
+    about: {
+      fr: [
+        "Saveurs d'Algérie à Montréal : grillades, assiettes généreuses et spécialités maison.",
+        "À côté : frites maison, salade de chou et breuvages bien froids.",
+      ],
+      en: [
+        "Flavours of Algeria in Montréal: grills, generous plates and house specialties.",
+        "On the side: house fries, coleslaw and ice-cold drinks.",
+      ],
+    },
+    menu: [
+      {
+        title: { fr: "Grillades et assiettes", en: "Grills and plates" },
+        items: [
+          "H5QAG8XDM7KC0",
+          "D74FME072WNFE",
+          "93A61ZY15KTWY",
+          "DMC178ED7GTPC",
+          "YR956YC5NHQQG",
+          "N27C2RAXVV4Y8",
+          "Z98BT09DS5GRT",
+        ],
+      },
+      {
+        title: { fr: "Bouchées", en: "Snacks" },
+        items: ["RGHG7YHPHPY1A", "0WJWVRF0E30HY", "GRY1026TH1T6M"],
+      },
+    ],
+    heroItems: ["H5QAG8XDM7KC0", "RGHG7YHPHPY1A", "0WJWVRF0E30HY"],
+    kitchens: both([], []),
+    phone: null,
+    email: null,
+  },
 ];
 
 /** Clone PPP partout (ordre Matt 2026-12-10) : ce site sert toutes les marques, le domaine choisit la marque. */
@@ -1928,6 +1994,15 @@ export const ON2GO_SUBDOMAIN_BRANDS: Record<string, BrandId> = {
   pouletexpress: "pouletpoulet",
   bolon: "bolon",
   placeafrique: "placeafrique",
+  // Alias noms DoorDash (ordre Matt 2026-12-14 : chaque nom a son lien on2go.ca qui marche)
+  pppmtl: "ppp",
+  gateaumontreal: "viennoise",
+  cremerie: "bmbd",
+  dejetdinner: "dejeuner",
+  pouletpoulet: "pouletpoulet",
+  cubafood: "cubafood",
+  delicesaden: "delicesaden",
+  deliaden: "delicesaden",
 };
 
 /** Alias .ca (ordre Matt 2026-12-11, clones PPP partout) : domaine .ca -> marque, + www. inntime.ca exclu/intouché. */
@@ -1941,6 +2016,31 @@ export const CA_DOMAIN_BRANDS: Record<string, BrandId> = {
   "pouletexpress.ca": "pouletpoulet",
   "placeafrique.ca": "placeafrique",
 };
+
+/**
+ * Meta (Facebook) domain verification tokens, one per exact public domain.
+ * The matching `<meta name="facebook-domain-verification">` is emitted in the
+ * root head only on that domain (and its www host), never on ON2GO aliases,
+ * .ca aliases or preview hosts, so each token stays bound to its own domain.
+ */
+export const FACEBOOK_DOMAIN_VERIFICATION: Record<string, string> = {
+  "nutrishake.ca": "o3nlkhjz1m40tbeos4kg95yizmye7w",
+  "bmbd.ca": "nz4xsgxi1zr1dwqskl3l06jjqqd4l8",
+  "viennoise.ca": "mlwxkgo9mzri4ri366nsqwy45orkr2",
+  "bolon.ca": "b4tuciszwr0fseyg9ven7edvy4i53z",
+  "ocrepe.ca": "06gr9k6mebe0stf1736kwwn600kk5k",
+  "tacomontreal.ca": "ke0zkrzwpnv00nfdko4xir4hiq6fsn",
+  "pipita.ca": "7j4i83dzey5ubst1z23bx745wujt8l",
+  "ooeuf.ca": "5xupiwp6spyd95eidvubs8xnlszqcs",
+  "popoulet.ca": "fvx7cbl7l5gxznzrtu15jsjp6q9lfv",
+};
+
+export function facebookDomainVerificationForHost(
+  rawHost: string | null | undefined,
+): string | undefined {
+  const host = (rawHost ?? "").trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
+  return FACEBOOK_DOMAIN_VERIFICATION[host.replace(/^www\./, "")];
+}
 
 export function resolveBrandId(rawHost: string | null | undefined): BrandId {
   const host = (rawHost ?? "").trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");

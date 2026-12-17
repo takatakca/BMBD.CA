@@ -24,7 +24,8 @@ const routeContract = [
   "`${categories.length} catégories · ${total} produits`",
   "`${categories.length} categorías · ${total} productos`",
   "const categories = orderCategories(locationId);",
-  "const phoneOffers = getPhonePickupOffers(locationId);",
+  `const phoneOffers = brand.id === "bmbd" ? getPhonePickupOffers(locationId) : [];`,
+  "viewOnly={!canUseCart}",
   "const total = menuRepository.getItems(locationId).length + phoneOffers.length;",
 ];
 for (const fragment of routeContract) {

@@ -12,6 +12,8 @@ describe("homepage support CTA brand isolation", () => {
   });
 
   it("does not invent or change a merchant phone destination", () => {
-    expect(source).toContain("href={`tel:${openLocation.phone.e164}`}");
+    expect(source).toContain('import { brandPhone } from "@/config/brands"');
+    expect(source).toContain("const phone = brandPhone(brand)");
+    expect(source).toContain("href={`tel:${phone.e164}`}");
   });
 });

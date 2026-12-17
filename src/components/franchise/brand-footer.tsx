@@ -10,6 +10,8 @@ export function BrandFooter() {
   const { t, lang } = usePPP();
   const brand = useBrand();
   const phone = brandPhone(brand);
+  const bolon = brand.id === "bolon";
+  const spanish = bolon && lang === "es";
 
   return (
     <footer className="border-t border-border bg-background">
@@ -17,7 +19,11 @@ export function BrandFooter() {
         <div>
           <PPPLogo variant="footer" withWordmark />
           <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-            {lang === "fr" ? brand.description.fr : brand.description.en}
+            {t(
+              brand.description.en,
+              brand.description.fr,
+              bolon ? brand.description.es : undefined,
+            )}
           </p>
           <a
             href={`tel:${phone.e164}`}
@@ -39,43 +45,57 @@ export function BrandFooter() {
                   <br />
                   {k.city} (Québec) {k.postalCode}
                 </p>
-                <p className="mt-1">{hoursText(k, lang)}</p>
+                <p className="mt-1">
+                  {spanish
+                    ? k.hours
+                      ? `Todos los días, de ${k.hours.opens} a ${k.hours.closes}`
+                      : "Llámanos para consultar el horario"
+                    : hoursText(k, lang)}
+                </p>
               </address>
             );
           })}
           <nav
-            aria-label={t("Site", "Site")}
+            aria-label={
+              bolon
+                ? t(
+                    "Footer navigation",
+                    "Navigation du pied de page",
+                    "Navegación del pie de página",
+                  )
+                : t("Site", "Site")
+            }
             className="flex flex-wrap gap-x-5 gap-y-2 sm:col-span-2"
           >
             <a
-              href="/#nos-plats"
+              href={bolon ? "/#menu" : "/#nos-plats"}
               className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
             >
-              {t("Our dishes", "Nos plats")}
+              {t("Our dishes", "Nos plats", bolon ? "Nuestros platos" : undefined)}
             </a>
             <Link
               to="/menu"
               className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
             >
-              {t("Full menu", "Menu complet")}
+              {t("Full menu", "Menu complet", bolon ? "Menú completo" : undefined)}
             </Link>
             <Link
               to="/order"
               className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
             >
-              {t("Order online", "Commander en ligne")}
+              {t("Order online", "Commander en ligne", bolon ? "Pedir en línea" : undefined)}
             </Link>
             <Link
               to="/gift-cards"
               className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
             >
-              {t("Gift cards", "Cartes-cadeaux")}
+              {t("Gift cards", "Cartes-cadeaux", bolon ? "Tarjetas de regalo" : undefined)}
             </Link>
             <a
-              href="/#commander"
+              href={bolon ? "/locations" : "/#commander"}
               className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
             >
-              {t("Addresses", "Adresses")}
+              {t("Addresses", "Adresses", bolon ? "Direcciones" : undefined)}
             </a>
           </nav>
         </div>

@@ -8,6 +8,7 @@ import { useBrand, useOrderingChannels, useSelectedBrandKitchenLocation } from "
 import { brandPhone } from "@/config/brands";
 import { trackExternalOrder } from "@/lib/analytics";
 import { startOrder } from "@/lib/order";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 
 /**
  * "Order your way" — one place that ranks direct ordering above every
@@ -20,6 +21,7 @@ export function OrderSheet() {
   const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
   // PPP's own store links on bmbd.ca; the brand's live store pages on a franchise domain.
   const selected = useSelectedBrandKitchenLocation();
+  const canUseCart = canUseIntegratedCart(brand.id, selected.id) && selected.ordering.direct;
   const orderingChannels = useOrderingChannels(lang, selected);
   const location = useSelectedLocation();
   const navigate = useNavigate();
@@ -49,7 +51,7 @@ export function OrderSheet() {
       <div
         role="dialog"
         aria-label={t("Order your way", "Commandez à votre façon")}
-        className="w-full max-w-xl border border-border bg-card promo-in"
+        className="w-full max-w-xl border border-border bg-card pb-[env(safe-area-inset-bottom)] promo-in"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="font-display text-2xl uppercase leading-none">
@@ -58,14 +60,14 @@ export function OrderSheet() {
           <button
             onClick={closeOrderSheet}
             aria-label={t("Close", "Fermer")}
-            className="border border-border p-2 focus-ppp"
+            className="inline-flex h-11 w-11 items-center justify-center border border-border focus-ppp"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="px-5 py-5">
-          {selected.ordering.direct ? (
+          {canUseCart ? (
             <>
               <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
                 {t(
@@ -122,7 +124,7 @@ export function OrderSheet() {
                     openLocationSheet();
                   }
                 }}
-                className="mt-2 flex w-full items-center gap-2 border border-dashed border-border px-4 py-2.5 text-left text-[0.62rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
+                className="mt-2 flex min-h-11 w-full items-center gap-2 border border-dashed border-border px-4 py-2.5 text-left text-[0.62rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
               >
                 <MapPin className="h-3.5 w-3.5 text-primary" />
                 <span className="truncate">
@@ -176,9 +178,9 @@ export function OrderSheet() {
               <p className="font-bold">{selected.neighborhood}</p>
               <p className="text-sm mt-2">
                 {t(
-                  "Order by phone or use the app below. The website cart is for NDG.",
-                  "Commandez par téléphone ou par l’application ci-dessous. Le panier du site est réservé à NDG.",
-                  "Pide por teléfono o en la aplicación. El carrito web es para NDG.",
+                  `Online checkout is not available for ${brand.name} at ${selected.neighborhood}. Call the restaurant or use a verified app below.`,
+                  `La commande en ligne n'est pas disponible pour ${brand.name} à ${selected.neighborhood}. Appelez le restaurant ou utilisez une application confirmée ci-dessous.`,
+                  `El pago en línea no está disponible para ${brand.name} en ${selected.neighborhood}. Llama al restaurante o usa una aplicación verificada.`,
                 )}
               </p>
               <button
@@ -186,7 +188,7 @@ export function OrderSheet() {
                   closeOrderSheet();
                   openLocationSheet();
                 }}
-                className="mt-3 underline focus-ppp"
+                className="mt-3 inline-flex min-h-11 items-center underline focus-ppp"
               >
                 {t("Change location", "Changer de succursale", "Cambiar de sucursal")}
               </button>

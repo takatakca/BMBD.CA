@@ -13,41 +13,56 @@ import { getDiscountedItems } from "@/lib/promotions";
 import { localizedDescription, localizedName } from "@/lib/search";
 import { orderSearch } from "@/lib/order-links";
 import { canonicalUrl } from "@/config/site";
+import { currentBrand } from "@/lib/brand/current";
+import { useBrand } from "@/context/brand";
 
 export const Route = createFileRoute("/offers")({
-  head: () => ({
-    meta: [
-      { title: "Offres à emporter | Bin Molle & Bin Dure NDG Montréal" },
-      {
-        name: "description",
-        content:
-          "Découvrez les offres de pizza et de repas familiaux à emporter chez BMBD NDG. Commandez par téléphone et confirmez le lieu de ramassage.",
-      },
-      { property: "og:title", content: "Offres à emporter | Bin Molle & Bin Dure NDG" },
-      {
-        property: "og:description",
-        content: "Consultez les promotions à emporter de BMBD Notre-Dame-de-Grâce.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonicalUrl("/offers") },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: canonicalUrl("/offers") }],
-  }),
+  head: () => {
+    const brand = currentBrand();
+    const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
+    const title =
+      brand.id === "bmbd"
+        ? "Offres à emporter | Bin Molle & Bin Dure NDG Montréal"
+        : `Offres à emporter | ${brand.name} Montréal`;
+    const description =
+      brand.id === "bmbd"
+        ? "Découvrez les offres de pizza et de repas familiaux à emporter chez BMBD NDG. Commandez par téléphone et confirmez le lieu de ramassage."
+        : `Consultez les offres actuellement confirmées pour ${brandLabel} à Montréal. Les options de commande sont indiquées selon leur disponibilité.`;
+    const openGraphTitle =
+      brand.id === "bmbd"
+        ? "Offres à emporter | Bin Molle & Bin Dure NDG"
+        : `Offres à emporter | ${brand.name}`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: openGraphTitle },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl("/offers") },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl("/offers") }],
+    };
+  },
   component: OffersPage,
 });
 
 function OffersPage() {
   const { lang, locationId, t } = usePPP();
-  const deals = getDiscountedItems(locationId);
-  const phone = getPhonePickupOffers(locationId);
+  const brand = useBrand();
+  // These three phone-only offers and the catalog discount ledger are approved
+  // for BMBD only. Franchises fail closed until they have their own confirmed data.
+  const deals = brand.id === "bmbd" ? getDiscountedItems(locationId) : [];
+  const phone = brand.id === "bmbd" ? getPhonePickupOffers(locationId) : [];
+  const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("BMBD offers", "Offres BMBD", "Ofertas BMBD")}
+          {t(`${brandLabel} offers`, `Offres ${brandLabel}`, `Ofertas ${brandLabel}`)}
         </h1>
         <PhonePickupOffers offers={phone} heading="h2" />
         {phone.length + deals.length === 0 && (

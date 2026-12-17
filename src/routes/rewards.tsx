@@ -8,25 +8,19 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import { useBrand } from "@/context/brand";
 import { currentBrand } from "@/lib/brand/current";
+import { rewardsPageMeta } from "@/lib/brand/public-page-seo";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/rewards")({
   head: () => {
     const brand = currentBrand();
-    const brandLabel = brand.id === "bmbd" ? "BMBD" : brand.name;
-    const title = `${brandLabel} Rewards | ${brand.name}`;
+    const { title, description, openGraphTitle, openGraphDescription } = rewardsPageMeta(brand);
     return {
       meta: [
         { title },
-        {
-          name: "description",
-          content: `Learn about ${brandLabel} Rewards. The loyalty program is being prepared and points are not active yet. Browse the menu and current offers.`,
-        },
-        { property: "og:title", content: title },
-        {
-          property: "og:description",
-          content: `${brandLabel} Rewards is being prepared; points and sign-up are not active yet.`,
-        },
+        { name: "description", content: description },
+        { property: "og:title", content: openGraphTitle },
+        { property: "og:description", content: openGraphDescription },
         { property: "og:type", content: "website" },
         { property: "og:url", content: canonicalUrl("/rewards") },
         { name: "twitter:card", content: "summary" },

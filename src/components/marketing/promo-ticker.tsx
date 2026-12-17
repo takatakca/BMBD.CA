@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import { getDiscountedItems } from "@/lib/promotions";
 import { localizedName } from "@/lib/search";
 
@@ -10,8 +11,9 @@ import { localizedName } from "@/lib/search";
  */
 export function PromoTicker() {
   const { lang, locationId, t } = usePPP();
+  const brand = useBrand();
   const [paused, setPaused] = useState(false);
-  const deals = getDiscountedItems(locationId, 6);
+  const deals = brand.id === "bmbd" ? getDiscountedItems(locationId, 6) : [];
 
   const messages =
     deals.length > 0

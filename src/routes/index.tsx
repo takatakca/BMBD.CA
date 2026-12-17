@@ -14,6 +14,7 @@ import { DealBanner } from "@/components/marketing/deal-banner";
 import { StickyOrderCTA } from "@/components/layout/sticky-order-cta";
 import { AccountModule } from "@/components/home/account-module";
 import { AppPreview } from "@/components/home/app-preview";
+import { showsDemoAppPreview } from "@/lib/brand/demo-app-preview";
 import { GiftCardBlock } from "@/components/home/gift-card-block";
 import { OrderYourWay } from "@/components/home/order-your-way";
 import { FreshFromPPP } from "@/components/home/fresh-from-ppp";
@@ -31,6 +32,8 @@ import { hasLogoArtwork } from "@/components/brand/brand-mark";
 import { itemForClover } from "@/lib/brand/facts";
 import { brandSeo } from "@/lib/brand/facts";
 import type { Brand } from "@/config/brands";
+import { useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
+import { canUseIntegratedCart } from "@/lib/brand/checkout-availability";
 
 /** Home of a franchise domain: the brand's store page, its schema.org and its own canonical address. */
 function franchiseHomeHead(brand: Brand) {
@@ -67,6 +70,11 @@ function Index() {
 }
 
 function PPPIndex() {
+  const brand = useBrand();
+  const selectedKitchen = useSelectedBrandKitchenLocation();
+  const canUseCart =
+    canUseIntegratedCart(brand.id, selectedKitchen.id) && selectedKitchen.ordering.direct;
+
   return (
     <div id="top" className="min-h-screen bg-background pb-16 lg:pb-0">
       <PromoTicker />
@@ -80,7 +88,7 @@ function PPPIndex() {
         <OrderYourWay />
         <Rewards />
         <AccountModule />
-        <AppPreview />
+        {showsDemoAppPreview(brand.id) && <AppPreview />}
         <GiftCardBlock />
         <LocationsSection />
         <LocationStrip />
@@ -95,7 +103,7 @@ function PPPIndex() {
       <SearchOverlay />
       <LocationSheet />
       <OrderSheet />
-      <CartPanel />
+      {canUseCart && <CartPanel />}
     </div>
   );
 }

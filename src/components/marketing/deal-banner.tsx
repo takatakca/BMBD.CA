@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Timer } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
+import { useBrand } from "@/context/brand";
 import { getDiscountedItems } from "@/lib/promotions";
 import { localizedName } from "@/lib/search";
 import { MenuItemImage } from "@/components/menu/menu-item-image";
@@ -13,7 +14,8 @@ import { Reveal } from "@/components/motion/reveal";
  */
 export function DealBanner() {
   const { lang, locationId, t } = usePPP();
-  const deals = getDiscountedItems(locationId, 3);
+  const brand = useBrand();
+  const deals = brand.id === "bmbd" ? getDiscountedItems(locationId, 3) : [];
   const lead = deals[0];
   if (!lead) return null;
 

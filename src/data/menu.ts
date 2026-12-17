@@ -1,12 +1,21 @@
-const foodPizza = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
-const foodChicken = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
-const foodPoutine = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
-const foodPita = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
-const foodBurger = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
-const foodDessert = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
-const comboPita = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
-const comboBurger = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
-const menuRotisserie = ""; // photo réelle de la marque à fournir (voir BLOCKERS.md)
+const foodPizza =
+  "https://raw.githubusercontent.com/takatakca/pppmtl/3569fd580ee84d69941e248d56e3a58cc8f4a5d7/src/assets/food-pizza.jpg"; // photo réelle PPP (raw épinglé, binaire non poussable via connecteur)
+const foodChicken =
+  "https://raw.githubusercontent.com/takatakca/pppmtl/3569fd580ee84d69941e248d56e3a58cc8f4a5d7/src/assets/food-chicken.jpg"; // photo réelle PPP (raw épinglé, binaire non poussable via connecteur)
+const foodPoutine =
+  "https://raw.githubusercontent.com/takatakca/pppmtl/3569fd580ee84d69941e248d56e3a58cc8f4a5d7/src/assets/food-poutine.jpg"; // photo réelle PPP (raw épinglé, binaire non poussable via connecteur)
+const foodPita =
+  "https://raw.githubusercontent.com/takatakca/pppmtl/3569fd580ee84d69941e248d56e3a58cc8f4a5d7/src/assets/food-pita.jpg"; // photo réelle PPP (raw épinglé, binaire non poussable via connecteur)
+const foodBurger =
+  "https://raw.githubusercontent.com/takatakca/pppmtl/3569fd580ee84d69941e248d56e3a58cc8f4a5d7/src/assets/food-burger.jpg"; // photo réelle PPP (raw épinglé, binaire non poussable via connecteur)
+const foodDessert =
+  "https://raw.githubusercontent.com/takatakca/pppmtl/3569fd580ee84d69941e248d56e3a58cc8f4a5d7/src/assets/food-dessert.jpg"; // photo réelle PPP (raw épinglé, binaire non poussable via connecteur)
+const comboPita =
+  "https://raw.githubusercontent.com/takatakca/pppmtl/3569fd580ee84d69941e248d56e3a58cc8f4a5d7/src/assets/combo-pita.jpg"; // photo réelle PPP (raw épinglé, binaire non poussable via connecteur)
+const comboBurger =
+  "https://raw.githubusercontent.com/takatakca/pppmtl/3569fd580ee84d69941e248d56e3a58cc8f4a5d7/src/assets/combo-burger.jpg"; // photo réelle PPP (raw épinglé, binaire non poussable via connecteur)
+const menuRotisserie =
+  "https://raw.githubusercontent.com/takatakca/pppmtl/3569fd580ee84d69941e248d56e3a58cc8f4a5d7/src/assets/menu-rotisserie.jpg"; // photo réelle PPP (raw épinglé, binaire non poussable via connecteur)
 
 import { pppBusiness } from "@/config/business";
 import { externalPresence } from "@/config/external-presence";

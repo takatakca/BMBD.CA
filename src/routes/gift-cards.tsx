@@ -13,23 +13,18 @@ import { canonicalUrl } from "@/config/site";
 import { PPPLogo } from "@/components/brand/ppp-logo";
 import { useBrand } from "@/context/brand";
 import { currentBrand } from "@/lib/brand/current";
+import { giftCardsPageMeta } from "@/lib/brand/public-page-seo";
 
 export const Route = createFileRoute("/gift-cards")({
   head: () => {
     const brand = currentBrand();
-    const franchise = brand.id !== "bmbd";
-    const title = franchise
-      ? `Cartes-cadeaux | ${brand.name} — disponibilité à confirmer`
-      : "BMBD Gift Cards | Notre-Dame-de-Grâce, Montréal";
-    const description = franchise
-      ? `La disponibilité des cartes-cadeaux ${brand.name} reste à confirmer. Aucun achat ou envoi en ligne.`
-      : "Preview Bin Molle & Bin Dure NDG gift cards. Online checkout is not yet available; contact the restaurant to confirm current purchase and redemption options.";
+    const { title, description, openGraphTitle, openGraphDescription } = giftCardsPageMeta(brand);
     return {
       meta: [
         { title },
         { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
+        { property: "og:title", content: openGraphTitle },
+        { property: "og:description", content: openGraphDescription },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
