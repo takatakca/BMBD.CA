@@ -318,7 +318,7 @@ const sameName = new Set([
   "14",
 ]);
 
-function translateChoice(choice: ModifierChoice): ModifierChoice {
+function translateChoice(choice: ModifierChoice) {
   const combo = /^(petite-frite|petite-poutine)-/.exec(choice.id);
   const id = choice.id.replace(/^(petite-frite-|petite-poutine-|extra-)/, "");
   const original = combo ? choice.labelFr.split(" + ")[1] : choice.labelFr.replace(/^extra /i, "");
@@ -335,7 +335,7 @@ function translateChoice(choice: ModifierChoice): ModifierChoice {
   return { ...choice, labelFr: labelFr ?? choice.labelFr, labelEn, labelEs };
 }
 
-function translateGroup(group: ModifierGroup): ModifierGroup {
+function translateGroup(group: ModifierGroup) {
   // On plates Clover labels both the main sauce and the salad dressing "Sauce incluse".
   const labels = groupNames[group.id === "NNPMNAZH32V40" ? "Choix de sauce salade" : group.labelFr];
   if (!labels) return group;
