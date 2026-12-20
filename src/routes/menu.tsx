@@ -10,6 +10,7 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { CartPanel } from "@/components/order/cart-panel";
 import { ItemSheet } from "@/components/order/item-sheet";
 import { MenuRail } from "@/components/menu/menu-rail";
+import { MythosMenuPage } from "@/components/menu/mythos-menu-page";
 import { ProductCard } from "@/components/menu/product-card";
 import { usePPP } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
@@ -18,7 +19,7 @@ import { getPhonePickupOffers } from "@/data/phone-pickup-offers";
 import { categoryLabel, orderCategories } from "@/lib/order-discovery";
 import type { MenuItem } from "@/data/menu";
 import { canonicalUrl } from "@/config/site";
-import { currentBrand } from "@/lib/brand/current";
+import { currentBrand, isMythosPublicAlias } from "@/lib/brand/current";
 import { useBrand } from "@/context/brand";
 import { brandPhone } from "@/config/brands";
 import { useSelectedBrandKitchenLocation } from "@/context/brand";
@@ -45,8 +46,12 @@ export const Route = createFileRoute("/menu")({
       links: [{ rel: "canonical", href: canonicalUrl("/menu") }],
     };
   },
-  component: MenuPage,
+  component: StorefrontMenuPage,
 });
+
+function StorefrontMenuPage() {
+  return isMythosPublicAlias() ? <MythosMenuPage /> : <MenuPage />;
+}
 
 function MenuPage() {
   const { lang, locationId, t, openSearch } = usePPP();
