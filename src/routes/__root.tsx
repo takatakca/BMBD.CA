@@ -21,7 +21,13 @@ import { htmlLangFor } from "../i18n/types";
 import { bolonTabTitle } from "../lib/brand/bolon-tab-title";
 import { bmbdPageTitle } from "../lib/brand/mobile-page-titles";
 import { BrandProvider, useBrand } from "../context/brand";
-import { currentBrand, currentBrandId, currentHost, currentIsPreview } from "../lib/brand/current";
+import {
+  currentBrand,
+  currentBrandId,
+  currentHost,
+  currentIsPreview,
+  isMythosPublicAlias,
+} from "../lib/brand/current";
 import { brandLogoPngSrc, brandOgImageSrc, brandMarkDataUrl } from "../components/brand/brand-mark";
 import { brandSeo } from "../lib/brand/facts";
 import { facebookDomainVerificationForHost, type Brand, type BrandId } from "../config/brands";
@@ -237,11 +243,13 @@ function BrandSecurityAlerts() {
 
 function RootComponent() {
   const { queryClient, brandId } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const showReadOnlyMenu = (pathname === "/menu" || pathname === "/menu/") && isMythosPublicAlias();
 
   return (
     <QueryClientProvider client={queryClient}>
       <BrandProvider brandId={brandId ?? "ppp"}>
-        <PPPProvider>
+        <PPPProvider hideCartRecovery={showReadOnlyMenu}>
           <CustomerSessionProvider>
             <HtmlLangSync />
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

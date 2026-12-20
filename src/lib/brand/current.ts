@@ -33,6 +33,16 @@ export function currentBrand(): Brand {
   return getBrand(currentBrandId());
 }
 
+export function isMythosPublicAlias(): boolean {
+  const host = currentHost()
+    .trim()
+    .toLowerCase()
+    .replace(/:\d+$/, "")
+    .replace(/\.$/, "")
+    .replace(/^www\./, "");
+  return host === "mythosgo.on2go.ca" || host === "mythosgo.ca";
+}
+
 /**
  * Absolute origin for canonical links, sitemap and same-site return links.
  * Registered ON2GO aliases are canonical on themselves; never trust an arbitrary Host header.

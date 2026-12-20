@@ -129,7 +129,13 @@ const defaults: Persisted = {
 
 const PPPContext = createContext<Store | null>(null);
 
-export function PPPProvider({ children }: { children: ReactNode }) {
+export function PPPProvider({
+  children,
+  hideCartRecovery = false,
+}: {
+  children: ReactNode;
+  hideCartRecovery?: boolean;
+}) {
   // Français par défaut partout (ordre Matt 2026-12-10). A saved choice still wins.
   const [state, setState] = useState<Persisted>(() => ({ ...defaults, lang: "fr" }));
   const [searchOpen, setSearchOpen] = useState(false);
@@ -347,7 +353,8 @@ export function PPPProvider({ children }: { children: ReactNode }) {
   return (
     <PPPContext.Provider value={value}>
       {children}
-      {cartRecovery &&
+      {!hideCartRecovery &&
+        cartRecovery &&
         !cartOpen &&
         canUseIntegratedCart(currentBrandId(), state.selectedLocationId) && (
           <div
