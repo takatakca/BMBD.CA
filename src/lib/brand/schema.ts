@@ -20,6 +20,7 @@ import {
   primaryOrderUrl,
 } from "@/lib/brand/facts";
 import type { MenuItem } from "@/data/menu";
+import { publicLocationStreet } from "@/lib/brand/public-location-street";
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
@@ -79,7 +80,7 @@ export function brandJsonLd(brand: Brand, origin = brandOrigin(brand)) {
       priceRange: "$",
       address: {
         "@type": "PostalAddress",
-        streetAddress: k.street,
+        streetAddress: publicLocationStreet(brand.id, k),
         addressLocality: k.city,
         addressRegion: k.region,
         postalCode: k.postalCode,

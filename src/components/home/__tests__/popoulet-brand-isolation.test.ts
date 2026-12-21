@@ -22,7 +22,8 @@ describe("Po Poulet brand isolation on shared location surfaces", () => {
     expect(homeLocations).toContain('brand.id === "bmbd"');
     expect(homeLocations).toContain("listingUrl: null");
     expect(homeLocations).toContain("reviewsUrl: null");
-    expect(homeLocations).toContain("${store.address}, ${store.city}");
+    expect(homeLocations).toContain("const street = publicLocationStreet(brand.id, store)");
+    expect(homeLocations).toContain("${street}, ${store.city}");
   });
 
   it("does not display BMBD Google reviews on franchise domains", () => {

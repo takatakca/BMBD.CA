@@ -19,6 +19,7 @@ import {
 import { canonicalUrl } from "@/config/site";
 import { currentBrand } from "@/lib/brand/current";
 import { locationsPageMeta } from "@/lib/brand/public-page-seo";
+import { publicLocationStreet } from "@/lib/brand/public-location-street";
 import { brandKitchenOptions } from "@/lib/brand/selected-location";
 import { Locations72Section } from "@/components/locations/locations-72-section";
 
@@ -110,6 +111,7 @@ function Section({
   badgeClass: string;
 }) {
   const { t, lang } = usePPP();
+  const brand = useBrand();
   if (locations.length === 0) return null;
 
   return (
@@ -133,7 +135,7 @@ function Section({
             <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               <span>
-                {l.address}, {l.city} ({l.province})
+                {publicLocationStreet(brand.id, l)}, {l.city} ({l.province})
               </span>
             </p>
             <p className="mt-2 text-sm">{dailySchedule(l)?.[lang]}</p>

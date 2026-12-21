@@ -16,6 +16,7 @@ import {
   restaurantLocations,
 } from "@/config/locations";
 import { currentBrand } from "@/lib/brand/current";
+import { publicLocationStreet } from "@/lib/brand/public-location-street";
 import { brandCanViewLocation } from "@/lib/brand/selected-location";
 import { canonicalUrl } from "@/config/site";
 
@@ -35,8 +36,9 @@ export const Route = createFileRoute("/locations/$slug")({
       brand.id === "bmbd"
         ? loc.seo.descriptionEn
         : `${brand.description.en} ${loc.neighborhood}, Montréal.`;
+    const street = publicLocationStreet(brand.id, loc);
     const streetQuery = encodeURIComponent(
-      `${loc.address}, ${loc.city}, ${loc.province} ${loc.postalCode ?? ""}`,
+      `${street}, ${loc.city}, ${loc.province} ${loc.postalCode ?? ""}`,
     );
     const directionsUrl =
       brand.id === "bmbd"
@@ -66,7 +68,7 @@ export const Route = createFileRoute("/locations/$slug")({
                   telephone: loc.phone?.e164 ?? undefined,
                   address: {
                     "@type": "PostalAddress",
-                    streetAddress: loc.address,
+                    streetAddress: street,
                     addressLocality: loc.city,
                     addressRegion: loc.province,
                     postalCode: loc.postalCode ?? undefined,
@@ -95,8 +97,9 @@ function LocationDetailPage() {
   const orderable = canOrder(loc);
   const isClosed = loc.lifecycleStatus === "closed" || loc.lifecycleStatus === "temporarily_closed";
   const isComingSoon = loc.lifecycleStatus === "coming_soon";
+  const street = publicLocationStreet(brand.id, loc);
   const streetQuery = encodeURIComponent(
-    `${loc.address}, ${loc.city}, ${loc.province} ${loc.postalCode ?? ""}`,
+    `${street}, ${loc.city}, ${loc.province} ${loc.postalCode ?? ""}`,
   );
   const map =
     brand.id === "bmbd"
@@ -179,7 +182,7 @@ function LocationDetailPage() {
               <p className="flex items-start gap-2 text-base">
                 <MapPin className="mt-1 h-4 w-4 shrink-0 text-primary" />
                 <span>
-                  {loc.address}
+                  {street}
                   <br />
                   {loc.city}, {loc.province} {loc.postalCode ?? ""}
                 </span>

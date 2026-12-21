@@ -34,6 +34,7 @@ import {
   kitchenNames,
   primaryOrderUrl,
 } from "@/lib/brand/facts";
+import { publicLocationStreet } from "@/lib/brand/public-location-street";
 import { brandLogoSrc, brandMarkSvg } from "@/components/brand/brand-mark";
 import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { ItemSheet } from "@/components/order/item-sheet";
@@ -389,7 +390,7 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
                     <p className="mt-1 flex items-start gap-2">
                       <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                       <span>
-                        {kitchen.street}
+                        {publicLocationStreet(brand.id, kitchen)}
                         <br />
                         {kitchen.city} (Québec) {kitchen.postalCode}
                       </span>
@@ -408,7 +409,7 @@ export function BrandStorePage({ brand, origin }: { brand: Brand; origin: string
                     <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                       <a
                         href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                          `${kitchen.street}, ${kitchen.city}, ${kitchen.region} ${kitchen.postalCode}`,
+                          `${publicLocationStreet(brand.id, kitchen)}, ${kitchen.city}, ${kitchen.region} ${kitchen.postalCode}`,
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
