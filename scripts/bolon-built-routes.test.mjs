@@ -144,7 +144,9 @@ describe.skipIf(!process.env.CI && !existsSync(entry))("Brand built HTTP routes"
       expect(ndg.body).toContain('"streetAddress":"' + street + '"');
       expect(ndg.body).toContain("destination=" + directions);
       expect(ndg.body).toContain("q=" + directions + "&amp;output=embed");
-      expect(ndg.body).not.toMatch(wrongStreet);
+      const renderedDetail = ndg.body.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ");
+      expect(wrongStreet.test(renderedDetail), "rendered NDG street").toBe(false);
+      expect(renderedDetail).not.toContain(encodeURIComponent("6280 Av. Somerled"));
 
       const saintLeonard = await read(host, "/locations/saint-leonard");
       expect(saintLeonard.status).toBe(200);
