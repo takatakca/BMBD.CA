@@ -4,6 +4,7 @@ import { useBrand } from "@/context/brand";
 import { KITCHENS, brandPhone, hoursText } from "@/config/brands";
 import { PPPLogo } from "@/components/brand/ppp-logo";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
+import { publicLocationStreet } from "@/lib/brand/public-location-street";
 
 /** Footer of a franchise brand: its name, every kitchen (NAP + hours, same as on Google), the shared links. */
 export function BrandFooter() {
@@ -41,7 +42,7 @@ export function BrandFooter() {
                   {brand.name} · {lang === "fr" ? k.labelFr : k.labelEn}
                 </p>
                 <p className="mt-2">
-                  {k.street}
+                  {publicLocationStreet(brand.id, k)}
                   <br />
                   {k.city} (Québec) {k.postalCode}
                 </p>

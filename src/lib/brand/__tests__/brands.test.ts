@@ -264,6 +264,21 @@ describe("links and facts", () => {
     expect(ld).toContain("google.com/maps?cid=8027317480379740171");
   });
 
+  it("publishes the O’Crêpe address without changing the shared NDG kitchen", () => {
+    const ocrepe = GROUP_BRANDS.find((brand) => brand.id === "ocrepe")!;
+    for (const publicFacts of [
+      factualAbout(ocrepe, "fr"),
+      factualAbout(ocrepe, "en"),
+      llmsTxt(ocrepe),
+      JSON.stringify(brandJsonLd(ocrepe)),
+    ]) {
+      expect(publicFacts).toContain("6284 Av. Somerled");
+      expect(publicFacts).toContain("5839 Rue Jean-Talon E");
+      expect(publicFacts).not.toMatch(/6280 Av\.? Somerled/);
+    }
+    expect(KITCHENS.ndg.street).toBe("6280 Av Somerled");
+  });
+
   it("puts Clover ordering first for NDG brands and never for Saint-Léonard-only Po Poulet", () => {
     const pipita = GROUP_BRANDS.find((b) => b.id === "pipita")!;
     const popoulet = GROUP_BRANDS.find((b) => b.id === "popoulet")!;

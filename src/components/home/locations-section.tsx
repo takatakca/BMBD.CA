@@ -17,6 +17,7 @@ import { externalPresence } from "@/config/external-presence";
 import { canOrder, dailySchedule } from "@/config/locations";
 import { Reveal } from "@/components/motion/reveal";
 import { useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
+import { publicLocationStreet } from "@/lib/brand/public-location-street";
 
 const serviceIcons: Record<string, typeof Wifi> = {
   pickup: ShoppingBag,
@@ -26,10 +27,7 @@ const serviceIcons: Record<string, typeof Wifi> = {
   wifi: Wifi,
 };
 
-/**
- * Selected-store experience for the canonical NDG restaurant. Every value is
- * read from the single business record — nothing is duplicated here.
- */
+/** Public details for the selected restaurant location. */
 export function LocationsSection() {
   const { t, lang, openOrderSheet } = usePPP();
   const brand = useBrand();
@@ -39,8 +37,9 @@ export function LocationsSection() {
   const orderable = canOrder(store);
   // The saved Google entity is BMBD's. Franchise aliases may use the street address,
   // but must not inherit BMBD's branded map listing or review destination.
+  const street = publicLocationStreet(brand.id, store);
   const streetQuery = encodeURIComponent(
-    `${store.address}, ${store.city}, ${store.province} ${store.postalCode ?? ""}`,
+    `${street}, ${store.city}, ${store.province} ${store.postalCode ?? ""}`,
   );
   const google =
     brand.id === "bmbd"
@@ -137,7 +136,7 @@ export function LocationsSection() {
             <p className="flex items-start gap-2 text-base">
               <MapPin className="mt-1 h-4 w-4 shrink-0 text-primary" />
               <span>
-                {store.address}
+                {street}
                 <br />
                 {store.city}, {store.province} {store.postalCode ?? ""}
               </span>

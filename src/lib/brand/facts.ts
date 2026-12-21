@@ -22,6 +22,7 @@ import {
 import { cloverItemMap } from "@/config/clover-item-map";
 import { menuRepository } from "@/lib/menu-repository";
 import type { MenuItem } from "@/data/menu";
+import { publicLocationStreet } from "@/lib/brand/public-location-street";
 
 const siteIdByClover = new Map(cloverItemMap.map((s) => [s.clover, s.site]));
 
@@ -226,7 +227,7 @@ export function factualAbout(brand: Brand, lang: "fr" | "en"): string {
     .map((i) => (lang === "fr" ? i.nameFr : i.nameEn).toLowerCase());
   if (lang === "fr") {
     const where = listJoin(
-      kitchens.map((k) => `au ${k.street} (${k.area}, ${k.postalCode})`),
+      kitchens.map((k) => `au ${publicLocationStreet(brand.id, k)} (${k.area}, ${k.postalCode})`),
       "fr",
     );
     return (
@@ -237,7 +238,7 @@ export function factualAbout(brand: Brand, lang: "fr" | "en"): string {
     );
   }
   const where = listJoin(
-    kitchens.map((k) => `${k.street} (${k.area}, ${k.postalCode})`),
+    kitchens.map((k) => `${publicLocationStreet(brand.id, k)} (${k.area}, ${k.postalCode})`),
     "en",
   );
   return (
@@ -267,8 +268,9 @@ export function llmsTxt(brand: Brand, origin = brandOrigin(brand)): string {
   lines.push("## Adresses, heures et téléphone");
   for (const { kitchen: id, googleCid } of brand.kitchens) {
     const k = KITCHENS[id];
+    const address = kitchenAddress({ ...k, street: publicLocationStreet(brand.id, k) });
     lines.push(
-      `- ${brand.name} (${k.labelFr}) : ${kitchenAddress(k)}, Canada · ${hoursText(k, "fr")} · ${phone.display}` +
+      `- ${brand.name} (${k.labelFr}) : ${address}, Canada · ${hoursText(k, "fr")} · ${phone.display}` +
         (googleCid ? ` · Google : ${googleMapsUrl(googleCid)}` : ""),
     );
   }

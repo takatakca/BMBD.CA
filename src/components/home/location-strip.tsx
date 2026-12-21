@@ -4,6 +4,7 @@ import { usePPP } from "@/context/ppp-store";
 import { useBrand } from "@/context/brand";
 import { Reveal } from "@/components/motion/reveal";
 import { restaurantLocations, type RestaurantLocation } from "@/config/locations";
+import { publicLocationStreet } from "@/lib/brand/public-location-street";
 import { locationsForBrand } from "@/lib/brand/selected-location";
 
 const statusLabel: Record<RestaurantLocation["lifecycleStatus"], { en: string; fr: string }> = {
@@ -74,6 +75,7 @@ export function LocationStrip() {
 
 function LocationCard({ loc }: { loc: RestaurantLocation }) {
   const { t, lang } = usePPP();
+  const brand = useBrand();
   const isOpen = loc.lifecycleStatus === "open";
   const isComingSoon = loc.lifecycleStatus === "coming_soon";
   const label = statusLabel[loc.lifecycleStatus];
@@ -86,7 +88,7 @@ function LocationCard({ loc }: { loc: RestaurantLocation }) {
           <p className="mt-1 flex items-start gap-1.5 text-xs text-muted-foreground">
             <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
             <span>
-              {loc.address}, {loc.city}
+              {publicLocationStreet(brand.id, loc)}, {loc.city}
             </span>
           </p>
         </div>

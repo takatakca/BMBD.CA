@@ -40,7 +40,7 @@ function read(host, path, method = "GET", forwarded = false) {
     req.end();
   });
 }
-describe.skipIf(!process.env.CI && !existsSync(entry))("Café Bolon built HTTP routes", () => {
+describe.skipIf(!process.env.CI && !existsSync(entry))("Brand built HTTP routes", () => {
   beforeAll(async () => {
     expect(existsSync(entry)).toBe(true);
     const socket = createServer();
@@ -64,8 +64,12 @@ describe.skipIf(!process.env.CI && !existsSync(entry))("Café Bolon built HTTP r
       if (child.exitCode !== null) throw new Error("Nitro exited before readiness");
       const res = await read(hosts[0], "/healthz").catch(() => null);
       if (res?.status === 200) {
-        expect(JSON.parse(res.body)).toMatchObject({ status: "ok", service: "bmbd", commit: head });
-        console.log("Bolon local Nitro build", head);
+        expect(JSON.parse(res.body)).toMatchObject({
+          status: "ok",
+          service: "bmbd",
+          commit: head,
+        });
+        console.log("Local Nitro build", head);
         return;
       }
       await delay(100);
@@ -115,6 +119,59 @@ describe.skipIf(!process.env.CI && !existsSync(entry))("Café Bolon built HTTP r
             if (method === "HEAD") expect(res.body).toBe("");
           });
     }
+  for (const host of ["ocrepe.ca", "www.ocrepe.ca"]) {
+    it(host + " publishes the approved kitchen locations", async () => {
+      const street = "6284 Av. Somerled";
+      const directions = encodeURIComponent(street + ", Montréal, QC H3X 2B6");
+      const wrongStreet = /6280 Av\.? Somerled/;
+
+      for (const path of ["/", "/locations", "/marques/ocrepe"]) {
+        const page = await read(host, path);
+        expect(page.status).toBe(200);
+        const visible = page.body.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ");
+        expect(visible).toContain(street);
+        expect(visible).toContain("5839 Rue Jean-Talon E");
+        expect(visible).not.toMatch(wrongStreet);
+        if (path !== "/locations") {
+          expect(page.body).toContain('"streetAddress":"' + street + '"');
+          expect(page.body).toContain(directions);
+        }
+      }
+
+      const ndg = await read(host, "/locations/ndg");
+      expect(ndg.status).toBe(200);
+      expect(ndg.body.match(/<address\b[^>]*>[\s\S]*?<\/address>/)?.[0]).toContain(street);
+      expect(ndg.body).toContain('"streetAddress":"' + street + '"');
+      expect(ndg.body).toContain("destination=" + directions);
+      expect(ndg.body).toContain("q=" + directions + "&amp;output=embed");
+      expect(ndg.body).not.toMatch(wrongStreet);
+
+      const saintLeonard = await read(host, "/locations/saint-leonard");
+      expect(saintLeonard.status).toBe(200);
+      expect(saintLeonard.body).toContain('"streetAddress":"5839 Rue Jean-Talon E"');
+
+      const facts = await read(host, "/llms.txt");
+      expect(facts.status).toBe(200);
+      expect(facts.body).toContain(street);
+      expect(facts.body).toContain("5839 Rue Jean-Talon E");
+      expect(facts.body).not.toMatch(wrongStreet);
+    });
+  }
+
+  it("keeps the existing BMBD and PPP NDG addresses, and the Po Poulet location boundary", async () => {
+    for (const host of ["bmbd.ca", "pppmtl.com"]) {
+      const page = await read(host, "/locations/ndg");
+      expect(page.status).toBe(200);
+      expect(page.body).toContain('"streetAddress":"6280 Av. Somerled"');
+      expect(page.body).not.toContain("6284 Av. Somerled");
+    }
+    const poPoulet = await read("popoulet.ca", "/locations/saint-leonard");
+    expect(poPoulet.status).toBe(200);
+    expect(poPoulet.body).toContain('"streetAddress":"5839 Rue Jean-Talon E"');
+    expect(poPoulet.body).not.toContain("6284 Av. Somerled");
+    expect((await read("popoulet.ca", "/locations/ndg")).status).toBe(404);
+  });
+
   for (const path of routes.slice(0, 2))
     it("preserves BMBD " + path, async () => {
       const page = await read("bmbd.ca", path);
