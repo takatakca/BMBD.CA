@@ -1,3 +1,9 @@
+## 2026-12-25 — Lane C1 (Claude) — XSS TanStack Start GHSA-qx66-fv34-fjm8
+
+Versions épinglées : react-start 1.168.60, react-router 1.170.41, router-plugin 1.168.42. Type du composant d'erreur racine ajusté. Restent des avis hors portée (dont Vite, serveur de développement). Aucun déploiement : le LIVE n'est pas à jour.
+
+---
+
 ## Mise à jour post-fusion et gate LIVE — 2026-12-12 (ChatGPT)
 
 **Fusion :** PR #51 fusionnée, merge commit `018b120dbccfb715d2624807d9859f2361b704ff`; PR #51 fermée/merged=true. La CI post-fusion main run `49013699681` (#277) est COMPLETED/SUCCESS, 2/2 : qualité/build/typecheck/lint/tests/garde-fous Coolify hors ligne et PostgreSQL 16/migrations/isolation/commandes durables.
