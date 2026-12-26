@@ -1,6 +1,6 @@
 ## 2026-12-26 — Lane C4 (Claude Sonnet 5.6) — surlignage de recherche (fix/c4-search-highlight-20261226)
 
-Statut : active. Portée : src/lib/search.ts + test. Aucun déploiement.
+Statut : done. Surlignage corrigé (src/lib/search.ts + test). Aucun déploiement : le LIVE (d8788e6) n'est pas à jour.
 
 ## 2026-12-25 — Lane C1 (Claude) — XSS TanStack Start GHSA-qx66-fv34-fjm8
 
