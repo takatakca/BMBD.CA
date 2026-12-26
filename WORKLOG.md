@@ -1,3 +1,7 @@
+## 2026-12-26 — Lane C4 (Claude Sonnet 5.6) — surlignage de recherche (fix/c4-search-highlight-20261226)
+
+Statut : done. Surlignage corrigé (src/lib/search.ts + test). Aucun déploiement : le LIVE (d8788e6) n'est pas à jour.
+
 ## 2026-12-25 — Lane C1 (Claude) — XSS TanStack Start GHSA-qx66-fv34-fjm8
 
 Versions épinglées : react-start 1.168.60, react-router 1.170.41, router-plugin 1.168.42. Type du composant d'erreur racine ajusté. Restent des avis hors portée (dont Vite, serveur de développement). Aucun déploiement : le LIVE n'est pas à jour.
