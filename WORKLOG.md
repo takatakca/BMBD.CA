@@ -1,3 +1,7 @@
+## 2026-12-26 — Claude (Matt's order 19h06) — alertes de dépendances (claude/deps-audit-20261226)
+
+Statut : done. `bun audit fix` (bun.lock seulement) : 30 alertes corrigées dans 10 paquets. Reste 5 (zod 1 haute, minimatch 4 modérées) : versions majeures, non faites. Local : 556 tests + 14 tests PostgreSQL, tests SQL, 31 tests de déploiement, typage, lint (0 erreur), build node-server. Aucun déploiement : le LIVE (d8788e6) n'est pas à jour.
+
 ## 2026-12-26 — Lane C4 (Claude Sonnet 5.6) — surlignage de recherche (fix/c4-search-highlight-20261226)
 
 Statut : done. Surlignage corrigé (src/lib/search.ts + test). Aucun déploiement : le LIVE (d8788e6) n'est pas à jour.
