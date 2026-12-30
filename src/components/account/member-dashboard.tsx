@@ -1,4 +1,4 @@
-import { storefrontName } from "@/lib/brand/storefront-name";
+import { storefrontArea, storefrontName } from "@/lib/brand/storefront-name";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Clock, Gift, Heart, LogOut, MapPin, Star, Trash2 } from "lucide-react";
@@ -6,7 +6,6 @@ import { LocationPreference } from "@/components/account/location-preference";
 import { MarketingPreferencesPanel } from "@/components/account/marketing-preferences";
 import { usePPP } from "@/context/ppp-store";
 import { useCustomerSession } from "@/lib/customer/session";
-import { pppBusiness } from "@/config/business";
 import type { RestaurantCustomer } from "@/lib/customer/types";
 import { listMyOrders, type OrderView } from "@/lib/orders/orders.functions";
 import { menuRepository } from "@/lib/menu-repository";
@@ -52,7 +51,7 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
     <>
       <section className="border border-border bg-primary p-6 sm:p-10">
         <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-          {storefrontName()} {pppBusiness.shortLocationName}
+          {storefrontName()} {storefrontArea()}
         </p>
         <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-primary-foreground sm:text-7xl">
           {t("Hey", "Salut", "Hola")} {name}

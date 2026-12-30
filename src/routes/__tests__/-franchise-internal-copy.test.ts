@@ -122,7 +122,7 @@ describe("franchise internal pages do not claim BMBD-specific facts", () => {
     expect(account).toContain("const brand = currentBrand()");
     expect(account).toContain("`My ${brand.name} Account`");
     expect(aroundWeb).toContain('if (brand.id !== "bmbd")');
-    expect(aroundWeb).toContain("No BMBD listings are reused here.");
+    expect(aroundWeb).not.toContain("No BMBD listings are reused here.");
   });
 
   it("uses the resolved brand in offers and checkout metadata", () => {

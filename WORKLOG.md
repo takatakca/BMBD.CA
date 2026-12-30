@@ -1,3 +1,8 @@
+## 2026-12-29 — Claude Opus 5.6 — noms de marque (claude/noms-de-marque-20261229)
+
+Statut : done, NON déployé. Sur les 18 domaines autres que bmbd.ca, huit pages affichaient « BMBD » ou « Bin Molle & Bin Dure » : /account, /account/sign-in, /account/sign-up, /around-the-web, /connect, /orders, /phone-order et le titre de /terms. Chaque domaine affiche maintenant son nom, ses cuisines et son numéro ; Po Poulet n'annonce que Saint-Léonard. /connect ne reprend plus les fiches Google et réseaux de BMBD sur les franchises. routeTree.gen.ts régénéré (la route /terms y manquait). Contrôle : application compilée, 28 chemins × 19 domaines.
+Reste : /privacy répond 404 sur les 19 domaines (texte légal à approuver par Matt). Déploiement manuel réservé au propriétaire (Deploy BMBD to Coolify).
+
 ## 2026-12-26 — Claude (Matt's order 19h06) — alertes de dépendances (claude/deps-audit-20261226)
 
 Statut : done. `bun audit fix` (bun.lock seulement) : 30 alertes corrigées dans 10 paquets. Reste 5 (zod 1 haute, minimatch 4 modérées) : versions majeures, non faites. Local : 556 tests + 14 tests PostgreSQL, tests SQL, 31 tests de déploiement, typage, lint (0 erreur), build node-server. Aucun déploiement : le LIVE (d8788e6) n'est pas à jour.

@@ -1,6 +1,6 @@
 import { bolonHeadingEs } from "@/lib/brand/bolon-headings";
 import { currentBrand } from "@/lib/brand/current";
-import { storefrontName } from "@/lib/brand/storefront-name";
+import { storefrontArea, storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MailCheck } from "lucide-react";
@@ -24,11 +24,11 @@ export const Route = createFileRoute("/account_/sign-up")({
   head: () => ({
     meta: [
       {
-        title: `Create your ${storefrontName()} account | ${storefrontName("Bin Molle & Bin Dure")} NDG`,
+        title: `Create your ${storefrontName()} account | ${storefrontName("Bin Molle & Bin Dure")} ${storefrontArea()}`,
       },
       {
         name: "description",
-        content: `Create a ${storefrontName()} account to order faster, save favourites, reorder past meals and keep your rewards at ${storefrontName("Bin Molle & Bin Dure")} in Notre-Dame-de-Grâce.`,
+        content: `Create a ${storefrontName()} account to order faster, save favourites, reorder past meals and keep your rewards at ${storefrontName("Bin Molle & Bin Dure")} in ${storefrontArea()}.`,
       },
       { property: "og:title", content: `Create your ${storefrontName()} account` },
       {

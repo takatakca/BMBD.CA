@@ -13,7 +13,10 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { usePPP } from "@/context/ppp-store";
+import { forStorefront, storefrontName } from "@/lib/brand/storefront-name";
 import { restaurantLocations } from "@/config/locations";
+import { useBrand } from "@/context/brand";
+import { locationsForBrand } from "@/lib/brand/selected-location";
 import { pppBusiness } from "@/config/business";
 
 type Reason = "order_issue" | "phone_order" | "general" | "franchise" | "other";
@@ -60,11 +63,12 @@ interface CallbackSheetProps {
 
 export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: CallbackSheetProps) {
   const { t } = usePPP();
+  const locations = locationsForBrand(useBrand(), restaurantLocations);
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<FormState>(() => ({
     ...emptyForm,
     reason: defaultReason ?? emptyForm.reason,
-    locationSlug: defaultLocationSlug ?? emptyForm.locationSlug,
+    locationSlug: defaultLocationSlug ?? locations[0]?.slug ?? emptyForm.locationSlug,
   }));
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [draftUrl, setDraftUrl] = useState("");
@@ -73,7 +77,7 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
     setForm({
       ...emptyForm,
       reason: defaultReason ?? emptyForm.reason,
-      locationSlug: defaultLocationSlug ?? emptyForm.locationSlug,
+      locationSlug: defaultLocationSlug ?? locations[0]?.slug ?? emptyForm.locationSlug,
     });
     setErrors({});
     setDraftUrl("");
@@ -98,17 +102,17 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!validate()) return;
-    const location = restaurantLocations.find((l) => l.slug === form.locationSlug);
+    const location = locations.find((l) => l.slug === form.locationSlug);
     const reason = reasonLabels[form.reason];
     const subject = t(
-      "BMBD callback request",
-      "Demande de rappel BMBD",
-      "Solicitud de llamada de BMBD",
+      `${storefrontName()} callback request`,
+      `Demande de rappel ${storefrontName()}`,
+      `Solicitud de llamada de ${storefrontName()}`,
     );
     const lines = [
       form.name.trim(),
       `${t("Phone", "Téléphone", "Teléfono")}: ${form.phone.trim()}`,
-      location?.displayName,
+      location ? forStorefront(location.displayName) : undefined,
       t(reason.en, reason.fr, reason.es),
       form.preferredTime.trim(),
     ].filter(Boolean);
@@ -224,9 +228,9 @@ export function CallbackSheet({ trigger, defaultReason, defaultLocationSlug }: C
                 onChange={(e) => setForm((f) => ({ ...f, locationSlug: e.target.value }))}
                 className="flex h-10 w-full border border-border bg-background px-3 text-sm focus-ppp"
               >
-                {restaurantLocations.map((l) => (
+                {locations.map((l) => (
                   <option key={l.slug} value={l.slug}>
-                    {l.displayName}
+                    {forStorefront(l.displayName)}
                   </option>
                 ))}
               </select>

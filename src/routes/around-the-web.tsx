@@ -119,8 +119,8 @@ function AroundTheWebPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-sm text-muted-foreground">
             {t(
-              `Social accounts, review listings and marketplace links for ${brand.name} are shown only after they are confirmed for this brand. No BMBD listings are reused here.`,
-              `Les comptes sociaux, avis et liens de plateformes de ${brand.name} seront affichés lorsqu'ils seront confirmés pour cette marque. Aucune fiche BMBD n'est réutilisée ici.`,
+              `Social accounts, review listings and marketplace links for ${brand.name} are shown only after they are confirmed for this brand.`,
+              `Les comptes sociaux, avis et liens de plateformes de ${brand.name} seront affichés lorsqu'ils seront confirmés pour cette marque.`,
             )}
           </p>
           <div className="mt-6 flex flex-wrap gap-4">

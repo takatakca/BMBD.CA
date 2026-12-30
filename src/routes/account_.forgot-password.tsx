@@ -1,6 +1,6 @@
 import { bolonHeadingEs } from "@/lib/brand/bolon-headings";
 import { currentBrand } from "@/lib/brand/current";
-import { storefrontName } from "@/lib/brand/storefront-name";
+import { storefrontArea, storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MailCheck } from "lucide-react";
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/account_/forgot-password")({
   head: () => ({
     meta: [
       {
-        title: `Reset your ${storefrontName()} password | ${storefrontName("Bin Molle & Bin Dure")} NDG`,
+        title: `Reset your ${storefrontName()} password | ${storefrontName("Bin Molle & Bin Dure")} ${storefrontArea()}`,
       },
       {
         name: "description",

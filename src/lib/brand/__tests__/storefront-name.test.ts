@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { getBrand, resolveBrandId } from "@/config/brands";
+import { BRANDS, getBrand, resolveBrandId } from "@/config/brands";
 import { currentBrand } from "../current";
-import { storefrontName } from "../storefront-name";
+import { forStorefront, storefrontArea, storefrontName } from "../storefront-name";
 
 vi.mock("../current", () => ({ currentBrand: vi.fn() }));
 
@@ -20,4 +20,21 @@ describe("shared page names", () => {
       expect(storefrontName("Bin Molle & Bin Dure")).toBe("Bin Molle & Bin Dure");
     },
   );
+
+  it.each(BRANDS.filter((b) => b.id !== "bmbd").map((b) => [b.id, b] as const))(
+    "never shows BMBD on %s",
+    (_id, brand) => {
+      vi.mocked(currentBrand).mockReturnValue(brand);
+      expect(storefrontName()).toBe(brand.name);
+      expect(forStorefront("Bin Molle & Bin Dure — NDG, compte BMBD")).toBe(
+        `${brand.name} — NDG, compte ${brand.name}`,
+      );
+    },
+  );
+
+  it("announces a neighbourhood the brand really serves", () => {
+    expect(storefrontArea(getBrand("popoulet"))).toBe("Saint-Léonard");
+    expect(storefrontArea(getBrand("bmbd"))).toBe("NDG");
+    expect(storefrontArea(getBrand("pipita"))).toBe("NDG");
+  });
 });

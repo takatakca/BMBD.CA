@@ -6,18 +6,21 @@ import { usePPP } from "@/context/ppp-store";
 import { useCustomerSession } from "@/lib/customer/session";
 import { listMyOrders, type OrderView } from "@/lib/orders/orders.functions";
 import { canonicalUrl } from "@/config/site";
+import { storefrontArea, storefrontName } from "@/lib/brand/storefront-name";
 
 export const Route = createFileRoute("/orders/")({
   head: () => ({
     meta: [
-      { title: "My Orders | Bin Molle & Bin Dure" },
+      { title: `My Orders | ${storefrontName("Bin Molle & Bin Dure")}` },
       {
         name: "description",
-        content:
-          "Follow your Bin Molle & Bin Dure orders — received, preparing, ready and completed — from the Notre-Dame-de-Grâce kitchen.",
+        content: `Follow your ${storefrontName("Bin Molle & Bin Dure")} orders — received, preparing, ready and completed — from the ${storefrontArea()} kitchen.`,
       },
-      { property: "og:title", content: "My Orders | Bin Molle & Bin Dure" },
-      { property: "og:description", content: "Follow your Bin Molle & Bin Dure orders." },
+      { property: "og:title", content: `My Orders | ${storefrontName("Bin Molle & Bin Dure")}` },
+      {
+        property: "og:description",
+        content: `Follow your ${storefrontName("Bin Molle & Bin Dure")} orders.`,
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: canonicalUrl("/orders") },

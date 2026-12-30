@@ -7,23 +7,25 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { CallbackSheet } from "@/components/support/callback-sheet";
-import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { usePPP } from "@/context/ppp-store";
 import { dailySchedule } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
+import { brandPhone } from "@/config/brands";
+import { useBrand, useSelectedBrandKitchenLocation } from "@/context/brand";
+import { forStorefront, storefrontName } from "@/lib/brand/storefront-name";
 
 export const Route = createFileRoute("/phone-order")({
   head: () => ({
     meta: [
-      { title: "Order by phone | Bin Molle & Bin Dure" },
+      { title: `Order by phone | ${storefrontName("Bin Molle & Bin Dure")}` },
       {
         name: "description",
-        content:
-          "Call your Bin Molle & Bin Dure location directly to place an order. See hours, what to have ready and how to request a callback.",
+        content: `Call your ${storefrontName("Bin Molle & Bin Dure")} location directly to place an order. See hours, what to have ready and how to request a callback.`,
       },
       { property: "og:title", content: "Order by phone" },
       {
         property: "og:description",
-        content: "Everything you need before calling Bin Molle & Bin Dure to place an order.",
+        content: `Everything you need before calling ${storefrontName("Bin Molle & Bin Dure")} to place an order.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -35,8 +37,11 @@ export const Route = createFileRoute("/phone-order")({
 
 function PhoneOrderPage() {
   const { lang, t } = usePPP();
-  const location = useSelectedRestaurantLocation();
-  const hasPhone = Boolean(location.phone);
+  const brand = useBrand();
+  const location = useSelectedBrandKitchenLocation();
+  const locationName = forStorefront(location.displayName, brand);
+  // A franchise shows its own number, never the one registered for BMBD.
+  const phone = brand.id === "bmbd" ? location.phone : brandPhone(brand);
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
@@ -52,8 +57,8 @@ function PhoneOrderPage() {
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
               {t(
-                `For ${location.displayName}. A real person answers the phone — there is no automated or AI phone ordering yet.`,
-                `Pour ${location.displayName}. Une vraie personne répond au téléphone — il n'y a pas encore de commande téléphonique automatisée ou par IA.`,
+                `For ${locationName}. A real person answers the phone — there is no automated or AI phone ordering yet.`,
+                `Pour ${locationName}. Une vraie personne répond au téléphone — il n'y a pas encore de commande téléphonique automatisée ou par IA.`,
               )}
             </p>
           </div>
@@ -65,18 +70,16 @@ function PhoneOrderPage() {
               <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
                 {location.neighborhood}
               </p>
-              <h2 className="mt-1 font-display text-2xl uppercase leading-none">
-                {location.displayName}
-              </h2>
+              <h2 className="mt-1 font-display text-2xl uppercase leading-none">{locationName}</h2>
 
-              {hasPhone ? (
+              {phone ? (
                 <a
-                  href={`tel:${location.phone!.e164}`}
+                  href={`tel:${phone.e164}`}
                   className="press-tap mt-5 inline-flex items-center gap-3 bg-primary px-6 py-4 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
                   style={{ boxShadow: "var(--shadow-glow)" }}
                 >
                   <Phone className="h-6 w-6" />
-                  {location.phone!.display}
+                  {phone.display}
                 </a>
               ) : (
                 <div className="mt-5 border border-border bg-card/50 p-4 text-sm text-muted-foreground">
@@ -164,7 +167,10 @@ function PhoneOrderPage() {
                   to="/order"
                   className="mt-2 inline-block font-display text-sm uppercase leading-none text-primary hover:underline"
                 >
-                  {t("Go to BMBD Direct ordering", "Aller à la commande BMBD Direct")}
+                  {t(
+                    `Go to ${storefrontName()} online ordering`,
+                    `Aller à la commande en ligne ${storefrontName()}`,
+                  )}
                 </Link>
               </div>
             </div>

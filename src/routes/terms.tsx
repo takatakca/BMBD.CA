@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useBrand } from "@/context/brand";
 import { canonicalUrl } from "@/config/site";
+import { storefrontName } from "@/lib/brand/storefront-name";
 import {
   BMBD_TERMS_MANIFEST,
   isBmbdTermsManifestStructurallyApproved,
@@ -21,19 +22,22 @@ export const Route = createFileRoute("/terms")({
     const approvedTerms = loaderData?.approvedTerms ?? null;
     return {
       meta: [
-        { title: "Conditions d’utilisation — Bin Molle & Bin Dure" },
+        { title: `Conditions d’utilisation — ${storefrontName("Bin Molle & Bin Dure")}` },
         {
           name: "description",
           content: approvedTerms
             ? `Version ${approvedTerms.version} — entrée en vigueur ${approvedTerms.effectiveAt}.`
-            : "Brouillon interne des rubriques à valider avant la publication des conditions d’utilisation de Bin Molle & Bin Dure.",
+            : `Brouillon interne des rubriques à valider avant la publication des conditions d’utilisation de ${storefrontName("Bin Molle & Bin Dure")}.`,
         },
         { name: "robots", content: "noindex, nofollow" },
-        { property: "og:title", content: "Conditions d’utilisation — Bin Molle & Bin Dure" },
+        {
+          property: "og:title",
+          content: `Conditions d’utilisation — ${storefrontName("Bin Molle & Bin Dure")}`,
+        },
         {
           property: "og:description",
           content: approvedTerms
-            ? `Conditions d’utilisation version ${approvedTerms.version} — Bin Molle & Bin Dure.`
+            ? `Conditions d’utilisation version ${approvedTerms.version} — ${storefrontName("Bin Molle & Bin Dure")}.`
             : "Brouillon interne non approuvé. Ne constitue pas des conditions applicables.",
         },
       ],

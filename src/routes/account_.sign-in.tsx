@@ -1,6 +1,6 @@
 import { bolonHeadingEs } from "@/lib/brand/bolon-headings";
 import { currentBrand } from "@/lib/brand/current";
-import { storefrontName } from "@/lib/brand/storefront-name";
+import { storefrontArea, storefrontName } from "@/lib/brand/storefront-name";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AuthShell } from "@/components/account/auth-shell";
@@ -18,10 +18,12 @@ export const Route = createFileRoute("/account_/sign-in")({
   }),
   head: () => ({
     meta: [
-      { title: `Sign in to ${storefrontName()} | ${storefrontName("Bin Molle & Bin Dure")} NDG` },
+      {
+        title: `Sign in to ${storefrontName()} | ${storefrontName("Bin Molle & Bin Dure")} ${storefrontArea()}`,
+      },
       {
         name: "description",
-        content: `Sign in to your ${storefrontName()} account to reorder faster from ${storefrontName("Bin Molle & Bin Dure")} in NDG.`,
+        content: `Sign in to your ${storefrontName()} account to reorder faster from ${storefrontName("Bin Molle & Bin Dure")} in ${storefrontArea()}.`,
       },
       { property: "og:title", content: `Sign in to ${storefrontName()}` },
       {

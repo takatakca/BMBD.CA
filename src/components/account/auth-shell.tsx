@@ -1,5 +1,5 @@
 import { currentBrand } from "@/lib/brand/current";
-import { storefrontName } from "@/lib/brand/storefront-name";
+import { storefrontArea, storefrontName } from "@/lib/brand/storefront-name";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { usePPP } from "@/context/ppp-store";
@@ -8,7 +8,6 @@ import { localizedName } from "@/lib/search";
 import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
-import { pppBusiness } from "@/config/business";
 
 /**
  * Split auth experience: food/lifestyle panel on desktop, compact focused
@@ -57,7 +56,7 @@ export function AuthShell({
         {/* Desktop brand panel */}
         <aside className="relative hidden overflow-hidden bg-primary p-10 lg:block">
           <p className="font-display text-[0.65rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-            {storefrontName()} {pppBusiness.shortLocationName}
+            {storefrontName()} {storefrontArea()}
           </p>
           <h2 className="mt-2 font-display text-6xl uppercase leading-[0.85] text-primary-foreground">
             {t(

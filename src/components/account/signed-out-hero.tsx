@@ -1,10 +1,9 @@
-import { storefrontName } from "@/lib/brand/storefront-name";
+import { storefrontArea, storefrontName } from "@/lib/brand/storefront-name";
 import { Link } from "@tanstack/react-router";
 import { Clock, Gift, Heart, MapPin, ShieldCheck, Star } from "lucide-react";
 import { GoogleButton } from "@/components/auth/google-button";
 import { GOOGLE_SIGN_IN_ENABLED } from "@/config/auth-flags";
 import { usePPP } from "@/context/ppp-store";
-import { pppBusiness } from "@/config/business";
 
 export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolean }) {
   const { t } = usePPP();
@@ -71,7 +70,7 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
       <section className="relative overflow-hidden border border-border bg-primary p-6 sm:p-10">
         <div className="stagger">
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-            {storefrontName()} {pppBusiness.shortLocationName}
+            {storefrontName()} {storefrontArea()}
           </p>
           <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-primary-foreground sm:text-7xl">
             {t(`My ${storefrontName()}`, `Mon ${storefrontName()}`)}

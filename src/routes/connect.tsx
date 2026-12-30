@@ -15,21 +15,22 @@ import { pppBusiness } from "@/config/business";
 import { externalPresence, orderingChannels } from "@/config/external-presence";
 import { trackExternalOrder, trackSocialLink } from "@/lib/analytics";
 import { canonicalUrl } from "@/config/site";
+import { brandPhone } from "@/config/brands";
+import { brandKitchens, useBrand } from "@/context/brand";
+import { storefrontName } from "@/lib/brand/storefront-name";
 
 export const Route = createFileRoute("/connect")({
   head: () => ({
     meta: [
-      { title: "Find Bin Molle & Bin Dure Online | NDG Montréal" },
+      { title: `Find ${storefrontName("Bin Molle & Bin Dure")} Online | Montréal` },
       {
         name: "description",
-        content:
-          "Find the ordering links, contact details and public profiles for Bin Molle & Bin Dure in Montréal.",
+        content: `Find the ordering links and contact details for ${storefrontName("Bin Molle & Bin Dure")} in Montréal.`,
       },
-      { property: "og:title", content: "Find Bin Molle & Bin Dure Online" },
+      { property: "og:title", content: `Find ${storefrontName("Bin Molle & Bin Dure")} Online` },
       {
         property: "og:description",
-        content:
-          "Every way to order, follow and reach Bin Molle & Bin Dure at 6280 Av. Somerled, NDG.",
+        content: `Every way to order from and reach ${storefrontName("Bin Molle & Bin Dure")} in Montréal.`,
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/connect") },
@@ -42,7 +43,10 @@ export const Route = createFileRoute("/connect")({
 
 function ConnectPage() {
   const { t } = usePPP();
+  const brand = useBrand();
   const { googleProfile, address, phone } = pppBusiness;
+
+  if (brand.id !== "bmbd") return <FranchiseConnectPage />;
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
@@ -212,6 +216,75 @@ function ConnectPage() {
             <StayInTheLoop />
           </section>
         )}
+      </main>
+      <PPPFooter />
+      <MobileOrderBar />
+      <SearchOverlay />
+      <LocationSheet />
+      <OrderSheet />
+    </div>
+  );
+}
+
+/** A franchise lists only its own kitchens, live store links and number. */
+function FranchiseConnectPage() {
+  const { t, lang } = usePPP();
+  const brand = useBrand();
+  const phone = brandPhone(brand);
+
+  return (
+    <div className="min-h-dvh bg-background pb-20 lg:pb-0">
+      <PPPHeader />
+      <main className="mx-auto max-w-[70rem] px-3 pt-24 pb-24 sm:px-6 lg:pt-32">
+        <h1 className="font-display text-4xl uppercase leading-none sm:text-6xl">
+          {t(`Find ${brand.name} online`, `Trouver ${brand.name} en ligne`)}
+        </h1>
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <a
+            href={`tel:${phone.e164}`}
+            className="press-tap inline-flex items-center gap-2 bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
+          >
+            <Phone className="h-4 w-4" />
+            {phone.display}
+          </a>
+          <Link to="/menu" className="underline focus-ppp">
+            {t("View menu", "Voir le menu", "Ver el menú")}
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+          {brandKitchens(brand, lang).map(({ kitchen, links }) => (
+            <section key={kitchen.id} className="border border-border bg-card p-5">
+              <h2 className="font-display text-2xl uppercase leading-none">
+                {lang === "fr" ? kitchen.labelFr : kitchen.labelEn}
+              </h2>
+              <address className="mt-3 flex items-start gap-2 text-sm not-italic text-muted-foreground">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <span>
+                  {kitchen.street}
+                  <br />
+                  {kitchen.city}, {kitchen.region} {kitchen.postalCode}
+                </span>
+              </address>
+              {links.length > 0 && (
+                <ul className="mt-4 grid gap-2">
+                  {links.map(({ link, name, url }) => (
+                    <li key={link.platform}>
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex min-h-11 items-center justify-between border border-border px-4 py-3 font-display text-lg uppercase leading-none hover:border-primary focus-ppp"
+                      >
+                        {name}
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
       </main>
       <PPPFooter />
       <MobileOrderBar />

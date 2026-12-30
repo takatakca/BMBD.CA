@@ -1,3 +1,4 @@
+import { forStorefront } from "@/lib/brand/storefront-name";
 import {
   createContext,
   useCallback,
@@ -211,7 +212,7 @@ export function PPPProvider({
       ...state,
       setLang: (lang) => persist({ ...state, lang, preferredLanguage: lang }),
       setPreferredLanguage: (lang) => persist({ ...state, lang, preferredLanguage: lang }),
-      tr: (key) => translate(state.lang, key),
+      tr: (key) => forStorefront(translate(state.lang, key)),
       setLocationId: (locationId) => {
         track("location_selected", { locationId });
         persist({ ...state, locationId });

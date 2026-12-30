@@ -7,15 +7,19 @@ import { getOrderById, type OrderView } from "@/lib/orders/orders.functions";
 import { statusLabel } from "@/lib/orders/status-mapping";
 import { locationById } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
+import { forStorefront, storefrontName } from "@/lib/brand/storefront-name";
 
 export const Route = createFileRoute("/orders/$orderId")({
   head: ({ params }) => ({
     meta: [
-      { title: `Order #${params.orderId} | Bin Molle & Bin Dure` },
+      { title: `Order #${params.orderId} | ${storefrontName("Bin Molle & Bin Dure")}` },
       { name: "robots", content: "noindex" },
-      { name: "description", content: "View your BMBD order receipt and live status." },
-      { property: "og:title", content: `BMBD Order #${params.orderId}` },
-      { property: "og:description", content: "Your BMBD order receipt." },
+      {
+        name: "description",
+        content: `View your ${storefrontName()} order receipt and live status.`,
+      },
+      { property: "og:title", content: `${storefrontName()} Order #${params.orderId}` },
+      { property: "og:description", content: `Your ${storefrontName()} order receipt.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -202,14 +206,14 @@ function OrderReceiptPage() {
               <p className="mt-2">
                 {order.interac.status === "requested"
                   ? t(
-                      "Bin Molle & Bin Dure sent you the request. Accept it in your bank app or from the email.",
-                      "Bin Molle & Bin Dure vous a envoyé la demande. Acceptez-la dans votre application bancaire ou depuis le courriel.",
-                      "Bin Molle & Bin Dure te envió la solicitud. Acéptala en tu app bancaria o desde el correo.",
+                      `${storefrontName("Bin Molle & Bin Dure")} sent you the request. Accept it in your bank app or from the email.`,
+                      `${storefrontName("Bin Molle & Bin Dure")} vous a envoyé la demande. Acceptez-la dans votre application bancaire ou depuis le courriel.`,
+                      `${storefrontName("Bin Molle & Bin Dure")} te envió la solicitud. Acéptala en tu app bancaria o desde el correo.`,
                     )
                   : t(
-                      "Bin Molle & Bin Dure is sending you an Interac e-Transfer request by email. Accept it in your bank app.",
-                      "Bin Molle & Bin Dure vous envoie une demande de virement Interac par courriel. Acceptez-la dans votre application bancaire.",
-                      "Bin Molle & Bin Dure te envía una solicitud de transferencia Interac por correo. Acéptala en tu app bancaria.",
+                      `${storefrontName("Bin Molle & Bin Dure")} is sending you an Interac e-Transfer request by email. Accept it in your bank app.`,
+                      `${storefrontName("Bin Molle & Bin Dure")} vous envoie une demande de virement Interac par courriel. Acceptez-la dans votre application bancaire.`,
+                      `${storefrontName("Bin Molle & Bin Dure")} te envía una solicitud de transferencia Interac por correo. Acéptala en tu app bancaria.`,
                     )}
               </p>
               {order.interac.payUrl && (
@@ -265,7 +269,9 @@ function OrderReceiptPage() {
               <dd className="mt-1 text-sm text-muted-foreground">
                 {order.orderType === "DELIVERY"
                   ? (order.deliveryAddress ?? "—")
-                  : (location?.displayName ?? order.locationId)}
+                  : location
+                    ? forStorefront(location.displayName)
+                    : order.locationId}
               </dd>
             </div>
           </dl>

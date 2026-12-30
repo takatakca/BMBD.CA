@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { usePPP } from "@/context/ppp-store";
+import { storefrontName } from "@/lib/brand/storefront-name";
 import { AddressAutocomplete } from "@/components/order/address-autocomplete";
 
 export interface DeliveryAddressDraft {
@@ -101,14 +102,17 @@ export function DeliveryAddressForm({
             onChange={(e) => set("save", e.target.checked)}
             className="h-4 w-4 accent-[oklch(0.55_0.2_25)]"
           />
-          {t("Save this address to my BMBD account", "Enregistrer cette adresse à mon compte BMBD")}
+          {t(
+            `Save this address to my ${storefrontName()} account`,
+            `Enregistrer cette adresse à mon compte ${storefrontName()}`,
+          )}
         </label>
       )}
 
       <p className="border border-dashed border-border p-3 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
         {t(
-          "This address is saved on this device until your BMBD account is connected.",
-          "Cette adresse est enregistrée sur cet appareil jusqu'à la connexion de votre compte BMBD.",
+          `This address is saved on this device until your ${storefrontName()} account is connected.`,
+          `Cette adresse est enregistrée sur cet appareil jusqu'à la connexion de votre compte ${storefrontName()}.`,
         )}
       </p>
 
