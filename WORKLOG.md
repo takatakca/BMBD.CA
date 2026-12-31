@@ -1180,3 +1180,6 @@ Le commentaire de continuité #7699865936 énumère exactement les PR #66, #68, 
 - Attribution : ChatGPT (assistant), audit/checkpoint automatisé, horodatage par commits et runs GitHub Actions/sonde. Attribution non cryptographique; ne vaut ni signature personnelle de Matt, ni approbation du propriétaire, du marchand, ni avis juridique.
 
 **Verdict : CODE main + CI validés; NON CERTIFIÉ / NO-GO / 100 % LIVE non atteint.** Le déploiement exige un jeton Coolify autorisé provisionné par un administrateur dans le secret Actions dédié, sans jamais le coller dans le chat; Clover, approbations légales et conditions de vente doivent ensuite être traités indépendamment.
+
+2026-12-31 | KLEAN (Claude) | claude/deps-20261231 → PR | PR ouverte, non fusionnée | js-yaml 4.3.3, ws 8.23.4 (verrous seulement) ; build, typecheck, lint OK; 556 tests passed, 14 skipped, 0 failed; 31 deploy-safeguard tests passed | Fusion seulement avec accord explicite.
+
